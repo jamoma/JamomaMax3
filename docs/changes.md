@@ -195,6 +195,9 @@ Corrections after the author went through the help patchers:
 - `j.dcblock~`, `j.panorama~` and `j.overdrive~` (an argument sets the channels, 2 without one): `mute` and `bypass` are faded over 10 ms (the old objects
   switched at once). The attribute `sampleRate` and the messages `test`, `calculate`, `resetBenchmarking` and `getProcessingBenchmark` of the old framework
   are not built. A sample that is not a number does not stay in a filter.
+- `j.limiter~` delays its output by `lookahead` samples and eases the gain down ahead of a peak, as the old documentation describes; the old code did
+  not delay. Sound below the threshold passes unchanged; the old code also turned it down by a threshold below 0 dB. `bypass` passes the input
+  without delay, so a model's `audio/mix` between 0 and 100 mixes the dry signal with a delayed one. The other points about `j.overdrive~` hold for it.
 - `j.stats` behaves as before; a number that is not finite is ignored, and a window that grows no longer reads values from before (it forgets, as before).
 - `balance~`: its module is not imported, because the view it loads does not exist in the old repository either. Its `shape` and `mode` parameters do not reach the panner, as the old patcher is wired (to be decided).
 - The help patchers of the audio models, except `degrade~`, are not yet in the package.

@@ -165,6 +165,8 @@ binary was run. The new object does what the documentation promises:
 - Ahead of a peak the gain eases down over those samples, along the old curve of the `mode` (linear or quadratic), so that it is low enough when the peak
   comes out. It recovers afterwards as `release` and `mode` say.
 - The output never exceeds the threshold raised by `postamp`, as the old order of operations gives.
+- Sound below the threshold passes unchanged (decided by the author, 28 November 2026): the gain is capped at 1. The old code capped it at the
+  threshold, which also lowered quiet sound by a threshold below 0 dB.
 - The other settings, their ranges and defaults are unchanged. TapTools' port may be read as a second reference.
 - `bypass` passes the input on without delay (my call).
 
@@ -178,7 +180,7 @@ with the default 100), which colours the sound. At the default of 100, and at 0,
    passes it on as a linear factor, which unmuting could apply.
 3. A source or input with another block size or sample rate is silent rather than read, with a warning.
 4. Changes of mute, bypass, mix and gain are ramped over 10 ms. The old object switched mute, bypass and mix at once and ramped gain over one block.
-5. `j.limiter~` delays its output by `lookahead` samples and reduces the gain ahead of peaks (7.1).
+5. `j.limiter~` delays its output by `lookahead` samples, reduces the gain ahead of peaks, and leaves sound below the threshold unchanged (7.1).
 6. `mute` and `bypass` of `j.limiter~`, `j.panorama~`, `j.overdrive~` and `j.dcblock~` are ramped over 10 ms; the old objects switched at once.
 
 Other faults found while building are reported to the author before they are changed or copied.
