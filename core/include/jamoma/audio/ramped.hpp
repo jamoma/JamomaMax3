@@ -41,6 +41,12 @@ public:
     /** Called when the signal chain is made: the value is at its target at once. @param sample_rate Samples per second. */
     void prepare(double sample_rate) noexcept;
 
+    /** Audio thread: a new target that the audio thread finds itself, reached as with set(); nothing happens if it is the target already. @param target The value. */
+    void follow(double target) noexcept;
+
+    /** Audio thread: at the target given to follow() at once. */
+    void arrive() noexcept;
+
     /** Audio thread: the values of the next samples. @param out Where to write. @param frames How many. */
     void fill(double* out, std::size_t frames) noexcept;
 

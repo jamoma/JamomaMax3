@@ -99,6 +99,25 @@ struct Data::Impl : std::enable_shared_from_this<Data::Impl> {
     std::vector<Observer> observers;       /**< The observers (guarded by the mutex). */
     unsigned next_observer = 1;            /**< The id of the next observer. */
 
+    /** An attribute that a subclass added. */
+    struct Added {
+        std::string name;                            /**< Its name. */
+        std::function<Value()> get;                  /**< Answers it. */
+        std::function<bool(const Value&)> set;       /**< Takes a new value. */
+    };
+    std::vector<Added> added;              /**< Filled in the constructor of the subclass, then only read. */
+
+    /** @param name An attribute name. @return The added attribute of that name, or null. */
+    const Added* find_added(std::string_view name) const
+    {
+        for (const Added& a : added) {
+            if (a.name == name) {
+                return &a;
+            }
+        }
+        return nullptr;
+    }
+
     /** Tells the observers of an attribute about its new value; call with no lock held. @param name The attribute. @param v Its new value. */
     void notify(std::string_view name, const Value& v)
     {
@@ -707,7 +726,7 @@ const std::vector<std::string>& Data::attribute_names()
 bool Data::has_attribute(std::string_view name) const
 {
     const auto& names = attribute_names();
-    return std::find(names.begin(), names.end(), name) != names.end();
+    return std::find(names.begin(), names.end(), name) != names.end() || impl_->find_added(name) != nullptr;
 }
 
 namespace {
@@ -722,6 +741,9 @@ std::string first_text(const Value& v) { return v.empty() ? std::string() : text
 
 std::optional<Value> Data::get_attribute(std::string_view name) const
 {
+    if (const Impl::Added* added = impl_->find_added(name)) {
+        return added->get();
+    }
     if (name == "type") return Value{Atom(std::string(data_type_name(type())))};
     if (name == "range") return range();
     if (name == "clipmode") return Value{Atom(std::string(clip_mode_name(clipmode())))};
@@ -764,6 +786,13 @@ bool Data::set_attribute(std::string_view name, const Value& v)
     if (!has_attribute(name) || v.empty()) {
         return false;
     }
+    if (const Impl::Added* added = impl_->find_added(name)) {
+        if (!added->set(v)) {
+            return false;
+        }
+        changed(name);
+        return true;
+    }
     if (name == "type") set_type(data_type_from_name(first_text(v)));
     else if (name == "range") set_range(v);
     else if (name == "clipmode") set_clipmode(clip_mode_from_name(first_text(v)));
@@ -793,6 +822,18 @@ bool Data::set_attribute(std::string_view name, const Value& v)
     } else return false; // ramp/status, service, ramp/function/parameters: read only
     impl_->notify(name, *get_attribute(name));
     return true;
+}
+
+void Data::add_attribute(std::string name, std::function<Value()> get, std::function<bool(const Value&)> set)
+{
+    impl_->added.push_back({std::move(name), std::move(get), std::move(set)});
+}
+
+void Data::changed(std::string_view name)
+{
+    if (const std::optional<Value> v = get_attribute(name)) {
+        impl_->notify(name, *v);
+    }
 }
 
 std::shared_ptr<void> Data::observe(std::string_view attribute, std::function<void(const Value&)> callback)

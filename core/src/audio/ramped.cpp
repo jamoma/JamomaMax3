@@ -42,6 +42,21 @@ void Ramped::prepare(double sample_rate) noexcept
     remaining_ = 0;
 }
 
+void Ramped::follow(double target) noexcept
+{
+    if (std::isfinite(target) && target != goal_) {
+        goal_ = target;
+        remaining_ = static_cast<std::size_t>(std::max(1.0, std::round(kSwitchMs * sample_rate_ / 1000.0)));
+        step_ = (goal_ - value_) / static_cast<double>(remaining_);
+    }
+}
+
+void Ramped::arrive() noexcept
+{
+    value_ = goal_;
+    remaining_ = 0;
+}
+
 void Ramped::fill(double* out, std::size_t frames) noexcept
 {
     const std::uint32_t before = sequence_.load();
