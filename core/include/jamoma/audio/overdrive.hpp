@@ -24,6 +24,8 @@ public:
 
     /** @param drive The strength, 1 to 10 (clipped; default 3; not a number is ignored). */
     void set_drive(double drive) noexcept;
+    /** @return The drive in use. */
+    double drive() const noexcept { return drive_.load(); }
     /** @param db Gain before the curve, in dB (default 0; not finite is ignored). */
     void set_preamp_db(double db) noexcept;
     /** @param mode 0: a power curve; anything else: the sine curve (default). */

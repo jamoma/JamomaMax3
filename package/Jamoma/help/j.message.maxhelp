@@ -1413,16 +1413,8 @@
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
-                                    "outlettype": [
-                                        "",
-                                        ""
-                                    ],
-                                    "patching_rect": [
-                                        931.5,
-                                        600.0,
-                                        115.0,
-                                        35.0
-                                    ],
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 931.5, 600.0, 115.0, 35.0 ],
                                     "style": "",
                                     "text": "j.map @input /from @output /to"
                                 }
@@ -4872,11 +4864,13 @@
                                             {
                                                 "box": {
                                                     "id": "obj-59",
-                                                    "maxclass": "comment",
-                                                    "numinlets": 1,
-                                                    "numoutlets": 0,
-                                                    "patching_rect": [ 44.0, 430.5, 220.0, 20.0 ],
-                                                    "text": "[j.limiter~: not in this version yet]"
+                                                    "maxclass": "newobj",
+                                                    "numinlets": 2,
+                                                    "numoutlets": 3,
+                                                    "outlettype": [ "signal", "signal", "" ],
+                                                    "patching_rect": [ 44.0, 430.5, 71.0, 22.0 ],
+                                                    "style": "",
+                                                    "text": "j.limiter~"
                                                 }
                                             },
                                             {
@@ -5081,6 +5075,74 @@
                                                 "patchline": {
                                                     "destination": [ "obj-64", 0 ],
                                                     "source": [ "obj-87", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-59", 0 ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "midpoints": [ 170.5, 395.5, 53.5, 395.5 ],
+                                                    "source": [ "obj-53", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-59", 1 ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "midpoints": [ 298.5, 404.0, 105.5, 404.0 ],
+                                                    "source": [ "obj-57", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-54", 0 ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "midpoints": [ 79.5, 470.5, 384.0, 470.5, 384.0, 246.5, 170.5, 246.5 ],
+                                                    "source": [ "obj-59", 1 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-56", 0 ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "midpoints": [ 53.5, 476.5, 391.0, 476.5, 391.0, 253.5, 298.5, 253.5 ],
+                                                    "source": [ "obj-59", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-80", 0 ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [ "obj-59", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-81", 0 ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [ "obj-59", 1 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-59", 1 ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [ "obj-77", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-59", 0 ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [ "obj-77", 0 ]
                                                 }
                                             }
                                         ]

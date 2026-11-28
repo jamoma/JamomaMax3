@@ -1905,31 +1905,41 @@
                                             {
                                                 "box": {
                                                     "id": "obj-8",
-                                                    "maxclass": "comment",
+                                                    "maxclass": "newobj",
                                                     "numinlets": 1,
-                                                    "numoutlets": 0,
+                                                    "numoutlets": 2,
+                                                    "outlettype": [
+                                                        "signal",
+                                                        ""
+                                                    ],
                                                     "patching_rect": [
                                                         20.0,
                                                         127.0,
-                                                        220.0,
-                                                        20.0
+                                                        50.0,
+                                                        22.0
                                                     ],
-                                                    "text": "[j.out~: not in this version yet]"
+                                                    "style": "",
+                                                    "text": "j.out~ 1"
                                                 }
                                             },
                                             {
                                                 "box": {
                                                     "id": "obj-7",
-                                                    "maxclass": "comment",
+                                                    "maxclass": "newobj",
                                                     "numinlets": 1,
-                                                    "numoutlets": 0,
+                                                    "numoutlets": 2,
+                                                    "outlettype": [
+                                                        "signal",
+                                                        ""
+                                                    ],
                                                     "patching_rect": [
                                                         20.0,
                                                         54.0,
-                                                        220.0,
-                                                        20.0
+                                                        43.0,
+                                                        22.0
                                                     ],
-                                                    "text": "[j.in~: not in this version yet]"
+                                                    "style": "",
+                                                    "text": "j.in~ 1"
                                                 }
                                             },
                                             {
@@ -2008,6 +2018,62 @@
                                                     ],
                                                     "source": [
                                                         "obj-2",
+                                                        0
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [
+                                                        "obj-7",
+                                                        0
+                                                    ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [
+                                                        "obj-11",
+                                                        0
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [
+                                                        "obj-8",
+                                                        0
+                                                    ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [
+                                                        "obj-4",
+                                                        0
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [
+                                                        "obj-4",
+                                                        0
+                                                    ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [
+                                                        "obj-7",
+                                                        0
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [
+                                                        "obj-12",
+                                                        0
+                                                    ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [
+                                                        "obj-8",
                                                         0
                                                     ]
                                                 }

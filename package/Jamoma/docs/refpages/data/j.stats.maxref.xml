@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="j.stats" module="" category="Jamoma">
+	<digest>Statistics of a stream of numbers</digest>
+	<description>Counts the numbers it receives and answers each with their count, smallest and largest value, mean and standard deviation, over the last numbers or over all of them. Numbers that are not finite are ignored.</description>
+	<metadatalist>
+		<metadata name="author">Jamoma</metadata>
+		<metadata name="tag">Jamoma</metadata>
+	</metadatalist>
+	<inletlist>
+		<inlet id="0" type="int/float">
+			<digest>A number to count; messages</digest>
+			<description>A number to count; messages</description>
+		</inlet>
+	</inletlist>
+	<outletlist>
+		<outlet id="0" type="int">
+			<digest>Count</digest>
+			<description>Count</description>
+		</outlet>
+		<outlet id="1" type="float">
+			<digest>Minimum</digest>
+			<description>Minimum</description>
+		</outlet>
+		<outlet id="2" type="float">
+			<digest>Maximum</digest>
+			<description>Maximum</description>
+		</outlet>
+		<outlet id="3" type="float">
+			<digest>Mean</digest>
+			<description>Mean</description>
+		</outlet>
+		<outlet id="4" type="float">
+			<digest>Standard deviation (divided by the count less one)</digest>
+			<description>Standard deviation (divided by the count less one)</description>
+		</outlet>
+		<outlet id="5" type="anything">
+			<digest>Dump outlet: the answers to attribute queries</digest>
+			<description>Dump outlet: the answers to attribute queries</description>
+		</outlet>
+	</outletlist>
+	<objarglist>
+		<objarg id="0" name="largest" type="int" optional="1">
+			<digest>Largest window</digest>
+			<description>The largest window that can be set, default 500.</description>
+		</objarg>
+		<objarg id="1" name="window" type="int" optional="1">
+			<digest>Window</digest>
+			<description>How many of the last numbers are counted; without it the largest window.</description>
+		</objarg>
+	</objarglist>
+	<methodlist>
+		<method name="bang">
+			<arglist />
+			<digest>Report</digest>
+			<description>Sends the statistics again.</description>
+		</method>
+		<method name="int">
+			<arglist><arg name="value" type="int" optional="0" /></arglist>
+			<digest>Count and report</digest>
+			<description>Counts the number and reports.</description>
+		</method>
+		<method name="float">
+			<arglist><arg name="value" type="float" optional="0" /></arglist>
+			<digest>Count and report</digest>
+			<description>Counts the number and reports.</description>
+		</method>
+		<method name="set">
+			<arglist><arg name="value" type="float" optional="0" /></arglist>
+			<digest>Count without report</digest>
+			<description>Counts the number and sends nothing.</description>
+		</method>
+		<method name="clear">
+			<arglist />
+			<digest>Forget</digest>
+			<description>Forgets the numbers counted.</description>
+		</method>
+		<method name="window_size">
+			<arglist><arg name="length" type="int" optional="0" /></arglist>
+			<digest>Set the window</digest>
+			<description>Sets how many of the last numbers are counted, and forgets what was counted.</description>
+		</method>
+	</methodlist>
+	<attributelist>
+		<attribute name="windowed" get="1" set="1" type="int" size="1">
+			<digest>Only the last numbers</digest>
+			<description>1 (the default): over the last numbers; 0: over all of them. Changing it forgets what was counted.</description>
+			<attributelist><attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" /></attributelist>
+		</attribute>
+	</attributelist>
+	<seealsolist>
+		<seealso name="mean" />
+		<seealso name="peak" />
+		<seealso name="trough" />
+	</seealsolist>
+</c74object>

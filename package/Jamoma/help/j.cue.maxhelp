@@ -7398,32 +7398,67 @@
 						"boxes": [
 							{
 								"box": {
+									"annotation": "none",
+									"args": [
+										"/equalizer~"
+									],
+									"bgmode": 0,
+									"border": 0,
+									"clickthrough": 0,
+									"enablehscroll": 0,
+									"enablevscroll": 0,
 									"id": "obj-4",
-									"maxclass": "comment",
-									"text": "[equalizer~.view.small: not in this version yet]",
+									"lockeddragscroll": 0,
+									"maxclass": "bpatcher",
+									"name": "equalizer~.view.small.maxpat",
 									"numinlets": 1,
-									"numoutlets": 0,
+									"numoutlets": 1,
+									"offset": [
+										0.0,
+										0.0
+									],
+									"outlettype": [
+										""
+									],
 									"patching_rect": [
 										335.5,
 										30.0,
-										220.0,
-										20.0
-									]
+										150.0,
+										105.0
+									],
+									"presentation": 1,
+									"presentation_rect": [
+										344.5,
+										62.0,
+										150.0,
+										105.0
+									],
+									"viewvisibility": 1
 								}
 							},
 							{
 								"box": {
+									"annotation": "none",
+									"fontface": 0,
+									"fontname": "Arial",
+									"fontsize": 12.0,
 									"id": "obj-7",
-									"maxclass": "comment",
-									"text": "[equalizer~.model: not in this version yet]",
-									"numinlets": 1,
-									"numoutlets": 0,
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 3,
+									"outlettype": [
+										"signal",
+										"signal",
+										""
+									],
 									"patching_rect": [
 										383.5,
 										146.0,
-										220.0,
-										20.0
-									]
+										102.0,
+										22.0
+									],
+									"style": "",
+									"text": "equalizer~.model"
 								}
 							},
 							{
@@ -7740,32 +7775,67 @@
 							},
 							{
 								"box": {
+									"annotation": "none",
+									"args": [
+										"/degrade~"
+									],
+									"bgmode": 0,
+									"border": 0,
+									"clickthrough": 0,
+									"enablehscroll": 0,
+									"enablevscroll": 0,
 									"id": "obj-8",
-									"maxclass": "comment",
-									"text": "[degrade~.view: not in this version yet]",
+									"lockeddragscroll": 0,
+									"maxclass": "bpatcher",
+									"name": "degrade~.view.maxpat",
 									"numinlets": 1,
-									"numoutlets": 0,
+									"numoutlets": 1,
+									"offset": [
+										0.0,
+										0.0
+									],
+									"outlettype": [
+										""
+									],
 									"patching_rect": [
 										176.5,
 										63.0,
-										220.0,
-										20.0
-									]
+										150.0,
+										70.0
+									],
+									"presentation": 1,
+									"presentation_rect": [
+										0.0,
+										0.0,
+										150.0,
+										70.0
+									],
+									"viewvisibility": 1
 								}
 							},
 							{
 								"box": {
+									"annotation": "Emulate the use of lower sample-rates and bit-resolution.",
+									"fontface": 0,
+									"fontname": "Arial",
+									"fontsize": 12.0,
 									"id": "obj-13",
-									"maxclass": "comment",
-									"text": "[degrade~.model: not in this version yet]",
-									"numinlets": 1,
-									"numoutlets": 0,
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 3,
+									"outlettype": [
+										"signal",
+										"signal",
+										""
+									],
 									"patching_rect": [
 										228.5,
 										146.0,
-										220.0,
-										20.0
-									]
+										98.0,
+										22.0
+									],
+									"style": "",
+									"text": "degrade~.model"
 								}
 							},
 							{

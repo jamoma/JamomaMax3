@@ -5,7 +5,7 @@
  * @file j.overdrive~.cpp
  * @brief j.overdrive~: soft saturation.
  *
- * `j.overdrive~ [channels]` (2 without an argument). Attributes `drive` (1 to 10), `preamp` (dB), `mode` (0 power curve, 1 sine curve), `dcBlocker`,
+ * `j.overdrive~ [channels]` (2 without an argument), with one more signal inlet at the right that sets `drive` while a signal is connected. Attributes `drive` (1 to 10), `preamp` (dB), `mode` (0 power curve, 1 sine curve), `dcBlocker`,
  * and `mute` and `bypass` (faded over 10 ms); message `clear`.
  */
 
@@ -39,7 +39,7 @@ public:
         if (c74::min::dummy()) {
             return; // the instance Min builds during class setup has no Max object
         }
-        ports_.create(this, channels, channels);
+        ports_.create(this, channels, channels, "drive");
     }
 
     /** When on, silence. */
@@ -59,6 +59,8 @@ public:
             overdrive_->set_drive(v);
         }
         return {v};
+    }}, getter{MIN_GETTER_FUNCTION {
+        return {overdrive_ ? overdrive_->drive() : 3.0}; // what a connected signal has set
     }}};
     /** Gain before the curve, in dB. */
     attribute<number, threadsafe::yes> preamp{this, "preamp", 0.0, setter{MIN_FUNCTION {
@@ -108,6 +110,10 @@ public:
     {
         ports_.take(in, out);
         const auto frames = static_cast<std::size_t>(in.frame_count());
+        // As the old object: a signal at the right inlet sets drive, with its first sample of each block.
+        if (const double* amount = ports_.control(in); amount != nullptr && frames > 0) {
+            overdrive_->set_drive(amount[0]);
+        }
         overdrive_->process(ports_.in(), ports_.out(), frames);
         ports_.finish(frames);
     }

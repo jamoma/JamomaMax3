@@ -54,10 +54,18 @@ OBJECT_SOURCES = {
     "j.oscinstance": ["j.oscinstance/j.oscinstance.cpp"],
     "j.oscroute": ["j.oscroute/j.oscroute.cpp"],
     "j.route": ["j.route/j.route.cpp"],
+    "j.in~": ["j.in~/j.in~.cpp"],
+    "j.out~": ["j.out~/j.out~.cpp"],
+    "j.receive~": ["j.receive~/j.receive~.cpp"],
+    "j.dcblock~": ["j.dcblock~/j.dcblock~.cpp"],
+    "j.panorama~": ["j.panorama~/j.panorama~.cpp"],
+    "j.overdrive~": ["j.overdrive~/j.overdrive~.cpp"],
+    "j.limiter~": ["j.limiter~/j.limiter~.cpp"],
+    "j.stats": ["j.stats/j.stats.cpp"],
 }
 
 #: Min messages that are plumbing, not part of the object's interface.
-INFRASTRUCTURE = {"setup", "maxclass_setup", "oksize"}  # oksize: Max asks a UI object whether a new size is fine
+INFRASTRUCTURE = {"setup", "maxclass_setup", "oksize", "dspsetup"}  # oksize: Max asks a UI object whether a new size is fine
 
 
 #: Attributes every Max box has; a page may document them and the sources never name them.

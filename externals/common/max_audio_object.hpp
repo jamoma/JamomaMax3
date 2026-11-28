@@ -37,11 +37,17 @@ inline std::size_t channel_argument(const c74::min::atoms& args)
 /** The inlets, outlets and switches of a processing object. */
 class ProcessingPorts {
 public:
-    /** Creates them; call in the constructor. @param owner The object. @param inputs Signal inlets. @param outputs Signal outlets. */
-    void create(c74::min::object_base* owner, std::size_t inputs, std::size_t outputs)
+    /**
+     * Creates them; call in the constructor. @param owner The object. @param inputs Signal inlets. @param outputs Signal outlets.
+     * @param control When not empty, one more signal inlet at the right of the inputs, for this setting; it is not part of the sound.
+     */
+    void create(c74::min::object_base* owner, std::size_t inputs, std::size_t outputs, const std::string& control = {})
     {
         for (std::size_t i = 0; i < inputs; ++i) {
             inlets_.push_back(std::make_unique<c74::min::inlet<>>(owner, "(signal) input " + std::to_string(i + 1)));
+        }
+        if (!control.empty()) {
+            inlets_.push_back(std::make_unique<c74::min::inlet<>>(owner, "(signal) control signal for \"" + control + "\""));
         }
         for (std::size_t i = 0; i < outputs; ++i) {
             outlets_.push_back(std::make_unique<c74::min::outlet<>>(owner, "(signal) output " + std::to_string(i + 1), "signal"));
@@ -71,6 +77,12 @@ public:
         for (std::size_t c = 0; c < out_.size(); ++c) {
             out_[c] = out.samples(c);
         }
+    }
+
+    /** Audio thread. @param in The input. @return The block of the control inlet while a signal is connected to it, else null. */
+    const double* control(c74::min::audio_bundle& in) const noexcept
+    {
+        return inlets_.size() > in_.size() && inlets_.back()->has_signal_connection() ? in.samples(in_.size()) : nullptr;
     }
 
     /** @return The input arrays of the block. */

@@ -102,6 +102,68 @@
 				A click on the circle opens the menu of the model and its presets, a click on the address the menu of what is below the model; both open at the top of the panel.
 			</description>
 		</method>
+		<method name="gain">
+			<arglist>
+				<arg name="db" optional="0" type="float" />
+			</arglist>
+			<digest>
+				Set the audio gain
+			</digest>
+			<description>
+				Sets the model's <m>audio/gain</m> in dB, as a drag on the gain dial does. Nothing happens if the model has no such parameter.
+			</description>
+		</method>
+		<method name="mix">
+			<arglist>
+				<arg name="percent" optional="0" type="float" />
+			</arglist>
+			<digest>
+				Set the wet/dry mix
+			</digest>
+			<description>
+				Sets the model's <m>audio/mix</m> from 0 to 100, as a drag on the mix dial does.
+			</description>
+		</method>
+		<method name="mute">
+			<arglist>
+				<arg name="on" optional="1" type="int" />
+			</arglist>
+			<digest>
+				Mute the audio
+			</digest>
+			<description>
+				Sets the model's <m>audio/mute</m>; without an argument it switches to the other state.
+			</description>
+		</method>
+		<method name="bypass">
+			<arglist>
+				<arg name="on" optional="1" type="int" />
+			</arglist>
+			<digest>
+				Bypass the audio processing
+			</digest>
+			<description>
+				Sets the model's <m>audio/bypass</m>; without an argument it switches to the other state.
+			</description>
+		</method>
+		<method name="mousedown">
+			<arglist />
+			<digest>
+				Start a drag
+			</digest>
+			<description>
+				A press on the gain or mix dial starts a drag.
+			</description>
+		</method>
+		<method name="mousedrag">
+			<arglist />
+			<digest>
+				Turn a dial
+			</digest>
+			<description>
+				Dragging up or down turns the gain or mix dial; with the shift key in finer steps.
+			</description>
+		</method>
 	</methodlist>
 	<attributelist>
 		<attribute name="bgcolor" get="1" set="1" type="float" size="4">

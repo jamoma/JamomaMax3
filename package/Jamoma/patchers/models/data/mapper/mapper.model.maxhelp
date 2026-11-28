@@ -317,17 +317,24 @@
 							},
 							{
 								"box": {
+									"annotation": "Emulate the use of lower sample-rates and bit-resolution.",
 									"id": "obj-5",
-									"maxclass": "comment",
-									"text": "[degrade~.model: not in this version yet]",
-									"numinlets": 1,
-									"numoutlets": 0,
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 3,
+									"outlettype": [
+										"signal",
+										"signal",
+										""
+									],
 									"patching_rect": [
 										483.0,
 										406.8,
-										220.0,
-										20.0
-									]
+										104.0,
+										23.0
+									],
+									"style": "",
+									"text": "degrade~.model"
 								}
 							},
 							{
@@ -371,17 +378,38 @@
 							},
 							{
 								"box": {
+									"annotation": "none",
+									"bgmode": 0,
+									"border": 0,
+									"clickthrough": 0,
+									"enablehscroll": 0,
+									"enablevscroll": 0,
 									"id": "obj-3",
-									"maxclass": "comment",
-									"text": "[degrade~.view: not in this version yet]",
+									"lockeddragscroll": 0,
+									"maxclass": "bpatcher",
+									"name": "degrade~.view.maxpat",
 									"numinlets": 1,
-									"numoutlets": 0,
+									"numoutlets": 1,
+									"offset": [
+										0.0,
+										0.0
+									],
+									"outlettype": [
+										""
+									],
 									"patching_rect": [
 										593.0,
 										406.8,
-										220.0,
-										20.0
-									]
+										150.0,
+										70.0
+									],
+									"presentation_rect": [
+										318.0,
+										251.0,
+										150.0,
+										70.0
+									],
+									"viewvisibility": 1
 								}
 							},
 							{

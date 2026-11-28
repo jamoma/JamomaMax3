@@ -122,7 +122,7 @@ argument** (`j.dcblock~ 4`), with one signal inlet and outlet for each; `j.panor
 |---|---|---|
 | `j.limiter~` | `preamp` 0 dB, `postamp` 0 dB, `threshold` 0 dB, `lookahead` 100 samples (1 to 511), `release` 1000 ms, `mode` exponential or linear, `dcBlocker` on | DC blocker, input gain, look-ahead delay, one gain shared by all channels (7.1) |
 | `j.panorama~` | `position` 0 (-1 left to 1 right), `shape` equalPower, squareRoot or linear, `mode` lookup or calculate; `j.panorama~ 2` pans a stereo pair | the old curves and tables; position changes per block |
-| `j.overdrive~` | `drive` 3 (1 to 10), `preamp` 0 dB, `mode` 1, `dcBlocker` on | DC blocker, then mode 0 (power curve) or mode 1 (sine curve) |
+| `j.overdrive~` | `drive` 3 (1 to 10; also set by a signal at one more inlet at the right), `preamp` 0 dB, `mode` 1, `dcBlocker` on | DC blocker, then mode 0 (power curve) or mode 1 (sine curve) |
 
 | `j.dcblock~` | no settings of its own (`mute`, `bypass`, `clear` from the wrapper) | the DC blocker on each channel |
 

@@ -53,6 +53,7 @@ at the right. Attributes `bypass`, `mute`, `sampleRate`; messages `test`, `calcu
 
 - **Panorama** (`TTPanorama.cpp`): s = (position+1)/2; lookup i = int(s·510), equal power cos(i/510·π/2) and cos((510−i)/510·π/2), square root sqrt(1−i/510) and
   sqrt(i/510); calculate cos/sin(s·π/2), sqrt(1−s)/sqrt(s); linear 1−s and s. A stereo input: each side times its gain; one input feeds both.
+- **Overdrive inlet** (`j.overdrive~.cpp`, found at the help check): one more signal inlet at the right; while connected, its first sample of each block sets `drive`.
 - **Overdrive** (`TTOverdrive.cpp`): DC blocker, preamp; mode 0: |x|>1 → ±1, else sign·(1 − (1−|x|)^drive); mode 1: f = (drive − 0.999)·0.111, z = π·f,
   b = min(1/f, 1), x beyond ±b → ±1, else sin(z·x)/sin(z), times `scale` (sin(z) if the fraction of f is above 0.5, else 1).
 - **Limiter** (`TTLimiter.cpp`): see spec 5.5 and 7.1.
