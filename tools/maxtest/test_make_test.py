@@ -53,6 +53,36 @@ class MakeTestTests(unittest.TestCase):
         spots = [tuple(e["box"]["patching_rect"][:2]) for e in data["patcher"]["boxes"]]
         self.assertEqual(len(spots), len(set(spots)))
 
+    def test_audio_helpers_measure_the_difference_from_a_counter(self):
+        t = TestPatcher()
+        ref = t.audio("x")
+        t.obj("dut", "*~ 1.", 2, 1)
+        t.line(ref, "dut")
+        t.measure("x", "diff", "dut", reference=ref)
+        boxes = {e["box"]["id"]: e["box"] for e in t.boxes}
+        texts = [b.get("text", "") for b in boxes.values()]
+        for wanted in ("r x_dsp", "sel 0 1", "; dsp stop", "; dsp start", "dspstate~", "r x_count", "count~", "r x_reset", "click~",
+                       "r x_snap", "minmax~", "s diff_min", "s diff_max"):
+            self.assertIn(wanted, texts)
+        self.assertNotIn("dac~", " ".join(texts))
+        cords = [(l["patchline"]["source"], l["patchline"]["destination"]) for l in t.lines]
+        ident = {b.get("text"): i for i, b in boxes.items()}
+        self.assertIn(([ident["click~"], 0], [ident["minmax~"], 1]), cords)  # the reset inlet of minmax~ takes a signal
+        minus = ident["-~"]
+        self.assertIn(([ref, 0], [minus, 0]), cords)
+        self.assertIn((["dut", 0], [minus, 1]), cords)
+
+    def test_audio_measure_without_reference_takes_the_signal_itself(self):
+        t = TestPatcher()
+        t.audio("x")
+        t.obj("dut", "sig~ 1.", 1, 1)
+        t.measure("x", "level", ("dut", 0))
+        texts = [e["box"].get("text", "") for e in t.boxes]
+        self.assertNotIn("-~", texts)
+        cords = [(l["patchline"]["source"][0], l["patchline"]["destination"][0]) for l in t.lines]
+        minmax = next(e["box"]["id"] for e in t.boxes if e["box"].get("text") == "minmax~")
+        self.assertIn(("dut", minmax), cords)
+
     def test_duplicate_ids_are_refused(self):
         t = TestPatcher()
         t.obj("a", "bang")

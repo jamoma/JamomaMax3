@@ -222,6 +222,53 @@ class TestPatcher:
         self.obj(f"{prefix}term", "test.terminate", 1, 0)
         self.line(f"{prefix}end", f"{prefix}term")
 
+    def audio(self, prefix):
+        """What a test of sound needs, once per patcher. Returns the id of the reference, a `count~` of samples.
+
+        Receives: `<prefix>_dsp` 1/0 starts and stops audio, `<prefix>_count` bang starts the counter, `<prefix>_reset` bang forgets the extremes of every
+        measure(), `<prefix>_snap` bang reads them. A test must be quiet: connect nothing to `dac~`.
+        """
+        p = f"au_{prefix}"
+        self.obj(f"{p}_dsp", f"r {prefix}_dsp", 0, 1)
+        self.obj(f"{p}_sel", "sel 0 1", 1, 3)
+        self.msg(f"{p}_off", "; dsp stop")
+        self.msg(f"{p}_on", "; dsp start")
+        self.line(f"{p}_dsp", f"{p}_sel")
+        self.line((f"{p}_sel", 0), f"{p}_off")
+        self.line((f"{p}_sel", 1), f"{p}_on")
+        self.obj(f"{p}_state", "dspstate~", 1, 4)
+        self.obj(f"{p}_countr", f"r {prefix}_count", 0, 1)
+        self.obj(f"{p}_ref", "count~", 2, 1)
+        self.line(f"{p}_countr", f"{p}_ref")
+        self.obj(f"{p}_resetr", f"r {prefix}_reset", 0, 1)
+        self.obj(f"{p}_click", "click~", 1, 1)
+        self.line(f"{p}_resetr", f"{p}_click")
+        return f"{p}_ref"
+
+    def measure(self, prefix, label, signal, reference=None):
+        """Sends the smallest and largest value of a signal since the last reset to `s <label>_min` and `s <label>_max` when `<prefix>_snap` gets a bang.
+
+        With `reference` (the id from audio(), or any signal outlet) the signal measured is `reference - signal`: with the counter as the source of a signal,
+        that is its delay in samples. `signal` and `reference` are box ids or (box id, outlet).
+        """
+        source = signal if isinstance(signal, tuple) else (signal, 0)
+        base = f"ms_{label}"
+        if reference is not None:
+            self.obj(f"{base}_diff", "-~", 2, 1)
+            self.line(reference, f"{base}_diff")
+            self.line(source, (f"{base}_diff", 1))
+            source = (f"{base}_diff", 0)
+        self.obj(f"{base}_mm", "minmax~", 2, 4)
+        self.line(source, f"{base}_mm")
+        self.line(f"au_{prefix}_click", (f"{base}_mm", 1))  # minmax~ is reset by a signal
+        self.obj(f"{base}_r", f"r {prefix}_snap", 0, 1)
+        for outlet, end in ((0, "min"), (1, "max")):
+            self.obj(f"{base}_{end}", "snapshot~", 2, 1)
+            self.line((f"{base}_mm", outlet), f"{base}_{end}")
+            self.line(f"{base}_r", f"{base}_{end}")
+            self.obj(f"{base}_{end}s", f"s {label}_{end}", 1, 0)
+            self.line(f"{base}_{end}", f"{base}_{end}s")
+
     def comment(self, box_id, text):
         """A comment box."""
         self._add(box_id, text, "comment", 1, 0, [])

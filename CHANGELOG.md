@@ -6,6 +6,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ### New features
 
+- **Audio in models:** `j.in~` and `j.out~`, with mute, bypass, wet/dry mix and gain that change without clicks.
 - **The remaining dataspaces:** `color`, `angle`, `distance`, `speed`, `orientation` and `none`, and the `speed` unit of `time`. All dataspaces of the old library are now built.
 - **`j.namespace` filters** (`filter/set`, `filter/remove`, `filter/info`, `@filter/list`).
 - **`dump` on the array objects** answers the attributes of the watched instance and `format`.

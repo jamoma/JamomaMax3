@@ -176,3 +176,10 @@ Corrections after the author went through the help patchers:
 ## Audio (milestone 6)
 
 - Audio read by address (`j.receive~`) is one block late, however the patch was built (the old object was 0 or 1 block late). A part of a patch that is muted from the start may be 2 blocks late after it is unmuted, if its source is processed after the receiver.
+- `j.in~` and `j.out~` (one channel each, nodes `audio/in[.instance]` and `audio/out[.instance]`):
+  - Changes of `mute`, `bypass`, `mix` and `gain` are reached over 10 ms (the old objects switched at once and ramped the gain over one block). When audio
+    starts, the values apply at once.
+  - `gain` of an output that nothing sets is 1 (0 dB). The old object stored 100, left from the time the value was a MIDI value.
+  - An input with another vector size or sample rate than its output (one of them in `poly~` or `pfft~`) is not mixed in, and the output says so once in the
+    Max window each time audio starts.
+  - `j.send~` is not built, so nothing can send signals into `j.in~` yet.
