@@ -12,7 +12,7 @@ priority) and audio can be built on afterwards.
 ## 2. Goals
 
 1. **Model audio:** `j.in~`, `j.out~`, `j.receive~`, and the model parameters `audio/mute`, `audio/bypass`, `audio/mix`, `audio/gain` with their controls in `j.ui`.
-2. **Effects:** `j.limiter~`, `j.panorama~`, `j.overdrive~`.
+2. **Processing objects:** `j.limiter~`, `j.panorama~`, `j.overdrive~`, and `j.dcblock~` (added by the author; no model of this milestone uses it by itself).
 3. **Control object:** `j.stats`.
 4. **Nine models** in `package/Jamoma/patchers/models/audio/`, each with its module, presets, help patcher and the views it has: `input~`, `output~`, `degrade~`,
    `equalizer~`, `spectral_shift~`, `balance~`, `limiter~`, `record~`, `saturation~`. The last four are there because the others load some of them, or
@@ -114,7 +114,9 @@ in the old order from the right of the header.
 ### 5.5 Effects
 
 Read from `JamomaCore/DSP/extensions/EffectsLib` and the wrappers in `source/`. The builder lists in the inventory every attribute and message the old external
-showed, including those the Max wrapper added (among them `mute`, `bypass`, the channel-count argument and `clear`).
+showed, including those the Max wrapper added (among them `mute`, `bypass` and `clear`). The wrapper's argument sets the **number of channels, 2 without an
+argument** (`j.dcblock~ 4`), with one signal inlet and outlet for each; `j.panorama~` always has two outlets. The core classes take any number of channels.
+`mute` and `bypass` of these four objects are ramped over 10 ms like the model controls (my call).
 
 | Object | Settings and defaults | Behaviour |
 |---|---|---|
@@ -122,7 +124,9 @@ showed, including those the Max wrapper added (among them `mute`, `bypass`, the 
 | `j.panorama~` | `position` 0 (-1 left to 1 right), `shape` equalPower, squareRoot or linear, `mode` lookup or calculate; `j.panorama~ 2` pans a stereo pair | the old curves and tables; position changes per block |
 | `j.overdrive~` | `drive` 3 (1 to 10), `preamp` 0 dB, `mode` 1, `dcBlocker` on | DC blocker, then mode 0 (power curve) or mode 1 (sine curve) |
 
-The DC blocker is `y = x - x1 + 0.9997 * y1`.
+| `j.dcblock~` | no settings of its own (`mute`, `bypass`, `clear` from the wrapper) | the DC blocker on each channel |
+
+The DC blocker is `y = x - x1 + 0.9997 * y1`, with values too small to matter set to zero. One core class serves `j.dcblock~`, the limiter and the overdrive.
 
 ### 5.6 `j.stats`
 
@@ -175,6 +179,7 @@ with the default 100), which colours the sound. At the default of 100, and at 0,
 3. A source or input with another block size or sample rate is silent rather than read, with a warning.
 4. Changes of mute, bypass, mix and gain are ramped over 10 ms. The old object switched mute, bypass and mix at once and ramped gain over one block.
 5. `j.limiter~` delays its output by `lookahead` samples and reduces the gain ahead of peaks (7.1).
+6. `mute` and `bypass` of `j.limiter~`, `j.panorama~`, `j.overdrive~` and `j.dcblock~` are ramped over 10 ms; the old objects switched at once.
 
 Other faults found while building are reported to the author before they are changed or copied.
 
@@ -182,7 +187,7 @@ Other faults found while building are reported to the author before they are cha
 
 - **Core unit tests**, against numbers worked out from the old formulas: the crossfade, the 10 ms ramps (also at other block sizes and sample rates, and a
   change during a ramp), a long parameter ramp without steps, each state of mute and bypass, the shared-signal store
-  (both processing orders, stalls, several sources, creation and removal from another thread), the DC blocker, limiter (delay of `lookahead` samples, never above its ceiling, release),
+  (both processing orders, stalls, several sources, creation and removal from another thread), the DC blocker (also with 1, 2 and 4 channels, and `clear`), limiter (delay of `lookahead` samples, never above its ceiling, release),
   each panorama shape and mode at chosen positions, both overdrive modes, `j.stats`.
 - **Max tests** built with `tools/maxtest/make_test.py`, measuring audio as in the spike (`count~` as reference, `minmax~` reset by a signal, `dspstate~`):
   each new object (the limiter: delay of exactly `lookahead` samples, never above its ceiling); the four model parameters from address to output samples; a preset recall; every model loads and passes or makes sound as expected;
@@ -201,7 +206,7 @@ Other faults found while building are reported to the author before they are cha
 3. `audio/*` in `j.model`, then `j.ui`.
 4. `j.receive~`.
 5. `degrade~` (the first whole model, end to end).
-6. Core and externals: DC blocker, `j.panorama~`, `j.overdrive~`, `j.limiter~`, `j.stats`.
+6. Core and externals: DC blocker, `j.dcblock~`, `j.panorama~`, `j.overdrive~`, `j.limiter~`, `j.stats`.
 7. `balance~`, `saturation~`, `limiter~`, `record~`, `output~`, `input~`, `equalizer~`, `spectral_shift~`.
 8. Help and reference pages, placeholders restored, `docs/conformance/m6-results.md`, `docs/changes.md`, `CHANGELOG.md`.
 
@@ -210,7 +215,7 @@ Branch `milestone-6`; merged, tagged and pushed only when the author asks.
 ## 10. My calls (to be checked)
 
 - The milestone number, the step order, and the folder `models/audio/` (keeping the old subfolders).
-- Differences 2 and 3, the console warning, that new values apply at once when audio starts, and the two limiter calls in 7.1.
+- Differences 2 and 3, the console warning, that new values apply at once when audio starts, the two limiter calls in 7.1, and the ramps of 7.2 item 6.
 - `docs/inventory/audio.md` holds details this document leaves out, rather than lengthening it.
 
 ## Left to the builder
