@@ -42,7 +42,7 @@ priority) and audio can be built on afterwards.
 - Imported patchers follow the import rules (default colours except in `j.` objects, Arial, size 13 becomes 12). Patchers the author has saved are never
   overwritten.
 - Doxygen comments everywhere, no warnings.
-- **The server run (macOS and Windows) passes on the branch before it is merged.** The fix on `ci-fix` has to be on `main` or on this branch first.
+- **The server run (macOS and Windows) passes on the branch before it is merged.** The fix of 28 November (`ci-fix`) is on `main` and on this branch.
 
 ## 5. How it behaves
 
@@ -53,15 +53,19 @@ priority) and audio can be built on afterwards.
 - Both are nodes (`audio/in.N`, `audio/out.N`) with the attributes the data objects `j.in` / `j.out` have, plus what they need for audio, among them `mute` and
   `bypass` on `j.in~` and `mute`, `mix` and `gain` on `j.out~`. Addresses and attribute names are unchanged.
 - `j.in~`: its output is silence while `mute` or `bypass` is on, otherwise its input.
+- `gain` on `j.out~` is a **linear factor** (1 is 0 dB); `mix` is 0 to 100.
 - `j.out~`, per block:
   1. `mute` on: silence.
   2. Otherwise, with a matching `j.in~`: if that input is bypassed, take the signal that entered `j.in~`; else mix what `j.in~` puts out (dry) with what
      enters `j.out~` (wet) by an equal-power crossfade at position `mix`/100 (the old table lookup).
-  3. Then multiply by `gain` (a linear factor), reaching a new value linearly over one block.
+  3. Then multiply by `gain`.
   4. Without a matching `j.in~`: step 3 only.
-- Mute, bypass and mix switch without ramps, as before. Ramps over time come from the model parameters.
+- **Changes are ramped (decided by the author).** A change of `mute`, `bypass`, `mix` or `gain` is reached linearly over **10 ms**, counted in time, not in
+  blocks: mute fades out and in; bypass cross-fades between the two outputs, and what `j.in~` sends to the algorithm fades with it. A change during a ramp
+  starts from the value reached. When audio starts, or an object is new, the values apply at once (my call).
 - `j.out~` reads its `j.in~` directly. With a cord path from one to the other, which is the normal case, that is the same block. Without such a path Max chooses
-  the order and the dry signal may be one block late. A different block size or sample rate between the two gives a silent dry signal.
+  the order and the dry signal may be one block late. A different block size or sample rate between the two (one of them inside `poly~` or `pfft~`, see 5.2)
+  gives a silent dry signal and the warning of 5.2.
 
 ### 5.2 `j.receive~`
 
@@ -71,14 +75,23 @@ priority) and audio can be built on afterwards.
 - **Audio read by address is one block late** (decided by the author). The delay does not depend on how the patch was built. The old object was 0 or 1 block.
 - A receiver realigns itself when its own or the source's part of the patch has stood still (muted); while a source stands still it contributes silence. The
   method is that of the experiment on the branch `spike-audio` (`spikes/audio/REPORT.md`), rewritten, not merged.
-- A source with another block size or sample rate contributes silence.
+- A source with another block size or sample rate contributes silence, and the receiver says so once in the Max console each time audio starts (my call).
+  This happens when one of the two sits inside `pfft~`, or inside a `poly~` that sets its own block size (`vs`) or resamples (`up`, `down`), and the other
+  outside. The experiment confirmed it for `poly~` with `vs 32` and with `up 2`. Models that use `pfft~` inside, such as `spectral_shift~`, are not affected,
+  since their `j.in~` and `j.out~` are outside it. Reading across different block sizes at one sample rate could be added later; across sample rates it would
+  need resampling.
 - Shared audio memory is never freed while an audio thread could read it.
 - Known limit, to be settled or documented: a part of a patch that is muted from the start may be 2 blocks late after unmuting.
 
 ### 5.3 Model controls and the panel
 
-`j.model` makes these when `amenities` includes `audio` (or is `all`) and the model's patcher has the objects named. All are tagged `generic`, are stored in
-presets like other parameters, and ramp linearly when given a ramp time.
+`j.model` makes these when `amenities` includes `audio` (or is `all`) and the model's patcher has the objects named. All are tagged `generic` and are stored in
+presets like other parameters. `audio/gain` is in **dB** (its dataspace is gain, so a value can also be sent with another unit); the model turns it into the
+linear factor that `j.out~` takes.
+
+**Longer ramps.** `audio/gain` and `audio/mix` take a ramp time as other parameters do (`audio/gain -12 ramp 2000`), which replaces the 10 ms of 5.1. Parameter
+ramps deliver a new value every 20 ms, so while a ramp runs the audio glides from each value until the next is due: the level changes continuously, without
+steps. A ramp time shorter than 10 ms still takes 10 ms.
 
 | Parameter | Made when the model has | Type, range, default | Goes to |
 |---|---|---|---|
@@ -152,15 +165,18 @@ code; no old binary was run.
 ### 7.2 Deliberate differences (each goes in `docs/changes.md`)
 
 1. Audio read by address is one block late (5.2).
-2. `gain` of a `j.out~` that no model sets is 1. The old object stored 100, which unmuting could apply (+40 dB).
-3. A source or input with another block size or sample rate is silent rather than read.
-4. Whatever 7.1 decides.
+2. `gain` of a `j.out~` that no model sets is 1 (0 dB). The old object stored 100, left from when this value was a MIDI value (100 = 0 dB); the source
+   passes it on as a linear factor, which unmuting could apply.
+3. A source or input with another block size or sample rate is silent rather than read, with a warning.
+4. Changes of mute, bypass, mix and gain are ramped over 10 ms. The old object switched mute, bypass and mix at once and ramped gain over one block.
+5. Whatever 7.1 decides.
 
 Other faults found while building are reported to the author before they are changed or copied.
 
 ## 8. Testing
 
-- **Core unit tests**, against numbers worked out from the old formulas: the crossfade and gain ramp, each state of mute and bypass, the shared-signal store
+- **Core unit tests**, against numbers worked out from the old formulas: the crossfade, the 10 ms ramps (also at other block sizes and sample rates, and a
+  change during a ramp), a long parameter ramp without steps, each state of mute and bypass, the shared-signal store
   (both processing orders, stalls, several sources, creation and removal from another thread), the DC blocker, limiter (never above threshold, release),
   each panorama shape and mode at chosen positions, both overdrive modes, `j.stats`.
 - **Max tests** built with `tools/maxtest/make_test.py`, measuring audio as in the spike (`count~` as reference, `minmax~` reset by a signal, `dspstate~`):
@@ -169,7 +185,7 @@ Other faults found while building are reported to the author before they are cha
   audio runs. The old `j.panorama~` Max tests join the conformance run.
 - **Gates:** the sanitizers (including the thread sanitizer for the sharing), Doxygen, tool tests, `scripts/check-help.sh`, the full Max run with one test per
   launch, and the server run on both systems.
-- **No test makes audible sound:** nothing but silence reaches `dac~` (relevant for `output~`), and the author is told before Max is launched.
+- **Tests are quiet (decided by the author):** nothing but silence reaches `dac~` (relevant for `output~`), and the author is told before Max is launched.
 - **The author checks by ear and by hand:** sound of each model, `input~` with a real microphone, `output~` with real speakers, recording, the `j.ui` controls.
   Tests cannot judge sound.
 
@@ -189,8 +205,7 @@ Branch `milestone-6`; merged, tagged and pushed only when the author asks.
 ## 10. My calls (to be checked)
 
 - The milestone number, the step order, and the folder `models/audio/` (keeping the old subfolders).
-- Differences 2 and 3.
-- Mute, bypass and mix switch hard, as before.
+- Differences 2 and 3, the console warning, and that new values apply at once when audio starts.
 - `docs/inventory/audio.md` holds details this document leaves out, rather than lengthening it.
 
 ## Left to the builder
