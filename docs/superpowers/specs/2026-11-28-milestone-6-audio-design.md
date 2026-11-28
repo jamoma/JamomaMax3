@@ -1,6 +1,6 @@
 # Milestone 6: the first audio milestone (design)
 
-Status: **draft, waiting for the author's approval.** Parent spec: `2026-11-21-jamomamax3-modular-design.md`.
+Status: approved by the author, 28 November 2026. Parent spec: `2026-11-21-jamomamax3-modular-design.md`.
 The parent spec called the Max 9 additions (dictionaries and JSON, JavaScript, MC) milestone 6; audio takes that number and those additions move later (my call).
 
 ## 1. Intent
