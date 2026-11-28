@@ -1,6 +1,6 @@
 # Milestone 6: the first audio milestone (design)
 
-Status: **draft, waiting for the author's approval.** One question is open (section 7.1). Parent spec: `2026-11-21-jamomamax3-modular-design.md`.
+Status: **draft, waiting for the author's approval.** Parent spec: `2026-11-21-jamomamax3-modular-design.md`.
 The parent spec called the Max 9 additions (dictionaries and JSON, JavaScript, MC) milestone 6; audio takes that number and those additions move later (my call).
 
 ## 1. Intent
@@ -118,7 +118,7 @@ showed, including those the Max wrapper added (among them `mute`, `bypass`, the 
 
 | Object | Settings and defaults | Behaviour |
 |---|---|---|
-| `j.limiter~` | `preamp` 0 dB, `postamp` 0 dB, `threshold` 0 dB, `lookahead` 100 samples (1 to 511), `release` 1000 ms, `mode` exponential or linear, `dcBlocker` on | DC blocker, input gain, then one gain shared by all channels. See 7.1 |
+| `j.limiter~` | `preamp` 0 dB, `postamp` 0 dB, `threshold` 0 dB, `lookahead` 100 samples (1 to 511), `release` 1000 ms, `mode` exponential or linear, `dcBlocker` on | DC blocker, input gain, look-ahead delay, one gain shared by all channels (7.1) |
 | `j.panorama~` | `position` 0 (-1 left to 1 right), `shape` equalPower, squareRoot or linear, `mode` lookup or calculate; `j.panorama~ 2` pans a stereo pair | the old curves and tables; position changes per block |
 | `j.overdrive~` | `drive` 3 (1 to 10), `preamp` 0 dB, `mode` 1, `dcBlocker` on | DC blocker, then mode 0 (power curve) or mode 1 (sine curve) |
 
@@ -149,18 +149,23 @@ outside this milestone is replaced by a comment, listed in `docs/changes.md`.
 Structure (as for earlier objects): processing and sharing in the core with unit tests; a thin Min wrapper per external. `jamoma_add_external` has to learn
 names with `~` (a CMake target and a bundle identifier may not contain it).
 
-## 7. Open questions and differences
+## 7. The limiter and the differences
 
-### 7.1 Open, for the author: the limiter's look-ahead
+### 7.1 The limiter's look-ahead (decided by the author: as documented)
 
-In the old source as it stands, the limiter writes each sample into a ring of `lookahead` places and then reads **the place it has just written**
-(`TTLimiter.cpp`, `processAudio`). So the output is not delayed, the gain reduction cannot start ahead of a peak, and the object works as a peak limiter with
-instant attack. Its documentation promises a look-ahead limiter, and TapTools' port delays the signal by `lookahead` samples. This was found by reading the
-code; no old binary was run.
+In the old source as it stands, the limiter writes each sample into a ring of `lookahead` places and then reads the place it has just written
+(`TTLimiter.cpp`, `processAudio`). So the output is not delayed and the gain reduction cannot start ahead of a peak. This was found by reading the code; no old
+binary was run. The new object does what the documentation promises:
 
-- **A (my recommendation):** build it as documented, with a delay of `lookahead` samples and the gain eased in ahead of the peak. It sounds smoother, and adds
-  that delay, which differs from what the source does.
-- **B:** reproduce the source: no delay, `lookahead` only changes how the object behaves internally.
+- The output is delayed by exactly `lookahead` samples.
+- Ahead of a peak the gain eases down over those samples, along the old curve of the `mode` (linear or quadratic), so that it is low enough when the peak
+  comes out. It recovers afterwards as `release` and `mode` say.
+- The output never exceeds the threshold raised by `postamp`, as the old order of operations gives.
+- The other settings, their ranges and defaults are unchanged. TapTools' port may be read as a second reference.
+- `bypass` passes the input on without delay (my call).
+
+**A consequence:** in the `limiter~` model, an `audio/mix` between 0 and 100 now mixes the dry signal with a signal `lookahead` samples later (2 ms at 48 kHz
+with the default 100), which colours the sound. At the default of 100, and at 0, nothing is mixed. This is accepted and documented, not compensated (my call).
 
 ### 7.2 Deliberate differences (each goes in `docs/changes.md`)
 
@@ -169,7 +174,7 @@ code; no old binary was run.
    passes it on as a linear factor, which unmuting could apply.
 3. A source or input with another block size or sample rate is silent rather than read, with a warning.
 4. Changes of mute, bypass, mix and gain are ramped over 10 ms. The old object switched mute, bypass and mix at once and ramped gain over one block.
-5. Whatever 7.1 decides.
+5. `j.limiter~` delays its output by `lookahead` samples and reduces the gain ahead of peaks (7.1).
 
 Other faults found while building are reported to the author before they are changed or copied.
 
@@ -177,10 +182,10 @@ Other faults found while building are reported to the author before they are cha
 
 - **Core unit tests**, against numbers worked out from the old formulas: the crossfade, the 10 ms ramps (also at other block sizes and sample rates, and a
   change during a ramp), a long parameter ramp without steps, each state of mute and bypass, the shared-signal store
-  (both processing orders, stalls, several sources, creation and removal from another thread), the DC blocker, limiter (never above threshold, release),
+  (both processing orders, stalls, several sources, creation and removal from another thread), the DC blocker, limiter (delay of `lookahead` samples, never above its ceiling, release),
   each panorama shape and mode at chosen positions, both overdrive modes, `j.stats`.
 - **Max tests** built with `tools/maxtest/make_test.py`, measuring audio as in the spike (`count~` as reference, `minmax~` reset by a signal, `dspstate~`):
-  each new object; the four model parameters from address to output samples; a preset recall; every model loads and passes or makes sound as expected;
+  each new object (the limiter: delay of exactly `lookahead` samples, never above its ceiling); the four model parameters from address to output samples; a preset recall; every model loads and passes or makes sound as expected;
   `j.in~` to `j.out~` adds no delay, including models with `tapin~`/`tapout~` or `pfft~` between them; receivers with sources muted, created and deleted while
   audio runs. The old `j.panorama~` Max tests join the conformance run.
 - **Gates:** the sanitizers (including the thread sanitizer for the sharing), Doxygen, tool tests, `scripts/check-help.sh`, the full Max run with one test per
@@ -205,7 +210,7 @@ Branch `milestone-6`; merged, tagged and pushed only when the author asks.
 ## 10. My calls (to be checked)
 
 - The milestone number, the step order, and the folder `models/audio/` (keeping the old subfolders).
-- Differences 2 and 3, the console warning, and that new values apply at once when audio starts.
+- Differences 2 and 3, the console warning, that new values apply at once when audio starts, and the two limiter calls in 7.1.
 - `docs/inventory/audio.md` holds details this document leaves out, rather than lengthening it.
 
 ## Left to the builder
