@@ -6,6 +6,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ### New features
 
+- **`j.stats`.**
 - **`j.dcblock~`, `j.panorama~`, `j.overdrive~`.**
 - **Audio models:** `degrade~`.
 - **`j.receive~`** receives audio by address, for example the meters of a view.
