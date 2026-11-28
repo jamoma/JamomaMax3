@@ -292,43 +292,22 @@
 								"box": {
 									"fontname": "Arial",
 									"fontsize": 12.0,
-									"id": "obj-5",
-									"maxclass": "newobj",
-									"numinlets": 3,
-									"numoutlets": 3,
-									"outlettype": [
-										"bang",
-										"bang",
-										""
-									],
-									"patching_rect": [
-										89.0,
-										107.0,
-										165.0,
-										20.0
-									],
-									"text": "sel FastMode PrecisionMode"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
 									"id": "obj-6",
 									"maxclass": "newobj",
 									"numinlets": 1,
-									"numoutlets": 2,
+									"numoutlets": 3,
 									"outlettype": [
+										"",
 										"",
 										""
 									],
 									"patching_rect": [
-										40.0,
+										89.0,
 										73.0,
-										68.0,
+										232.0,
 										20.0
 									],
-									"text": "unpack s s"
+									"text": "j.pass FastMode PrecisionMode"
 								}
 							},
 							{
@@ -402,7 +381,7 @@
 									"disabled": 0,
 									"hidden": 0,
 									"source": [
-										"obj-5",
+										"obj-6",
 										1
 									]
 								}
@@ -416,22 +395,8 @@
 									"disabled": 0,
 									"hidden": 0,
 									"source": [
-										"obj-5",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-5",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
 										"obj-6",
-										1
+										0
 									]
 								}
 							},
@@ -633,44 +598,23 @@
 								"box": {
 									"fontname": "Arial",
 									"fontsize": 12.0,
-									"id": "obj-5",
-									"maxclass": "newobj",
-									"numinlets": 4,
-									"numoutlets": 4,
-									"outlettype": [
-										"bang",
-										"bang",
-										"bang",
-										""
-									],
-									"patching_rect": [
-										92.0,
-										106.0,
-										286.0,
-										20.0
-									],
-									"text": "sel EqualPower Linear SquareRoot"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
 									"id": "obj-6",
 									"maxclass": "newobj",
 									"numinlets": 1,
-									"numoutlets": 2,
+									"numoutlets": 4,
 									"outlettype": [
+										"",
+										"",
 										"",
 										""
 									],
 									"patching_rect": [
-										43.0,
+										92.0,
 										65.0,
-										68.0,
+										286.0,
 										20.0
 									],
-									"text": "unpack s s"
+									"text": "j.pass EqualPower Linear SquareRoot"
 								}
 							},
 							{
@@ -744,7 +688,7 @@
 									"disabled": 0,
 									"hidden": 0,
 									"source": [
-										"obj-5",
+										"obj-6",
 										1
 									]
 								}
@@ -758,7 +702,7 @@
 									"disabled": 0,
 									"hidden": 0,
 									"source": [
-										"obj-5",
+										"obj-6",
 										0
 									]
 								}
@@ -772,22 +716,8 @@
 									"disabled": 0,
 									"hidden": 0,
 									"source": [
-										"obj-5",
-										2
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-5",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
 										"obj-6",
-										1
+										2
 									]
 								}
 							},

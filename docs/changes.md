@@ -199,6 +199,8 @@ Corrections after the author went through the help patchers:
   not delay. Sound below the threshold passes unchanged; the old code also turned it down by a threshold below 0 dB. `bypass` passes the input
   without delay, so a model's `audio/mix` between 0 and 100 mixes the dry signal with a delayed one. The other points about `j.overdrive~` hold for it.
 - `j.stats` behaves as before; a number that is not finite is ignored, and a window that grows no longer reads values from before (it forgets, as before).
-- `balance~`: its module is not imported, because the view it loads does not exist in the old repository either. Its `shape` and `mode` parameters do not reach the panner, as the old patcher is wired (to be decided).
+- `balance~`: `shape` and `mode` now reach the panner. In the old patcher an `unpack s s` never passed their single word on; `j.pass` with the names
+  replaces it and the `select` after it. Its module is not imported, because the view it loads does not exist in the old repository either. The old
+  presets write `Mode` with a capital M, which names no parameter; they are left as they are (they ask for the default).
 - Help patchers: `startwindow` objects are removed, so that opening one never starts sound; `js helpstarter.js`, a script that is not in the old
   repository either, is removed from four model help patchers; `j.send~` is a comment (not built yet), as is `balance~.view`.
