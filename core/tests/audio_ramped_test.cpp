@@ -30,6 +30,7 @@ std::vector<double> take(Ramped& r, std::size_t n, std::size_t block)
 
 } // namespace
 
+/** Audio ramped glides over ten milliseconds. */
 TEST_CASE("audio_ramped_glides_over_ten_milliseconds", "[audio]")
 {
     for (std::size_t block : {std::size_t{64}, std::size_t{3}, std::size_t{1}}) {
@@ -45,6 +46,7 @@ TEST_CASE("audio_ramped_glides_over_ten_milliseconds", "[audio]")
     }
 }
 
+/** Audio ramped starts from the value reached. */
 TEST_CASE("audio_ramped_starts_from_the_value_reached", "[audio]")
 {
     Ramped r(0.0);
@@ -57,6 +59,7 @@ TEST_CASE("audio_ramped_starts_from_the_value_reached", "[audio]")
     CHECK(out[9] == 0.0);
 }
 
+/** Audio ramped times. */
 TEST_CASE("audio_ramped_times", "[audio]")
 {
     Ramped r(0.0);
@@ -72,6 +75,7 @@ TEST_CASE("audio_ramped_times", "[audio]")
     CHECK(fast[9] == 0.0);
 }
 
+/** Audio ramped prepare jumps and nonsense is ignored. */
 TEST_CASE("audio_ramped_prepare_jumps_and_nonsense_is_ignored", "[audio]")
 {
     Ramped r(0.25);

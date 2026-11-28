@@ -62,6 +62,7 @@ struct Rig {
 
 } // namespace
 
+/** Audio receive ports and its own input. */
 TEST_CASE("audio_receive_ports_and_its_own_input", "[audio]")
 {
     Rig r;
@@ -80,6 +81,7 @@ TEST_CASE("audio_receive_ports_and_its_own_input", "[audio]")
     CHECK(r.run() == 1.0);
 }
 
+/** Audio receive an output after gain an input after mute. */
 TEST_CASE("audio_receive_an_output_after_gain_an_input_after_mute", "[audio]")
 {
     Rig r;
@@ -91,6 +93,7 @@ TEST_CASE("audio_receive_an_output_after_gain_an_input_after_mute", "[audio]")
     CHECK(r.run(20) == 6.0);
 }
 
+/** Audio receive values as signals. */
 TEST_CASE("audio_receive_values_as_signals", "[audio]")
 {
     Rig r;
@@ -107,6 +110,7 @@ TEST_CASE("audio_receive_values_as_signals", "[audio]")
     CHECK(r.run() == 2.0); // an attribute is its value, not the signal
 }
 
+/** Audio receive follows sources. */
 TEST_CASE("audio_receive_follows_sources", "[audio]")
 {
     Rig r;
@@ -121,6 +125,7 @@ TEST_CASE("audio_receive_follows_sources", "[audio]")
     CHECK(r.run() == 11.0);
 }
 
+/** Audio receive inactive is silent. */
 TEST_CASE("audio_receive_inactive_is_silent", "[audio]")
 {
     Rig r;
@@ -132,6 +137,7 @@ TEST_CASE("audio_receive_inactive_is_silent", "[audio]")
     CHECK(r.run() == 11.0);
 }
 
+/** Audio receive other block size. */
 TEST_CASE("audio_receive_other_block_size", "[audio]")
 {
     Rig r;
@@ -146,6 +152,7 @@ TEST_CASE("audio_receive_other_block_size", "[audio]")
     CHECK(r.receive.take_mismatch());
 }
 
+/** Audio receive address changes while audio runs. */
 TEST_CASE("audio_receive_address_changes_while_audio_runs", "[audio]")
 {
     Rig r;

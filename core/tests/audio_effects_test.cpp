@@ -21,6 +21,7 @@
 using namespace jamoma::audio;
 using Catch::Approx;
 
+/** Audio dc blocker. */
 TEST_CASE("audio_dc_blocker", "[audio]")
 {
     DcBlocker dc(2);
@@ -41,6 +42,7 @@ TEST_CASE("audio_dc_blocker", "[audio]")
     CHECK(y == 0.0); // nothing tiny stays
 }
 
+/** Audio switches fade over ten milliseconds. */
 TEST_CASE("audio_switches_fade_over_ten_milliseconds", "[audio]")
 {
     Switches s;
@@ -70,6 +72,7 @@ TEST_CASE("audio_switches_fade_over_ten_milliseconds", "[audio]")
     CHECK(wet[9] == Approx(0.5));
 }
 
+/** Audio switches a channel without input is silent when bypassed. */
 TEST_CASE("audio_switches_a_channel_without_input_is_silent_when_bypassed", "[audio]")
 {
     Switches s;
@@ -84,6 +87,7 @@ TEST_CASE("audio_switches_a_channel_without_input_is_silent_when_bypassed", "[au
     CHECK(right == std::vector<double>(4, 0.0));
 }
 
+/** Audio panorama. */
 TEST_CASE("audio_panorama", "[audio]")
 {
     struct Case {
@@ -125,6 +129,7 @@ double drive_one(Overdrive& od, double x)
 
 } // namespace
 
+/** Audio overdrive modes. */
 TEST_CASE("audio_overdrive_modes", "[audio]")
 {
     Overdrive od(1);
@@ -151,6 +156,7 @@ TEST_CASE("audio_overdrive_modes", "[audio]")
     CHECK(std::isfinite(drive_one(od, std::numeric_limits<double>::quiet_NaN())));
 }
 
+/** Audio overdrive dc blocker and channels. */
 TEST_CASE("audio_overdrive_dc_blocker_and_channels", "[audio]")
 {
     Overdrive od(2);

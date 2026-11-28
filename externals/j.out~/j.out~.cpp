@@ -7,7 +7,7 @@
  *
  * `j.out~ [instance]`: one signal inlet from the algorithm and one outlet. The object is the node `audio/out[.instance]` of its model (a
  * jamoma::audio::AudioOutput) with the attributes `mute`, `mix` (0 the input, 100 the processed signal) and `gain` (a linear factor), reached by
- * address too (`j.send`, the model's `audio/*` parameters). It belongs to the j.in~ of the same instance in the same model, whose signal it mixes
+ * address too (`j.send`, the model's audio parameters). It belongs to the j.in~ of the same instance in the same model, whose signal it mixes
  * in, or passes on while that input is bypassed. `tags` and `freeze` are accepted, as old patchers set them, and do nothing to audio.
  */
 

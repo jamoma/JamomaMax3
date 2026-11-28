@@ -16,6 +16,7 @@
 using jamoma::RunningStats;
 using Catch::Approx;
 
+/** Running stats over a window. */
 TEST_CASE("running_stats_over_a_window", "[stats]")
 {
     RunningStats s(3, 3);
@@ -42,6 +43,7 @@ TEST_CASE("running_stats_over_a_window", "[stats]")
     CHECK(s.maximum() == 0.0); // and the largest
 }
 
+/** Running stats over everything. */
 TEST_CASE("running_stats_over_everything", "[stats]")
 {
     RunningStats s(3, 3);
@@ -58,6 +60,7 @@ TEST_CASE("running_stats_over_everything", "[stats]")
     CHECK(s.count() == 0);
 }
 
+/** Running stats sizes. */
 TEST_CASE("running_stats_sizes", "[stats]")
 {
     RunningStats s(4, 100);
@@ -82,6 +85,7 @@ TEST_CASE("running_stats_sizes", "[stats]")
     CHECK(defaults.window() == 500);
 }
 
+/** Running stats ignores what is not a number. */
 TEST_CASE("running_stats_ignores_what_is_not_a_number", "[stats]")
 {
     RunningStats s(3, 3);

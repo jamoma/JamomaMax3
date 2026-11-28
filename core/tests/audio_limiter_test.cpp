@@ -58,6 +58,7 @@ std::unique_ptr<Limiter> make()
 
 } // namespace
 
+/** Audio limiter below the threshold only delays. */
 TEST_CASE("audio_limiter_below_the_threshold_only_delays", "[audio]")
 {
     for (std::size_t look : {std::size_t{1}, std::size_t{100}, std::size_t{511}}) {
@@ -76,6 +77,7 @@ TEST_CASE("audio_limiter_below_the_threshold_only_delays", "[audio]")
     }
 }
 
+/** Audio limiter never above its ceiling. */
 TEST_CASE("audio_limiter_never_above_its_ceiling", "[audio]")
 {
     for (double threshold : {0.0, -6.0, -24.0}) {
@@ -107,6 +109,7 @@ TEST_CASE("audio_limiter_never_above_its_ceiling", "[audio]")
     }
 }
 
+/** Audio limiter eases down before a peak and recovers. */
 TEST_CASE("audio_limiter_eases_down_before_a_peak_and_recovers", "[audio]")
 {
     auto l = make();
@@ -129,6 +132,7 @@ TEST_CASE("audio_limiter_eases_down_before_a_peak_and_recovers", "[audio]")
     CHECK(run(*slow, in)[1500] < out[1500]);
 }
 
+/** Audio limiter channels share the gain and gains apply. */
 TEST_CASE("audio_limiter_channels_share_the_gain_and_gains_apply", "[audio]")
 {
     Limiter l(2);
@@ -149,6 +153,7 @@ TEST_CASE("audio_limiter_channels_share_the_gain_and_gains_apply", "[audio]")
     CHECK(run(*pre, std::vector<double>(10, 0.25))[9] == Approx(0.25));
 }
 
+/** Audio limiter dc blocker and clear. */
 TEST_CASE("audio_limiter_dc_blocker_and_clear", "[audio]")
 {
     Limiter l(1);
@@ -164,6 +169,7 @@ TEST_CASE("audio_limiter_dc_blocker_and_clear", "[audio]")
     CHECK(again[1] == 0.5);
 }
 
+/** Audio limiter nonsense is harmless. */
 TEST_CASE("audio_limiter_nonsense_is_harmless", "[audio]")
 {
     auto l = make();

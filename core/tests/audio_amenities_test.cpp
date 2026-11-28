@@ -58,6 +58,7 @@ struct Rig {
 
 } // namespace
 
+/** Audio amenities follow the ports. */
 TEST_CASE("audio_amenities_follow_the_ports", "[audio]")
 {
     Rig r;
@@ -76,6 +77,7 @@ TEST_CASE("audio_amenities_follow_the_ports", "[audio]")
     CHECK(r.has() == std::vector<bool>{true, false, false, true});
 }
 
+/** Audio amenities of ports that are there already. */
 TEST_CASE("audio_amenities_of_ports_that_are_there_already", "[audio]")
 {
     jamoma::Namespace ns;
@@ -85,6 +87,7 @@ TEST_CASE("audio_amenities_of_ports_that_are_there_already", "[audio]")
     CHECK(ns.lookup(Address::parse("/m/audio/gain")) != nullptr);
 }
 
+/** Audio amenities types ranges and defaults. */
 TEST_CASE("audio_amenities_types_ranges_and_defaults", "[audio]")
 {
     Rig r;
@@ -111,6 +114,7 @@ TEST_CASE("audio_amenities_types_ranges_and_defaults", "[audio]")
     CHECK(r.parameter("gain")->value() == Value{0.0});
 }
 
+/** Audio amenities reach the ports of their model only. */
 TEST_CASE("audio_amenities_reach_the_ports_of_their_model_only", "[audio]")
 {
     Rig r;
@@ -144,6 +148,7 @@ TEST_CASE("audio_amenities_reach_the_ports_of_their_model_only", "[audio]")
     CHECK(Rig::number(other_in, "mute") == 0.0);
 }
 
+/** Audio amenities a new port takes the current values. */
 TEST_CASE("audio_amenities_a_new_port_takes_the_current_values", "[audio]")
 {
     Rig r;
@@ -154,6 +159,7 @@ TEST_CASE("audio_amenities_a_new_port_takes_the_current_values", "[audio]")
     CHECK(Rig::number(later, "gain") == Catch::Approx(0.501187).margin(1e-6));
 }
 
+/** Audio amenities ramps arrive. */
 TEST_CASE("audio_amenities_ramps_arrive", "[audio]")
 {
     Rig r;
@@ -169,6 +175,7 @@ TEST_CASE("audio_amenities_ramps_arrive", "[audio]")
     CHECK(seen.back() == Catch::Approx(0.251189).margin(1e-6));
 }
 
+/** Audio amenities presets store and recall. */
 TEST_CASE("audio_amenities_presets_store_and_recall", "[audio]")
 {
     Rig r;
@@ -188,6 +195,7 @@ TEST_CASE("audio_amenities_presets_store_and_recall", "[audio]")
     CHECK(r.parameter("gain") == nullptr);
 }
 
+/** Audio amenities leave with their owner. */
 TEST_CASE("audio_amenities_leave_with_their_owner", "[audio]")
 {
     jamoma::Namespace ns;

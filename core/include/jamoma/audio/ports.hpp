@@ -113,9 +113,16 @@ private:
     Ramped gain_{1.0};                                /**< The gain. */
     Ramped gate_{1.0};                                /**< 1 open, 0 muted. */
     Ramped bypass_{0.0};                              /**< 1 while the input is bypassed (followed on the audio thread). */
-    std::vector<double> wet_, dry_, raw_;             /**< Blocks of all channels. */
-    std::vector<double> mixes_, gains_, gates_, bypasses_; /**< The ramps over the block. */
-    std::vector<double*> wet_p_, dry_p_, raw_p_;      /**< Into the blocks. */
+    std::vector<double> wet_;                           /**< The processed signal, all channels. */
+    std::vector<double> dry_;                           /**< The input's signal. */
+    std::vector<double> raw_;                           /**< The signal that entered the input. */
+    std::vector<double> mixes_;                         /**< The mix over the block. */
+    std::vector<double> gains_;                         /**< The gain over the block. */
+    std::vector<double> gates_;                         /**< The gate over the block. */
+    std::vector<double> bypasses_;                      /**< The bypass over the block. */
+    std::vector<double*> wet_p_;                        /**< Into wet_. */
+    std::vector<double*> dry_p_;                        /**< Into dry_. */
+    std::vector<double*> raw_p_;                        /**< Into raw_. */
     std::size_t capacity_ = 0;                        /**< The block size prepared for. */
     double sample_rate_ = 48000.0;                    /**< Samples per second. */
     bool first_ = true;                               /**< No block since prepare(). */

@@ -77,6 +77,7 @@ const double kWet50 = 0.706019; /**< The wet gain. */
 
 } // namespace
 
+/** Audio ports attributes. */
 TEST_CASE("audio_ports_attributes", "[audio]")
 {
     AudioInput input;
@@ -106,6 +107,7 @@ TEST_CASE("audio_ports_attributes", "[audio]")
     CHECK(output.get_attribute("mix") == Value{100.0});
 }
 
+/** Audio ports reached by address. */
 TEST_CASE("audio_ports_reached_by_address", "[audio]")
 {
     jamoma::Namespace ns;
@@ -122,6 +124,7 @@ TEST_CASE("audio_ports_reached_by_address", "[audio]")
     CHECK(o.get_attribute("mute") == Value{1});
 }
 
+/** Audio ports pass mix and gain. */
 TEST_CASE("audio_ports_pass_mix_and_gain", "[audio]")
 {
     Pair p;
@@ -138,6 +141,7 @@ TEST_CASE("audio_ports_pass_mix_and_gain", "[audio]")
     CHECK(p.settle() == Catch::Approx(0.25));
 }
 
+/** Audio ports mute and bypass. */
 TEST_CASE("audio_ports_mute_and_bypass", "[audio]")
 {
     Pair p;
@@ -160,6 +164,7 @@ TEST_CASE("audio_ports_mute_and_bypass", "[audio]")
     CHECK(p.settle() == Catch::Approx(0.25));
 }
 
+/** Audio ports changes take ten milliseconds. */
 TEST_CASE("audio_ports_changes_take_ten_milliseconds", "[audio]")
 {
     for (int what = 0; what < 4; ++what) {
@@ -191,6 +196,7 @@ TEST_CASE("audio_ports_changes_take_ten_milliseconds", "[audio]")
     }
 }
 
+/** Audio ports values apply at once when the chain is made. */
 TEST_CASE("audio_ports_values_apply_at_once_when_the_chain_is_made", "[audio]")
 {
     Pair p(false);
@@ -205,6 +211,7 @@ TEST_CASE("audio_ports_values_apply_at_once_when_the_chain_is_made", "[audio]")
     CHECK(p.sent.front() == 0.0);
 }
 
+/** Audio ports unlinked output is a gain. */
 TEST_CASE("audio_ports_unlinked_output_is_a_gain", "[audio]")
 {
     Pair p(false);
@@ -215,6 +222,7 @@ TEST_CASE("audio_ports_unlinked_output_is_a_gain", "[audio]")
     CHECK(p.settle() == 0.0);
 }
 
+/** Audio ports what others read. */
 TEST_CASE("audio_ports_what_others_read", "[audio]")
 {
     Pair p;
@@ -228,6 +236,7 @@ TEST_CASE("audio_ports_what_others_read", "[audio]")
     CHECK(got.back() == 1.0);
 }
 
+/** Audio ports other block size gives a silent dry signal. */
 TEST_CASE("audio_ports_other_block_size_gives_a_silent_dry_signal", "[audio]")
 {
     Pair p;
@@ -244,6 +253,7 @@ TEST_CASE("audio_ports_other_block_size_gives_a_silent_dry_signal", "[audio]")
     CHECK_FALSE(p.output.take_mismatch());
 }
 
+/** Audio ports longer block than prepared is silent. */
 TEST_CASE("audio_ports_longer_block_than_prepared_is_silent", "[audio]")
 {
     Pair p;
@@ -256,6 +266,7 @@ TEST_CASE("audio_ports_longer_block_than_prepared_is_silent", "[audio]")
     CHECK(p.out == std::vector<double>(kBlock, 0.0));
 }
 
+/** Audio ports output follows the input of its instance. */
 TEST_CASE("audio_ports_output_follows_the_input_of_its_instance", "[audio]")
 {
     jamoma::Namespace ns;
@@ -276,6 +287,7 @@ TEST_CASE("audio_ports_output_follows_the_input_of_its_instance", "[audio]")
     CHECK(p.settle() == Catch::Approx(0.5)); // gone again
 }
 
+/** Audio ports link finds an input that is there already. */
 TEST_CASE("audio_ports_link_finds_an_input_that_is_there_already", "[audio]")
 {
     jamoma::Namespace ns;

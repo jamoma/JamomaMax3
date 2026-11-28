@@ -95,6 +95,7 @@ struct Chain {
 
 } // namespace
 
+/** Audio shared one block late in both orders. */
 TEST_CASE("audio_shared_one_block_late_in_both_orders", "[audio]")
 {
     for (bool source_first : {true, false}) {
@@ -109,6 +110,7 @@ TEST_CASE("audio_shared_one_block_late_in_both_orders", "[audio]")
     }
 }
 
+/** Audio shared recovers after either side stood still. */
 TEST_CASE("audio_shared_recovers_after_either_side_stood_still", "[audio]")
 {
     for (bool source_first : {true, false}) {
@@ -136,6 +138,7 @@ TEST_CASE("audio_shared_recovers_after_either_side_stood_still", "[audio]")
     }
 }
 
+/** Audio shared muted from the start. */
 TEST_CASE("audio_shared_muted_from_the_start", "[audio]")
 {
     // The processing order is not known yet: a source that runs first is read one block late, one that runs last two blocks late (documented).
@@ -151,6 +154,7 @@ TEST_CASE("audio_shared_muted_from_the_start", "[audio]")
     }
 }
 
+/** Audio shared other block size or rate is silent and reported once. */
 TEST_CASE("audio_shared_other_block_size_or_rate_is_silent_and_reported_once", "[audio]")
 {
     for (bool other_rate : {false, true}) {
@@ -169,6 +173,7 @@ TEST_CASE("audio_shared_other_block_size_or_rate_is_silent_and_reported_once", "
     }
 }
 
+/** Audio shared a source that never ran is silent without a report. */
 TEST_CASE("audio_shared_a_source_that_never_ran_is_silent_without_a_report", "[audio]")
 {
     SharedSignal source(1);
@@ -182,6 +187,7 @@ TEST_CASE("audio_shared_a_source_that_never_ran_is_silent_without_a_report", "[a
     CHECK_FALSE(reader.take_mismatch());
 }
 
+/** Audio shared sources add and channels are matched. */
 TEST_CASE("audio_shared_sources_add_and_channels_are_matched", "[audio]")
 {
     SharedSignal one(1), two(2);
@@ -208,6 +214,7 @@ TEST_CASE("audio_shared_sources_add_and_channels_are_matched", "[audio]")
     CHECK(right == std::vector<double>(kBlock, 100.0)); // one channel into two adds to the first only
 }
 
+/** Audio shared latest is the block just written. */
 TEST_CASE("audio_shared_latest_is_the_block_just_written", "[audio]")
 {
     SharedSignal s(1);
@@ -230,6 +237,7 @@ TEST_CASE("audio_shared_latest_is_the_block_just_written", "[audio]")
     CHECK(std::all_of(out.begin(), out.end(), [](double v) { return v == 0.0; }));
 }
 
+/** Audio handoff never frees what is held. */
 TEST_CASE("audio_handoff_never_frees_what_is_held", "[audio]")
 {
     Handoff<std::vector<int>> handoff;
@@ -251,6 +259,7 @@ TEST_CASE("audio_handoff_never_frees_what_is_held", "[audio]")
     handoff.release();
 }
 
+/** Audio handoff between two threads. */
 TEST_CASE("audio_handoff_between_two_threads", "[audio]")
 {
     Handoff<std::vector<int>> handoff;
