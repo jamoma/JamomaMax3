@@ -12,6 +12,7 @@
  * is read if it is in the Max search path, and the preset called `default` is recalled if there is one.
  */
 
+#include <array>
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
@@ -50,7 +51,7 @@ class j_model : public c74::min::object<j_model> {
     const void* patcher_ = nullptr;            /**< The patcher the model governs. */
     jamoma::Data active_data_{jamoma::Service::Parameter}; /**< The parameter `data/active` of the `data` amenity (declared before the model and its subscription, which go first). */
     std::unique_ptr<jamoma::Model> model_;     /**< The model. */
-    jamoma_max::MaxClock audio_clock_;         /**< Drives the ramps of the audio controls. */
+    std::array<jamoma_max::MaxClock, 4> audio_clocks_; /**< Drive the ramps of the audio controls, one each. */
     std::unique_ptr<jamoma::audio::AudioAmenities> audio_; /**< The audio controls of the `audio` amenity. */
     jamoma::Subscription active_sub_;          /**< The registration of `data/active` below the model. */
     std::string amenities_text_ = "all";       /**< The amenities as set (the `data` amenity provides `data/active`). */
@@ -562,15 +563,18 @@ private:
     /**
      * Provides what the amenities promise: the `data` (or `all`) amenity gives the parameter `data/active` (1 = the model is on; presets store it),
      * the `audio` (or `all`) amenity the controls `audio/mute|bypass|mix|gain` for the audio ports of the model.
+     * @param kept The values the audio controls start with, when they are made anew for a model that is placed again.
      */
-    void make_amenities()
+    void make_amenities(const jamoma::audio::AudioAmenities::Levels& kept = {})
     {
         active_sub_ = jamoma::Subscription();
         const bool audio = amenities_text_.find("all") != std::string::npos || amenities_text_.find("audio") != std::string::npos;
         if (!audio || !model_) {
             audio_.reset();
         } else if (!audio_) { // else it stays, with its values
-            audio_ = std::make_unique<jamoma::audio::AudioAmenities>(jamoma::Registry::instance().names(), model_->address(), &audio_clock_);
+            audio_ = std::make_unique<jamoma::audio::AudioAmenities>(
+                jamoma::Registry::instance().names(), model_->address(),
+                jamoma::audio::AudioAmenities::Clocks{&audio_clocks_[0], &audio_clocks_[1], &audio_clocks_[2], &audio_clocks_[3]}, kept);
         }
         const bool data = amenities_text_.find("all") != std::string::npos || amenities_text_.find("data") != std::string::npos;
         if (!data || !model_) {
@@ -625,6 +629,7 @@ private:
         std::string description = model_ ? model_->description() : std::string(static_cast<symbol>(this->description.get()).c_str());
         int priority_value = model_ ? model_->priority() : static_cast<int>(this->priority.get());
         std::vector<jamoma::Preset> kept;
+        const auto levels = audio_ ? audio_->levels() : jamoma::audio::AudioAmenities::Levels{}; // the audio settings move with the model
         if (model_) {
             kept = model_->presets().presets();
         }
@@ -643,7 +648,7 @@ private:
         if (!kept.empty()) {
             model_->presets().replace_all(std::move(kept));
         }
-        make_amenities();
+        make_amenities(levels);
         jamoma::Registry::instance().contexts().add(patcher_, model_.get());
         placing_ = false;
         if (explorer_) {

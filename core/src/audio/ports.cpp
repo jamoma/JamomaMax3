@@ -164,6 +164,7 @@ void AudioOutput::link(std::shared_ptr<const InputFeed> input) { input_.publish(
 
 void AudioOutput::prepare(std::size_t frames, double sample_rate)
 {
+    seen_dry_ = seen_raw_ = ~0ull;
     equal_power();
     capacity_ = frames;
     sample_rate_ = sample_rate;
@@ -197,8 +198,8 @@ void AudioOutput::process(const double* const* in, double* const* out, std::size
     }
     const InputFeed* input = input_.acquire();
     if (input != nullptr) {
-        const bool dry_fits = input->dry->latest(dry_p_.data(), channels_, frames, sample_rate_);
-        input->raw->latest(raw_p_.data(), channels_, frames, sample_rate_);
+        const bool dry_fits = input->dry->latest(dry_p_.data(), channels_, frames, sample_rate_, &seen_dry_);
+        input->raw->latest(raw_p_.data(), channels_, frames, sample_rate_, &seen_raw_);
         if (!dry_fits && !reported_) {
             reported_ = true;
             mismatch_.store(true);

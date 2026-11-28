@@ -127,6 +127,8 @@ private:
     double sample_rate_ = 48000.0;                    /**< Samples per second. */
     bool first_ = true;                               /**< No block since prepare(). */
     bool reported_ = false;                           /**< A mismatch has been noted since prepare(). */
+    std::uint64_t seen_dry_ = ~0ull;                  /**< Where the input's signal was at the previous block. */
+    std::uint64_t seen_raw_ = ~0ull;                  /**< Where what entered the input was then. */
     std::atomic<bool> mismatch_{false};               /**< Not yet taken. */
 };
 

@@ -13,8 +13,9 @@ macOS 27.2 arm64, Max 9.
 |---|---|
 | Every Max test (`run_maxtests.py --all`), **one test per Max launch**, on commit `861250e` | **239 of 239 pass** (1084 assertions) |
 | `balance~`, run again after its last change (commit `49a1ffb`) | pass (24 assertions) |
-| Core unit tests, with the tool checks `test_layout` and `package_references` | 530 of 530 pass |
-| The same under AddressSanitizer + UndefinedBehaviorSanitizer and under ThreadSanitizer | all 530 pass, no reports |
+| After the review fixes: the 69 Max tests of the audio objects and models, `j.model`, `j.ui`, `j.view` and `j.cue` | all pass (68 in one run; the new placement test after its correction) |
+| Core unit tests, with the tool checks `test_layout` and `package_references`, after the review fixes | 534 of 534 pass |
+| The same under AddressSanitizer + UndefinedBehaviorSanitizer and under ThreadSanitizer | all 534 pass, no reports |
 | Tool tests (`python3 -m unittest discover` in each folder of `tools`) | 134 pass |
 | Reference pages (`tools/refpages/check_refpages.py`) | no differences |
 | Help patchers and model patchers (`scripts/check-help.sh`; `j.namespace.maxhelp` left out), and the new and changed ones by name | no missing object or load error |
@@ -35,6 +36,23 @@ unchanged; `j.receive~` reads one signal vector late; mute, bypass, mix and gain
 - `record~`: nothing opens a file dialog while the model loads. `file/path` starts recording to that file without a dialog; `active 1` opens one. A
   `file/path` sent in about the first second, before the model has finished starting, is lost.
 - `record~`: a new `file/path` while it is recording posts two errors from `sfrecord~` (the old patcher does not stop first).
+
+## Final review
+
+A fresh Opus reviewer read the core classes, the externals and the `j.model` and `j.ui` changes (not the patchers or reference pages). Fixed, each with
+a test that failed first:
+- **Critical:** the four audio controls shared one ramp clock, so a ramp of one froze a running ramp of another.
+- `j.limiter~` did not get the sample rate: `release` was right at 48 kHz only.
+- A port could be destroyed while a ramp was handing it a value.
+- `j.out~` repeated the last block of a `j.in~` that had stopped being processed.
+- A model whose name changed or whose parent went lost its audio settings.
+
+Left, minor:
+- A sample that is not a number entering `j.in~` leaves `j.out~`, also when the algorithm removed it.
+- `release` of infinity stops the limiter's recovery.
+- Turning the `audio` amenity off while running leaves the ports as they were; a muted output stays muted.
+- A port made while audio runs may reach its preset values over 10 ms instead of at once (not verified).
+- `j.in~` and `j.out~` outside any model can pair across patchers.
 
 ## Not done
 

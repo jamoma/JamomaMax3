@@ -13,8 +13,10 @@
 #include "jamoma/dataspace.hpp"
 
 #include <array>
+#include <map>
 #include <mutex>
 #include <string>
+#include <vector>
 
 namespace jamoma::audio {
 
@@ -38,8 +40,8 @@ double linear(const Value& db)
 
 /** The state: the parameters that exist. */
 struct AudioAmenities::Impl : std::enable_shared_from_this<AudioAmenities::Impl> {
-    /** @param n The namespace. @param m The model. @param c The clock. */
-    Impl(jamoma::Namespace& n, jamoma::Address m, jamoma::Clock* c) : ns(n), model(std::move(m)), clock(c) {}
+    /** @param n The namespace. @param m The model. @param c The clocks. @param k The values to start with. */
+    Impl(jamoma::Namespace& n, jamoma::Address m, const Clocks& c, const Levels& k) : ns(n), model(std::move(m)), clocks(c), kept(k) {}
 
     /** One control. */
     struct Parameter {
@@ -49,30 +51,62 @@ struct AudioAmenities::Impl : std::enable_shared_from_this<AudioAmenities::Impl>
 
     jamoma::Namespace& ns;                      /**< The namespace. */
     const jamoma::Address model;                /**< The model. */
-    jamoma::Clock* const clock;                 /**< The ramp clock. */
+    const Clocks clocks;                        /**< The ramp clocks. */
+    Levels kept;                                /**< Values waiting for their control (main thread). */
     std::array<Parameter, Count> parameters;    /**< The controls (changed on the main thread only). */
     std::mutex mutex;                           /**< Guards the data pointers, which apply() reads from the thread of a ramp too. */
 
     /** @param name `in` or `out`. @return The pattern of the model's ports of that kind. */
     jamoma::Address pattern(const char* name) const { return jamoma::Address::parse(model.str() + "/audio/" + name + ".*"); }
 
-    /** @return True if the model has a port of the type T below `audio/<name>`. @param name `in` or `out`. */
+    /** The ports of one kind, by address. */
+    using Ports = std::map<std::string, jamoma::Object*>;
+
+    /*
+     * The model's ports. ports_mutex is held while a port is told a value, and by the observer that notes that a port has gone: so a port
+     * that leaves the namespace is not destroyed while it is being told one. Recursive: what a port reports may lead back here.
+     */
+    Ports in_ports;                              /**< The model's audio inputs. */
+    Ports out_ports;                             /**< Its audio outputs. */
+    mutable std::recursive_mutex ports_mutex;    /**< Guards them. */
+
+    /** @return True if one of the ports is of the type T. @param ports The ports. */
     template <class T>
-    bool has(const char* name) const
+    bool has(const Ports& ports) const
     {
-        for (const Node* node : ns.find(pattern(name))) {
-            if (dynamic_cast<T*>(node->object()) != nullptr) {
+        std::lock_guard<std::recursive_mutex> lock(ports_mutex);
+        for (const auto& [address, object] : ports) {
+            if (dynamic_cast<T*>(object) != nullptr) {
                 return true;
             }
         }
         return false;
     }
 
+    /** Calls a function for each port of the type T, one that is still there. @param ports The ports. @param tell The function. */
+    template <class T, class F>
+    void each(const Ports& ports, F tell)
+    {
+        std::lock_guard<std::recursive_mutex> lock(ports_mutex);
+        std::vector<std::string> addresses;
+        for (const auto& entry : ports) {
+            addresses.push_back(entry.first);
+        }
+        for (const std::string& address : addresses) {
+            const auto found = ports.find(address);
+            if (found != ports.end()) {
+                if (auto* port = dynamic_cast<T*>(found->second)) {
+                    tell(*port);
+                }
+            }
+        }
+    }
+
     /** Makes the controls the ports call for and removes the others. */
     void update()
     {
-        const bool in = has<AudioInput>("in");
-        const bool out = has<AudioOutput>("out");
+        const bool in = has<AudioInput>(in_ports);
+        const bool out = has<AudioOutput>(out_ports);
         const bool wanted[Count] = {in || out, in && out, in && out, out};
         for (int c = 0; c < Count; ++c) {
             if (wanted[c] && !parameters[c].data) {
@@ -127,12 +161,16 @@ struct AudioAmenities::Impl : std::enable_shared_from_this<AudioAmenities::Impl>
         data->set_default(value);
         data->set_description(description);
         data->set_tags({"generic"});
-        if (clock != nullptr) {
-            data->set_clock(clock);
+        if (clocks[c] != nullptr) {
+            data->set_clock(clocks[c]);
         }
         data->set_ramp_drive("max");
         data->set_ramp_function("linear");
         data->command(value); // before the output is set: apply() below hands it on
+        if (kept[c]) {
+            data->command(*kept[c]);
+            kept[c].reset();
+        }
         std::weak_ptr<Impl> weak = weak_from_this();
         data->set_output([weak, c](const Value&) {
             if (const auto self = weak.lock()) {
@@ -165,25 +203,21 @@ struct AudioAmenities::Impl : std::enable_shared_from_this<AudioAmenities::Impl>
             return;
         }
         if (c == Mute || c == Bypass) {
-            for (const Node* node : ns.find(pattern("in"))) {
-                if (auto* in = dynamic_cast<AudioInput*>(node->object())) {
-                    const bool on = value[0].as_double() != 0.0;
-                    c == Mute ? in->set_mute(on) : in->set_bypass(on);
-                }
-            }
+            each<AudioInput>(in_ports, [&](AudioInput& in) {
+                const bool on = value[0].as_double() != 0.0;
+                c == Mute ? in.set_mute(on) : in.set_bypass(on);
+            });
         }
         if (c != Bypass) {
-            for (const Node* node : ns.find(pattern("out"))) {
-                if (auto* out = dynamic_cast<AudioOutput*>(node->object())) {
-                    if (c == Mute) {
-                        out->set_mute(value[0].as_double() != 0.0);
-                    } else if (c == Mix) {
-                        out->set_mix(value[0].as_double(), ms);
-                    } else {
-                        out->set_gain(linear(value), ms);
-                    }
+            each<AudioOutput>(out_ports, [&](AudioOutput& out) {
+                if (c == Mute) {
+                    out.set_mute(value[0].as_double() != 0.0);
+                } else if (c == Mix) {
+                    out.set_mix(value[0].as_double(), ms);
+                } else {
+                    out.set_gain(linear(value), ms);
                 }
-            }
+            });
         }
     }
 
@@ -191,22 +225,41 @@ struct AudioAmenities::Impl : std::enable_shared_from_this<AudioAmenities::Impl>
     std::shared_ptr<void> outputs;   /**< Observes the outputs. */
 };
 
-AudioAmenities::AudioAmenities(jamoma::Namespace& ns, const jamoma::Address& model, jamoma::Clock* clock)
-    : impl_(std::make_shared<Impl>(ns, model, clock))
+AudioAmenities::AudioAmenities(jamoma::Namespace& ns, const jamoma::Address& model, const Clocks& clocks, const Levels& kept)
+    : impl_(std::make_shared<Impl>(ns, model, clocks, kept))
 {
     std::weak_ptr<Impl> weak = impl_;
-    const auto changed = [weak](const jamoma::Address&, jamoma::Object*, bool created) {
-        if (const auto self = weak.lock()) {
-            self->update();
-            if (created) { // a port that came takes the current values
-                for (int c = 0; c < Count; ++c) {
-                    self->apply(static_cast<Control>(c));
+    const auto changed = [weak](Impl::Ports Impl::*which) {
+        return [weak, which](const jamoma::Address& address, jamoma::Object* object, bool created) {
+            if (const auto self = weak.lock()) {
+                {
+                    std::lock_guard<std::recursive_mutex> lock(self->ports_mutex); // waits for a value on its way to a port
+                    if (object != nullptr) {
+                        ((*self).*which)[address.str()] = object;
+                    } else {
+                        ((*self).*which).erase(address.str());
+                    }
+                }
+                self->update();
+                if (created) { // a port that came takes the current values
+                    for (int c = 0; c < Count; ++c) {
+                        self->apply(static_cast<Control>(c));
+                    }
                 }
             }
-        }
+        };
     };
-    impl_->inputs = ns.observe(impl_->pattern("in"), changed);
-    impl_->outputs = ns.observe(impl_->pattern("out"), changed);
+    impl_->inputs = ns.observe(impl_->pattern("in"), changed(&Impl::in_ports));
+    impl_->outputs = ns.observe(impl_->pattern("out"), changed(&Impl::out_ports));
+    {
+        std::lock_guard<std::recursive_mutex> lock(impl_->ports_mutex);
+        for (const Node* node : ns.find(impl_->pattern("in"))) {
+            impl_->in_ports[node->address().str()] = node->object();
+        }
+        for (const Node* node : ns.find(impl_->pattern("out"))) {
+            impl_->out_ports[node->address().str()] = node->object();
+        }
+    }
     impl_->update();
     for (int c = 0; c < Count; ++c) {
         impl_->apply(static_cast<Control>(c));
@@ -217,9 +270,27 @@ AudioAmenities::~AudioAmenities()
 {
     impl_->inputs.reset();
     impl_->outputs.reset();
+    {
+        // Nobody watches the ports any more: forget them, after a value on its way has arrived.
+        std::lock_guard<std::recursive_mutex> lock(impl_->ports_mutex);
+        impl_->in_ports.clear();
+        impl_->out_ports.clear();
+    }
     for (int c = 0; c < Count; ++c) {
         impl_->remove(static_cast<Control>(c));
     }
+}
+
+AudioAmenities::Levels AudioAmenities::levels() const
+{
+    Levels out = impl_->kept;
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    for (int c = 0; c < Count; ++c) {
+        if (impl_->parameters[c].data) {
+            out[c] = impl_->parameters[c].data->value();
+        }
+    }
+    return out;
 }
 
 } // namespace jamoma::audio

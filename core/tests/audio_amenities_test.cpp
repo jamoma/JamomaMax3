@@ -19,6 +19,10 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 
+#include <array>
+#include <atomic>
+#include <chrono>
+#include <thread>
 #include <vector>
 
 using jamoma::Address;
@@ -34,10 +38,10 @@ namespace {
 /** A namespace with the controls of a model at /m. */
 struct Rig {
     jamoma::Namespace ns;
-    ManualClock clock;
+    std::array<ManualClock, 4> clocks;
     AudioInput in;
     AudioOutput out;
-    AudioAmenities amenities{ns, Address::parse("/m"), &clock};
+    AudioAmenities amenities{ns, Address::parse("/m"), {&clocks[0], &clocks[1], &clocks[2], &clocks[3]}};
 
     /** @param name A control, such as gain. @return The parameter, or null. */
     Data* parameter(const std::string& name) const
@@ -50,6 +54,16 @@ struct Rig {
     std::vector<bool> has() const
     {
         return {parameter("mute") != nullptr, parameter("bypass") != nullptr, parameter("mix") != nullptr, parameter("gain") != nullptr};
+    }
+
+    /** Lets time pass. @param ms How long. */
+    void advance(double ms)
+    {
+        for (double t = 0.0; t < ms; t += 1.0) { // together, in small steps
+            for (ManualClock& c : clocks) {
+                c.advance(1.0);
+            }
+        }
     }
 
     /** @param o A port. @param name An attribute. @return It as a number. */
@@ -83,7 +97,7 @@ TEST_CASE("audio_amenities_of_ports_that_are_there_already", "[audio]")
     jamoma::Namespace ns;
     AudioOutput out;
     const auto sub = ns.subscribe(Address::parse("/m/audio/out.L"), out);
-    AudioAmenities amenities(ns, Address::parse("/m"), nullptr);
+    AudioAmenities amenities(ns, Address::parse("/m"), {nullptr, nullptr, nullptr, nullptr});
     CHECK(ns.lookup(Address::parse("/m/audio/gain")) != nullptr);
 }
 
@@ -167,7 +181,7 @@ TEST_CASE("audio_amenities_ramps_arrive", "[audio]")
     std::vector<double> seen;
     const auto watch = r.out.observe("gain", [&seen](const Value& v) { seen.push_back(v[0].as_double()); });
     r.parameter("gain")->command({-12.0, Atom(std::string("ramp")), 100.0});
-    r.clock.advance(200.0);
+    r.advance(200.0);
     REQUIRE(seen.size() >= 5);
     for (std::size_t i = 1; i < seen.size(); ++i) {
         CHECK(seen[i] <= seen[i - 1]);
@@ -203,11 +217,79 @@ TEST_CASE("audio_amenities_leave_with_their_owner", "[audio]")
     AudioOutput out;
     const auto sub = ns.subscribe(Address::parse("/m/audio/out"), out);
     {
-        AudioAmenities amenities(ns, Address::parse("/m"), &clock);
+        AudioAmenities amenities(ns, Address::parse("/m"), {&clock, &clock, &clock, &clock});
         jamoma::Node* node = ns.lookup(Address::parse("/m/audio/gain"));
         REQUIRE(node != nullptr);
         dynamic_cast<Data*>(node->object())->command({-12.0, Atom(std::string("ramp")), 100.0});
     }
     CHECK(ns.lookup(Address::parse("/m/audio/gain")) == nullptr);
     clock.advance(500.0); // a pending tick finds nobody
+}
+
+/** A ramp of one control, and commands to another, leave a running ramp alone. */
+TEST_CASE("audio_amenities_two_ramps_run_together", "[audio]")
+{
+    Rig r;
+    const auto in = r.ns.subscribe(Address::parse("/m/audio/in.L"), r.in);
+    const auto out = r.ns.subscribe(Address::parse("/m/audio/out.L"), r.out);
+    r.parameter("gain")->command({-12.0, Atom(std::string("ramp")), 1000.0});
+    r.parameter("mix")->command({50.0, Atom(std::string("ramp")), 1000.0});
+    r.advance(500.0);
+    r.parameter("mix")->command({80.0}); // a plain command during the gain ramp
+    r.parameter("mute")->command({0});
+    r.advance(3000.0);
+    CHECK(r.parameter("gain")->value()[0].as_double() == Catch::Approx(-12.0));
+    CHECK_FALSE(r.parameter("gain")->ramp_running());
+    CHECK(Rig::number(r.out, "gain") == Catch::Approx(0.251189).margin(1e-6));
+    CHECK(Rig::number(r.out, "mix") == 80.0);
+}
+
+/** A port cannot go while the controls are telling it a value. */
+TEST_CASE("audio_amenities_a_port_stays_while_it_is_told", "[audio]")
+{
+    Rig r;
+    AudioOutput port;
+    auto sub = r.ns.subscribe(Address::parse("/m/audio/out.L"), port);
+    std::atomic<bool> armed{false};
+    std::atomic<bool> left{false};
+    bool left_while_told = false;
+    std::thread deleter;
+    const auto watch = port.observe("gain", [&](const Value&) {
+        if (armed.exchange(false)) {
+            deleter = std::thread([&] {
+                sub = jamoma::Subscription(); // what happens before the port is destroyed
+                left = true;
+            });
+            std::this_thread::sleep_for(std::chrono::milliseconds(200));
+            left_while_told = left;
+        }
+    });
+    armed = true;
+    r.parameter("gain")->command({-6.0});
+    REQUIRE(deleter.joinable());
+    deleter.join();
+    CHECK_FALSE(left_while_told);
+    CHECK(left.load());
+}
+
+/** Controls made again, as when a model moves below a parent, keep their values, also those whose ports come later. */
+TEST_CASE("audio_amenities_keep_their_values_when_made_again", "[audio]")
+{
+    Rig r;
+    auto entering = r.ns.subscribe(Address::parse("/m/audio/in.L"), r.in); // mix needs both kinds
+    auto sub = r.ns.subscribe(Address::parse("/m/audio/out.L"), r.out);
+    REQUIRE(r.parameter("mix") != nullptr);
+    r.parameter("gain")->command({-20.0});
+    r.parameter("mix")->command({40.0});
+    const AudioAmenities::Levels levels = r.amenities.levels();
+    sub = jamoma::Subscription();
+    entering = jamoma::Subscription();
+    AudioAmenities again(r.ns, Address::parse("/p/m"), {nullptr, nullptr, nullptr, nullptr}, levels);
+    CHECK(again.levels()[3].has_value()); // waiting for a port
+    AudioOutput port;
+    AudioInput other;
+    const auto moved_in = r.ns.subscribe(Address::parse("/p/m/audio/in.L"), other);
+    const auto moved = r.ns.subscribe(Address::parse("/p/m/audio/out.L"), port);
+    CHECK(Rig::number(port, "gain") == Catch::Approx(0.1).margin(1e-6));
+    CHECK(Rig::number(port, "mix") == 40.0);
 }

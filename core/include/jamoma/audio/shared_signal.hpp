@@ -41,9 +41,10 @@ public:
     /**
      * The newest block written. @param out One array per channel; channels the source lacks are silent. @param channels How many arrays.
      * @param frames The reader's block size. @param sample_rate The reader's rate.
+     * @param seen When given: the reader's memory of the position, updated here; a source that has not written since is silent, not repeated.
      * @return False, with silence, if the source's block size or rate differs. Silence and true while nothing has been written.
      */
-    bool latest(double* const* out, std::size_t channels, std::size_t frames, double sample_rate) const noexcept;
+    bool latest(double* const* out, std::size_t channels, std::size_t frames, double sample_rate, std::uint64_t* seen = nullptr) const noexcept;
 
     /** @return The block size of the source's chain, 0 before it is made. */
     std::size_t frames() const noexcept { return frames_.load(); }

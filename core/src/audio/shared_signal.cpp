@@ -36,7 +36,7 @@ void SharedSignal::write(const double* const* in, std::size_t frames) noexcept
     written_.store(at + frames, std::memory_order_release);
 }
 
-bool SharedSignal::latest(double* const* out, std::size_t channels, std::size_t frames, double sample_rate) const noexcept
+bool SharedSignal::latest(double* const* out, std::size_t channels, std::size_t frames, double sample_rate, std::uint64_t* seen) const noexcept
 {
     for (std::size_t c = 0; c < channels; ++c) {
         std::fill_n(out[c], frames, 0.0);
@@ -49,6 +49,13 @@ bool SharedSignal::latest(double* const* out, std::size_t channels, std::size_t 
         return false;
     }
     const std::uint64_t end = written();
+    if (seen != nullptr) {
+        const bool stood_still = *seen == end;
+        *seen = end;
+        if (stood_still) {
+            return true;
+        }
+    }
     if (end >= frames) {
         for (std::size_t c = 0; c < std::min(channels, channels_); ++c) {
             for (std::size_t i = 0; i < frames; ++i) {

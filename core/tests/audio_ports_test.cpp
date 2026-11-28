@@ -297,3 +297,28 @@ TEST_CASE("audio_ports_link_finds_an_input_that_is_there_already", "[audio]")
     OutputLink link(ns, p.output, Address::parse("/m/audio/in"));
     CHECK(p.settle() == Catch::Approx(1.0));
 }
+
+/** An input that stops running is not repeated: its block is passed on once. */
+TEST_CASE("audio_ports_a_stopped_input_is_not_repeated", "[audio]")
+{
+    AudioInput in;
+    AudioOutput out;
+    out.link(in.feed());
+    in.set_bypass(true);
+    in.prepare(64, 48000.0);
+    out.prepare(64, 48000.0);
+    std::vector<double> entering(64, 0.5), algorithm(64, 0.0), left(64, 0.0), sent(64, 0.0);
+    const double* in_p[1] = {entering.data()};
+    double* in_out[1] = {sent.data()};
+    const double* out_in[1] = {algorithm.data()};
+    double* out_p[1] = {left.data()};
+    in.process(in_p, in_out, 64);
+    out.process(out_in, out_p, 64);
+    CHECK(left[10] == 0.5);
+    out.process(out_in, out_p, 64); // the input did not run
+    CHECK(left[10] == 0.0);
+    CHECK(left[63] == 0.0);
+    in.process(in_p, in_out, 64); // it runs again
+    out.process(out_in, out_p, 64);
+    CHECK(left[10] == 0.5);
+}

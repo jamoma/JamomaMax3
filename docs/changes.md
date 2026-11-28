@@ -198,6 +198,9 @@ Corrections after the author went through the help patchers:
 - `j.limiter~` delays its output by `lookahead` samples and eases the gain down ahead of a peak, as the old documentation describes; the old code did
   not delay. Sound below the threshold passes unchanged; the old code also turned it down by a threshold below 0 dB. `bypass` passes the input
   without delay, so a model's `audio/mix` between 0 and 100 mixes the dry signal with a delayed one. The other points about `j.overdrive~` hold for it.
+- A `j.in~` that stops being processed while its `j.out~` runs (inside a disabled subpatcher) is heard as silence by that output.
+- A model that is placed again because its parent model goes or its name changes keeps the values of its audio controls, as its parameters keep
+  theirs. A parent model that appears initialises it again, audio controls included.
 - `j.stats` behaves as before; a number that is not finite is ignored, and a window that grows no longer reads values from before (it forgets, as before).
 - `balance~`: `shape` and `mode` now reach the panner. In the old patcher an `unpack s s` never passed their single word on; `j.pass` with the names
   replaces it and the `select` after it. Its module is not imported, because the view it loads does not exist in the old repository either. The old

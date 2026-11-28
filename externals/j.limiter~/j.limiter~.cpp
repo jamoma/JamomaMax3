@@ -121,6 +121,7 @@ public:
 
     /** The signal chain is made: the rate and the block size are the first two arguments. */
     message<> dspsetup{this, "dspsetup", MIN_FUNCTION {
+        limiter_->prepare(static_cast<double>(args[0])); // the release time depends on the rate
         ports_.prepare(static_cast<std::size_t>(static_cast<int>(args[1])), static_cast<double>(args[0]));
         return {};
     }};
