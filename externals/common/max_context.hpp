@@ -183,6 +183,52 @@ inline std::optional<std::string> patcher_argument(const void* patcher)
 }
 
 /**
+ * @brief Sets the attributes that a patcher was loaded with (`limiter~.model limiter @amenities none`) on an object, as the old models did.
+ *
+ * Takes the words of the bpatcher's arguments, or of the abstraction's box, from the first that begins with `@`.
+ * @param patcher The patcher (as patcher_of gives it). @param target The object whose attributes are set.
+ */
+inline void apply_patcher_attributes(const void* patcher, c74::max::t_object* target)
+{
+    if (patcher == nullptr) {
+        return;
+    }
+    auto* box = static_cast<c74::max::t_object*>(c74::max::object_attr_getobj(
+        const_cast<c74::max::t_object*>(static_cast<const c74::max::t_object*>(patcher)), c74::max::gensym("box")));
+    if (box == nullptr) {
+        return;
+    }
+    long count = 0;
+    c74::max::t_atom* values = nullptr;
+    if (c74::max::object_classname(box) == c74::max::gensym("bpatcher")) {
+        if (c74::max::object_attr_getvalueof(box, c74::max::gensym("args"), &count, &values) != 0) {
+            return;
+        }
+    } else if (c74::max::object_classname(box) == c74::max::gensym("newobj")) {
+        auto* field = static_cast<c74::max::t_object*>(c74::max::object_attr_getobj(box, c74::max::gensym("textfield")));
+        char* text = nullptr;
+        long length = 0;
+        if (field == nullptr) {
+            return;
+        }
+        c74::max::object_method(field, c74::max::gensym("gettextptr"), &text, &length);
+        if (text == nullptr || c74::max::atom_setparse(&count, &values, text) != 0) {
+            return;
+        }
+    }
+    if (values == nullptr) {
+        return;
+    }
+    for (long i = 0; i < count; ++i) {
+        if (c74::max::atom_gettype(values + i) == c74::max::A_SYM && c74::max::atom_getsym(values + i)->s_name[0] == '@') {
+            c74::max::attr_args_process(target, static_cast<short>(count - i), values + i);
+            break;
+        }
+    }
+    c74::max::sysmem_freeptr(values);
+}
+
+/**
  * @brief The view an object belongs to: its patcher, or the nearest one around it, that has a `j.view`.
  *
  * The search goes up through subpatchers and stops at a model patcher. Main thread.

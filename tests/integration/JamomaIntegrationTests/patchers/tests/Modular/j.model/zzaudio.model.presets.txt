@@ -1,0 +1,11 @@
+
+- preset "default"
+audio/gain -6.
+audio/mix 100.
+audio/mute 0
+audio/bypass 0
+
+- preset "dry"
+audio/gain 0.
+audio/mix 0.
+

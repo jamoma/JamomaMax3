@@ -33,8 +33,7 @@ class j_out_tilde : public c74::min::object<j_out_tilde>, public c74::min::vecto
     std::string prefix_;                                /**< The model address the node is below. */
     c74::max::t_qelem* warning_ = nullptr;              /**< Tells the user, from the main thread, of a signal that cannot be mixed. */
     jamoma_max::Alive alive_;                           /**< Lets deferred calls see that the object is gone. */
-    jamoma_max::ContextWatch watch_;                    /**< Follows the model coming and going. */
-    jamoma_max::Settle settle_;                         /**< Joins once after a burst of such changes. */
+    jamoma_max::ContextWatch watch_;        /**< Follows the model coming and going. */
 
     /** Posts the warning. @param self The object. */
     static void warn(j_out_tilde* self)
@@ -55,7 +54,8 @@ public:
         instance_ = jamoma_max::instance_argument(args);
         jamoma_max::defer_call(maxobj(), alive_.weak(), [this] {
             join_model();
-            watch_.start([this] { settle_.request(maxobj(), alive_.weak(), [this] { follow(); }); });
+            // At once, not later: a model must find its ports below it before it recalls its default preset, which sets their controls.
+            watch_.start([this] { follow(); });
         });
     }
 

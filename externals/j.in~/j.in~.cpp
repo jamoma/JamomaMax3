@@ -31,7 +31,6 @@ class j_in_tilde : public c74::min::object<j_in_tilde>, public c74::min::vector_
     std::string prefix_;                    /**< The model address the node is below. */
     jamoma_max::Alive alive_;               /**< Lets deferred calls see that the object is gone. */
     jamoma_max::ContextWatch watch_;        /**< Follows the model coming and going. */
-    jamoma_max::Settle settle_;             /**< Joins once after a burst of such changes. */
 
 public:
     /** The reference pages are written by hand (docs/refpages); Min must not generate stubs next to them. */
@@ -46,7 +45,8 @@ public:
         instance_ = jamoma_max::instance_argument(args);
         jamoma_max::defer_call(maxobj(), alive_.weak(), [this] {
             join_model();
-            watch_.start([this] { settle_.request(maxobj(), alive_.weak(), [this] { follow(); }); });
+            // At once, not later: a model must find its ports below it before it recalls its default preset, which sets their controls.
+            watch_.start([this] { follow(); });
         });
     }
 

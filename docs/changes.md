@@ -8,7 +8,7 @@ milestone (so a patcher that uses them will not find them yet).
 
 - **Initialisation order** of a model follows the old rule (priority, then name, then instance); the plan said creation order and that was wrong. No difference from the old objects.
 - `j.model` has a left outlet that is not used yet (preset results come with the presets) and the dumpout on the right, as the old help patchers expect.
-- `j.model` accepts `@amenities` and stores it; it has no effect yet (the services it selects, such as audio in/out, come in later milestones).
+- `j.model` accepts `@amenities` and stores it; it had no effect in this milestone (see "Audio (milestone 6)").
 - **Model lookup is deferred:** a data object finds its model after the patcher has loaded, so for a very short moment after creation it is registered at the top level. Nothing visible changes in a loaded patch.
 - `ramp/function` defaults to `none` (behaves as linear); `value` answers nothing until the object is initialised. Both as the old tests expect.
 
@@ -183,3 +183,6 @@ Corrections after the author went through the help patchers:
   - An input with another vector size or sample rate than its output (one of them in `poly~` or `pfft~`) is not mixed in, and the output says so once in the
     Max window each time audio starts.
   - `j.send~` is not built, so nothing can send signals into `j.in~` yet.
+- A model with audio ports gets `audio/mute`, `audio/bypass`, `audio/mix` and `audio/gain` as before (the `audio` amenity). Attributes given to a model's
+  patcher or abstraction (`limiter~.model limiter @amenities none`) are set on its `j.model` again, as the old object did. A ramp of `audio/gain` or
+  `audio/mix` reaches the audio in glides of 20 ms.

@@ -25,6 +25,7 @@
 
 #include "c74_min.h"
 
+#include "jamoma/audio/amenities.hpp"
 #include "jamoma/data.hpp"
 #include "jamoma/explorer.hpp"
 #include "jamoma/model.hpp"
@@ -32,6 +33,7 @@
 #include "jamoma/receiver.hpp"
 #include "jamoma/registry.hpp"
 #include "max_atoms.hpp"
+#include "max_clock.hpp"
 #include "max_context.hpp"
 #include "max_editor.hpp"
 #include "max_files.hpp"
@@ -48,6 +50,8 @@ class j_model : public c74::min::object<j_model> {
     const void* patcher_ = nullptr;            /**< The patcher the model governs. */
     jamoma::Data active_data_{jamoma::Service::Parameter}; /**< The parameter `data/active` of the `data` amenity (declared before the model and its subscription, which go first). */
     std::unique_ptr<jamoma::Model> model_;     /**< The model. */
+    jamoma_max::MaxClock audio_clock_;         /**< Drives the ramps of the audio controls. */
+    std::unique_ptr<jamoma::audio::AudioAmenities> audio_; /**< The audio controls of the `audio` amenity. */
     jamoma::Subscription active_sub_;          /**< The registration of `data/active` below the model. */
     std::string amenities_text_ = "all";       /**< The amenities as set (the `data` amenity provides `data/active`). */
     std::shared_ptr<void> init_watch_;         /**< Recalls the default preset whenever the model has been initialised (a parent model may do it). */
@@ -86,6 +90,7 @@ public:
         watch_.stop();
         explorer_.reset();
         watches_.clear();
+        audio_.reset();
         if (model_) {
             jamoma::Registry::instance().contexts().remove(patcher_, model_.get());
         }
@@ -129,7 +134,7 @@ public:
     /** The file the presets were last read from or written to (set by the preset messages). */
     attribute<symbol> presets{this, "presets", ""};
 
-    /** The amenities the model provides (accepted so that patchers that set it load; it has no effect yet). */
+    /** The services the model provides: `data` gives data/active, `audio` the audio controls while the model has audio ports; `all` both. */
     attribute<symbol> amenities{this, "amenities", "all", setter{MIN_FUNCTION {
         amenities_text_ = std::string(static_cast<symbol>(args[0]).c_str());
         if (model_) {
@@ -407,6 +412,8 @@ public:
                     name_ = name_from_patcher();
                     place(true);
                 }
+                // `@amenities none` and the like, given to the model's patcher or abstraction (its box is known now), before anything is recalled.
+                jamoma_max::apply_patcher_attributes(patcher_, maxobj());
                 if (model_) {
                     // A model inside a model that has not been initialised yet is left to that one, which does it at its place in the order of
                     // priority (as the old objects); else, as at the top or when it is added later, it initialises itself.
@@ -552,10 +559,19 @@ private:
         }
     }
 
-    /** Provides what the amenities promise: the `data` (or `all`) amenity gives the parameter `data/active` (1 = the model is on; presets store it). */
+    /**
+     * Provides what the amenities promise: the `data` (or `all`) amenity gives the parameter `data/active` (1 = the model is on; presets store it),
+     * the `audio` (or `all`) amenity the controls `audio/mute|bypass|mix|gain` for the audio ports of the model.
+     */
     void make_amenities()
     {
         active_sub_ = jamoma::Subscription();
+        const bool audio = amenities_text_.find("all") != std::string::npos || amenities_text_.find("audio") != std::string::npos;
+        if (!audio || !model_) {
+            audio_.reset();
+        } else if (!audio_) { // else it stays, with its values
+            audio_ = std::make_unique<jamoma::audio::AudioAmenities>(jamoma::Registry::instance().names(), model_->address(), &audio_clock_);
+        }
         const bool data = amenities_text_.find("all") != std::string::npos || amenities_text_.find("data") != std::string::npos;
         if (!data || !model_) {
             return;
@@ -614,6 +630,7 @@ private:
         }
         if (model_) {
             active_sub_ = jamoma::Subscription();
+            audio_.reset();
             init_watch_.reset();
             jamoma::Registry::instance().contexts().remove(patcher_, model_.get());
             model_.reset();
