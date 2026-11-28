@@ -35,7 +35,8 @@ add_library(jamoma_core SHARED
     src/audio/ramped.cpp
     src/audio/shared_signal.cpp
     src/audio/ports.cpp
-    src/audio/amenities.cpp)
+    src/audio/amenities.cpp
+    src/audio/receive.cpp)
 add_library(jamoma::core ALIAS jamoma_core)
 target_include_directories(jamoma_core PUBLIC include)
 target_compile_definitions(jamoma_core PRIVATE JAMOMA_CORE_BUILDING)
@@ -88,7 +89,8 @@ add_executable(jamoma_core_tests
     tests/audio_ramped_test.cpp
     tests/audio_shared_signal_test.cpp
     tests/audio_ports_test.cpp
-    tests/audio_amenities_test.cpp)
+    tests/audio_amenities_test.cpp
+    tests/audio_receive_test.cpp)
 target_link_libraries(jamoma_core_tests PRIVATE jamoma::core Catch2::Catch2WithMain)
 target_compile_definitions(jamoma_core_tests PRIVATE JAMOMA_TEST_DATA="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
 # The registry must outlive static destruction (its own executable, checked through its exit code).

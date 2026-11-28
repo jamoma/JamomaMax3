@@ -189,3 +189,5 @@ Corrections after the author went through the help patchers:
 - `j.ui` shows the audio controls of its model (gain and mix dials, mute and bypass buttons), left of the active and panel buttons. They act on `audio/*`
   only (the old buttons also reached `data/*/mute`), the shift-click highlighting of the old panel is not built, and `gain <dB>`, `mix <percent>`,
   `mute [0|1]` and `bypass [0|1]` are new messages that do what the controls do.
+- `j.receive~`: a source with another vector size or sample rate (one side in `poly~` or `pfft~`) is silent, with one warning each time audio starts. At most
+  64 sources are added up. An address that names an attribute (`audio/out.L:gain`) gives its value as a constant signal.
