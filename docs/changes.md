@@ -192,3 +192,6 @@ Corrections after the author went through the help patchers:
 - `j.receive~`: a source with another vector size or sample rate (one side in `poly~` or `pfft~`) is silent, with one warning each time audio starts. At most
   64 sources are added up. An address that names an attribute (`audio/out.L:gain`) gives its value as a constant signal.
 - The audio models are the old patchers, imported with default colours and Arial (without their `.html` pages).
+- `j.dcblock~`, `j.panorama~` and `j.overdrive~` (an argument sets the channels, 2 without one): `mute` and `bypass` are faded over 10 ms (the old objects
+  switched at once). The attribute `sampleRate` and the messages `test`, `calculate`, `resetBenchmarking` and `getProcessingBenchmark` of the old framework
+  are not built. A sample that is not a number does not stay in a filter.
