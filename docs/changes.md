@@ -196,3 +196,5 @@ Corrections after the author went through the help patchers:
   switched at once). The attribute `sampleRate` and the messages `test`, `calculate`, `resetBenchmarking` and `getProcessingBenchmark` of the old framework
   are not built. A sample that is not a number does not stay in a filter.
 - `j.stats` behaves as before; a number that is not finite is ignored, and a window that grows no longer reads values from before (it forgets, as before).
+- `balance~`: its module is not imported, because the view it loads does not exist in the old repository either. Its `shape` and `mode` parameters do not reach the panner, as the old patcher is wired (to be decided).
+- The help patchers of the audio models, except `degrade~`, are not yet in the package.
