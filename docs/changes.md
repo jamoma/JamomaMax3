@@ -186,3 +186,6 @@ Corrections after the author went through the help patchers:
 - A model with audio ports gets `audio/mute`, `audio/bypass`, `audio/mix` and `audio/gain` as before (the `audio` amenity). Attributes given to a model's
   patcher or abstraction (`limiter~.model limiter @amenities none`) are set on its `j.model` again, as the old object did. A ramp of `audio/gain` or
   `audio/mix` reaches the audio in glides of 20 ms.
+- `j.ui` shows the audio controls of its model (gain and mix dials, mute and bypass buttons), left of the active and panel buttons. They act on `audio/*`
+  only (the old buttons also reached `data/*/mute`), the shift-click highlighting of the old panel is not built, and `gain <dB>`, `mix <percent>`,
+  `mute [0|1]` and `bypass [0|1]` are new messages that do what the controls do.

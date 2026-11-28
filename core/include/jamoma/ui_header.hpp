@@ -17,21 +17,41 @@ inline constexpr double kHeaderAddressEnd = 100.0; /**< Clicks on the address up
 inline constexpr double kHeaderButtonStep = 16.0;  /**< From one round button to the next. */
 
 /** What a click on the header reaches. */
-enum class HeaderPart { Nothing, PresetMenu, ModelMenu, Active, Panel };
+enum class HeaderPart { Nothing, PresetMenu, ModelMenu, Active, Panel, Bypass, Mute, Mix, Gain };
 
-/** @param width The width of the panel. @return The x position of the middle of the active button (the last one). */
-inline double header_active_x(double width) noexcept { return width - 12.0; }
+/** Which of the controls at the right end of the header are shown. */
+struct HeaderControls {
+    bool gain = false;    /**< The dial of audio/gain. */
+    bool mix = false;     /**< The dial of audio/mix. */
+    bool mute = false;    /**< The button of audio/mute. */
+    bool bypass = false;  /**< The button of audio/bypass. */
+    bool active = false;  /**< The button of data/active. */
+    bool panel = false;   /**< The button of the second panel. */
+};
 
-/** @param width The width of the panel. @param has_active Whether there is an active button. @return The x position of the middle of the panel button. */
-inline double header_panel_x(double width, bool has_active) noexcept { return header_active_x(width) - (has_active ? kHeaderButtonStep : 0.0); }
+/**
+ * @param width The width of the panel. @param shown The controls shown. @param part A control among them.
+ * @return The x position of its middle. From the right end: active, panel, bypass, mute, mix, gain, one step for each that is shown.
+ */
+inline double control_x(double width, const HeaderControls& shown, HeaderPart part) noexcept
+{
+    const HeaderPart order[] = {HeaderPart::Active, HeaderPart::Panel, HeaderPart::Bypass, HeaderPart::Mute, HeaderPart::Mix, HeaderPart::Gain};
+    const bool present[] = {shown.active, shown.panel, shown.bypass, shown.mute, shown.mix, shown.gain};
+    double x = width - 12.0;
+    for (int i = 0; i < 6 && order[i] != part; ++i) {
+        if (present[i]) {
+            x -= kHeaderButtonStep;
+        }
+    }
+    return x;
+}
 
 /**
  * @brief Tells what a click reaches.
- * @param x The position from the left. @param y The position from the top. @param width The width of the panel.
- * @param has_active Whether the active button is shown. @param has_panel Whether the panel button is shown.
+ * @param x The position from the left. @param y The position from the top. @param width The width of the panel. @param shown The controls shown.
  * @return The part.
  */
-inline HeaderPart header_part(double x, double y, double width, bool has_active, bool has_panel) noexcept
+inline HeaderPart header_part(double x, double y, double width, const HeaderControls& shown) noexcept
 {
     if (y < 0.0 || y >= kHeaderHeight || x < 0.0 || x > width) {
         return HeaderPart::Nothing;
@@ -40,11 +60,13 @@ inline HeaderPart header_part(double x, double y, double width, bool has_active,
         return HeaderPart::PresetMenu;
     }
     const double half = kHeaderButtonStep / 2.0;
-    if (has_active && x >= header_active_x(width) - half && x < header_active_x(width) + half) {
-        return HeaderPart::Active;
-    }
-    if (has_panel && x >= header_panel_x(width, has_active) - half && x < header_panel_x(width, has_active) + half) {
-        return HeaderPart::Panel;
+    const HeaderPart parts[] = {HeaderPart::Active, HeaderPart::Panel, HeaderPart::Bypass, HeaderPart::Mute, HeaderPart::Mix, HeaderPart::Gain};
+    const bool present[] = {shown.active, shown.panel, shown.bypass, shown.mute, shown.mix, shown.gain};
+    for (int i = 0; i < 6; ++i) {
+        const double middle = control_x(width, shown, parts[i]);
+        if (present[i] && x >= middle - half && x < middle + half) {
+            return parts[i];
+        }
     }
     return x < kHeaderAddressEnd ? HeaderPart::ModelMenu : HeaderPart::Nothing;
 }

@@ -25,11 +25,17 @@
  * a faint grey tint of the patcher with a grey border, a header darker than the panel, the patcher's text colour for the title and the theme's
  * `live_value_bar` for the lit active button, both replaced where they would be hard to see. A colour the user sets is used as it is.
  *
+ * A model with audio ports has the parameters `audio/gain`, `audio/mix`, `audio/mute` and `audio/bypass`: for each that exists the header shows,
+ * left of the other buttons, a dial (dragged up and down; with shift in small steps) or a button, as the old object did. The messages `gain <dB>`,
+ * `mix <percent>`, `mute [0|1]` and `bypass [0|1]` do the same from a patch, and `dump` adds their values.
+ *
  * If the model has the parameter `data/active` (the `data` amenity), a round button sits left of the menu arrow: filled while the model is active, a ring while it is
  * not; a click on it switches the parameter. The button follows the parameter (also when something else changes it). `active 0|1` does the same from a patch (no
  * argument: toggle), and `dump` adds `active <0|1>` when the model has the parameter.
  */
 
+#include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <memory>
@@ -60,6 +66,10 @@ class j_ui : public c74::min::object<j_ui>, public c74::min::ui_operator<300, 70
     jamoma_max::Settle settle_;                        /**< Redraws once for a burst of attribute changes. */
     std::string model_;                                /**< The address of the model the panel is bound to (empty: waiting). */
     std::unique_ptr<jamoma::Receiver> active_watch_;   /**< Follows `data/active` of the model so that the button shows its value. */
+    std::array<std::unique_ptr<jamoma::Receiver>, 4> audio_watches_; /**< Follow audio/gain, mix, mute and bypass, in that order. */
+    jamoma::HeaderPart dragged_ = jamoma::HeaderPart::Nothing; /**< The dial being dragged. */
+    double drag_value_ = 0.0;                          /**< Its value at the last step. */
+    double drag_y_ = 0.0;                              /**< The mouse there. */
 
 public:
     /** The reference pages are written by hand (docs/refpages); Min must not generate stubs next to them. */
@@ -77,6 +87,11 @@ public:
         active_watch_ = std::make_unique<jamoma::Receiver>(
             jamoma::Registry::instance().names(), [](const jamoma::Address&) {},
             [this](const jamoma::Value&) { jamoma_max::defer_call(maxobj(), alive_.weak(), [this] { redraw(); }); });
+        for (auto& watch : audio_watches_) {
+            watch = std::make_unique<jamoma::Receiver>(
+                jamoma::Registry::instance().names(), [](const jamoma::Address&) {},
+                [this](const jamoma::Value&) { jamoma_max::defer_call(maxobj(), alive_.weak(), [this] { redraw(); }); });
+        }
         jamoma_max::defer_call(maxobj(), alive_.weak(), [this] {
             bind();
             watch_.start([this] { bind(); });
@@ -88,6 +103,9 @@ public:
     {
         watch_.stop();
         active_watch_.reset();
+        for (auto& watch : audio_watches_) {
+            watch.reset();
+        }
         explorer_.reset();
     }
 
@@ -157,13 +175,77 @@ public:
         if (width <= kButtonsFrom) {
             return {};
         }
-        switch (jamoma::header_part(e.x(), e.y(), width, active_data() != nullptr, panel_patcher() != nullptr)) {
+        if (dragged_ != jamoma::HeaderPart::Nothing) {
+            dragged_ = jamoma::HeaderPart::Nothing; // the end of a drag is no click
+            return {};
+        }
+        switch (jamoma::header_part(e.x(), e.y(), width, shown_controls())) {
         case jamoma::HeaderPart::PresetMenu: open_menu(Menu::Presets, e); break;
         case jamoma::HeaderPart::ModelMenu: open_menu(Menu::Model, e); break;
         case jamoma::HeaderPart::Active: switch_active(-1); break;
         case jamoma::HeaderPart::Panel: open_panel(); break;
+        case jamoma::HeaderPart::Mute: set_control("mute", -1.0); break;
+        case jamoma::HeaderPart::Bypass: set_control("bypass", -1.0); break;
+        case jamoma::HeaderPart::Mix: break;  // a dial is dragged, see mousedown
+        case jamoma::HeaderPart::Gain: break;
         case jamoma::HeaderPart::Nothing: break;
         }
+        return {};
+    }};
+
+    /** The press on a dial starts a drag: up raises, one unit a pixel, with shift a fiftieth of it. */
+    message<> mousedown{this, "mousedown", MIN_FUNCTION {
+        event e{args};
+        const double width = e.target().width();
+        dragged_ = jamoma::HeaderPart::Nothing;
+        if (width <= kButtonsFrom) {
+            return {};
+        }
+        const jamoma::HeaderPart part = jamoma::header_part(e.x(), e.y(), width, shown_controls());
+        if (part == jamoma::HeaderPart::Gain || part == jamoma::HeaderPart::Mix) {
+            dragged_ = part;
+            drag_value_ = control_value(part == jamoma::HeaderPart::Gain ? "gain" : "mix");
+            drag_y_ = e.y();
+        }
+        return {};
+    }};
+
+    /** Moves the dial that was pressed. */
+    message<> mousedrag{this, "mousedrag", MIN_FUNCTION {
+        if (dragged_ == jamoma::HeaderPart::Nothing) {
+            return {};
+        }
+        event e{args};
+        const double factor = e.is_shift_key_down() ? 0.02 : 1.0;
+        const bool gain = dragged_ == jamoma::HeaderPart::Gain;
+        drag_value_ = std::clamp(drag_value_ - (e.y() - drag_y_) * factor, gain ? -96.0 : 0.0, gain ? 12.0 : 100.0);
+        drag_y_ = e.y();
+        set_control(gain ? "gain" : "mix", drag_value_);
+        return {};
+    }};
+
+    /** `gain <dB>`: sets the model's audio/gain, as dragging its dial does. */
+    message<> m_gain{this, "gain", MIN_FUNCTION {
+        if (!args.empty()) {
+            set_control("gain", static_cast<double>(args[0]));
+        }
+        return {};
+    }};
+    /** `mix <percent>`: sets audio/mix. */
+    message<> m_mix{this, "mix", MIN_FUNCTION {
+        if (!args.empty()) {
+            set_control("mix", static_cast<double>(args[0]));
+        }
+        return {};
+    }};
+    /** `mute [0|1]`: sets audio/mute (no argument: the other way round). */
+    message<> m_mute{this, "mute", MIN_FUNCTION {
+        set_control("mute", args.empty() ? -1.0 : (static_cast<double>(args[0]) != 0.0 ? 1.0 : 0.0));
+        return {};
+    }};
+    /** `bypass [0|1]`: sets audio/bypass (no argument: the other way round). */
+    message<> m_bypass{this, "bypass", MIN_FUNCTION {
+        set_control("bypass", args.empty() ? -1.0 : (static_cast<double>(args[0]) != 0.0 ? 1.0 : 0.0));
         return {};
     }};
 
@@ -238,6 +320,7 @@ private:
     static constexpr double kHeader = jamoma::kHeaderHeight; /**< The height of the header. */
     static constexpr double kButtonsFrom = 40.0; /**< A panel narrower than this shows nothing in its header. */
     static constexpr double kActiveRadius = 6.5; /**< The radius of the active button. */
+    static constexpr const char* kAudio[4] = {"gain", "mix", "mute", "bypass"}; /**< The audio controls. */
 
     /** Asks for a redraw once the new value of an attribute is stored (Max itself redraws only for some colour attributes). */
     void refresh()
@@ -330,6 +413,11 @@ private:
             if (active_watch_) {
                 active_watch_->set_address(address.empty() ? jamoma::Address() : jamoma::Address::parse(address + "/data/active"));
             }
+            for (std::size_t i = 0; i < audio_watches_.size(); ++i) {
+                if (audio_watches_[i]) {
+                    audio_watches_[i]->set_address(address.empty() ? jamoma::Address() : jamoma::Address::parse(address + "/audio/" + kAudio[i]));
+                }
+            }
         }
         redraw();
     }
@@ -343,6 +431,106 @@ private:
         jamoma::Node* node = jamoma::Registry::instance().names().lookup(jamoma::Address::parse(model_ + "/data/active"));
         auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
         return data != nullptr && data->service() == jamoma::Service::Parameter ? data : nullptr;
+    }
+
+    /** @param name A control: gain, mix, mute or bypass. @return The parameter `audio/<name>` of the model, or null. */
+    jamoma::Data* audio_data(const char* name) const
+    {
+        if (model_.empty()) {
+            return nullptr;
+        }
+        jamoma::Node* node = jamoma::Registry::instance().names().lookup(jamoma::Address::parse(model_ + "/audio/" + name));
+        auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
+        // A model may have a message or return of the same name (output~ has audio/active): only the parameters are controls.
+        return data != nullptr && data->service() == jamoma::Service::Parameter ? data : nullptr;
+    }
+
+    /** @param name A control. @return Its value as a number, 0 without it. */
+    double control_value(const char* name) const
+    {
+        const jamoma::Data* data = audio_data(name);
+        const jamoma::Value v = data != nullptr ? data->value() : jamoma::Value{};
+        return v.empty() ? 0.0 : v[0].as_double();
+    }
+
+    /** Sets a control. @param name The control. @param value The value; for mute and bypass -1 means the other way round. */
+    void set_control(const std::string& name, double value)
+    {
+        jamoma::Data* data = audio_data(name.c_str());
+        if (data == nullptr) {
+            return;
+        }
+        jamoma::Value v;
+        if (name == "mute" || name == "bypass") {
+            v.emplace_back(static_cast<std::int64_t>(value < 0.0 ? (control_value(name.c_str()) != 0.0 ? 0 : 1) : (value != 0.0 ? 1 : 0)));
+        } else {
+            v.emplace_back(value);
+        }
+        data->command(v);
+        redraw();
+    }
+
+    /** @return The controls to show at the right end of the header. */
+    jamoma::HeaderControls shown_controls() const
+    {
+        return {audio_data("gain") != nullptr, audio_data("mix") != nullptr, audio_data("mute") != nullptr, audio_data("bypass") != nullptr,
+                active_data() != nullptr, panel_patcher() != nullptr};
+    }
+
+    /** Draws the dials and buttons of the audio controls. @param g The graphics context. @param w The width. @param colours The colours of the panel. */
+    void draw_audio(c74::max::t_jgraphics* g, double w, const jamoma::PanelColours& colours)
+    {
+        const jamoma::HeaderControls shown = shown_controls();
+        const double y = kHeader / 2.0;
+        const double pi = std::acos(-1.0);
+        const auto dial = [&](jamoma::HeaderPart part, double turn, const jamoma::Rgba& fill, const jamoma::Rgba& ring) {
+            const double x = jamoma::control_x(w, shown, part);
+            c74::max::jgraphics_set_line_width(g, 1.5);
+            colour(g, colours.panel);
+            c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
+            c74::max::jgraphics_fill(g);
+            colour(g, colours.text);
+            c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
+            c74::max::jgraphics_stroke(g);
+            colour(g, fill);
+            c74::max::jgraphics_arc(g, x, y, kActiveRadius, pi / 2.0, pi / 2.0 + 2.0 * pi * turn);
+            c74::max::jgraphics_line_to(g, x, y);
+            c74::max::jgraphics_close_path(g);
+            c74::max::jgraphics_fill(g);
+            colour(g, ring);
+            c74::max::jgraphics_arc(g, x, y, kActiveRadius, pi / 2.0, pi / 2.0 + 2.0 * pi * turn);
+            c74::max::jgraphics_line_to(g, x, y);
+            c74::max::jgraphics_stroke(g);
+            c74::max::jgraphics_arc(g, x, y, 1.5, 0.0, JGRAPHICS_2PI);
+            c74::max::jgraphics_fill(g);
+        };
+        const auto button = [&](jamoma::HeaderPart part, bool on, const jamoma::Rgba& lit, const char* letter, double offset) {
+            const double x = jamoma::control_x(w, shown, part);
+            c74::max::jgraphics_set_line_width(g, 1.5);
+            colour(g, on ? lit : colours.panel);
+            c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
+            c74::max::jgraphics_fill(g);
+            colour(g, colours.text);
+            c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
+            c74::max::jgraphics_stroke(g);
+            c74::max::jgraphics_select_font_face(g, "Arial", c74::max::JGRAPHICS_FONT_SLANT_NORMAL, c74::max::JGRAPHICS_FONT_WEIGHT_BOLD);
+            c74::max::jgraphics_set_font_size(g, 9.0);
+            c74::max::jgraphics_move_to(g, x - offset, y + 3.0);
+            c74::max::jgraphics_show_text(g, letter);
+        };
+        if (shown.gain) { // the old dial: -96 to 12 dB over a whole turn
+            const double gain = std::clamp(control_value("gain"), -96.0, 12.0);
+            dial(jamoma::HeaderPart::Gain, 1.0 + (gain - 12.0) / 108.0, {0.05, 0.4, 0.05, 1.0}, {0.25, 0.75, 0.25, 1.0});
+        }
+        if (shown.mix) {
+            dial(jamoma::HeaderPart::Mix, std::clamp(control_value("mix"), 0.0, 100.0) / 100.0, {0.1, 0.1, 0.5, 1.0}, {0.45, 0.45, 1.0, 1.0});
+        }
+        if (shown.mute) {
+            button(jamoma::HeaderPart::Mute, control_value("mute") != 0.0, {0.6, 0.2, 0.2, 1.0}, "m", 3.8);
+        }
+        if (shown.bypass) {
+            button(jamoma::HeaderPart::Bypass, control_value("bypass") != 0.0, {0.2, 0.3, 0.6, 1.0}, "b", 2.6);
+        }
     }
 
     /** @return True if the model is active (it has `data/active` and its value is not zero). */
@@ -464,7 +652,7 @@ private:
             }
             {
                 if (panel_patcher() != nullptr) { // the button of the second panel: a ring with a plus sign
-                    const double x = jamoma::header_panel_x(w, active_data() != nullptr), y = kHeader / 2.0;
+                    const double x = jamoma::control_x(w, shown_controls(), jamoma::HeaderPart::Panel), y = kHeader / 2.0;
                     colour(g, colours.text);
                     c74::max::jgraphics_set_line_width(g, 1.5);
                     c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
@@ -477,7 +665,7 @@ private:
                 }
                 if (active_data() != nullptr) { // the active button: filled while the model is on, a ring while it is off
                     c74::max::jgraphics_set_line_width(g, 1.5);
-                    c74::max::jgraphics_arc(g, jamoma::header_active_x(w), kHeader / 2.0, kActiveRadius, 0.0, JGRAPHICS_2PI);
+                    c74::max::jgraphics_arc(g, jamoma::control_x(w, shown_controls(), jamoma::HeaderPart::Active), kHeader / 2.0, kActiveRadius, 0.0, JGRAPHICS_2PI);
                     if (is_active()) {
                         colour(g, colours.highlight);
                         c74::max::jgraphics_fill(g);
@@ -487,6 +675,9 @@ private:
                     }
                 }
             }
+        }
+        if (w >= kButtonsFrom && !model_.empty()) {
+            draw_audio(g, w, colours);
         }
         colour(g, colours.border);
         c74::max::jgraphics_set_line_width(g, 1.0);
@@ -723,6 +914,17 @@ private:
             c74::max::t_atom on;
             c74::max::atom_setlong(&on, is_active() ? 1 : 0);
             c74::max::outlet_anything(out.max_outlet(), c74::max::gensym("active"), 1, &on);
+        }
+        for (const char* name : kAudio) {
+            if (audio_data(name) != nullptr) {
+                c74::max::t_atom value;
+                if (std::string(name) == "mute" || std::string(name) == "bypass") {
+                    c74::max::atom_setlong(&value, control_value(name) != 0.0 ? 1 : 0);
+                } else {
+                    c74::max::atom_setfloat(&value, control_value(name));
+                }
+                c74::max::outlet_anything(out.max_outlet(), c74::max::gensym(name), 1, &value);
+            }
         }
         jamoma::Model* m = model();
         c74::max::t_atom count;
