@@ -8,7 +8,9 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <cmath>
 #include <cstdint>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -125,4 +127,20 @@ TEST_CASE("same state text ignores line ends and trailing blank space")
     CHECK(jamoma::same_state_text("a 1 \nb 2\n\n", "a 1\nb 2\n"));
     CHECK_FALSE(jamoma::same_state_text("a 1\nb 2\n", "a 1\nb 3\n"));
     CHECK_FALSE(jamoma::same_state_text("a 1\n", "a  1\n"));
+}
+
+/** Numbers that are not finite come back as numbers, and symbols that look like them stay symbols. */
+TEST_CASE("state text round trips numbers that are not finite")
+{
+    const double inf = std::numeric_limits<double>::infinity();
+    const std::vector<PresetEntry> entries{entry("i", {Atom(inf), Atom(-inf)}), entry("n", {Atom(std::numeric_limits<double>::quiet_NaN())}),
+                                           entry("s", {Atom(std::string("inf")), Atom(std::string("nan"))}), entry("w", {Atom(std::string("infinite"))})};
+    const std::string text = jamoma::write_state_text(entries);
+    const auto read = jamoma::read_state_text(text);
+    REQUIRE(read.entries.size() == 4);
+    CHECK(read.entries[0].value == entries[0].value);
+    REQUIRE_FALSE(read.entries[1].value[0].is_symbol());
+    CHECK(std::isnan(read.entries[1].value[0].as_double()));
+    CHECK(read.entries[2].value == entries[2].value);
+    CHECK(read.entries[3].value == entries[3].value);
 }

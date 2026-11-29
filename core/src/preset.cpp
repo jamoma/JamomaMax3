@@ -516,6 +516,12 @@ bool PresetManager::set_description(std::string_view name, std::string text)
     return false;
 }
 
+void PresetManager::replace_all_saved(std::vector<Preset> presets)
+{
+    saved_text_ = write_presets_text(presets);
+    replace_all(std::move(presets));
+}
+
 void PresetManager::replace_all(std::vector<Preset> presets)
 {
     presets_ = std::move(presets);

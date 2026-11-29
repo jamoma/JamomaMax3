@@ -9,6 +9,8 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <memory>
+#include <string>
+#include <vector>
 
 #include "jamoma/data.hpp"
 #include "jamoma/model.hpp"
@@ -110,4 +112,24 @@ TEST_CASE("the saved text moves to another manager")
     CHECK(other.unsaved());
     other.restore_saved_text(r.presets.saved_text());
     CHECK_FALSE(other.unsaved());
+}
+
+/** Presets that come from a file are saved from the first moment: no observer sees them as unsaved. */
+TEST_CASE("replacing with saved presets never looks unsaved")
+{
+    SavedRig r;
+    r.presets.new_preset("one");
+    const std::vector<jamoma::Preset> from_file = r.presets.presets();
+    r.presets.clear();
+    int told = 0;
+    int told_unsaved = 0;
+    const auto watch = r.presets.observe([&] {
+        ++told;
+        told_unsaved += r.presets.unsaved() ? 1 : 0;
+    });
+    r.presets.replace_all_saved(from_file);
+    CHECK(told == 1);
+    CHECK(told_unsaved == 0);
+    CHECK(r.presets.names() == std::vector<std::string>{"one"});
+    CHECK_FALSE(r.presets.current().has_value());
 }

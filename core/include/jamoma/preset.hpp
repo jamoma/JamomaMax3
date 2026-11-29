@@ -148,6 +148,8 @@ public:
     bool set_description(std::string_view name, std::string text);
     /** @brief Replaces the whole list (what a file reader does); there is no current preset afterwards. @param presets The new list. */
     void replace_all(std::vector<Preset> presets);
+    /** @brief Like replace_all() for presets that are saved already (read from a file): observers never see them as unsaved. @param presets The new list. */
+    void replace_all_saved(std::vector<Preset> presets);
 
 private:
     /** @return The 0-based index a name or 1-based position text refers to. @param key The text. */

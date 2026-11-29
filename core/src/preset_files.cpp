@@ -73,6 +73,9 @@ Atom to_atom(const std::string& word)
 {
     const char* begin = word.c_str();
     char* end = nullptr;
+    if (word == "inf" || word == "+inf" || word == "-inf" || word == "nan") { // as numbers that are not finite are written
+        return Atom(std::strtod(begin, nullptr));
+    }
     bool digit = false;
     for (char c : word) {
         digit = digit || (c >= '0' && c <= '9');

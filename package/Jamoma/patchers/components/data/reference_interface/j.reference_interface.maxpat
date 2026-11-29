@@ -623,11 +623,11 @@
                                     "id": "obj-1",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
-                                    "numoutlets": 5,
+                                    "numoutlets": 6,
                                     "patching_rect": [
                                         30.0,
                                         70.0,
-                                        264.0,
+                                        313.0,
                                         22.0
                                     ],
                                     "outlettype": [
@@ -635,9 +635,10 @@
                                         "",
                                         "",
                                         "",
+                                        "",
                                         ""
                                     ],
-                                    "text": "route address requery clear readonly"
+                                    "text": "route address requery clear readonly string"
                                 }
                             },
                             {
@@ -868,6 +869,61 @@
                             },
                             {
                                 "box": {
+                                    "id": "obj-14",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "patching_rect": [
+                                        330.0,
+                                        100.0,
+                                        40.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "text": "+ 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-15",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        180.0,
+                                        370.0,
+                                        68.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "gate 2 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-16",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "patching_rect": [
+                                        30.0,
+                                        390.0,
+                                        82.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "text": "fromsymbol"
+                                }
+                            },
+                            {
+                                "box": {
                                     "id": "in_u",
                                     "maxclass": "inlet",
                                     "numinlets": 0,
@@ -886,7 +942,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-14",
+                                    "id": "obj-17",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -904,7 +960,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-15",
+                                    "id": "obj-18",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -922,7 +978,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-16",
+                                    "id": "obj-19",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
@@ -941,7 +997,80 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-17",
+                                    "id": "obj-20",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "patching_rect": [
+                                        620.0,
+                                        70.0,
+                                        40.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "text": "+ 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-21",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        520.0,
+                                        100.0,
+                                        68.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "gate 2 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-22",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "patching_rect": [
+                                        600.0,
+                                        130.0,
+                                        68.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "text": "tosymbol"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-23",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "patching_rect": [
+                                        520.0,
+                                        140.0,
+                                        40.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "text": "t l"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-24",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -961,7 +1090,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-18",
+                                    "id": "obj-25",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -979,7 +1108,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-19",
+                                    "id": "obj-26",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -997,7 +1126,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-20",
+                                    "id": "obj-27",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -1031,7 +1160,7 @@
                                 "patchline": {
                                     "source": [
                                         "obj-1",
-                                        4
+                                        5
                                     ],
                                     "destination": [
                                         "obj-2",
@@ -1258,8 +1387,68 @@
                             {
                                 "patchline": {
                                     "source": [
+                                        "obj-1",
+                                        4
+                                    ],
+                                    "destination": [
+                                        "obj-14",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-14",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-15",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
                                         "obj-12",
                                         1
+                                    ],
+                                    "destination": [
+                                        "obj-15",
+                                        1
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-15",
+                                        1
+                                    ],
+                                    "destination": [
+                                        "obj-16",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-16",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-13",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-15",
+                                        0
                                     ],
                                     "destination": [
                                         "obj-13",
@@ -1298,7 +1487,7 @@
                                         1
                                     ],
                                     "destination": [
-                                        "obj-15",
+                                        "obj-18",
                                         0
                                     ]
                                 }
@@ -1306,11 +1495,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-18",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-17",
                                         0
                                     ]
                                 }
@@ -1322,7 +1511,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-16",
+                                        "obj-19",
                                         0
                                     ]
                                 }
@@ -1330,11 +1519,23 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-16",
+                                        "obj-1",
+                                        4
+                                    ],
+                                    "destination": [
+                                        "obj-20",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-20",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-17",
+                                        "obj-21",
                                         0
                                     ]
                                 }
@@ -1342,7 +1543,67 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
+                                        "obj-19",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-21",
+                                        1
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-21",
+                                        1
+                                    ],
+                                    "destination": [
+                                        "obj-22",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-21",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-23",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-22",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-23",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-23",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-24",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-24",
                                         2
                                     ],
                                     "destination": [
@@ -1354,11 +1615,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
+                                        "obj-24",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-25",
                                         1
                                     ]
                                 }
@@ -1366,11 +1627,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-18",
+                                        "obj-25",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-17",
                                         0
                                     ]
                                 }
@@ -1382,7 +1643,7 @@
                                         3
                                     ],
                                     "destination": [
-                                        "obj-19",
+                                        "obj-26",
                                         0
                                     ]
                                 }
@@ -1390,11 +1651,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-19",
+                                        "obj-26",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-25",
                                         0
                                     ]
                                 }
@@ -1402,11 +1663,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
+                                        "obj-24",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-20",
+                                        "obj-27",
                                         0
                                     ]
                                 }
@@ -1414,7 +1675,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-20",
+                                        "obj-27",
                                         0
                                     ],
                                     "destination": [
@@ -1748,24 +2009,43 @@
                             {
                                 "box": {
                                     "id": "obj-6",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
+                                    "maxclass": "message",
+                                    "numinlets": 2,
                                     "numoutlets": 1,
                                     "patching_rect": [
-                                        420.0,
-                                        150.0,
+                                        30.0,
+                                        100.0,
                                         40.0,
                                         22.0
                                     ],
                                     "outlettype": [
                                         ""
                                     ],
-                                    "text": "t b"
+                                    "text": "gone"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-7",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        420.0,
+                                        150.0,
+                                        47.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "t b b"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-8",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -1783,7 +2063,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-8",
+                                    "id": "obj-9",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -1803,7 +2083,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-9",
+                                    "id": "obj-10",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -1821,7 +2101,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-10",
+                                    "id": "obj-11",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
@@ -1840,7 +2120,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-11",
+                                    "id": "obj-12",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -1860,7 +2140,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-12",
+                                    "id": "obj-13",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -1896,7 +2176,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-13",
+                                    "id": "obj-14",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -1914,7 +2194,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-14",
+                                    "id": "obj-15",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -1932,7 +2212,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-15",
+                                    "id": "obj-16",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -1952,7 +2232,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-16",
+                                    "id": "obj-17",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -1970,7 +2250,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-17",
+                                    "id": "obj-18",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -1988,7 +2268,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-18",
+                                    "id": "obj-19",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -2061,6 +2341,18 @@
                                         0
                                     ],
                                     "destination": [
+                                        "out_w",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-7",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-5",
                                         0
                                     ]
@@ -2069,8 +2361,8 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-1",
-                                        2
+                                        "obj-7",
+                                        1
                                     ],
                                     "destination": [
                                         "obj-6",
@@ -2082,34 +2374,22 @@
                                 "patchline": {
                                     "source": [
                                         "obj-1",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-7",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-7",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-8",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-8",
                                         2
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-1",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-8",
                                         0
                                     ]
                                 }
@@ -2118,6 +2398,30 @@
                                 "patchline": {
                                     "source": [
                                         "obj-8",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-9",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
+                                        2
+                                    ],
+                                    "destination": [
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
@@ -2129,11 +2433,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ]
                                 }
@@ -2141,7 +2445,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ],
                                     "destination": [
@@ -2157,7 +2461,7 @@
                                         1
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -2165,11 +2469,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-10",
+                                        "obj-11",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
                                         0
                                     ]
                                 }
@@ -2177,23 +2481,23 @@
                             {
                                 "patchline": {
                                     "source": [
+                                        "obj-11",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-3",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-3",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-10",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-3",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-3",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-9",
                                         0
                                     ]
                                 }
@@ -2205,7 +2509,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ]
                                 }
@@ -2213,7 +2517,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         2
                                     ],
                                     "destination": [
@@ -2225,11 +2529,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ]
                                 }
@@ -2237,7 +2541,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ],
                                     "destination": [
@@ -2249,7 +2553,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ],
                                     "destination": [
@@ -2261,11 +2565,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ]
                                 }
@@ -2273,11 +2577,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -2289,7 +2593,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-15",
+                                        "obj-16",
                                         0
                                     ]
                                 }
@@ -2297,7 +2601,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         2
                                     ],
                                     "destination": [
@@ -2309,11 +2613,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-16",
+                                        "obj-17",
                                         1
                                     ]
                                 }
@@ -2321,11 +2625,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-16",
+                                        "obj-17",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -2337,6 +2641,18 @@
                                         3
                                     ],
                                     "destination": [
+                                        "obj-18",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-18",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-17",
                                         0
                                     ]
@@ -2345,23 +2661,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
-                                        0
-                                    ],
-                                    "destination": [
                                         "obj-16",
                                         0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-15",
-                                        0
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ]
                                 }
@@ -2369,11 +2673,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -3653,11 +3957,11 @@
                                     "id": "obj-1",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
-                                    "numoutlets": 5,
+                                    "numoutlets": 6,
                                     "patching_rect": [
                                         30.0,
                                         70.0,
-                                        264.0,
+                                        313.0,
                                         22.0
                                     ],
                                     "outlettype": [
@@ -3665,9 +3969,10 @@
                                         "",
                                         "",
                                         "",
+                                        "",
                                         ""
                                     ],
-                                    "text": "route address requery clear readonly"
+                                    "text": "route address requery clear readonly string"
                                 }
                             },
                             {
@@ -3898,6 +4203,61 @@
                             },
                             {
                                 "box": {
+                                    "id": "obj-14",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "patching_rect": [
+                                        330.0,
+                                        100.0,
+                                        40.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "text": "+ 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-15",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        180.0,
+                                        370.0,
+                                        68.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "gate 2 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-16",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "patching_rect": [
+                                        30.0,
+                                        390.0,
+                                        82.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "text": "fromsymbol"
+                                }
+                            },
+                            {
+                                "box": {
                                     "id": "in_u",
                                     "maxclass": "inlet",
                                     "numinlets": 0,
@@ -3916,7 +4276,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-14",
+                                    "id": "obj-17",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -3934,7 +4294,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-15",
+                                    "id": "obj-18",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -3952,7 +4312,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-16",
+                                    "id": "obj-19",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
@@ -3971,7 +4331,80 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-17",
+                                    "id": "obj-20",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "patching_rect": [
+                                        620.0,
+                                        70.0,
+                                        40.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "text": "+ 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-21",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        520.0,
+                                        100.0,
+                                        68.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "gate 2 1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-22",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "patching_rect": [
+                                        600.0,
+                                        130.0,
+                                        68.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "text": "tosymbol"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-23",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "patching_rect": [
+                                        520.0,
+                                        140.0,
+                                        40.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        ""
+                                    ],
+                                    "text": "t l"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-24",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -3991,7 +4424,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-18",
+                                    "id": "obj-25",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -4009,7 +4442,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-19",
+                                    "id": "obj-26",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -4027,7 +4460,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-20",
+                                    "id": "obj-27",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -4061,7 +4494,7 @@
                                 "patchline": {
                                     "source": [
                                         "obj-1",
-                                        4
+                                        5
                                     ],
                                     "destination": [
                                         "obj-2",
@@ -4288,8 +4721,68 @@
                             {
                                 "patchline": {
                                     "source": [
+                                        "obj-1",
+                                        4
+                                    ],
+                                    "destination": [
+                                        "obj-14",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-14",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-15",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
                                         "obj-12",
                                         1
+                                    ],
+                                    "destination": [
+                                        "obj-15",
+                                        1
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-15",
+                                        1
+                                    ],
+                                    "destination": [
+                                        "obj-16",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-16",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-13",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-15",
+                                        0
                                     ],
                                     "destination": [
                                         "obj-13",
@@ -4328,7 +4821,7 @@
                                         1
                                     ],
                                     "destination": [
-                                        "obj-15",
+                                        "obj-18",
                                         0
                                     ]
                                 }
@@ -4336,11 +4829,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-18",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-17",
                                         0
                                     ]
                                 }
@@ -4352,7 +4845,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-16",
+                                        "obj-19",
                                         0
                                     ]
                                 }
@@ -4360,11 +4853,23 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-16",
+                                        "obj-1",
+                                        4
+                                    ],
+                                    "destination": [
+                                        "obj-20",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-20",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-17",
+                                        "obj-21",
                                         0
                                     ]
                                 }
@@ -4372,7 +4877,67 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
+                                        "obj-19",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-21",
+                                        1
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-21",
+                                        1
+                                    ],
+                                    "destination": [
+                                        "obj-22",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-21",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-23",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-22",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-23",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-23",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-24",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-24",
                                         2
                                     ],
                                     "destination": [
@@ -4384,11 +4949,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
+                                        "obj-24",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-25",
                                         1
                                     ]
                                 }
@@ -4396,11 +4961,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-18",
+                                        "obj-25",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-17",
                                         0
                                     ]
                                 }
@@ -4412,7 +4977,7 @@
                                         3
                                     ],
                                     "destination": [
-                                        "obj-19",
+                                        "obj-26",
                                         0
                                     ]
                                 }
@@ -4420,11 +4985,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-19",
+                                        "obj-26",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-25",
                                         0
                                     ]
                                 }
@@ -4432,11 +4997,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
+                                        "obj-24",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-20",
+                                        "obj-27",
                                         0
                                     ]
                                 }
@@ -4444,7 +5009,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-20",
+                                        "obj-27",
                                         0
                                     ],
                                     "destination": [
@@ -5793,24 +6358,43 @@
                             {
                                 "box": {
                                     "id": "obj-6",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
+                                    "maxclass": "message",
+                                    "numinlets": 2,
                                     "numoutlets": 1,
                                     "patching_rect": [
-                                        420.0,
-                                        150.0,
+                                        30.0,
+                                        100.0,
                                         40.0,
                                         22.0
                                     ],
                                     "outlettype": [
                                         ""
                                     ],
-                                    "text": "t b"
+                                    "text": "gone"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-7",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        420.0,
+                                        150.0,
+                                        47.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "t b b"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-8",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -5828,7 +6412,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-8",
+                                    "id": "obj-9",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -5848,7 +6432,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-9",
+                                    "id": "obj-10",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -5866,7 +6450,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-10",
+                                    "id": "obj-11",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
@@ -5885,7 +6469,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-11",
+                                    "id": "obj-12",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -5905,7 +6489,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-12",
+                                    "id": "obj-13",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -5941,7 +6525,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-13",
+                                    "id": "obj-14",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -5959,7 +6543,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-14",
+                                    "id": "obj-15",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -5977,7 +6561,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-15",
+                                    "id": "obj-16",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -5997,7 +6581,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-16",
+                                    "id": "obj-17",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -6015,7 +6599,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-17",
+                                    "id": "obj-18",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -6033,7 +6617,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-18",
+                                    "id": "obj-19",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -6106,6 +6690,18 @@
                                         0
                                     ],
                                     "destination": [
+                                        "out_w",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-7",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-5",
                                         0
                                     ]
@@ -6114,8 +6710,8 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-1",
-                                        2
+                                        "obj-7",
+                                        1
                                     ],
                                     "destination": [
                                         "obj-6",
@@ -6127,34 +6723,22 @@
                                 "patchline": {
                                     "source": [
                                         "obj-1",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-7",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-7",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-8",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-8",
                                         2
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-1",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-8",
                                         0
                                     ]
                                 }
@@ -6163,6 +6747,30 @@
                                 "patchline": {
                                     "source": [
                                         "obj-8",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-9",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
+                                        2
+                                    ],
+                                    "destination": [
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
@@ -6174,11 +6782,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ]
                                 }
@@ -6186,7 +6794,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ],
                                     "destination": [
@@ -6202,7 +6810,7 @@
                                         1
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -6210,11 +6818,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-10",
+                                        "obj-11",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
                                         0
                                     ]
                                 }
@@ -6222,23 +6830,23 @@
                             {
                                 "patchline": {
                                     "source": [
+                                        "obj-11",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-3",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-3",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-10",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-3",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-3",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-9",
                                         0
                                     ]
                                 }
@@ -6250,7 +6858,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ]
                                 }
@@ -6258,7 +6866,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         2
                                     ],
                                     "destination": [
@@ -6270,11 +6878,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ]
                                 }
@@ -6282,7 +6890,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ],
                                     "destination": [
@@ -6294,7 +6902,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ],
                                     "destination": [
@@ -6306,11 +6914,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ]
                                 }
@@ -6318,11 +6926,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -6334,7 +6942,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-15",
+                                        "obj-16",
                                         0
                                     ]
                                 }
@@ -6342,7 +6950,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         2
                                     ],
                                     "destination": [
@@ -6354,11 +6962,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-16",
+                                        "obj-17",
                                         1
                                     ]
                                 }
@@ -6366,11 +6974,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-16",
+                                        "obj-17",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -6382,6 +6990,18 @@
                                         3
                                     ],
                                     "destination": [
+                                        "obj-18",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-18",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-17",
                                         0
                                     ]
@@ -6390,23 +7010,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
-                                        0
-                                    ],
-                                    "destination": [
                                         "obj-16",
                                         0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-15",
-                                        0
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ]
                                 }
@@ -6414,11 +7022,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -7732,24 +8340,43 @@
                             {
                                 "box": {
                                     "id": "obj-6",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
+                                    "maxclass": "message",
+                                    "numinlets": 2,
                                     "numoutlets": 1,
                                     "patching_rect": [
-                                        420.0,
-                                        150.0,
+                                        30.0,
+                                        100.0,
                                         40.0,
                                         22.0
                                     ],
                                     "outlettype": [
                                         ""
                                     ],
-                                    "text": "t b"
+                                    "text": "gone"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-7",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        420.0,
+                                        150.0,
+                                        47.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "t b b"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-8",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -7767,7 +8394,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-8",
+                                    "id": "obj-9",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -7787,7 +8414,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-9",
+                                    "id": "obj-10",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -7805,7 +8432,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-10",
+                                    "id": "obj-11",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
@@ -7824,7 +8451,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-11",
+                                    "id": "obj-12",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -7844,7 +8471,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-12",
+                                    "id": "obj-13",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -7880,7 +8507,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-13",
+                                    "id": "obj-14",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -7898,7 +8525,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-14",
+                                    "id": "obj-15",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -7916,7 +8543,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-15",
+                                    "id": "obj-16",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -7936,7 +8563,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-16",
+                                    "id": "obj-17",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -7954,7 +8581,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-17",
+                                    "id": "obj-18",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -7972,7 +8599,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-18",
+                                    "id": "obj-19",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -8045,6 +8672,18 @@
                                         0
                                     ],
                                     "destination": [
+                                        "out_w",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-7",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-5",
                                         0
                                     ]
@@ -8053,8 +8692,8 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-1",
-                                        2
+                                        "obj-7",
+                                        1
                                     ],
                                     "destination": [
                                         "obj-6",
@@ -8066,34 +8705,22 @@
                                 "patchline": {
                                     "source": [
                                         "obj-1",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-7",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-7",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-8",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-8",
                                         2
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-1",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-8",
                                         0
                                     ]
                                 }
@@ -8102,6 +8729,30 @@
                                 "patchline": {
                                     "source": [
                                         "obj-8",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-9",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
+                                        2
+                                    ],
+                                    "destination": [
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
@@ -8113,11 +8764,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ]
                                 }
@@ -8125,7 +8776,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ],
                                     "destination": [
@@ -8141,7 +8792,7 @@
                                         1
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -8149,11 +8800,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-10",
+                                        "obj-11",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
                                         0
                                     ]
                                 }
@@ -8161,23 +8812,23 @@
                             {
                                 "patchline": {
                                     "source": [
+                                        "obj-11",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-3",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-3",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-10",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-3",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-3",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-9",
                                         0
                                     ]
                                 }
@@ -8189,7 +8840,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ]
                                 }
@@ -8197,7 +8848,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         2
                                     ],
                                     "destination": [
@@ -8209,11 +8860,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ]
                                 }
@@ -8221,7 +8872,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ],
                                     "destination": [
@@ -8233,7 +8884,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ],
                                     "destination": [
@@ -8245,11 +8896,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ]
                                 }
@@ -8257,11 +8908,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -8273,7 +8924,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-15",
+                                        "obj-16",
                                         0
                                     ]
                                 }
@@ -8281,7 +8932,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         2
                                     ],
                                     "destination": [
@@ -8293,11 +8944,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-16",
+                                        "obj-17",
                                         1
                                     ]
                                 }
@@ -8305,11 +8956,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-16",
+                                        "obj-17",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -8321,6 +8972,18 @@
                                         3
                                     ],
                                     "destination": [
+                                        "obj-18",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-18",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-17",
                                         0
                                     ]
@@ -8329,23 +8992,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
-                                        0
-                                    ],
-                                    "destination": [
                                         "obj-16",
                                         0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-15",
-                                        0
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ]
                                 }
@@ -8353,11 +9004,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -8654,24 +9305,43 @@
                             {
                                 "box": {
                                     "id": "obj-6",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
+                                    "maxclass": "message",
+                                    "numinlets": 2,
                                     "numoutlets": 1,
                                     "patching_rect": [
-                                        420.0,
-                                        150.0,
+                                        30.0,
+                                        100.0,
                                         40.0,
                                         22.0
                                     ],
                                     "outlettype": [
                                         ""
                                     ],
-                                    "text": "t b"
+                                    "text": "gone"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-7",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        420.0,
+                                        150.0,
+                                        47.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "t b b"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-8",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -8689,7 +9359,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-8",
+                                    "id": "obj-9",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -8709,7 +9379,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-9",
+                                    "id": "obj-10",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -8727,7 +9397,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-10",
+                                    "id": "obj-11",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
@@ -8746,7 +9416,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-11",
+                                    "id": "obj-12",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -8766,7 +9436,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-12",
+                                    "id": "obj-13",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -8802,7 +9472,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-13",
+                                    "id": "obj-14",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -8820,7 +9490,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-14",
+                                    "id": "obj-15",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -8838,7 +9508,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-15",
+                                    "id": "obj-16",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -8858,7 +9528,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-16",
+                                    "id": "obj-17",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -8876,7 +9546,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-17",
+                                    "id": "obj-18",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -8894,7 +9564,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-18",
+                                    "id": "obj-19",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -8967,6 +9637,18 @@
                                         0
                                     ],
                                     "destination": [
+                                        "out_w",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-7",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-5",
                                         0
                                     ]
@@ -8975,8 +9657,8 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-1",
-                                        2
+                                        "obj-7",
+                                        1
                                     ],
                                     "destination": [
                                         "obj-6",
@@ -8988,34 +9670,22 @@
                                 "patchline": {
                                     "source": [
                                         "obj-1",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-7",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-7",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-8",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-8",
                                         2
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-1",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-8",
                                         0
                                     ]
                                 }
@@ -9024,6 +9694,30 @@
                                 "patchline": {
                                     "source": [
                                         "obj-8",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-9",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
+                                        2
+                                    ],
+                                    "destination": [
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
@@ -9035,11 +9729,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ]
                                 }
@@ -9047,7 +9741,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ],
                                     "destination": [
@@ -9063,7 +9757,7 @@
                                         1
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -9071,11 +9765,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-10",
+                                        "obj-11",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
                                         0
                                     ]
                                 }
@@ -9083,23 +9777,23 @@
                             {
                                 "patchline": {
                                     "source": [
+                                        "obj-11",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-3",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-3",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-10",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-3",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-3",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-9",
                                         0
                                     ]
                                 }
@@ -9111,7 +9805,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ]
                                 }
@@ -9119,7 +9813,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         2
                                     ],
                                     "destination": [
@@ -9131,11 +9825,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ]
                                 }
@@ -9143,7 +9837,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ],
                                     "destination": [
@@ -9155,7 +9849,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ],
                                     "destination": [
@@ -9167,11 +9861,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ]
                                 }
@@ -9179,11 +9873,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -9195,7 +9889,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-15",
+                                        "obj-16",
                                         0
                                     ]
                                 }
@@ -9203,7 +9897,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         2
                                     ],
                                     "destination": [
@@ -9215,11 +9909,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-16",
+                                        "obj-17",
                                         1
                                     ]
                                 }
@@ -9227,11 +9921,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-16",
+                                        "obj-17",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -9243,6 +9937,18 @@
                                         3
                                     ],
                                     "destination": [
+                                        "obj-18",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-18",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-17",
                                         0
                                     ]
@@ -9251,23 +9957,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
-                                        0
-                                    ],
-                                    "destination": [
                                         "obj-16",
                                         0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-15",
-                                        0
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ]
                                 }
@@ -9275,11 +9969,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -9584,24 +10278,43 @@
                             {
                                 "box": {
                                     "id": "obj-6",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
+                                    "maxclass": "message",
+                                    "numinlets": 2,
                                     "numoutlets": 1,
                                     "patching_rect": [
-                                        420.0,
-                                        150.0,
+                                        30.0,
+                                        100.0,
                                         40.0,
                                         22.0
                                     ],
                                     "outlettype": [
                                         ""
                                     ],
-                                    "text": "t b"
+                                    "text": "gone"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-7",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        420.0,
+                                        150.0,
+                                        47.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "t b b"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-8",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -9619,7 +10332,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-8",
+                                    "id": "obj-9",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -9639,7 +10352,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-9",
+                                    "id": "obj-10",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -9657,7 +10370,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-10",
+                                    "id": "obj-11",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
@@ -9676,7 +10389,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-11",
+                                    "id": "obj-12",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -9696,7 +10409,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-12",
+                                    "id": "obj-13",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -9732,7 +10445,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-13",
+                                    "id": "obj-14",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -9750,7 +10463,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-14",
+                                    "id": "obj-15",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -9768,7 +10481,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-15",
+                                    "id": "obj-16",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -9788,7 +10501,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-16",
+                                    "id": "obj-17",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -9806,7 +10519,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-17",
+                                    "id": "obj-18",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -9824,7 +10537,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-18",
+                                    "id": "obj-19",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -9897,6 +10610,18 @@
                                         0
                                     ],
                                     "destination": [
+                                        "out_w",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-7",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-5",
                                         0
                                     ]
@@ -9905,8 +10630,8 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-1",
-                                        2
+                                        "obj-7",
+                                        1
                                     ],
                                     "destination": [
                                         "obj-6",
@@ -9918,34 +10643,22 @@
                                 "patchline": {
                                     "source": [
                                         "obj-1",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-7",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-7",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-8",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-8",
                                         2
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-1",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-8",
                                         0
                                     ]
                                 }
@@ -9954,6 +10667,30 @@
                                 "patchline": {
                                     "source": [
                                         "obj-8",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-9",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
+                                        2
+                                    ],
+                                    "destination": [
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
@@ -9965,11 +10702,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ]
                                 }
@@ -9977,7 +10714,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ],
                                     "destination": [
@@ -9993,7 +10730,7 @@
                                         1
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -10001,11 +10738,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-10",
+                                        "obj-11",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
                                         0
                                     ]
                                 }
@@ -10013,23 +10750,23 @@
                             {
                                 "patchline": {
                                     "source": [
+                                        "obj-11",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-3",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-3",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-10",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-3",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-3",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-9",
                                         0
                                     ]
                                 }
@@ -10041,7 +10778,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ]
                                 }
@@ -10049,7 +10786,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         2
                                     ],
                                     "destination": [
@@ -10061,11 +10798,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ]
                                 }
@@ -10073,7 +10810,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ],
                                     "destination": [
@@ -10085,7 +10822,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ],
                                     "destination": [
@@ -10097,11 +10834,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ]
                                 }
@@ -10109,11 +10846,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -10125,7 +10862,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-15",
+                                        "obj-16",
                                         0
                                     ]
                                 }
@@ -10133,7 +10870,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         2
                                     ],
                                     "destination": [
@@ -10145,11 +10882,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-16",
+                                        "obj-17",
                                         1
                                     ]
                                 }
@@ -10157,11 +10894,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-16",
+                                        "obj-17",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -10173,6 +10910,18 @@
                                         3
                                     ],
                                     "destination": [
+                                        "obj-18",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-18",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-17",
                                         0
                                     ]
@@ -10181,23 +10930,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
-                                        0
-                                    ],
-                                    "destination": [
                                         "obj-16",
                                         0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-15",
-                                        0
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ]
                                 }
@@ -10205,11 +10942,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -10506,24 +11243,43 @@
                             {
                                 "box": {
                                     "id": "obj-6",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
+                                    "maxclass": "message",
+                                    "numinlets": 2,
                                     "numoutlets": 1,
                                     "patching_rect": [
-                                        420.0,
-                                        150.0,
+                                        30.0,
+                                        100.0,
                                         40.0,
                                         22.0
                                     ],
                                     "outlettype": [
                                         ""
                                     ],
-                                    "text": "t b"
+                                    "text": "gone"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-7",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        420.0,
+                                        150.0,
+                                        47.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "t b b"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-8",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -10541,7 +11297,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-8",
+                                    "id": "obj-9",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -10561,7 +11317,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-9",
+                                    "id": "obj-10",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -10579,7 +11335,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-10",
+                                    "id": "obj-11",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
@@ -10598,7 +11354,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-11",
+                                    "id": "obj-12",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -10618,7 +11374,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-12",
+                                    "id": "obj-13",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -10654,7 +11410,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-13",
+                                    "id": "obj-14",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -10672,7 +11428,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-14",
+                                    "id": "obj-15",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -10690,7 +11446,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-15",
+                                    "id": "obj-16",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -10710,7 +11466,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-16",
+                                    "id": "obj-17",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -10728,7 +11484,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-17",
+                                    "id": "obj-18",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -10746,7 +11502,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-18",
+                                    "id": "obj-19",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -10819,6 +11575,18 @@
                                         0
                                     ],
                                     "destination": [
+                                        "out_w",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-7",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-5",
                                         0
                                     ]
@@ -10827,8 +11595,8 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-1",
-                                        2
+                                        "obj-7",
+                                        1
                                     ],
                                     "destination": [
                                         "obj-6",
@@ -10840,34 +11608,22 @@
                                 "patchline": {
                                     "source": [
                                         "obj-1",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-7",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-7",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-8",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-8",
                                         2
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-1",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-8",
                                         0
                                     ]
                                 }
@@ -10876,6 +11632,30 @@
                                 "patchline": {
                                     "source": [
                                         "obj-8",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-9",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
+                                        2
+                                    ],
+                                    "destination": [
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
@@ -10887,11 +11667,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ]
                                 }
@@ -10899,7 +11679,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ],
                                     "destination": [
@@ -10915,7 +11695,7 @@
                                         1
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -10923,11 +11703,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-10",
+                                        "obj-11",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
                                         0
                                     ]
                                 }
@@ -10935,23 +11715,23 @@
                             {
                                 "patchline": {
                                     "source": [
+                                        "obj-11",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-3",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-3",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-10",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-3",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-3",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-9",
                                         0
                                     ]
                                 }
@@ -10963,7 +11743,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ]
                                 }
@@ -10971,7 +11751,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         2
                                     ],
                                     "destination": [
@@ -10983,11 +11763,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ]
                                 }
@@ -10995,7 +11775,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ],
                                     "destination": [
@@ -11007,7 +11787,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ],
                                     "destination": [
@@ -11019,11 +11799,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ]
                                 }
@@ -11031,11 +11811,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -11047,7 +11827,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-15",
+                                        "obj-16",
                                         0
                                     ]
                                 }
@@ -11055,7 +11835,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         2
                                     ],
                                     "destination": [
@@ -11067,11 +11847,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-16",
+                                        "obj-17",
                                         1
                                     ]
                                 }
@@ -11079,11 +11859,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-16",
+                                        "obj-17",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -11095,6 +11875,18 @@
                                         3
                                     ],
                                     "destination": [
+                                        "obj-18",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-18",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-17",
                                         0
                                     ]
@@ -11103,23 +11895,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
-                                        0
-                                    ],
-                                    "destination": [
                                         "obj-16",
                                         0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-15",
-                                        0
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ]
                                 }
@@ -11127,11 +11907,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -12811,24 +13591,43 @@
                             {
                                 "box": {
                                     "id": "obj-6",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
+                                    "maxclass": "message",
+                                    "numinlets": 2,
                                     "numoutlets": 1,
                                     "patching_rect": [
-                                        420.0,
-                                        150.0,
-                                        40.0,
+                                        30.0,
+                                        100.0,
+                                        47.0,
                                         22.0
                                     ],
                                     "outlettype": [
                                         ""
                                     ],
-                                    "text": "t b"
+                                    "text": "set 0"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-7",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        420.0,
+                                        150.0,
+                                        47.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "t b b"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-8",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -12846,7 +13645,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-8",
+                                    "id": "obj-9",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -12866,7 +13665,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-9",
+                                    "id": "obj-10",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -12884,7 +13683,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-10",
+                                    "id": "obj-11",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
@@ -12903,7 +13702,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-11",
+                                    "id": "obj-12",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -12923,7 +13722,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-12",
+                                    "id": "obj-13",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -12959,7 +13758,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-13",
+                                    "id": "obj-14",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -12977,7 +13776,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-14",
+                                    "id": "obj-15",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -12995,7 +13794,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-15",
+                                    "id": "obj-16",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -13015,7 +13814,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-16",
+                                    "id": "obj-17",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -13033,7 +13832,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-17",
+                                    "id": "obj-18",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -13051,7 +13850,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-18",
+                                    "id": "obj-19",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -13124,6 +13923,18 @@
                                         0
                                     ],
                                     "destination": [
+                                        "out_w",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-7",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-5",
                                         0
                                     ]
@@ -13132,8 +13943,8 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-1",
-                                        2
+                                        "obj-7",
+                                        1
                                     ],
                                     "destination": [
                                         "obj-6",
@@ -13145,34 +13956,22 @@
                                 "patchline": {
                                     "source": [
                                         "obj-1",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-7",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-7",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-8",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-8",
                                         2
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-1",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-8",
                                         0
                                     ]
                                 }
@@ -13181,6 +13980,30 @@
                                 "patchline": {
                                     "source": [
                                         "obj-8",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-9",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
+                                        2
+                                    ],
+                                    "destination": [
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
@@ -13192,11 +14015,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ]
                                 }
@@ -13204,7 +14027,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ],
                                     "destination": [
@@ -13220,7 +14043,7 @@
                                         1
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -13228,11 +14051,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-10",
+                                        "obj-11",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
                                         0
                                     ]
                                 }
@@ -13240,23 +14063,23 @@
                             {
                                 "patchline": {
                                     "source": [
+                                        "obj-11",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-3",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-3",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-10",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-3",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-3",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-9",
                                         0
                                     ]
                                 }
@@ -13268,7 +14091,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ]
                                 }
@@ -13276,7 +14099,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         2
                                     ],
                                     "destination": [
@@ -13288,11 +14111,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ]
                                 }
@@ -13300,7 +14123,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ],
                                     "destination": [
@@ -13312,7 +14135,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ],
                                     "destination": [
@@ -13324,11 +14147,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ]
                                 }
@@ -13336,11 +14159,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -13352,7 +14175,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-15",
+                                        "obj-16",
                                         0
                                     ]
                                 }
@@ -13360,7 +14183,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         2
                                     ],
                                     "destination": [
@@ -13372,11 +14195,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-16",
+                                        "obj-17",
                                         1
                                     ]
                                 }
@@ -13384,11 +14207,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-16",
+                                        "obj-17",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -13400,6 +14223,18 @@
                                         3
                                     ],
                                     "destination": [
+                                        "obj-18",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-18",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-17",
                                         0
                                     ]
@@ -13408,23 +14243,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
-                                        0
-                                    ],
-                                    "destination": [
                                         "obj-16",
                                         0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-15",
-                                        0
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ]
                                 }
@@ -13432,11 +14255,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -13712,24 +14535,43 @@
                             {
                                 "box": {
                                     "id": "obj-6",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
+                                    "maxclass": "message",
+                                    "numinlets": 2,
                                     "numoutlets": 1,
                                     "patching_rect": [
-                                        420.0,
-                                        150.0,
-                                        40.0,
+                                        30.0,
+                                        100.0,
+                                        47.0,
                                         22.0
                                     ],
                                     "outlettype": [
                                         ""
                                     ],
-                                    "text": "t b"
+                                    "text": "set 0"
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-7",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "patching_rect": [
+                                        420.0,
+                                        150.0,
+                                        47.0,
+                                        22.0
+                                    ],
+                                    "outlettype": [
+                                        "",
+                                        ""
+                                    ],
+                                    "text": "t b b"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-8",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -13747,7 +14589,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-8",
+                                    "id": "obj-9",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -13767,7 +14609,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-9",
+                                    "id": "obj-10",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -13785,7 +14627,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-10",
+                                    "id": "obj-11",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
@@ -13804,7 +14646,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-11",
+                                    "id": "obj-12",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -13824,7 +14666,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-12",
+                                    "id": "obj-13",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -13860,7 +14702,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-13",
+                                    "id": "obj-14",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -13878,7 +14720,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-14",
+                                    "id": "obj-15",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -13896,7 +14738,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-15",
+                                    "id": "obj-16",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -13916,7 +14758,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-16",
+                                    "id": "obj-17",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -13934,7 +14776,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-17",
+                                    "id": "obj-18",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -13952,7 +14794,7 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-18",
+                                    "id": "obj-19",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 1,
@@ -14025,6 +14867,18 @@
                                         0
                                     ],
                                     "destination": [
+                                        "out_w",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-7",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-5",
                                         0
                                     ]
@@ -14033,8 +14887,8 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-1",
-                                        2
+                                        "obj-7",
+                                        1
                                     ],
                                     "destination": [
                                         "obj-6",
@@ -14046,34 +14900,22 @@
                                 "patchline": {
                                     "source": [
                                         "obj-1",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-7",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-7",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-8",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-8",
                                         2
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-1",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-8",
                                         0
                                     ]
                                 }
@@ -14082,6 +14924,30 @@
                                 "patchline": {
                                     "source": [
                                         "obj-8",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-9",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
+                                        2
+                                    ],
+                                    "destination": [
+                                        "obj-7",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
@@ -14093,11 +14959,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ]
                                 }
@@ -14105,7 +14971,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-9",
+                                        "obj-10",
                                         0
                                     ],
                                     "destination": [
@@ -14121,7 +14987,7 @@
                                         1
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -14129,11 +14995,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-10",
+                                        "obj-11",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-6",
+                                        "obj-7",
                                         0
                                     ]
                                 }
@@ -14141,23 +15007,23 @@
                             {
                                 "patchline": {
                                     "source": [
+                                        "obj-11",
+                                        0
+                                    ],
+                                    "destination": [
+                                        "obj-3",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-3",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-10",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-3",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-3",
-                                        0
-                                    ],
-                                    "destination": [
-                                        "obj-9",
                                         0
                                     ]
                                 }
@@ -14169,7 +15035,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ]
                                 }
@@ -14177,7 +15043,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         2
                                     ],
                                     "destination": [
@@ -14189,11 +15055,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ]
                                 }
@@ -14201,7 +15067,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-12",
+                                        "obj-13",
                                         0
                                     ],
                                     "destination": [
@@ -14213,7 +15079,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-11",
+                                        "obj-12",
                                         0
                                     ],
                                     "destination": [
@@ -14225,11 +15091,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-8",
+                                        "obj-9",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ]
                                 }
@@ -14237,11 +15103,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-14",
+                                        "obj-15",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -14253,7 +15119,7 @@
                                         0
                                     ],
                                     "destination": [
-                                        "obj-15",
+                                        "obj-16",
                                         0
                                     ]
                                 }
@@ -14261,7 +15127,7 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         2
                                     ],
                                     "destination": [
@@ -14273,11 +15139,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-15",
+                                        "obj-16",
                                         1
                                     ],
                                     "destination": [
-                                        "obj-16",
+                                        "obj-17",
                                         1
                                     ]
                                 }
@@ -14285,11 +15151,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-16",
+                                        "obj-17",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-13",
+                                        "obj-14",
                                         0
                                     ]
                                 }
@@ -14301,6 +15167,18 @@
                                         3
                                     ],
                                     "destination": [
+                                        "obj-18",
+                                        0
+                                    ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [
+                                        "obj-18",
+                                        0
+                                    ],
+                                    "destination": [
                                         "obj-17",
                                         0
                                     ]
@@ -14309,23 +15187,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-17",
-                                        0
-                                    ],
-                                    "destination": [
                                         "obj-16",
                                         0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [
-                                        "obj-15",
-                                        0
                                     ],
                                     "destination": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ]
                                 }
@@ -14333,11 +15199,11 @@
                             {
                                 "patchline": {
                                     "source": [
-                                        "obj-18",
+                                        "obj-19",
                                         0
                                     ],
                                     "destination": [
-                                        "obj-10",
+                                        "obj-11",
                                         0
                                     ]
                                 }
@@ -17260,10 +18126,29 @@
                 "box": {
                     "id": "obj-67",
                     "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 1,
+                    "numinlets": 2,
+                    "numoutlets": 2,
                     "patching_rect": [
                         180.0,
+                        500.0,
+                        82.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        "",
+                        ""
+                    ],
+                    "text": "sel string"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-68",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "patching_rect": [
+                        330.0,
                         500.0,
                         68.0,
                         22.0
@@ -17271,25 +18156,7 @@
                     "outlettype": [
                         ""
                     ],
-                    "text": "deferlow"
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-68",
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "patching_rect": [
-                        330.0,
-                        500.0,
-                        40.0,
-                        22.0
-                    ],
-                    "outlettype": [
-                        ""
-                    ],
-                    "text": "t b"
+                    "text": "string 1"
                 }
             },
             {
@@ -17301,13 +18168,13 @@
                     "patching_rect": [
                         480.0,
                         500.0,
-                        61.0,
+                        68.0,
                         22.0
                     ],
                     "outlettype": [
                         ""
                     ],
-                    "text": "requery"
+                    "text": "string 0"
                 }
             },
             {
@@ -17379,7 +18246,7 @@
                     "outlettype": [
                         ""
                     ],
-                    "text": "loadbang"
+                    "text": "deferlow"
                 }
             },
             {
@@ -17387,18 +18254,17 @@
                     "id": "obj-74",
                     "maxclass": "newobj",
                     "numinlets": 1,
-                    "numoutlets": 2,
+                    "numoutlets": 1,
                     "patching_rect": [
                         330.0,
                         540.0,
-                        54.0,
+                        40.0,
                         22.0
                     ],
                     "outlettype": [
-                        "",
                         ""
                     ],
-                    "text": "j.unit"
+                    "text": "t b"
                 }
             },
             {
@@ -17410,13 +18276,13 @@
                     "patching_rect": [
                         480.0,
                         540.0,
-                        110.0,
+                        61.0,
                         22.0
                     ],
                     "outlettype": [
                         ""
                     ],
-                    "text": "dataspaces.get"
+                    "text": "requery"
                 }
             },
             {
@@ -17424,19 +18290,17 @@
                     "id": "obj-76",
                     "maxclass": "newobj",
                     "numinlets": 1,
-                    "numoutlets": 3,
+                    "numoutlets": 1,
                     "patching_rect": [
                         630.0,
                         540.0,
-                        215.0,
+                        236.0,
                         22.0
                     ],
                     "outlettype": [
-                        "",
-                        "",
                         ""
                     ],
-                    "text": "route DataspacesMenu UnitMenu"
+                    "text": "js j.reference_interface_menu.js"
                 }
             },
             {
@@ -17444,36 +18308,35 @@
                     "id": "obj-77",
                     "maxclass": "newobj",
                     "numinlets": 1,
-                    "numoutlets": 2,
+                    "numoutlets": 1,
                     "patching_rect": [
                         780.0,
                         540.0,
-                        89.0,
+                        236.0,
                         22.0
                     ],
                     "outlettype": [
-                        "",
                         ""
                     ],
-                    "text": "route clear"
+                    "text": "js j.reference_interface_menu.js"
                 }
             },
             {
                 "box": {
                     "id": "obj-78",
-                    "maxclass": "message",
-                    "numinlets": 2,
+                    "maxclass": "newobj",
+                    "numinlets": 1,
                     "numoutlets": 1,
                     "patching_rect": [
                         30.0,
                         580.0,
-                        138.0,
+                        236.0,
                         22.0
                     ],
                     "outlettype": [
                         ""
                     ],
-                    "text": "clear, append none"
+                    "text": "js j.reference_interface_menu.js"
                 }
             },
             {
@@ -17499,10 +18362,212 @@
                     "id": "obj-80",
                     "maxclass": "newobj",
                     "numinlets": 1,
-                    "numoutlets": 2,
+                    "numoutlets": 1,
                     "patching_rect": [
                         330.0,
                         580.0,
+                        236.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        ""
+                    ],
+                    "text": "js j.reference_interface_menu.js"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-81",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "patching_rect": [
+                        480.0,
+                        580.0,
+                        236.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        ""
+                    ],
+                    "text": "js j.reference_interface_menu.js"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-82",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "patching_rect": [
+                        630.0,
+                        580.0,
+                        68.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        ""
+                    ],
+                    "text": "loadbang"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-83",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "patching_rect": [
+                        780.0,
+                        580.0,
+                        54.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        "",
+                        ""
+                    ],
+                    "text": "j.unit"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-84",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "patching_rect": [
+                        30.0,
+                        620.0,
+                        110.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        ""
+                    ],
+                    "text": "dataspaces.get"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-85",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 3,
+                    "patching_rect": [
+                        180.0,
+                        620.0,
+                        215.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        "",
+                        "",
+                        ""
+                    ],
+                    "text": "route DataspacesMenu UnitMenu"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-86",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "patching_rect": [
+                        330.0,
+                        620.0,
+                        89.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        "",
+                        ""
+                    ],
+                    "text": "route clear"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-87",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "patching_rect": [
+                        480.0,
+                        620.0,
+                        138.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        ""
+                    ],
+                    "text": "clear, append none"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-88",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "patching_rect": [
+                        630.0,
+                        620.0,
+                        789.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        ""
+                    ],
+                    "text": "clear, append none, append generic, append boolean, append integer, append decimal, append array, append string"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-89",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "patching_rect": [
+                        780.0,
+                        620.0,
+                        586.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        ""
+                    ],
+                    "text": "clear, append none, append low, append high, append both, append wrap, append fold"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-90",
+                    "maxclass": "message",
+                    "numinlets": 2,
+                    "numoutlets": 1,
+                    "patching_rect": [
+                        30.0,
+                        660.0,
+                        446.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        ""
+                    ],
+                    "text": "clear, append none, append max, append system, append external"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-91",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "patching_rect": [
+                        180.0,
+                        660.0,
                         47.0,
                         22.0
                     ],
@@ -17515,13 +18580,13 @@
             },
             {
                 "box": {
-                    "id": "obj-81",
+                    "id": "obj-92",
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 1,
                     "patching_rect": [
-                        480.0,
-                        580.0,
+                        330.0,
+                        660.0,
                         68.0,
                         22.0
                     ],
@@ -17533,13 +18598,13 @@
             },
             {
                 "box": {
-                    "id": "obj-82",
+                    "id": "obj-93",
                     "maxclass": "newobj",
                     "numinlets": 2,
                     "numoutlets": 2,
                     "patching_rect": [
-                        630.0,
-                        580.0,
+                        480.0,
+                        660.0,
                         68.0,
                         22.0
                     ],
@@ -17552,13 +18617,13 @@
             },
             {
                 "box": {
-                    "id": "obj-83",
+                    "id": "obj-94",
                     "maxclass": "message",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "patching_rect": [
-                        780.0,
-                        580.0,
+                        630.0,
+                        660.0,
                         138.0,
                         22.0
                     ],
@@ -17570,13 +18635,13 @@
             },
             {
                 "box": {
-                    "id": "obj-84",
+                    "id": "obj-95",
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 1,
                     "patching_rect": [
-                        30.0,
-                        620.0,
+                        780.0,
+                        660.0,
                         131.0,
                         22.0
                     ],
@@ -17588,13 +18653,13 @@
             },
             {
                 "box": {
-                    "id": "obj-85",
+                    "id": "obj-96",
                     "maxclass": "message",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "patching_rect": [
-                        180.0,
-                        620.0,
+                        30.0,
+                        700.0,
                         61.0,
                         22.0
                     ],
@@ -17606,13 +18671,13 @@
             },
             {
                 "box": {
-                    "id": "obj-86",
+                    "id": "obj-97",
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 1,
                     "patching_rect": [
-                        330.0,
-                        620.0,
+                        180.0,
+                        700.0,
                         40.0,
                         22.0
                     ],
@@ -17624,13 +18689,13 @@
             },
             {
                 "box": {
-                    "id": "obj-87",
+                    "id": "obj-98",
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "patching_rect": [
-                        480.0,
-                        620.0,
+                        330.0,
+                        700.0,
                         47.0,
                         22.0
                     ],
@@ -17643,13 +18708,13 @@
             },
             {
                 "box": {
-                    "id": "obj-88",
+                    "id": "obj-99",
                     "maxclass": "message",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "patching_rect": [
-                        630.0,
-                        620.0,
+                        480.0,
+                        700.0,
                         124.0,
                         22.0
                     ],
@@ -17661,13 +18726,13 @@
             },
             {
                 "box": {
-                    "id": "obj-89",
+                    "id": "obj-100",
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "patching_rect": [
-                        780.0,
-                        620.0,
+                        630.0,
+                        700.0,
                         166.0,
                         22.0
                     ],
@@ -17680,13 +18745,13 @@
             },
             {
                 "box": {
-                    "id": "obj-90",
+                    "id": "obj-101",
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "patching_rect": [
-                        30.0,
-                        660.0,
+                        780.0,
+                        700.0,
                         47.0,
                         22.0
                     ],
@@ -17699,13 +18764,13 @@
             },
             {
                 "box": {
-                    "id": "obj-91",
+                    "id": "obj-102",
                     "maxclass": "message",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "patching_rect": [
-                        180.0,
-                        660.0,
+                        30.0,
+                        740.0,
                         243.0,
                         22.0
                     ],
@@ -17717,13 +18782,13 @@
             },
             {
                 "box": {
-                    "id": "obj-92",
+                    "id": "obj-103",
                     "maxclass": "newobj",
                     "numinlets": 2,
                     "numoutlets": 2,
                     "patching_rect": [
-                        330.0,
-                        660.0,
+                        180.0,
+                        740.0,
                         75.0,
                         22.0
                     ],
@@ -17736,13 +18801,13 @@
             },
             {
                 "box": {
-                    "id": "obj-93",
+                    "id": "obj-104",
                     "maxclass": "newobj",
                     "numinlets": 2,
                     "numoutlets": 2,
                     "patching_rect": [
-                        480.0,
-                        660.0,
+                        330.0,
+                        740.0,
                         82.0,
                         22.0
                     ],
@@ -17755,13 +18820,13 @@
             },
             {
                 "box": {
-                    "id": "obj-94",
+                    "id": "obj-105",
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 1,
                     "patching_rect": [
-                        630.0,
-                        660.0,
+                        480.0,
+                        740.0,
                         110.0,
                         22.0
                     ],
@@ -18255,18 +19320,6 @@
                 "patchline": {
                     "source": [
                         "row_type",
-                        0
-                    ],
-                    "destination": [
-                        "w_type",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [
-                        "row_type",
                         1
                     ],
                     "destination": [
@@ -18751,18 +19804,6 @@
                     ],
                     "destination": [
                         "row_clipmode",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [
-                        "row_clipmode",
-                        0
-                    ],
-                    "destination": [
-                        "w_clipmode",
                         0
                     ]
                 }
@@ -18991,18 +20032,6 @@
                     ],
                     "destination": [
                         "row_dataspace",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [
-                        "row_dataspace",
-                        0
-                    ],
-                    "destination": [
-                        "w_dataspace",
                         0
                     ]
                 }
@@ -19195,18 +20224,6 @@
                     ],
                     "destination": [
                         "row_ramp_drive",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [
-                        "row_ramp_drive",
-                        0
-                    ],
-                    "destination": [
-                        "w_ramp_drive",
                         0
                     ]
                 }
@@ -19303,18 +20320,6 @@
                     ],
                     "destination": [
                         "row_ramp_function",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [
-                        "row_ramp_function",
-                        0
-                    ],
-                    "destination": [
-                        "w_ramp_function",
                         0
                     ]
                 }
@@ -20234,11 +21239,23 @@
             {
                 "patchline": {
                     "source": [
+                        "obj-67",
+                        1
+                    ],
+                    "destination": [
+                        "obj-69",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
                         "obj-68",
                         0
                     ],
                     "destination": [
-                        "obj-69",
+                        "row_value",
                         0
                     ]
                 }
@@ -20251,6 +21268,18 @@
                     ],
                     "destination": [
                         "row_value",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-68",
+                        0
+                    ],
+                    "destination": [
+                        "row_default",
                         0
                     ]
                 }
@@ -20270,31 +21299,7 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-69",
-                        0
-                    ],
-                    "destination": [
-                        "row_range",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [
-                        "obj-69",
-                        0
-                    ],
-                    "destination": [
-                        "row_ramp_drive",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [
-                        "row_unit",
+                        "row_type",
                         2
                     ],
                     "destination": [
@@ -20342,10 +21347,70 @@
             {
                 "patchline": {
                     "source": [
+                        "obj-72",
+                        0
+                    ],
+                    "destination": [
+                        "row_default",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-72",
+                        0
+                    ],
+                    "destination": [
+                        "row_range",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-72",
+                        0
+                    ],
+                    "destination": [
+                        "row_ramp_drive",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "row_unit",
+                        2
+                    ],
+                    "destination": [
+                        "obj-73",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
                         "obj-73",
                         0
                     ],
                     "destination": [
+                        "obj-74",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-74",
+                        0
+                    ],
+                    "destination": [
                         "obj-75",
                         0
                     ]
@@ -20358,19 +21423,7 @@
                         0
                     ],
                     "destination": [
-                        "obj-74",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [
-                        "obj-74",
-                        1
-                    ],
-                    "destination": [
-                        "obj-76",
+                        "row_value",
                         0
                     ]
                 }
@@ -20382,7 +21435,19 @@
                         0
                     ],
                     "destination": [
-                        "obj-77",
+                        "w_type",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "row_type",
+                        0
+                    ],
+                    "destination": [
+                        "obj-76",
                         0
                     ]
                 }
@@ -20394,7 +21459,19 @@
                         0
                     ],
                     "destination": [
-                        "obj-78",
+                        "w_clipmode",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "row_clipmode",
+                        0
+                    ],
+                    "destination": [
+                        "obj-77",
                         0
                     ]
                 }
@@ -20414,11 +21491,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-77",
-                        1
+                        "row_dataspace",
+                        0
                     ],
                     "destination": [
-                        "w_dataspace",
+                        "obj-78",
                         0
                     ]
                 }
@@ -20438,8 +21515,8 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-76",
-                        1
+                        "row_unit",
+                        0
                     ],
                     "destination": [
                         "obj-79",
@@ -20450,8 +21527,212 @@
             {
                 "patchline": {
                     "source": [
-                        "row_unit",
+                        "obj-80",
                         0
+                    ],
+                    "destination": [
+                        "w_ramp_drive",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "row_ramp_drive",
+                        0
+                    ],
+                    "destination": [
+                        "obj-80",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-81",
+                        0
+                    ],
+                    "destination": [
+                        "w_ramp_function",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "row_ramp_function",
+                        0
+                    ],
+                    "destination": [
+                        "obj-81",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-82",
+                        0
+                    ],
+                    "destination": [
+                        "obj-84",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-84",
+                        0
+                    ],
+                    "destination": [
+                        "obj-83",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-83",
+                        1
+                    ],
+                    "destination": [
+                        "obj-85",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-85",
+                        0
+                    ],
+                    "destination": [
+                        "obj-86",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-86",
+                        0
+                    ],
+                    "destination": [
+                        "obj-87",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-87",
+                        0
+                    ],
+                    "destination": [
+                        "obj-78",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-86",
+                        1
+                    ],
+                    "destination": [
+                        "obj-78",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-82",
+                        0
+                    ],
+                    "destination": [
+                        "obj-88",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-88",
+                        0
+                    ],
+                    "destination": [
+                        "obj-76",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-82",
+                        0
+                    ],
+                    "destination": [
+                        "obj-89",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-89",
+                        0
+                    ],
+                    "destination": [
+                        "obj-77",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-82",
+                        0
+                    ],
+                    "destination": [
+                        "obj-90",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-90",
+                        0
+                    ],
+                    "destination": [
+                        "obj-80",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "obj-85",
+                        1
                     ],
                     "destination": [
                         "obj-79",
@@ -20466,7 +21747,7 @@
                         2
                     ],
                     "destination": [
-                        "obj-81",
+                        "obj-92",
                         0
                     ]
                 }
@@ -20474,11 +21755,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-81",
+                        "obj-92",
                         0
                     ],
                     "destination": [
-                        "obj-80",
+                        "obj-91",
                         0
                     ]
                 }
@@ -20486,11 +21767,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-80",
+                        "obj-91",
                         1
                     ],
                     "destination": [
-                        "obj-82",
+                        "obj-93",
                         0
                     ]
                 }
@@ -20498,11 +21779,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-82",
+                        "obj-93",
                         0
                     ],
                     "destination": [
-                        "obj-83",
+                        "obj-94",
                         0
                     ]
                 }
@@ -20510,7 +21791,7 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-83",
+                        "obj-94",
                         0
                     ],
                     "destination": [
@@ -20522,11 +21803,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-82",
+                        "obj-93",
                         1
                     ],
                     "destination": [
-                        "obj-84",
+                        "obj-95",
                         0
                     ]
                 }
@@ -20534,11 +21815,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-84",
+                        "obj-95",
                         0
                     ],
                     "destination": [
-                        "obj-74",
+                        "obj-83",
                         0
                     ]
                 }
@@ -20546,11 +21827,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-80",
+                        "obj-91",
                         0
                     ],
                     "destination": [
-                        "obj-86",
+                        "obj-97",
                         0
                     ]
                 }
@@ -20558,11 +21839,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-86",
+                        "obj-97",
                         0
                     ],
                     "destination": [
-                        "obj-85",
+                        "obj-96",
                         0
                     ]
                 }
@@ -20570,7 +21851,7 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-85",
+                        "obj-96",
                         0
                     ],
                     "destination": [
@@ -20582,11 +21863,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-73",
+                        "obj-82",
                         0
                     ],
                     "destination": [
-                        "obj-88",
+                        "obj-99",
                         0
                     ]
                 }
@@ -20594,11 +21875,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-88",
+                        "obj-99",
                         0
                     ],
                     "destination": [
-                        "obj-87",
+                        "obj-98",
                         0
                     ]
                 }
@@ -20606,11 +21887,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-87",
+                        "obj-98",
                         1
                     ],
                     "destination": [
-                        "obj-89",
+                        "obj-100",
                         0
                     ]
                 }
@@ -20618,11 +21899,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-89",
+                        "obj-100",
                         0
                     ],
                     "destination": [
-                        "obj-90",
+                        "obj-101",
                         0
                     ]
                 }
@@ -20630,11 +21911,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-90",
+                        "obj-101",
                         1
                     ],
                     "destination": [
-                        "obj-91",
+                        "obj-102",
                         0
                     ]
                 }
@@ -20642,11 +21923,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-91",
+                        "obj-102",
                         0
                     ],
                     "destination": [
-                        "w_ramp_function",
+                        "obj-81",
                         0
                     ]
                 }
@@ -20654,11 +21935,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-90",
+                        "obj-101",
                         0
                     ],
                     "destination": [
-                        "obj-92",
+                        "obj-103",
                         0
                     ]
                 }
@@ -20666,11 +21947,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-92",
+                        "obj-103",
                         0
                     ],
                     "destination": [
-                        "obj-93",
+                        "obj-104",
                         0
                     ]
                 }
@@ -20678,11 +21959,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-93",
+                        "obj-104",
                         1
                     ],
                     "destination": [
-                        "obj-94",
+                        "obj-105",
                         0
                     ]
                 }
@@ -20690,11 +21971,11 @@
             {
                 "patchline": {
                     "source": [
-                        "obj-94",
+                        "obj-105",
                         0
                     ],
                     "destination": [
-                        "w_ramp_function",
+                        "obj-81",
                         0
                     ]
                 }

@@ -63,7 +63,7 @@ class j_model : public c74::min::object<j_model> {
     jamoma_max::TextEditor editor_;            /**< The editor window of `preset:edit`. */
     std::shared_ptr<void> unsaved_watch_;      /**< Hears of changes of the presets. */
     bool unsaved_ = false;                     /**< Whether the presets were last reported as unsaved. */
-    std::optional<std::string> state_opened_; /**< The text the state editor was opened with, until it is applied. */
+    std::optional<std::string> state_opened_; /**< The text the open state editor was opened with. */
     bool placing_ = false;                     /**< True while place() runs. */
     std::string prefix_;                       /**< The address of the parent model the model sits below (empty: at the root). */
     jamoma_max::Alive alive_;                  /**< Lets deferred calls see that the object is gone. */
@@ -238,7 +238,10 @@ public:
         const std::string text = jamoma::write_state_text(model_->presets().state());
         const std::optional<std::string> cls = jamoma_max::patcher_class(patcher_);
         if (editor_.open(maxobj(), (cls ? *cls : name_) + " state editor", text,
-                         [this](const std::string& edited) { apply_state_text(edited, "state:edit"); })) {
+                         [this, text](const std::string& edited) {
+                             state_opened_.reset();
+                             apply_state_text(edited, "state:edit", text);
+                         })) {
             state_opened_ = text;
         }
         return {};
@@ -246,7 +249,7 @@ public:
 
     /** `state:edit/apply <text>`: what closing the state editor does, for a patch or a test (the text as in preset:edit/apply). */
     message<> state_edit_apply{this, "state:edit/apply", MIN_FUNCTION {
-        apply_state_text(text_of_words(args), "state:edit/apply");
+        apply_state_text(text_of_words(args), "state:edit/apply", state_opened_); // the editor, if open, keeps what it was opened with
         return {};
     }};
 
@@ -547,12 +550,10 @@ private:
     /**
      * Sends the lines of a state text to their parameters; a text that says what the state editor was opened with sends nothing.
      * Problems and missing parameters are reported in the console.
-     * @param text The text. @param label What to call the source in console messages.
+     * @param text The text. @param label What to call the source in console messages. @param opened The text the editor was opened with, if it was.
      */
-    void apply_state_text(const std::string& text, const std::string& label)
+    void apply_state_text(const std::string& text, const std::string& label, const std::optional<std::string>& opened)
     {
-        const std::optional<std::string> opened = std::move(state_opened_);
-        state_opened_.reset();
         if (!model_ || (opened && jamoma::same_state_text(*opened, text))) {
             return;
         }
@@ -646,10 +647,7 @@ private:
         }
         std::stringstream text;
         text << in.rdbuf();
-        if (apply_presets_text(text.str(), "preset:read " + path)) {
-            if (model_) {
-                model_->presets().mark_saved();
-            }
+        if (apply_presets_text(text.str(), "preset:read " + path, true)) {
             last_file_ = path;
             presets = symbol(path);
         }
@@ -657,9 +655,10 @@ private:
 
     /**
      * Replaces the presets by those of a text; on any problem nothing changes and the console says why.
-     * @param text The text of a presets file. @param label What to call the source in console messages. @return True if presets were read.
+     * @param text The text of a presets file. @param label What to call the source in console messages.
+     * @param saved Whether the presets come from a file, so that they are not unsaved. @return True if presets were read.
      */
-    bool apply_presets_text(const std::string& text, const std::string& label)
+    bool apply_presets_text(const std::string& text, const std::string& label, bool saved = false)
     {
         jamoma::ReadResult result = jamoma::read_presets_text(text);
         for (const std::string& problem : result.problems) {
@@ -669,7 +668,11 @@ private:
             c74::max::object_error(maxobj(), "%s: no presets in the text; nothing changed", label.c_str());
             return false;
         }
-        model_->presets().replace_all(std::move(result.presets));
+        if (saved) {
+            model_->presets().replace_all_saved(std::move(result.presets));
+        } else {
+            model_->presets().replace_all(std::move(result.presets));
+        }
         return true;
     }
 

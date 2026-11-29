@@ -16,13 +16,13 @@ function widget(name) {
 function item(name) {
     var w = widget(name);
     if (!w) {
-        outlet(0, "none");
+        outlet(0, "nothing");
         return;
     }
     // the items come with the separator between them
     var all = [].concat(w.getattr("items")).filter(function (x, i) { return i % 2 === 0; });
     var index = [].concat(w.getvalueof())[0];
-    var shown = index >= 0 && index < all.length ? String(all[index]) : "none";
+    var shown = index >= 0 && index < all.length ? String(all[index]) : "nothing";
     outlet(0, shown);
 }
 
