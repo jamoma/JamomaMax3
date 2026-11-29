@@ -3,7 +3,22 @@
 **Headline:** audio is back in models. `j.in~`, `j.out~`, `j.receive~`, `j.dcblock~`, `j.panorama~`, `j.overdrive~`, `j.limiter~` and `j.stats` are
 built, the model controls `audio/mute`, `audio/bypass`, `audio/mix` and `audio/gain` work from patchers and from `j.ui`, and the models `input~`,
 `output~`, `degrade~`, `saturation~`, `limiter~`, `balance~`, `record~`, `equalizer~` and `spectral_shift~` are in the package. All tests pass on
-macOS. **Nothing was listened to**, and the branch has not run on the server (so not on Windows).
+macOS. **Nothing was listened to** by the tests.
+
+## Run of 29 November 2026, after the author's review
+
+macOS 27.2 arm64, Max 9, on commit `a24a409`. The review brought `j.stereo_balance~` (the new name of `j.panorama~`), changes to `j.textslider`,
+`j.ui`, `j.view` and `j.receive`, the model `filter~`, the view of `balance~`, and the patchers as the author arranged them.
+
+| What | Result |
+|---|---|
+| Every Max test (`run_maxtests.py --all`), one test per Max launch | **249 of 249 pass** (1171 assertions) |
+| Core unit tests, with the tool checks | 540 of 540 pass |
+| The same under AddressSanitizer + UndefinedBehaviorSanitizer and under ThreadSanitizer | all 540 pass, no reports |
+| Tool tests | 146 pass |
+| Reference pages and package references | no differences |
+| Help patchers (all, `j.namespace.maxhelp` by name) and the model, module and view patchers of audio and data | 106 opened, no missing object or load error |
+| Doxygen | no warnings |
 
 ## Run of 28 November 2026
 
@@ -56,7 +71,7 @@ Left, minor:
 
 ## Not done
 
-- `balance~` has no view or module: the view file does not exist in the old repository either.
+- `balance~` has no module. Its view was found in another folder of the old repository (`imaging/panning`) and imported after the review.
 - `j.send~` is not built.
 
 ## Not covered
@@ -65,8 +80,7 @@ Left, minor:
 - `j.ui`: dragging the dials and clicking the buttons by hand.
 - The drawing of the model views, and `equalizer~`'s small and large views beyond loading.
 - The feedback of `spectral_shift~`, and the shape of the limiter's two curves in Max (the unit tests cover the limiting and the recovery).
-- `j.namespace.maxhelp` (Max asks to save it on quit).
-- **Windows is untested.**
+- Windows with Max: the server builds the externals and runs the unit tests there, but runs no Max tests.
 
 ## Checks for the author
 
