@@ -10,13 +10,13 @@
 
 #include "jamoma/version.hpp"
 
-/** The core library reports version 0.0.1. */
-TEST_CASE("version is 0.0.1")
+/** The core library reports version 0.7.0. */
+TEST_CASE("version is 0.7.0")
 {
     const jamoma::Version v = jamoma::version();
     REQUIRE(v.major == 0);
-    REQUIRE(v.minor == 0);
-    REQUIRE(v.patch == 1);
+    REQUIRE(v.minor == 7);
+    REQUIRE(v.patch == 0);
 }
 
 /** The binary interface of the core library is version 1. */

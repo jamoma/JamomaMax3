@@ -1,77 +1,75 @@
 # JamomaMax3
 
-A clean-room rewrite of the Jamoma modular framework for Max 9 (macOS and Windows),
-keeping what patchers can see and replacing everything underneath. See
-`docs/superpowers/specs/` for the design and `docs/superpowers/plans/` for the plans.
+A clean-room rewrite of the Jamoma modular framework for Max 9, keeping what patchers can see and replacing everything underneath.
 
 Licence: BSD 3-clause (see `LICENSE`).
 
+## What works
+
+- **The modular framework:** models, parameters, messages and returns in one OSC-addressed namespace (`j.model`, `j.parameter`, `j.message`,
+  `j.return` and their arrays), with ranges, dataspaces, ramps and priorities; `j.send`, `j.receive`, `j.view`, `j.remote`.
+- **The panel** (`j.ui`): the menus of the model, presets, the current state as text, an inspector for parameters, messages and returns, and the
+  audio controls.
+- **Presets and cues**, in the old file formats, and `j.map`, `j.namespace`, `j.cue`.
+- **Audio in models** (`j.in~`, `j.out~`, `j.receive~`) and a set of stereo audio models.
+
+What differs from the old Jamoma is listed in [`docs/changes.md`](docs/changes.md), new features in [`CHANGELOG.md`](CHANGELOG.md), ideas not yet
+built in [`docs/later.md`](docs/later.md).
+
+**Platforms:** macOS 12 or later (Apple silicon and Intel). The server builds and unit-tests a Windows version, but it has not been run in Max.
+There is no downloadable release yet.
+
 ## Build
+
+You need CMake 3.25 or later and Xcode.
 
 ```
 git submodule update --init --recursive
-cmake --preset macos            # or: cmake --preset windows
+cmake --preset macos
 cmake --build --preset macos
 ctest --preset macos
-cmake --build --preset macos --target docs   # Doxygen; any warning is an error
+cmake --build --preset macos --target docs   # needs Doxygen; any warning is an error
 ```
 
-On Windows use the `windows` preset in every command; it needs Visual Studio with C++ (the newest installed one
-is used). CI builds and unit-tests the Windows version; it has not yet been run in Max.
+On Windows use the `windows` preset in every command; it needs Visual Studio with C++.
 
 ## Install the package in Max 9
 
-The Max package folder must be named `Jamoma`. Link the package folder into Max:
+The Max package folder must be named `Jamoma`. After building, link the package folder into Max and restart Max:
 
 ```
 ln -s "$PWD/package/Jamoma" "$HOME/Documents/Max 9/Packages/Jamoma"
 ```
 
-## Status: milestone 1 (namespace and data)
+## Checks
 
-Objects: `j.parameter`, `j.message`, `j.return`, `j.model`, `j.init`, `j.savebang`, `j.pass` (plus the start-up
-loader `j.loader`). The core (`core/`, namespace `jamoma`) has no Max includes and has its own unit tests; the Max
-externals (`externals/`) are thin. See `docs/changes.md` for what differs from the old objects and
-`docs/conformance/m1-results.md` for the results of the old integration tests.
-
-Checks (Max 9 must be closed for the ones that start it):
+Max 9 must be closed for the commands that start it.
 
 ```
-ctest --preset macos                                   # core unit tests
-scripts/run-maxtests.sh --all --out build/maxtests                # every Max test (tests/integration: one folder for each external)
-scripts/run-maxtests.sh --dir j.model --out build/maxtests        # the tests of one external
-scripts/check-help.sh                                  # every help patcher opens without missing objects
+ctest --preset macos                                       # unit tests of the core
+scripts/run-maxtests.sh --all --out build/maxtests         # every Max test, one for each launch of Max
+scripts/run-maxtests.sh --dir j.model --out build/maxtests # the tests of one external
+scripts/check-help.sh                                      # help and model patchers open without missing objects
 python3 tools/refpages/check_refpages.py --package package/Jamoma --externals externals
 ```
 
-Sanitizer builds must not write into the package that Max uses; give them their own folder:
+`tools/maxtest/run_maxtests.py --list <list> --out build/x --fast 10` is a quicker mode for development. Sanitizer builds must not write into the
+package that Max uses:
 `cmake -S . -B build/tsan -G Ninja -DCMAKE_CXX_FLAGS=-fsanitize=thread -DJAMOMA_PACKAGE_DIR=$PWD/build/tsan/package`.
 
-## Status: milestone 2 (the OSC-addressed bus)
+## Layout
 
-Added: `j.send`, `j.receive`, `j.unit`, and the data `j.in` / `j.out`; the core gained attribute observers, namespace observers, `Receiver` and
-`Sender`. Differences from the old objects are in `docs/changes.md`; results in `docs/conformance/m2-results.md`.
-The test runner has a quick mode for development, `python3 tools/maxtest/run_maxtests.py --list <list> --out build/x --fast 10` (batches; every test that did not pass is run again alone), and prints a progress bar. Acceptance runs use one test
-per Max launch (`scripts/run-maxtests.sh`).
+`core/` is the framework without any Max headers (namespace `jamoma`), `externals/` the thin Max objects, `package/Jamoma/` the Max package,
+`tests/integration/` the Max tests, `docs/` the designs and plans (`docs/superpowers/`) and the results.
 
-## Status: milestone 5 (arrays and the models that need them)
+## History
 
-Added: `j.parameter_array`, `j.message_array`, `j.return_array`, `j.remote_array`, `j.oscinstance`, `j.oscroute`, `j.route`, `j.initialized`, the namespace browser
-with the filters of `j.namespace`, and the models `mapper`, `midiin` and `hi`. Differences from the old objects are in `docs/changes.md`, new features in
-`CHANGELOG.md`, results in `docs/conformance/m5-results.md`.
-
-## Status: milestone 4 (the old surface)
-
-Added: `j.namespace`, `j.map`, `j.cue`, `j.textslider`, the editor window of `preset:edit`, the second panel and preset names of `j.ui` (whose
-colours, like those of `j.textslider`, follow the Max theme), and the model `osc_receive`. Differences from the old objects are in
-`docs/changes.md`, new features in `CHANGELOG.md`, results in `docs/conformance/m4-results.md`.
-
-## Status: milestone 3 (views, presets and the panel)
-
-Added: `j.view`, `j.remote`, `j.ui` (a drawn panel), `j.node`, and the presets of `j.model` (`preset`, `preset:new`, `preset:interpolate`, `preset:read`, `preset:write` and the others; the old text file format, and the XML format in the core).
-Models that appear later, are replaced or go are now followed by `j.send`, `j.receive`, `j.remote` and the data objects, and models nest.
-
-**The old `qmetro` model is fully working.** It was the first test patch of the whole project (`package/Jamoma/patchers/models/data/qmetro`): the model, the view with its `j.ui` panel and the module load with the old help patcher, `data/active` starts and stops the metro (also from the active button of `j.ui`), the trigger button blinks, the time and randomness follow the `j.remote` objects, and the presets (`default` and the ones made in the panel's menu) recall, create and delete. It is part of conformance: the test `qmetro_module`, the help check and the package check run it every time.
-
-The core gained `PresetManager`, `Remote`, `ModelExplorer` and the preset file readers and writers. Differences from the old objects are in `docs/changes.md`;
-results, and what still has to be run on Windows and looked at by eye, are in `docs/conformance/m3-results.md`.
+| Milestone | What it added | Results |
+|---|---|---|
+| 1 | Namespace and data objects, `j.model` | [m1](docs/conformance/m1-results.md) |
+| 2 | `j.send`, `j.receive`, `j.unit` | [m2](docs/conformance/m2-results.md) |
+| 3 | Views, presets, the panel | [m3](docs/conformance/m3-results.md) |
+| 4 | `j.namespace`, `j.map`, `j.cue`, `j.textslider` | [m4](docs/conformance/m4-results.md) |
+| 5 | Arrays and the models that need them | [m5](docs/conformance/m5-results.md) |
+| 6 | Audio | [m6](docs/conformance/m6-results.md) |
+| 7 | The menus of the panel, inspector, state editor, unsaved presets | [m7](docs/conformance/m7-results.md) |

@@ -108,7 +108,7 @@
                                         129.0,
                                         155.0
                                     ],
-                                    "text": "The circle with a triangle at the top left brings a dropdown menu displaying all of the model presets, preset management messages as well as other goodies"
+                                    "text": "The circle with a triangle at the top left opens a menu: the reference page, help patcher, patcher and current state of the model, and its presets. A dot on it: presets not saved."
                                 }
                             },
                             {
@@ -130,7 +130,7 @@
                                         325.0,
                                         116.0
                                     ],
-                                    "text": "Click the model address the view currently binds to and see a dropdown menu of the parameters, messages and returns in the model."
+                                    "text": "Click the model address the view currently binds to and see a dropdown menu of the parameters, messages and returns in the model. Choose one to inspect and edit its attributes."
                                 }
                             },
                             {
