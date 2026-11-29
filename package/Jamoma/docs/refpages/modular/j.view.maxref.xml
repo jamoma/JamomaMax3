@@ -24,11 +24,20 @@
 				The address of the model
 			</digest>
 			<description>
-				An absolute address, or one relative to the model of the patcher that contains the view.
+				An absolute address, or one relative to the model of the view or model patcher that contains the view.
 			</description>
 		</objarg>
 	</objarglist>
 	<methodlist>
+		<method name="bang">
+			<arglist />
+			<digest>
+				Does nothing
+			</digest>
+			<description>
+				A bang is accepted and ignored. The button of the second panel in <o>j.ui</o> sends one into the subpatcher before it opens it.
+			</description>
+		</method>
 		<method name="anything">
 			<arglist>
 				<arg name="parameter" optional="1" type="list" />
@@ -57,7 +66,7 @@
 				Set or report the model
 			</digest>
 			<description>
-				<m>model:address</m> followed by an address binds the view to that model (an absolute address, or one relative to the model of the containing patcher); the objects of the view that follow its model, such as <o>j.ui</o> and <o>j.remote</o>, bind again. While there is no model at the address the view waits for it. Without an address the message answers like <m>dump</m>.
+				<m>model:address</m> followed by an address binds the view to that model (an absolute address, or one relative to the model of the containing view or model patcher); the objects of the view that follow its model, such as <o>j.ui</o> and <o>j.remote</o>, bind again. While there is no model at the address the view waits for it. Without an address the message answers like <m>dump</m>.
 			</description>
 		</method>
 	</methodlist>

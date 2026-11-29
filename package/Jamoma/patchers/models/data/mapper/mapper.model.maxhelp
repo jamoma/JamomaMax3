@@ -102,6 +102,21 @@
 						"boxes": [
 							{
 								"box": {
+									"border": 0,
+									"filename": "helpname.js",
+									"id": "obj-900",
+									"ignoreclick": 1,
+									"jsarguments": [ "mapper.model" ],
+									"maxclass": "jsui",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [ "" ],
+									"parameter_enable": 0,
+									"patching_rect": [ 10.0, 10.0, 276.0, 58.0 ]
+								}
+							},
+							{
+								"box": {
 									"annotation": "none",
 									"args": [
 										"mapper_help"
@@ -126,7 +141,7 @@
 									],
 									"patching_rect": [
 										8.0,
-										10.0,
+										75.0,
 										900.0,
 										665.0
 									],
@@ -317,17 +332,24 @@
 							},
 							{
 								"box": {
+									"annotation": "Emulate the use of lower sample-rates and bit-resolution.",
 									"id": "obj-5",
-									"maxclass": "comment",
-									"text": "[degrade~.model: not in this version yet]",
-									"numinlets": 1,
-									"numoutlets": 0,
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 3,
+									"outlettype": [
+										"signal",
+										"signal",
+										""
+									],
 									"patching_rect": [
 										483.0,
 										406.8,
-										220.0,
-										20.0
-									]
+										104.0,
+										23.0
+									],
+									"style": "",
+									"text": "degrade~.model"
 								}
 							},
 							{
@@ -371,17 +393,38 @@
 							},
 							{
 								"box": {
+									"annotation": "none",
+									"bgmode": 0,
+									"border": 0,
+									"clickthrough": 0,
+									"enablehscroll": 0,
+									"enablevscroll": 0,
 									"id": "obj-3",
-									"maxclass": "comment",
-									"text": "[degrade~.view: not in this version yet]",
+									"lockeddragscroll": 0,
+									"maxclass": "bpatcher",
+									"name": "degrade~.view.maxpat",
 									"numinlets": 1,
-									"numoutlets": 0,
+									"numoutlets": 1,
+									"offset": [
+										0.0,
+										0.0
+									],
+									"outlettype": [
+										""
+									],
 									"patching_rect": [
 										593.0,
 										406.8,
-										220.0,
-										20.0
-									]
+										150.0,
+										70.0
+									],
+									"presentation_rect": [
+										318.0,
+										251.0,
+										150.0,
+										70.0
+									],
+									"viewvisibility": 1
 								}
 							},
 							{
@@ -449,36 +492,17 @@
 							},
 							{
 								"box": {
-									"args": [
-										"@name",
-										"mapper.model",
-										"@description",
-										"Map data from a module's output (return or parameter) to another module's parameter (or message)"
-									],
-									"bgmode": 1,
 									"border": 0,
-									"clickthrough": 0,
-									"enablehscroll": 0,
-									"enablevscroll": 0,
+									"filename": "helpdetails.js",
 									"id": "obj-2",
-									"lockeddragscroll": 0,
-									"maxclass": "bpatcher",
-									"name": "j.maxhelpui.maxpat",
+									"ignoreclick": 1,
+									"jsarguments": [ "mapper.model" ],
+									"maxclass": "jsui",
 									"numinlets": 1,
-									"numoutlets": 0,
-									"offset": [
-										0.0,
-										0.0
-									],
-									"patching_rect": [
-										0.0,
-										0.0,
-										696.0,
-										70.0
-									],
-									"prototypename": "bphelp",
-									"varname": "maxhelpui",
-									"viewvisibility": 1
+									"numoutlets": 1,
+									"outlettype": [ "" ],
+									"parameter_enable": 0,
+									"patching_rect": [ 0.0, 0.0, 700.0, 80.0 ]
 								}
 							}
 						],
@@ -657,18 +681,6 @@
 			]
 		},
 		"dependency_cache": [
-			{
-				"name": "j.maxhelpui.maxpat",
-				"bootpath": "~/Documents/Developpements/Jamoma/Max/Jamoma/patchers/components/data/maxhelpui",
-				"type": "JSON",
-				"implicit": 1
-			},
-			{
-				"name": "j.maxhelpuiButton.png",
-				"bootpath": "~/Documents/Developpements/Jamoma/Max/Jamoma/patchers/components/data/maxhelpui",
-				"type": "PNG ",
-				"implicit": 1
-			},
 			{
 				"name": "mapper.model.maxpat",
 				"bootpath": "~/Documents/Developpements/Jamoma/Max/Jamoma/patchers/models/data/mapper",

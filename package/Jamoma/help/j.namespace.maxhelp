@@ -8013,7 +8013,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-2",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -8026,12 +8026,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										10.0,
-										10.0,
-										274.0,
-										58.0
-									]
+									"patching_rect": [ 10.0, 10.0, 253.0, 58.0 ]
 								}
 							}
 						],
@@ -10650,7 +10645,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-2",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -10663,12 +10658,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										10.0,
-										10.0,
-										625.0,
-										55.0
-									]
+									"patching_rect": [ 10.0, 10.0, 253.0, 58.0 ]
 								}
 							}
 						],
@@ -11046,77 +11036,139 @@
 						"boxes": [
 							{
 								"box": {
+									"annotation": "none",
+									"args": [
+										"/eq"
+									],
+									"bgmode": 0,
+									"border": 0,
+									"clickthrough": 0,
+									"enablehscroll": 0,
+									"enablevscroll": 0,
 									"id": "obj-8",
-									"maxclass": "comment",
-									"text": "[equalizer~.view.small: not in this version yet]",
+									"lockeddragscroll": 0,
+									"maxclass": "bpatcher",
+									"name": "equalizer~.view.small.maxpat",
 									"numinlets": 1,
-									"numoutlets": 0,
+									"numoutlets": 1,
+									"offset": [
+										0.0,
+										0.0
+									],
+									"outlettype": [
+										""
+									],
 									"patching_rect": [
 										14.5,
 										140.993866,
-										220.0,
-										20.0
-									]
+										150.0,
+										105.0
+									],
+									"presentation_rect": [
+										0.0,
+										0.0,
+										150.0,
+										105.0
+									],
+									"viewvisibility": 1
 								}
 							},
 							{
 								"box": {
+									"annotation": "A generic audio output model with built in master saturation, limiter, and recording abilities.",
+									"fontface": 0,
+									"fontname": "Arial",
+									"fontsize": 12.0,
 									"id": "obj-5",
-									"maxclass": "comment",
-									"text": "[output~.model: not in this version yet]",
-									"numinlets": 1,
-									"numoutlets": 0,
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
 									"patching_rect": [
 										14.5,
 										277.993866,
-										220.0,
-										20.0
-									]
+										185.0,
+										22.0
+									],
+									"style": "",
+									"text": "output~.model output @priority 5"
 								}
 							},
 							{
 								"box": {
+									"annotation": "none",
+									"fontface": 0,
+									"fontname": "Arial",
+									"fontsize": 12.0,
 									"id": "obj-4",
-									"maxclass": "comment",
-									"text": "[input~.model: not in this version yet]",
+									"maxclass": "newobj",
 									"numinlets": 1,
-									"numoutlets": 0,
+									"numoutlets": 3,
+									"outlettype": [
+										"signal",
+										"signal",
+										""
+									],
 									"patching_rect": [
 										14.5,
 										60.0,
-										220.0,
-										20.0
-									]
+										170.0,
+										22.0
+									],
+									"style": "",
+									"text": "input~.model input @priority 1"
 								}
 							},
 							{
 								"box": {
+									"annotation": "Emulate the use of lower sample-rates and bit-resolution.",
+									"fontface": 0,
+									"fontname": "Arial",
+									"fontsize": 12.0,
 									"id": "obj-1",
-									"maxclass": "comment",
-									"text": "[degrade~.model: not in this version yet]",
-									"numinlets": 1,
-									"numoutlets": 0,
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 3,
+									"outlettype": [
+										"signal",
+										"signal",
+										""
+									],
 									"patching_rect": [
 										14.5,
 										87.248459,
-										220.0,
-										20.0
-									]
+										216.0,
+										22.0
+									],
+									"style": "",
+									"text": "degrade~.model degrade.1 @priority 2"
 								}
 							},
 							{
 								"box": {
+									"annotation": "none",
+									"fontface": 0,
+									"fontname": "Arial",
+									"fontsize": 12.0,
 									"id": "obj-7",
-									"maxclass": "comment",
-									"text": "[equalizer~.model: not in this version yet]",
-									"numinlets": 1,
-									"numoutlets": 0,
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 3,
+									"outlettype": [
+										"signal",
+										"signal",
+										""
+									],
 									"patching_rect": [
 										14.5,
 										250.745392,
-										220.0,
-										20.0
-									]
+										180.0,
+										22.0
+									],
+									"style": "",
+									"text": "equalizer~.model eq @priority 4"
 								}
 							},
 							{
@@ -11370,17 +11422,27 @@
 							},
 							{
 								"box": {
+									"annotation": "Emulate the use of lower sample-rates and bit-resolution.",
+									"fontface": 0,
+									"fontname": "Arial",
+									"fontsize": 12.0,
 									"id": "obj-13",
-									"maxclass": "comment",
-									"text": "[degrade~.model: not in this version yet]",
-									"numinlets": 1,
-									"numoutlets": 0,
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 3,
+									"outlettype": [
+										"signal",
+										"signal",
+										""
+									],
 									"patching_rect": [
 										14.5,
 										114.496933,
-										220.0,
-										20.0
-									]
+										216.0,
+										22.0
+									],
+									"style": "",
+									"text": "degrade~.model degrade.2 @priority 3"
 								}
 							},
 							{
@@ -15222,7 +15284,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-2",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -15235,12 +15297,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										10.0,
-										10.0,
-										274.0,
-										58.0
-									]
+									"patching_rect": [ 10.0, 10.0, 253.0, 58.0 ]
 								}
 							}
 						],
@@ -17652,7 +17709,7 @@
 				"type": "iLaX"
 			},
 			{
-				"name": "j.panorama~.mxo",
+				"name": "j.stereo_balance~.mxo",
 				"type": "iLaX"
 			},
 			{

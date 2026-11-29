@@ -23,7 +23,7 @@ function bang() {
     }
     for (var j = 0; j < names.length; j++) {
         var name = names[j];
-        if (name.indexOf("color") >= 0 || name === "textpos" || name === "range") {
+        if (name.indexOf("color") >= 0 || name === "range") {
             o.message(name);
             o.getattr(name);
         }

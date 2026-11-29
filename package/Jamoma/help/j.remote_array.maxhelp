@@ -16,7 +16,7 @@
 		],
 		"bglocked": 0,
 		"openinpresentation": 0,
-		"default_fontsize": 10.0,
+		"default_fontsize": 12.0,
 		"default_fontface": 0,
 		"default_fontname": "Arial",
 		"gridonopen": 1,
@@ -853,7 +853,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-18",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -866,12 +866,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										5.25,
-										9.0,
-										575.75,
-										51.0
-									]
+									"patching_rect": [ 10.0, 10.0, 322.0, 58.0 ]
 								}
 							}
 						],
@@ -2299,7 +2294,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-18",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -2312,12 +2307,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										5.25,
-										9.0,
-										648.75,
-										57.0
-									]
+									"patching_rect": [ 10.0, 10.0, 322.0, 58.0 ]
 								}
 							}
 						],
@@ -3117,7 +3107,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-18",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -3130,12 +3120,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										5.25,
-										9.0,
-										648.75,
-										57.0
-									]
+									"patching_rect": [ 10.0, 10.0, 322.0, 58.0 ]
 								}
 							},
 							{

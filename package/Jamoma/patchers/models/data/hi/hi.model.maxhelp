@@ -244,43 +244,19 @@
 			},
 			{
 				"box": {
-					"args": [
-						"@name",
-						"hi.model",
-						"@description",
-						"Use any general human interface device (HID). Outputs OSC-messages."
-					],
-					"background": 1,
-					"bgmode": 1,
 					"border": 0,
-					"clickthrough": 0,
-					"enablehscroll": 0,
-					"enablevscroll": 0,
+					"filename": "helpdetails.js",
 					"id": "obj-136",
-					"lockeddragscroll": 0,
-					"maxclass": "bpatcher",
-					"name": "j.maxhelpui.maxpat",
+					"ignoreclick": 1,
+					"jsarguments": [ "hi.model" ],
+					"maxclass": "jsui",
 					"numinlets": 1,
-					"numoutlets": 0,
-					"offset": [
-						0.0,
-						0.0
-					],
-					"patching_rect": [
-						0.0,
-						0.0,
-						513.0,
-						74.0
-					],
+					"numoutlets": 1,
+					"outlettype": [ "" ],
+					"parameter_enable": 0,
+					"patching_rect": [ 0.0, 0.0, 700.0, 80.0 ],
 					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						960.0,
-						70.0
-					],
-					"prototypename": "bphelp",
-					"viewvisibility": 1
+					"presentation_rect": [ 0.0, 0.0, 960.0, 70.0 ]
 				}
 			}
 		],
@@ -393,18 +369,6 @@
 			]
 		},
 		"dependency_cache": [
-			{
-				"name": "j.maxhelpui.maxpat",
-				"bootpath": "~/Documents/GITHUB/JamomaMax/Jamoma/patchers/components/data/maxhelpui",
-				"type": "JSON",
-				"implicit": 1
-			},
-			{
-				"name": "j.maxhelpuiButton.png",
-				"bootpath": "~/Documents/GITHUB/JamomaMax/Jamoma/patchers/components/data/maxhelpui",
-				"type": "PNG ",
-				"implicit": 1
-			},
 			{
 				"name": "hi.model.maxpat",
 				"bootpath": "~/Documents/GITHUB/JamomaMax/Jamoma/patchers/models/data/hi",

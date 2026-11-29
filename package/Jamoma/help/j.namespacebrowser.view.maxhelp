@@ -142,24 +142,6 @@
 							},
 							{
 								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-5",
-									"maxclass": "comment",
-									"numinlets": 1,
-									"numoutlets": 0,
-									"patching_rect": [
-										6.0,
-										76.0,
-										417.0,
-										20.0
-									],
-									"style": "",
-									"text": "A widget to browse, search and select a node in Jamoma namespace"
-								}
-							},
-							{
-								"box": {
 									"border": 0,
 									"filename": "helpdetails.js",
 									"id": "obj-3",

@@ -70,4 +70,25 @@ std::string slider_value_text(double value, std::string_view unit)
     return out;
 }
 
+SliderLayout slider_layout(double width, double text_width, double value_width, bool show_value, bool pointing)
+{
+    SliderLayout out;
+    const double inner = std::max(0.0, width - 2.0 * kSliderPadding);
+    const double gap = text_width > 0.0 ? kSliderGap : 0.0;
+    out.text_left = out.value_left = kSliderPadding;
+    if (show_value && text_width + gap + value_width <= inner) {
+        out.text = out.value = true;
+        out.text_width = inner - gap - value_width;
+        out.value_left = width - kSliderPadding - value_width;
+        out.value_width = value_width;
+    } else if (show_value && pointing) {
+        out.value = true;
+        out.value_width = inner;
+    } else {
+        out.text = true;
+        out.text_width = inner;
+    }
+    return out;
+}
+
 } // namespace jamoma

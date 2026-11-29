@@ -10,7 +10,7 @@
         },
         "classnamespace": "box",
         "rect": [ 118.0, 62.0, 1284.0, 832.0 ],
-        "default_fontsize": 10.0,
+        "default_fontsize": 12.0,
         "gridsize": [ 5.0, 5.0 ],
         "toolbarvisible": 0,
         "showrootpatcherontab": 0,
@@ -767,7 +767,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-21",
                                     "ignoreclick": 1,
                                     "jsarguments": [ "j.in" ],
@@ -776,7 +776,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 8.0, 9.0, 694.0, 53.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 92.0, 58.0 ]
                                 }
                             }
                         ],
@@ -1231,7 +1231,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-21",
                                     "ignoreclick": 1,
                                     "jsarguments": [ "j.in" ],
@@ -1240,7 +1240,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 8.0, 9.0, 689.0, 49.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 92.0, 58.0 ]
                                 }
                             }
                         ],

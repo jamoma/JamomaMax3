@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="hi.model" module="" category="Jamoma">
+	<digest>Use any general human interface device (HID). Outputs OSC-messages.</digest>
+	<description>Use any general human interface device (HID). Outputs OSC-messages.</description>
+	<metadatalist>
+		<metadata name="author">Jamoma</metadata>
+		<metadata name="tag">Jamoma</metadata>
+	</metadatalist>
+</c74object>

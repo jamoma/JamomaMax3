@@ -235,17 +235,24 @@
 							},
 							{
 								"box": {
+									"annotation": "Emulate the use of lower sample-rates and bit-resolution.",
 									"id": "obj-3",
-									"maxclass": "comment",
-									"text": "[degrade~.model: not in this version yet]",
-									"numinlets": 1,
-									"numoutlets": 0,
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 3,
+									"outlettype": [
+										"signal",
+										"signal",
+										""
+									],
 									"patching_rect": [
 										24.0,
 										316.0,
-										220.0,
-										20.0
-									]
+										146.0,
+										22.0
+									],
+									"style": "default",
+									"text": "degrade~.model audioFX"
 								}
 							},
 							{
@@ -542,6 +549,20 @@
 								"patchline": {
 									"destination": [
 										"obj-16",
+										0
+									],
+									"disabled": 0,
+									"hidden": 0,
+									"source": [
+										"obj-7",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"destination": [
+										"obj-3",
 										0
 									],
 									"disabled": 0,

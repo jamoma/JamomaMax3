@@ -7,6 +7,9 @@
  *
  * Outlets from the left: the value, the address of the node, the dump outlet. The address is written relative to the model of the patcher
  * or absolute; it is bound once the patcher has loaded. The work is done by jamoma::Receiver (core/include/jamoma/receiver.hpp).
+ *
+ * The address `model:address` is no node: it gives the address of the model the patcher belongs to (in a view: the model the view is bound to), out
+ * of the left outlet, once there is one and again whenever it becomes another; a bang repeats it. Views use it to tell a view inside them.
  */
 
 #include <memory>
@@ -26,6 +29,7 @@ class j_receive : public c74::min::object<j_receive> {
     // State comes before the attributes: Min runs every attribute setter with its default while constructing them.
     std::unique_ptr<jamoma::Receiver> receiver_; /**< The receiver (reset first in the destructor, before the outlets go). */
     std::string text_;                           /**< The address as written. */
+    std::string model_;                          /**< For the address `model:address`: the model address last output (empty: none). */
     bool ready_ = false;                         /**< True once the patcher has loaded and the address may be resolved. */
     jamoma_max::Alive alive_;                    /**< Lets deferred calls see that the object is gone. */
     jamoma_max::ContextWatch watch_;             /**< Binds again when the model of the patcher appears, is replaced or goes. */
@@ -94,6 +98,10 @@ public:
 
     /** Outputs the current value; an error goes to the dump outlet if there is none. */
     message<> bang{this, "bang", MIN_FUNCTION {
+        if (wants_model()) {
+            report_model(true);
+            return {};
+        }
         if (!receiver_ || !receiver_->bang()) {
             c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("error"), 0, nullptr);
         }
@@ -147,7 +155,29 @@ private:
         if (!ready_ || !receiver_) {
             return;
         }
+        if (wants_model()) {
+            receiver_->set_address(jamoma::Address()); // listens to no node
+            report_model(true);
+            return;
+        }
         receiver_->set_address(jamoma_max::resolve_in_patcher(maxobj(), text_));
+    }
+
+    /** @return Whether the address asked for is the one of the model itself (`model:address`). */
+    bool wants_model() const { return text_ == "model:address"; }
+
+    /**
+     * Outputs the address of the model the object belongs to, if there is one. @param always Also if it is the one last output (a bang, or the
+     * address was just set); otherwise only when it is another.
+     */
+    void report_model(bool always)
+    {
+        const std::string now = jamoma_max::bound_model_address(maxobj()).value_or(std::string());
+        const bool changed = now != model_;
+        model_ = now;
+        if (!now.empty() && (always || (changed && receiver_->active()))) {
+            c74::max::outlet_anything(value_out.max_outlet(), c74::max::gensym(now.c_str()), 0, nullptr);
+        }
     }
 
     /**
@@ -157,6 +187,10 @@ private:
     void follow()
     {
         if (!ready_ || !receiver_) {
+            return;
+        }
+        if (wants_model()) {
+            report_model(false);
             return;
         }
         const jamoma::Address now = jamoma_max::resolve_in_patcher(maxobj(), text_);

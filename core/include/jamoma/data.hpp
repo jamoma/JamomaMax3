@@ -202,6 +202,17 @@ public:
     /** @brief Clears initialised and sends the default through command (nothing is sent for the none type or an unusable default). */
     void init();
 
+protected:
+    /**
+     * Adds an attribute that a subclass has beside those of every data object: has_attribute(), get_attribute(), set_attribute() and observe()
+     * know it. Call in the constructor.
+     * @param name The attribute name. @param get Answers its value (any thread). @param set Takes a new value; false refuses it (any thread).
+     */
+    void add_attribute(std::string name, std::function<Value()> get, std::function<bool(const Value&)> set);
+
+    /** Tells the observers of an added attribute that the subclass changed it itself. @param name The attribute. */
+    void changed(std::string_view name);
+
 private:
     struct Impl;                    /**< The state, hidden from the header. */
     std::shared_ptr<Impl> impl_;    /**< The state (shared weakly with pending ramp ticks). */

@@ -223,7 +223,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-15",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -236,12 +236,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										12.5,
-										13.0,
-										595.0,
-										54.0
-									]
+									"patching_rect": [ 10.0, 10.0, 161.0, 58.0 ]
 								}
 							},
 							{

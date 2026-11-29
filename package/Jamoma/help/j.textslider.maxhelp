@@ -9,8 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 134.0, 168.0, 996.0, 688.0 ],
-        "default_fontsize": 10.0,
+        "rect": [ 134.0, 168.0, 1149.0, 819.0 ],
         "gridsize": [ 5.0, 5.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
@@ -33,30 +32,148 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 134.0, 194.0, 996.0, 662.0 ],
-                        "default_fontsize": 10.0,
+                        "rect": [ 134.0, 194.0, 1149.0, 793.0 ],
+                        "default_fontsize": 12.0,
                         "gridsize": [ 5.0, 5.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
                                 "box": {
-                                    "args": [ "@name", "j.textslider", "@description", "Slider with value and text display" ],
-                                    "bgmode": 1,
                                     "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-14",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "j.maxhelpui.maxpat",
+                                    "filename": "helpdetails.js",
+                                    "id": "obj-2",
+                                    "ignoreclick": 1,
+                                    "jsarguments": [ "j.textslider", 75 ],
+                                    "maxclass": "jsui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 10.0, 10.0, 742.0, 161.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-21",
+                                    "maxclass": "j.textslider",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 42.0, 411.0, 160.0, 22.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-20",
+                                    "maxclass": "j.textslider",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 42.0, 730.0, 160.0, 22.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-18",
+                                    "maxclass": "j.textslider",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 662.0, 437.0, 200.0, 20.0 ],
+                                    "range": [ 0.0, 127.0 ],
+                                    "unit": "Hz"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontsize": 14.0,
+                                    "id": "obj-17",
+                                    "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "patching_rect": [ 0.0, 0.0, 963.0, 70.0 ],
-                                    "varname": "maxhelpui",
-                                    "viewvisibility": 1
+                                    "patching_rect": [ 628.0, 519.0, 174.0, 22.0 ],
+                                    "text": "Prepend"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
+                                    "id": "obj-3",
+                                    "linecount": 2,
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 754.0, 599.0, 82.0, 35.0 ],
+                                    "presentation_linecount": 2,
+                                    "text": "text Gain, prepend gain"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
+                                    "id": "obj-101",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 628.0, 544.0, 412.0, 33.0 ],
+                                    "text": "The prepend attribute puts a symbol in front of the output (none by default). The message noprepend removes it."
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-102",
+                                    "maxclass": "j.textslider",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 646.0, 678.0, 200.0, 22.0 ],
+                                    "prepend": "gain",
+                                    "range": [ 0.0, 10.0 ],
+                                    "text": "Gain"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
+                                    "id": "obj-104",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 645.0, 730.0, 140.0, 22.0 ],
+                                    "text": "gain 2.373737"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
+                                    "id": "obj-105",
+                                    "linecount": 2,
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 646.0, 599.0, 91.0, 35.0 ],
+                                    "text": "text Level, prepend level"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
+                                    "id": "obj-106",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 898.0, 599.0, 66.0, 22.0 ],
+                                    "text": "noprepend"
                                 }
                             },
                             {
@@ -72,7 +189,7 @@
                                     "numoutlets": 3,
                                     "outlettype": [ "int", "", "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 695.0, 335.0, 68.0, 22.0 ]
+                                    "patching_rect": [ 872.0, 327.0, 68.0, 22.0 ]
                                 }
                             },
                             {
@@ -84,60 +201,8 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 695.0, 358.0, 75.0, 22.0 ],
+                                    "patching_rect": [ 872.0, 369.0, 75.0, 22.0 ],
                                     "text": "prepend unit"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "hidden": 1,
-                                    "id": "obj-93",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 629.0, 531.0, 79.0, 22.0 ],
-                                    "text": "s toTextslider"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "hidden": 1,
-                                    "id": "obj-92",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 167.0, 525.0, 79.0, 22.0 ],
-                                    "text": "s toTextslider"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "hidden": 1,
-                                    "id": "obj-91",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 452.0, 395.0, 79.0, 22.0 ],
-                                    "text": "s toTextslider"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-90",
-                                    "maxclass": "newobj",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 45.0, 100.0, 77.0, 22.0 ],
-                                    "text": "r toTextslider"
                                 }
                             },
                             {
@@ -150,20 +215,8 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 422.0, 275.0, 48.0, 22.0 ],
+                                    "patching_rect": [ 456.0, 267.0, 48.0, 22.0 ],
                                     "text": "set 127"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-72",
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 37.0, 250.0, 370.0, 20.0 ],
-                                    "text": "The range attribute controls the slider range."
                                 }
                             },
                             {
@@ -175,7 +228,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 217.0, 335.0, 90.0, 22.0 ],
+                                    "patching_rect": [ 234.0, 347.0, 90.0, 22.0 ],
                                     "text": "defaultvalue $1"
                                 }
                             },
@@ -192,20 +245,8 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "bang" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 217.0, 310.0, 45.0, 22.0 ],
+                                    "patching_rect": [ 234.0, 303.0, 45.0, 22.0 ],
                                     "triscale": 0.9
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-69",
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 37.0, 285.0, 370.0, 20.0 ],
-                                    "text": "The default attribute sets default value."
                                 }
                             },
                             {
@@ -218,7 +259,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "bang" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 69.0, 310.0, 45.0, 22.0 ]
+                                    "patching_rect": [ 72.0, 303.0, 45.0, 22.0 ]
                                 }
                             },
                             {
@@ -226,39 +267,24 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-65",
+                                    "linecount": 3,
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 37.0, 230.0, 370.0, 20.0 ],
-                                    "text": "bang, float and set work as expected. int gets converted to float."
+                                    "patching_rect": [ 32.0, 223.0, 371.0, 47.0 ],
+                                    "text": "bang, float and set work as expected. int gets converted to float.\nThe range attribute controls the slider range.\nThe default attribute sets default value."
                                 }
                             },
                             {
                                 "box": {
                                     "fontname": "Arial",
-                                    "fontsize": 12.0,
+                                    "fontsize": 14.0,
                                     "id": "obj-63",
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 37.0, 205.0, 164.0, 20.0 ],
+                                    "patching_rect": [ 32.0, 198.0, 186.0, 22.0 ],
                                     "text": "Values:"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-60",
-                                    "maxclass": "number",
-                                    "maximum": 200,
-                                    "minimum": 0,
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "bang" ],
-                                    "parameter_enable": 0,
-                                    "patching_rect": [ 868.0, 335.0, 35.0, 22.0 ],
-                                    "triscale": 0.9
                                 }
                             },
                             {
@@ -270,7 +296,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 660.0, 335.0, 32.5, 22.0 ],
+                                    "patching_rect": [ 818.0, 327.0, 31.0, 22.0 ],
                                     "text": "gain"
                                 }
                             },
@@ -283,7 +309,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 600.0, 335.0, 57.0, 22.0 ],
+                                    "patching_rect": [ 758.0, 327.0, 57.0, 22.0 ],
                                     "text": "textslider"
                                 }
                             },
@@ -296,7 +322,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 607.0, 360.0, 75.0, 22.0 ],
+                                    "patching_rect": [ 758.0, 369.0, 75.0, 22.0 ],
                                     "text": "prepend text"
                                 }
                             },
@@ -304,48 +330,24 @@
                                 "box": {
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
-                                    "id": "obj-54",
-                                    "linecount": 2,
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 492.0, 290.0, 387.0, 33.0 ],
-                                    "text": "The showvalue attribute toggle wether current value is displayed or not when hovering or editing the slider with the mouse"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-53",
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 492.0, 270.0, 335.0, 20.0 ],
-                                    "text": "The unit attribute sets unit to display while dragging"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
                                     "id": "obj-48",
+                                    "linecount": 5,
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 492.0, 230.0, 264.0, 20.0 ],
-                                    "text": "The text attribute sets displayed text."
+                                    "patching_rect": [ 636.0, 223.0, 459.0, 74.0 ],
+                                    "text": "The text attribute sets displayed text.\nThe fontsize attribute sets the size of the text and the value.\nThe unit attribute sets the unit shown after the value.\nThe showvalue attribute toggles whether the value is shown.\nIf there is not room for both text and value, the value appears under the mouse."
                                 }
                             },
                             {
                                 "box": {
                                     "fontname": "Arial",
-                                    "fontsize": 11.0,
+                                    "fontsize": 14.0,
                                     "id": "obj-51",
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 492.0, 205.0, 154.0, 19.0 ],
+                                    "patching_rect": [ 636.0, 198.0, 193.0, 22.0 ],
                                     "text": "Text display:"
                                 }
                             },
@@ -354,60 +356,24 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-45",
+                                    "linecount": 5,
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 37.0, 405.0, 264.0, 20.0 ],
-                                    "text": "Shift-drag for fine resolution."
+                                    "patching_rect": [ 32.0, 544.0, 422.0, 74.0 ],
+                                    "text": "- Shift-drag for fine resolution.\n- Command dragging restricts output to int values.\n- CTRL+doubleclick to reset to default value (set with the default attribute).\n- The clickjump attributes toggle whether the slider jumps directly to new\n  position when clicked or not."
                                 }
                             },
                             {
                                 "box": {
                                     "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-44",
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 37.0, 445.0, 396.0, 20.0 ],
-                                    "text": "CTRL+doubleclick to reset to default value (set with the default attribute)."
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-42",
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 37.0, 425.0, 267.0, 20.0 ],
-                                    "text": "Command dragging restricts output to int values."
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
+                                    "fontsize": 14.0,
                                     "id": "obj-40",
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 37.0, 380.0, 164.0, 20.0 ],
+                                    "patching_rect": [ 32.0, 519.0, 191.0, 22.0 ],
                                     "text": "Mouse and keyboard:"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-38",
-                                    "linecount": 2,
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 37.0, 465.0, 390.0, 33.0 ],
-                                    "text": "The clickjump attributes toggle whether the slider jumps directly to new position when clicked or not."
                                 }
                             },
                             {
@@ -418,7 +384,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "int" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 63.0, 500.0, 20.0, 20.0 ]
+                                    "patching_rect": [ 42.0, 652.0, 20.0, 20.0 ]
                                 }
                             },
                             {
@@ -430,7 +396,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 63.0, 525.0, 75.0, 22.0 ],
+                                    "patching_rect": [ 42.0, 690.0, 75.0, 22.0 ],
                                     "text": "clickjump $1"
                                 }
                             },
@@ -444,7 +410,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 469.0, 333.0, 35.0, 22.0 ],
+                                    "patching_rect": [ 613.0, 326.0, 35.0, 22.0 ],
                                     "text": "set 1"
                                 }
                             },
@@ -458,7 +424,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 442.0, 260.0, 58.0, 22.0 ],
+                                    "patching_rect": [ 456.0, 209.0, 58.0, 22.0 ],
                                     "text": "loadbang"
                                 }
                             },
@@ -470,7 +436,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "int" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 518.0, 335.0, 20.0, 20.0 ]
+                                    "patching_rect": [ 662.0, 328.0, 24.0, 24.0 ]
                                 }
                             },
                             {
@@ -482,7 +448,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 518.0, 360.0, 82.0, 22.0 ],
+                                    "patching_rect": [ 662.0, 369.0, 82.0, 22.0 ],
                                     "text": "showvalue $1"
                                 }
                             },
@@ -498,20 +464,8 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "bang" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 823.0, 335.0, 35.0, 22.0 ],
+                                    "patching_rect": [ 975.0, 327.0, 35.0, 22.0 ],
                                     "triscale": 0.9
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-13",
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 492.0, 250.0, 390.0, 20.0 ],
-                                    "text": "The textpos attripute controls position of the displayed text on the slider."
                                 }
                             },
                             {
@@ -525,7 +479,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "bang" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 401.0, 310.0, 45.0, 22.0 ]
+                                    "patching_rect": [ 456.0, 303.0, 45.0, 22.0 ]
                                 }
                             },
                             {
@@ -539,7 +493,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "bang" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 351.0, 310.0, 45.0, 22.0 ]
+                                    "patching_rect": [ 398.0, 303.0, 45.0, 22.0 ]
                                 }
                             },
                             {
@@ -551,31 +505,8 @@
                                     "numinlets": 3,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 311.0, 335.0, 102.0, 22.0 ],
+                                    "patching_rect": [ 339.0, 347.0, 136.0, 22.0 ],
                                     "text": "pak range 0. 127."
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-2",
-                                    "maxclass": "button",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "bang" ],
-                                    "parameter_enable": 0,
-                                    "patching_rect": [ 115.0, 165.0, 19.0, 19.0 ]
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-1",
-                                    "maxclass": "j.textslider",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 45.0, 135.0, 200.0, 20.0 ],
-                                    "range": [ 0.0, 127.0 ],
-                                    "text": "j.textslider"
                                 }
                             },
                             {
@@ -584,11 +515,11 @@
                                     "fontsize": 12.0,
                                     "id": "obj-8",
                                     "maxclass": "newobj",
-                                    "numinlets": 3,
+                                    "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 777.0, 360.0, 110.0, 22.0 ],
-                                    "text": "pak textpos 10. 4."
+                                    "patching_rect": [ 975.0, 369.0, 110.0, 22.0 ],
+                                    "text": "prepend fontsize"
                                 }
                             },
                             {
@@ -599,7 +530,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 47.0, 310.0, 19.0, 19.0 ]
+                                    "patching_rect": [ 42.0, 303.0, 24.0, 24.0 ]
                                 }
                             },
                             {
@@ -611,7 +542,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 168.0, 335.0, 41.0, 22.0 ],
+                                    "patching_rect": [ 179.0, 347.0, 41.0, 22.0 ],
                                     "text": "set $1"
                                 }
                             },
@@ -628,22 +559,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "bang" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 168.0, 310.0, 45.0, 22.0 ],
-                                    "triscale": 0.9
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "format": 6,
-                                    "id": "obj-25",
-                                    "maxclass": "flonum",
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "bang" ],
-                                    "parameter_enable": 0,
-                                    "patching_rect": [ 45.0, 165.0, 67.0, 22.0 ],
+                                    "patching_rect": [ 179.0, 303.0, 45.0, 22.0 ],
                                     "triscale": 0.9
                                 }
                             },
@@ -658,63 +574,34 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "bang" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 119.0, 310.0, 45.0, 22.0 ],
+                                    "patching_rect": [ 126.0, 303.0, 45.0, 22.0 ],
                                     "triscale": 0.9
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-47",
-                                    "maxclass": "panel",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 17.0, 370.0, 440.0, 190.0 ],
-                                    "rounded": 15
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-52",
-                                    "maxclass": "panel",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 472.0, 195.0, 440.0, 190.0 ],
-                                    "rounded": 15
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-64",
-                                    "maxclass": "panel",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 17.0, 195.0, 440.0, 165.0 ],
-                                    "rounded": 15
                                 }
                             }
                         ],
                         "lines": [
                             {
                                 "patchline": {
-                                    "destination": [ "obj-2", 0 ],
-                                    "midpoints": [ 54.5, 157.0, 124.5, 157.0 ],
-                                    "order": 0,
-                                    "source": [ "obj-1", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-25", 0 ],
-                                    "order": 1,
-                                    "source": [ "obj-1", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-93", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 527.5, 352.0, 638.5, 352.0 ],
+                                    "destination": [ "obj-18", 0 ],
                                     "source": [ "obj-10", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-104", 1 ],
+                                    "source": [ "obj-102", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-102", 0 ],
+                                    "source": [ "obj-105", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-102", 0 ],
+                                    "source": [ "obj-106", 0 ]
                                 }
                             },
                             {
@@ -725,9 +612,7 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-91", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 177.5, 360.0, 461.5, 360.0 ],
+                                    "destination": [ "obj-21", 0 ],
                                     "source": [ "obj-23", 0 ]
                                 }
                             },
@@ -739,10 +624,14 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-91", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 128.5, 360.5, 461.5, 360.5 ],
+                                    "destination": [ "obj-21", 0 ],
                                     "source": [ "obj-26", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-102", 0 ],
+                                    "source": [ "obj-3", 0 ]
                                 }
                             },
                             {
@@ -753,22 +642,19 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-8", 1 ],
+                                    "destination": [ "obj-8", 0 ],
                                     "source": [ "obj-33", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-92", 0 ],
-                                    "hidden": 1,
+                                    "destination": [ "obj-20", 0 ],
                                     "source": [ "obj-34", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-91", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 320.5, 360.0, 461.5, 360.0 ],
+                                    "destination": [ "obj-21", 0 ],
                                     "source": [ "obj-36", 0 ]
                                 }
                             },
@@ -812,67 +698,49 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-91", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 56.5, 360.5, 461.5, 360.5 ],
+                                    "destination": [ "obj-21", 0 ],
                                     "source": [ "obj-5", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-93", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 616.5, 352.0, 638.5, 352.0 ],
+                                    "destination": [ "obj-18", 0 ],
                                     "source": [ "obj-56", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-56", 0 ],
-                                    "midpoints": [ 609.5, 355.5, 616.5, 355.5 ],
                                     "source": [ "obj-58", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-56", 0 ],
-                                    "midpoints": [ 669.5, 355.5, 616.5, 355.5 ],
                                     "source": [ "obj-59", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-93", 0 ],
-                                    "hidden": 1,
+                                    "destination": [ "obj-18", 0 ],
                                     "source": [ "obj-6", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-8", 2 ],
-                                    "source": [ "obj-60", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-91", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 78.5, 360.5, 461.5, 360.5 ],
+                                    "destination": [ "obj-21", 0 ],
                                     "source": [ "obj-67", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-6", 0 ],
-                                    "midpoints": [ 729.0, 355.5, 704.5, 355.5 ],
                                     "source": [ "obj-7", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-91", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 226.5, 360.0, 461.5, 360.0 ],
+                                    "destination": [ "obj-21", 0 ],
                                     "source": [ "obj-70", 0 ]
                                 }
                             },
@@ -891,9 +759,7 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-93", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 786.5, 352.0, 638.5, 352.0 ],
+                                    "destination": [ "obj-18", 0 ],
                                     "source": [ "obj-8", 0 ]
                                 }
                             },
@@ -902,18 +768,12 @@
                                     "destination": [ "obj-36", 1 ],
                                     "source": [ "obj-9", 0 ]
                                 }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-1", 0 ],
-                                    "source": [ "obj-90", 0 ]
-                                }
                             }
                         ]
                     },
                     "patching_rect": [ 50.0, 100.0, 58.0, 22.0 ],
                     "saved_object_attributes": {
-                        "fontsize": 10.0
+                        "fontsize": 12.0
                     },
                     "text": "p basic"
                 }
@@ -936,29 +796,23 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 996.0, 662.0 ],
+                        "rect": [ 0.0, 26.0, 1149.0, 793.0 ],
                         "gridsize": [ 5.0, 5.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
                                 "box": {
-                                    "args": [ "@name", "j.textslider", "@description", "Slider with value and text display" ],
-                                    "bgmode": 1,
                                     "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-100",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "j.maxhelpui.maxpat",
+                                    "filename": "helpname.js",
+                                    "id": "obj-16",
+                                    "ignoreclick": 1,
+                                    "jsarguments": [ "j.textslider" ],
+                                    "maxclass": "jsui",
                                     "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "patching_rect": [ 0.0, 0.0, 963.0, 70.0 ],
-                                    "varname": "maxhelpui",
-                                    "viewvisibility": 1
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 10.0, 10.0, 224.5279998779297, 57.599853515625 ]
                                 }
                             },
                             {
@@ -970,8 +824,8 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 20.0, 90.0, 550.0, 47.0 ],
-                                    "text": "A colour attribute that has its default value is automatic: it follows the colour theme of Max. Change the theme in Max to see it. Where needed the theme colours are adjusted so that the text can be read."
+                                    "patching_rect": [ 46.0, 104.0, 494.0, 47.0 ],
+                                    "text": "A colour attribute that has its default value is automatic: it follows the colour theme of Max.\nChange the theme in Max to see it. Where needed the theme colours are adjusted so that the text can be read."
                                 }
                             },
                             {
@@ -983,7 +837,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 20.0, 150.0, 560.0, 33.0 ],
+                                    "patching_rect": [ 46.0, 164.0, 494.0, 33.0 ],
                                     "text": "Theme colours used: bgcolor and bordercolor live_control_bg, fgcolor live_selection, textcolor live_control_fg, knobcolor live_value_bar."
                                 }
                             },
@@ -995,7 +849,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 20.0, 205.0, 250.0, 20.0 ],
+                                    "patching_rect": [ 46.0, 255.0, 250.0, 20.0 ],
                                     "text": "Automatic colours:"
                                 }
                             },
@@ -1009,7 +863,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 620.0, 90.0, 60.0, 22.0 ],
+                                    "patching_rect": [ 646.0, 104.0, 60.0, 22.0 ],
                                     "text": "loadbang"
                                 }
                             },
@@ -1023,7 +877,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 620.0, 120.0, 50.0, 22.0 ],
+                                    "patching_rect": [ 646.0, 134.0, 50.0, 22.0 ],
                                     "text": "set 0.6"
                                 }
                             },
@@ -1034,7 +888,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 20.0, 230.0, 250.0, 20.0 ],
+                                    "patching_rect": [ 46.0, 282.0, 250.0, 20.0 ],
                                     "text": "automatic"
                                 }
                             },
@@ -1046,7 +900,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 20.0, 285.0, 560.0, 20.0 ],
+                                    "patching_rect": [ 46.0, 383.0, 560.0, 20.0 ],
                                     "text": "A colour you set is used as it is. Click the messages:"
                                 }
                             },
@@ -1057,7 +911,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 20.0, 315.0, 250.0, 20.0 ],
+                                    "patching_rect": [ 46.0, 577.0, 250.0, 20.0 ],
                                     "text": "your colours",
                                     "varname": "yours"
                                 }
@@ -1071,7 +925,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 20.0, 355.0, 160.0, 22.0 ],
+                                    "patching_rect": [ 46.0, 425.0, 160.0, 22.0 ],
                                     "text": "fgcolor 0.8 0.4 0.1 1."
                                 }
                             },
@@ -1084,7 +938,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 20.0, 385.0, 160.0, 22.0 ],
+                                    "patching_rect": [ 46.0, 455.0, 160.0, 22.0 ],
                                     "text": "bgcolor 0.2 0.2 0.28 1."
                                 }
                             },
@@ -1097,7 +951,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 20.0, 415.0, 160.0, 22.0 ],
+                                    "patching_rect": [ 46.0, 485.0, 160.0, 22.0 ],
                                     "text": "textcolor 1. 1. 1. 1."
                                 }
                             },
@@ -1110,7 +964,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 20.0, 465.0, 190.0, 22.0 ],
+                                    "patching_rect": [ 46.0, 535.0, 190.0, 22.0 ],
                                     "text": "fgcolor, bgcolor, textcolor"
                                 }
                             },
@@ -1123,7 +977,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 220.0, 460.0, 360.0, 33.0 ],
+                                    "patching_rect": [ 291.0, 530.0, 360.0, 33.0 ],
                                     "text": "An attribute name without values gives the default back, so the colour is automatic again."
                                 }
                             },
@@ -1136,7 +990,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 20.0, 510.0, 560.0, 33.0 ],
+                                    "patching_rect": [ 46.0, 608.0, 560.0, 33.0 ],
                                     "text": "The colours can also be set in the Inspector. It shows the default values, not the colours drawn from the theme."
                                 }
                             }

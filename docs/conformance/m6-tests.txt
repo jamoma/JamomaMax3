@@ -1,0 +1,8 @@
+# Old integration tests of the objects of milestone 6. The two loading tests also name objects that are not built.
+JamomaIntegrationTests/patchers/tests/DSP/j.panorama/j.panorama~.equal_power.maxtest.maxpat
+JamomaIntegrationTests/patchers/tests/DSP/j.panorama/j.panorama~.linear.maxtest.maxpat
+JamomaIntegrationTests/patchers/tests/DSP/j.panorama/j.panorama~.mute_bypass.maxtest.maxpat
+JamomaIntegrationTests/patchers/tests/DSP/j.panorama/j.panorama~.square_root.maxtest.maxpat
+JamomaIntegrationTests/patchers/tests/DSP/dsp.externals.loading.maxtest.maxpat
+JamomaIntegrationTests/patchers/tests/Modular/modular.externalsLoading.maxtest.maxpat
+# The four panorama tests are copied to tests/integration/.../Modular/j.panorama~ with renamed assertions (milestone 6, task 9).

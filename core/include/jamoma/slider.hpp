@@ -44,4 +44,28 @@ JAMOMA_API double slider_drag(double anchor, double pixels, double width, double
 /** @return The text that shows a value: three decimals and, if there is one, the unit. @param value The value. @param unit The unit. */
 JAMOMA_API std::string slider_value_text(double value, std::string_view unit);
 
+/** The room left at each side of the text and the value of a slider, in pixels. */
+constexpr double kSliderPadding = 10.0;
+/** The room left between the text and the value, in pixels. */
+constexpr double kSliderGap = 8.0;
+
+/** Where the text and the value of a slider go, from the left of the box. A part that is not shown has no meaningful place. */
+struct SliderLayout {
+    bool text = false;      /**< Whether the text is drawn (from the left). */
+    bool value = false;     /**< Whether the value is drawn (to the right if the text is drawn too, else in the place of the text). */
+    double text_left = 0;   /**< Where the room for the text begins. */
+    double text_width = 0;  /**< The room for the text; a longer one is cut off. */
+    double value_left = 0;  /**< Where the room for the value begins. */
+    double value_width = 0; /**< The room for the value. */
+};
+
+/**
+ * @brief Places the text and the value: both if there is room for them with the padding and a gap; otherwise the text alone, or, while the mouse is
+ * over the slider, the value alone.
+ * @param width The width of the box. @param text_width The width of the text as drawn. @param value_width The width of the value as drawn.
+ * @param show_value Whether the value is to be shown at all. @param pointing Whether the mouse is over the slider or drags it.
+ * @return The places.
+ */
+JAMOMA_API SliderLayout slider_layout(double width, double text_width, double value_width, bool show_value, bool pointing);
+
 } // namespace jamoma

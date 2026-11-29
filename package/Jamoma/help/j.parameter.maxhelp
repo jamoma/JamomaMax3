@@ -10,7 +10,7 @@
         },
         "classnamespace": "box",
         "rect": [ 134.0, 168.0, 1203.0, 885.0 ],
-        "default_fontsize": 10.0,
+        "default_fontsize": 12.0,
         "gridsize": [ 5.0, 5.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
@@ -708,7 +708,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 410.0, 507.5, 125.0, 20.0 ],
+                    "patching_rect": [ 410.0, 507.5, 150.0, 22.0 ],
                     "text": "p \"Dataspace & Ramp\""
                 }
             },
@@ -1564,7 +1564,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 269.0, 380.0, 52.0, 20.0 ],
+                    "patching_rect": [ 269.0, 380.0, 62.0, 22.0 ],
                     "text": "p Range"
                 }
             },
@@ -2167,7 +2167,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 496.0, 551.5, 56.0, 20.0 ],
+                    "patching_rect": [ 496.0, 551.5, 67.0, 22.0 ],
                     "text": "p Priority"
                 }
             },
@@ -3111,7 +3111,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 361.0, 476.5, 73.0, 20.0 ],
+                    "patching_rect": [ 361.0, 476.5, 88.0, 22.0 ],
                     "text": "p Dataspace"
                 }
             },
@@ -3137,7 +3137,7 @@
                         "boxes": [],
                         "lines": []
                     },
-                    "patching_rect": [ 634.0, 656.0, 26.0, 20.0 ],
+                    "patching_rect": [ 634.0, 656.0, 31.0, 22.0 ],
                     "text": "p ?"
                 }
             },
@@ -3748,7 +3748,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 325.0, 434.5, 77.0, 20.0 ],
+                    "patching_rect": [ 325.0, 434.5, 92.0, 22.0 ],
                     "text": "p Ramp/Ease"
                 }
             },
@@ -4174,7 +4174,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 158.0, 297.0, 46.0, 20.0 ],
+                    "patching_rect": [ 158.0, 297.0, 55.0, 22.0 ],
                     "text": "p Basic"
                 }
             },
@@ -4862,7 +4862,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 220.5, 342.5, 44.0, 20.0 ],
+                    "patching_rect": [ 220.5, 342.5, 53.0, 22.0 ],
                     "text": "p Type"
                 }
             },
@@ -5612,7 +5612,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 532.0, 592.5, 54.0, 20.0 ],
+                    "patching_rect": [ 532.0, 592.5, 65.0, 22.0 ],
                     "text": "p More"
                 }
             }

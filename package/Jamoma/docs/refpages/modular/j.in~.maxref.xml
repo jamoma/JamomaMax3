@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="j.in~" module="" category="Jamoma">
+	<digest>
+		Jamoma model audio input
+	</digest>
+	<description>
+		<o>j.in~</o> is an input conduit for audio signals in a Jamoma model (much like <o>j.in</o> is for control signals). It allows to turn on or off audio signal sent to the model or bypass audio signal processing in the model when used in combination with <o>j.out~</o>. It also passes parameters or messages value changes sent to the model inlet to the addressed parameter or message
+	</description>
+	<discussion>
+		Audio input and output management provided by <o>j.in~</o> and <o>j.out~</o> are part of the services enabled by the  <link type="tutorial" name="amenities" module="jamoma">amenities</link> feature of a Jamoma model. When a model's <at>
+			<link type="tutorial" name="amenities" module="jamoma">amenities</link>
+		</at> attribute is set to <b>
+			<i>all</i>
+		</b> or <b>
+			<i>audio</i>
+		</b>, several nodes are created under the model namespace so these features can be remotely accessed.<br />
+		<br />
+When enable, <o>j.in~</o> or <o>j.out~</o> creates an <b>
+			<i>audio/mute</i>
+		</b> node. This internal parameter allows to toggle audio signal input and output of the model.<br />
+		<br />
+When used in combination, paired <o>j.in~</o> and <o>j.out~</o> create an <b>
+			<i>audio/bypass</i>
+		</b> node. When set to 1, this internal parameter allows to sent audio signal coming at the model input straight to its output (that is, without passing through the whole audio processing chain of the model).<br />
+		<br />
+The use of <o>j.in~</o> and <o>j.out~</o> also creates <b>
+			<i>audio/in.&lt;instance name&gt;</i>
+		</b> and <b>
+			<i>audio/out.&lt;instance name&gt;</i>
+		</b> respectively, allowing to remotely send or receive audio signal to a model input or output.<br />
+		<br />
+When <at>
+			<link type="tutorial" name="amenities" module="jamoma">amenities</link>
+		</at> is set to <b>
+			<i>none</i>
+		</b>, these features provided by <b>
+			<i>j.in~</i>
+		</b> and <b>
+			<i>j.out~</i>
+		</b> are disabled and the internal parameters are removed from the model's namespace.
+</discussion>
+	<metadatalist>
+		<metadata name="author">
+			Jamoma
+		</metadata>
+		<metadata name="tag">
+			model
+		</metadata>
+		<metadata name="tag">
+			Jamoma
+		</metadata>
+		<metadata name="tag">
+			input
+		</metadata>
+		<metadata name="tag">
+			amenities
+		</metadata>
+		<metadata name="tag">
+			audio
+		</metadata>
+	</metadatalist>
+	<inletlist>
+		<inlet id="0" type="signal">
+			<digest>
+				Input of the model
+			</digest>
+			<description>
+				Input of the model
+			</description>
+		</inlet>
+	</inletlist>
+	<outletlist>
+		<outlet id="0" type="signal">
+			<digest>
+				Signal to send to model core
+			</digest>
+			<description>
+				Signal to send to model core
+			</description>
+		</outlet>
+	</outletlist>
+	<objarglist>
+		<objarg id="0" name="instance name" type="string | integer" optional="1">
+			<digest>
+				Instance name to subscribe input in Jamoma model namespace
+			</digest>
+			<description>
+				An argument set to <o>j.in~</o> sets an instance name to subscribe input in the model namespace. The full address of this node will be <b>
+					<i>&lt;model name&gt;/audio/in.&lt;argument&gt;</i>
+				</b>
+				<br />
+				<br />It also sets the name of a <o>j.out~</o> to pair with
+			</description>
+		</objarg>
+	</objarglist>
+	<methodlist>
+		
+		
+		</methodlist>
+	<attributelist>
+		<attribute name="bypass" get="1" set="1" type="int" size="1">
+			<digest>
+				Send incoming audio signal to paired <o>j.out~</o> and turn off output
+			</digest>
+			<description>
+				While <at>bypass</at> is on, silence goes to the algorithm and the paired <o>j.out~</o> passes on what entered here. The change is faded over 10 milliseconds. This attribute is internally linked to the model's parameter <b>
+					<i>audio/bypass</i>
+				</b>
+			</description>
+			<attributelist>
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
+			</attributelist>
+		</attribute>
+		<attribute name="mute" get="1" set="1" type="int" size="1">
+			<digest>
+				Mute incoming signal
+			</digest>
+			<description>
+				While <at>mute</at> is on, silence goes to the algorithm (faded over 10 milliseconds). This attribute is internally linked to the model's parameter <b>
+					<i>audio/mute</i>
+				</b>
+			</description>
+			<attributelist>
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
+			</attributelist>
+		</attribute>
+	</attributelist>
+	<examplelist>
+		<example caption="" img="" />
+	</examplelist>
+	<seealsolist>
+		<seealso name="j.out~" type="refpage" module="modular" />
+		<seealso name="j.in" type="refpage" module="modular" />
+		<seealso name="j.model" type="refpage" module="modular" />
+		<seealso name="j.ui" type="refpage" module="modular" />
+	</seealsolist>
+</c74object>

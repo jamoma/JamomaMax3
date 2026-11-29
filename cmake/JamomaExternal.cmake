@@ -24,6 +24,7 @@ function(jamoma_add_external)
         message(FATAL_ERROR "jamoma_add_external needs NAME and SOURCES")
     endif()
     string(REPLACE "." "_" target "${JE_NAME}")
+    string(REPLACE "~" "_tilde" target "${target}") # a target name may not contain a tilde
     add_library(${target} MODULE ${JE_SOURCES})
 
     target_include_directories(${target} SYSTEM PRIVATE
@@ -54,8 +55,9 @@ function(jamoma_add_external)
         target_link_libraries(${target} PRIVATE "${JAMOMA_MSP_LIB}" "${JAMOMA_JIT_LIB}")
         target_link_options(${target} PRIVATE ${JAMOMA_MAX_LINK_FLAGS})
         # The binary is in <name>.mxo/Contents/MacOS, so the package root is four levels up.
-        # An identifier may not contain an underscore (j.parameter_array).
+        # An identifier may not contain an underscore (j.parameter_array) or a tilde (j.in~).
         string(REPLACE "_" "-" JE_BUNDLE_NAME "${JE_NAME}")
+        string(REPLACE "~" "-tilde" JE_BUNDLE_NAME "${JE_BUNDLE_NAME}")
         set_target_properties(${target} PROPERTIES
             BUNDLE ON
             BUNDLE_EXTENSION "mxo"

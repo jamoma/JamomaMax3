@@ -16,6 +16,7 @@
 
 #include "c74_min.h"
 
+#include "jamoma/readable_colours.hpp"
 #include "jamoma/registry.hpp"
 
 namespace jamoma_max {
@@ -183,6 +184,52 @@ inline std::optional<std::string> patcher_argument(const void* patcher)
 }
 
 /**
+ * @brief Sets the attributes that a patcher was loaded with (`limiter~.model limiter @amenities none`) on an object, as the old models did.
+ *
+ * Takes the words of the bpatcher's arguments, or of the abstraction's box, from the first that begins with `@`.
+ * @param patcher The patcher (as patcher_of gives it). @param target The object whose attributes are set.
+ */
+inline void apply_patcher_attributes(const void* patcher, c74::max::t_object* target)
+{
+    if (patcher == nullptr) {
+        return;
+    }
+    auto* box = static_cast<c74::max::t_object*>(c74::max::object_attr_getobj(
+        const_cast<c74::max::t_object*>(static_cast<const c74::max::t_object*>(patcher)), c74::max::gensym("box")));
+    if (box == nullptr) {
+        return;
+    }
+    long count = 0;
+    c74::max::t_atom* values = nullptr;
+    if (c74::max::object_classname(box) == c74::max::gensym("bpatcher")) {
+        if (c74::max::object_attr_getvalueof(box, c74::max::gensym("args"), &count, &values) != 0) {
+            return;
+        }
+    } else if (c74::max::object_classname(box) == c74::max::gensym("newobj")) {
+        auto* field = static_cast<c74::max::t_object*>(c74::max::object_attr_getobj(box, c74::max::gensym("textfield")));
+        char* text = nullptr;
+        long length = 0;
+        if (field == nullptr) {
+            return;
+        }
+        c74::max::object_method(field, c74::max::gensym("gettextptr"), &text, &length);
+        if (text == nullptr || c74::max::atom_setparse(&count, &values, text) != 0) {
+            return;
+        }
+    }
+    if (values == nullptr) {
+        return;
+    }
+    for (long i = 0; i < count; ++i) {
+        if (c74::max::atom_gettype(values + i) == c74::max::A_SYM && c74::max::atom_getsym(values + i)->s_name[0] == '@') {
+            c74::max::attr_args_process(target, static_cast<short>(count - i), values + i);
+            break;
+        }
+    }
+    c74::max::sysmem_freeptr(values);
+}
+
+/**
  * @brief The view an object belongs to: its patcher, or the nearest one around it, that has a `j.view`.
  *
  * The search goes up through subpatchers and stops at a model patcher. Main thread.
@@ -206,10 +253,11 @@ inline const void* enclosing_view(const void* patcher)
  * @brief The address of the model a view patcher is bound to, if there is one now.
  *
  * With a model argument (that of j.view, else the first argument the view's patcher was loaded with): an absolute address is used as it is, a relative one is
- * taken below the model of the patcher that contains the view (the root if there is none). Without one, the patcher that contains the view is searched for a model patcher of the same class (`qmetro.view`
+ * taken below the model of what contains the view: of the nearest enclosing view (the one it is bound to; while that view waits, so does this one) or of
+ * the nearest enclosing model patcher, whichever is closer (the root if there is neither). Without one, the patcher that contains the view is searched for a model patcher of the same class (`qmetro.view`
  * finds `qmetro.model`). The answer is worked out from what exists now, so it follows models coming and going.
  * @param view_patcher The patcher of the view.
- * @return The address of the model, or nothing while there is none (the view is waiting).
+ * @return The address of the model (or the address below a model that the view names), or nothing while there is no model (the view is waiting).
  */
 inline std::optional<std::string> view_model_address(const void* view_patcher)
 {
@@ -224,7 +272,15 @@ inline std::optional<std::string> view_model_address(const void* view_patcher)
     std::string address;
     if (!argument->empty()) {
         std::string base;
-        for (const void* p = container; p != nullptr; p = parent_patcher(p)) {
+        for (const void* p = container; p != nullptr && (*argument)[0] != '/'; p = parent_patcher(p)) {
+            if (jamoma::Registry::instance().views().find(p)) { // a view inside a view: below the model of the outer one
+                const std::optional<std::string> outer = view_model_address(p);
+                if (!outer) {
+                    return std::nullopt;
+                }
+                base = *outer;
+                break;
+            }
             if (const jamoma::Model* model = jamoma::Registry::instance().contexts().find(p)) {
                 base = model->address().str();
                 break;
@@ -243,15 +299,19 @@ inline std::optional<std::string> view_model_address(const void* view_patcher)
     if (address.empty()) {
         return std::nullopt;
     }
-    jamoma::Node* node = jamoma::Registry::instance().names().lookup(jamoma::Address::parse(address));
-    auto* model = node != nullptr ? dynamic_cast<jamoma::Model*>(node->object()) : nullptr;
-    if (model == nullptr) {
-        return std::nullopt;
-    }
-    // A model that is being removed is told to the observers while it is still in the namespace: it counts only while a patcher has it.
-    for (const auto& entry : jamoma::Registry::instance().contexts().all()) {
-        if (entry.second == model) {
-            return address;
+    // The address is that of a model, or lies below one: a view of one part of a model, such as one filter of an equalizer. Such a part may not be
+    // there yet (or any more) while the equalizer has fewer filters; the objects of the view follow the namespace themselves, so the view counts as
+    // bound as soon as the model is there.
+    for (jamoma::Address at = jamoma::Address::parse(address); !at.path().empty(); at = at.parent()) {
+        jamoma::Node* node = jamoma::Registry::instance().names().lookup(at);
+        if (auto* model = node != nullptr ? dynamic_cast<jamoma::Model*>(node->object()) : nullptr) {
+            // A model that is being removed is told to the observers while it is still in the namespace: it counts only while a patcher has it.
+            for (const auto& entry : jamoma::Registry::instance().contexts().all()) {
+                if (entry.second == model) {
+                    return address;
+                }
+            }
+            return std::nullopt;
         }
     }
     return std::nullopt;
@@ -331,5 +391,18 @@ private:
     std::shared_ptr<void> handle_; /**< The observer registration for models. */
     std::shared_ptr<void> views_;  /**< The observer registration for views. */
 };
+
+/**
+ * @brief A colour of a patcher, as Max has it from the theme or the patcher's own settings (for example `locked_bgcolor`).
+ * @param patcher The patcher (may be null). @param name The attribute of the patcher. @param fallback Used if it cannot be read. @return The colour.
+ */
+inline jamoma::Rgba patcher_colour(c74::max::t_object* patcher, const char* name, const jamoma::Rgba& fallback)
+{
+    c74::max::t_jrgba c{};
+    if (patcher == nullptr || c74::max::object_attr_getjrgba(patcher, c74::max::gensym(name), &c) != 0) {
+        return fallback;
+    }
+    return {c.red, c.green, c.blue, c.alpha};
+}
 
 } // namespace jamoma_max

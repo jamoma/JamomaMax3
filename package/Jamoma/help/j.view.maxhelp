@@ -80,7 +80,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-5",
                                     "ignoreclick": 1,
                                     "jsarguments": [ "j.view" ],
@@ -89,7 +89,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 8.0, 10.0, 130.5, 51.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 138.0, 58.0 ]
                                 }
                             },
                             {

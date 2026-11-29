@@ -14,6 +14,7 @@
 #include "jamoma/readable_colours.hpp"
 
 using Catch::Approx;
+using jamoma::Adjustable;
 using jamoma::Rgba;
 using jamoma::SliderColours;
 
@@ -221,4 +222,48 @@ TEST_CASE("panel_a_translucent_header_of_the_user_is_judged_as_seen", "[colours]
     jamoma::PanelChosen chosen;
     chosen.header = true;
     CHECK(jamoma::panel_colours(given, chosen, kDark).text == kDark.text);
+}
+
+/** On any patcher background an automatic slider stands out: its background, even more its border, and bar and text stay clear on it. */
+TEST_CASE("slider_stands_out_on_every_patcher_background", "[colours]")
+{
+    // the colours of a dark and of a light Max theme: track, bar, text, knob, border
+    const SliderColours themes[] = {
+        {{0.172, 0.172, 0.172, 1}, {0.199, 0.347, 0.529, 1}, {0.85, 0.85, 0.85, 1}, {0.594, 0.721, 0.928, 1}, {0.172, 0.172, 0.172, 1}},
+        {{0.78, 0.78, 0.78, 1}, {0.55, 0.7, 0.9, 1}, {0.1, 0.1, 0.1, 1}, {0.2, 0.35, 0.6, 1}, {0.78, 0.78, 0.78, 1}}};
+    for (const SliderColours& theme : themes) {
+        for (int i = 0; i <= 100; ++i) {
+            const double grey = i / 100.0;
+            const Rgba patcher{grey, grey, grey, 1};
+            const SliderColours c = jamoma::slider_colours_on(theme, Adjustable(), patcher);
+            CAPTURE(grey);
+            CHECK(contrast_ratio(c.track, patcher) >= jamoma::kHeaderSeparation);
+            CHECK(contrast_ratio(c.border, patcher) >= jamoma::kLineContrast);
+            CHECK(contrast_ratio(c.text, c.track) >= jamoma::kTextContrast);
+            CHECK(contrast_ratio(c.text, c.bar) >= jamoma::kTextContrast);
+            CHECK(contrast_ratio(c.bar, c.track) >= 1.3);
+            CHECK(contrast_ratio(c.knob, c.track) >= jamoma::kLineContrast);
+        }
+    }
+}
+
+/** A background that already stands out is kept. */
+TEST_CASE("slider_background_that_stands_out_is_kept", "[colours]")
+{
+    const SliderColours theme{{0.172, 0.172, 0.172, 1}, {0.199, 0.347, 0.529, 1}, {0.85, 0.85, 0.85, 1}, {0.594, 0.721, 0.928, 1}, {0.172, 0.172, 0.172, 1}};
+    CHECK(jamoma::slider_colours_on(theme, Adjustable(), Rgba{0.9, 0.9, 0.9, 1}).track == theme.track);
+}
+
+/** Colours the user chose are used as they are, background and border included. */
+TEST_CASE("slider_colours_of_the_user_are_not_changed_on_a_patcher", "[colours]")
+{
+    const SliderColours mine{{0.2, 0.2, 0.2, 1}, {0.21, 0.21, 0.21, 1}, {0.22, 0.22, 0.22, 1}, {0.23, 0.23, 0.23, 1}, {0.24, 0.24, 0.24, 1}};
+    Adjustable none;
+    none.track = none.border = none.bar = none.text = none.knob = false;
+    const SliderColours c = jamoma::slider_colours_on(mine, none, Rgba{0.2, 0.2, 0.2, 1});
+    CHECK(c.track == mine.track);
+    CHECK(c.border == mine.border);
+    CHECK(c.bar == mine.bar);
+    CHECK(c.text == mine.text);
+    CHECK(c.knob == mine.knob);
 }

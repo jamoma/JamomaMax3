@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="qmetro.model" module="" category="Jamoma">
+	<digest>A qmetro module (like metro, but can drop frames).</digest>
+	<description>A qmetro module (like metro, but can drop frames).</description>
+	<metadatalist>
+		<metadata name="author">Jamoma</metadata>
+		<metadata name="tag">Jamoma</metadata>
+	</metadatalist>
+</c74object>

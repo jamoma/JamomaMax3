@@ -38,7 +38,9 @@ struct SliderColours {
 struct Adjustable {
     bool bar = true;  /**< The bar. */
     bool text = true; /**< The text. */
-    bool knob = true; /**< The line. */
+    bool knob = true;   /**< The line. */
+    bool track = true;  /**< The background (changed by slider_colours_on only). */
+    bool border = true; /**< The border (changed by slider_colours_on only). */
 };
 
 /** The contrast the text keeps with the track and the bar. */
@@ -60,6 +62,23 @@ JAMOMA_API double contrast_ratio(const Rgba& one, const Rgba& other);
  * @param wanted The colours as given. @param adjustable Which of them may change. @return The colours to draw with.
  */
 JAMOMA_API SliderColours readable_colours(const SliderColours& wanted, const Adjustable& adjustable = Adjustable());
+
+/** The contrast the bar keeps with the track, so that it is easy to tell from it. */
+constexpr double kBarSeparation = 1.3;
+/** The contrast an automatic header (j.ui) and an automatic slider background keep with what they lie on. */
+constexpr double kHeaderSeparation = 1.35;
+
+/**
+ * @brief readable_colours() for a slider that lies on a patcher: it also has to stand out there.
+ *
+ * An adjustable background that is hard to tell from the patcher (contrast under 1.35) becomes the patcher's colour darkened, or lightened if black
+ * is not far enough, as the header of a panel; an adjustable border takes a grey that stands out on the patcher (contrast 3). Then the rules of
+ * readable_colours() apply, and an adjustable bar that is hard to tell from the background moves until it is not.
+ *
+ * @param wanted The colours as given. @param adjustable Which of them may change. @param patcher The background of the patcher.
+ * @return The colours to draw with.
+ */
+JAMOMA_API SliderColours slider_colours_on(const SliderColours& wanted, const Adjustable& adjustable, const Rgba& patcher);
 
 /** The colours of a model panel (j.ui). */
 struct PanelColours {
@@ -85,9 +104,6 @@ struct PanelSurroundings {
     Rgba text;      /**< The text colour of the theme. */
     Rgba highlight; /**< The highlight colour of the theme. */
 };
-
-/** The contrast an automatic header keeps with the panel. */
-constexpr double kHeaderSeparation = 1.35;
 
 /**
  * @brief The colours a panel is drawn with. A colour the user chose is used as it is.

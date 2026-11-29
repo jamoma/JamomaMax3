@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="j.dcblock~" module="" category="Jamoma">
+	<digest>Remove a constant offset</digest>
+	<description>A filter that removes a constant offset (DC) from each channel: y = x - x1 + 0.9997 * y1.</description>
+	<metadatalist>
+		<metadata name="author">Jamoma</metadata>
+		<metadata name="tag">Jamoma</metadata>
+	</metadatalist>
+	<inletlist>
+		<inlet id="0" type="signal">
+			<digest>Input 1</digest>
+			<description>Input 1</description>
+		</inlet>
+		<inlet id="1" type="signal">
+			<digest>Input 2</digest>
+			<description>Input 2</description>
+		</inlet>
+	</inletlist>
+	<outletlist>
+		<outlet id="0" type="signal">
+			<digest>Output 1</digest>
+			<description>Output 1</description>
+		</outlet>
+		<outlet id="1" type="signal">
+			<digest>Output 2</digest>
+			<description>Output 2</description>
+		</outlet>
+		<outlet id="2" type="anything">
+			<digest>Dump outlet: the answers to attribute queries</digest>
+			<description>Dump outlet: the answers to attribute queries</description>
+		</outlet>
+	</outletlist>
+	<objarglist>
+		<objarg id="0" name="channels" type="int" optional="1">
+			<digest>Number of channels</digest>
+			<description>The number of channels, 2 without an argument: one signal inlet and outlet for each.</description>
+		</objarg>
+	</objarglist>
+	<methodlist>
+		<method name="clear">
+			<arglist />
+			<digest>Forget the past</digest>
+			<description>Empties what the object remembers of earlier samples.</description>
+		</method>
+	</methodlist>
+	<attributelist>
+		<attribute name="bypass" get="1" set="1" type="int" size="1">
+			<digest>Pass the input unprocessed</digest>
+			<description>When on, the input goes to the outputs unprocessed. The change is faded over 10 milliseconds.</description>
+			<attributelist><attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" /></attributelist>
+		</attribute>
+		<attribute name="mute" get="1" set="1" type="int" size="1">
+			<digest>Silence</digest>
+			<description>When on, the outputs are silent. The change is faded over 10 milliseconds.</description>
+			<attributelist><attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" /></attributelist>
+		</attribute>
+	</attributelist>
+	<seealsolist>
+		<seealso name="j.overdrive~" />
+		<seealso name="j.limiter~" />
+	</seealsolist>
+</c74object>

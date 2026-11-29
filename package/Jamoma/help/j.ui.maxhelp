@@ -15,7 +15,7 @@
             1165.0,
             697.0
         ],
-        "default_fontsize": 10.0,
+        "default_fontsize": 12.0,
         "gridsize": [
             10.0,
             5.0
@@ -53,8 +53,8 @@
                     "patching_rect": [
                         487.0,
                         311.0,
-                        24.0,
-                        20.0
+                        29.0,
+                        22.0
                     ],
                     "text": "p ?"
                 }
@@ -1905,31 +1905,41 @@
                                             {
                                                 "box": {
                                                     "id": "obj-8",
-                                                    "maxclass": "comment",
+                                                    "maxclass": "newobj",
                                                     "numinlets": 1,
-                                                    "numoutlets": 0,
+                                                    "numoutlets": 2,
+                                                    "outlettype": [
+                                                        "signal",
+                                                        ""
+                                                    ],
                                                     "patching_rect": [
                                                         20.0,
                                                         127.0,
-                                                        220.0,
-                                                        20.0
+                                                        50.0,
+                                                        22.0
                                                     ],
-                                                    "text": "[j.out~: not in this version yet]"
+                                                    "style": "",
+                                                    "text": "j.out~ 1"
                                                 }
                                             },
                                             {
                                                 "box": {
                                                     "id": "obj-7",
-                                                    "maxclass": "comment",
+                                                    "maxclass": "newobj",
                                                     "numinlets": 1,
-                                                    "numoutlets": 0,
+                                                    "numoutlets": 2,
+                                                    "outlettype": [
+                                                        "signal",
+                                                        ""
+                                                    ],
                                                     "patching_rect": [
                                                         20.0,
                                                         54.0,
-                                                        220.0,
-                                                        20.0
+                                                        43.0,
+                                                        22.0
                                                     ],
-                                                    "text": "[j.in~: not in this version yet]"
+                                                    "style": "",
+                                                    "text": "j.in~ 1"
                                                 }
                                             },
                                             {
@@ -2008,6 +2018,62 @@
                                                     ],
                                                     "source": [
                                                         "obj-2",
+                                                        0
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [
+                                                        "obj-7",
+                                                        0
+                                                    ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [
+                                                        "obj-11",
+                                                        0
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [
+                                                        "obj-8",
+                                                        0
+                                                    ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [
+                                                        "obj-4",
+                                                        0
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [
+                                                        "obj-4",
+                                                        0
+                                                    ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [
+                                                        "obj-7",
+                                                        0
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [
+                                                        "obj-12",
+                                                        0
+                                                    ],
+                                                    "disabled": 0,
+                                                    "hidden": 0,
+                                                    "source": [
+                                                        "obj-8",
                                                         0
                                                     ]
                                                 }
@@ -2325,7 +2391,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-13",
                                     "ignoreclick": 1,
                                     "jsarguments": [
@@ -2338,12 +2404,7 @@
                                         ""
                                     ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [
-                                        4.0,
-                                        2.0,
-                                        354.5,
-                                        55.0
-                                    ]
+                                    "patching_rect": [ 10.0, 10.0, 92.0, 58.0 ]
                                 }
                             }
                         ],
@@ -2520,7 +2581,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-1",
                                     "ignoreclick": 1,
                                     "jsarguments": [
@@ -2533,12 +2594,7 @@
                                         ""
                                     ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [
-                                        4.0,
-                                        2.0,
-                                        354.5,
-                                        55.0
-                                    ]
+                                    "patching_rect": [ 10.0, 10.0, 92.0, 58.0 ]
                                 }
                             },
                             {
