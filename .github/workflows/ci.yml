@@ -37,8 +37,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+      # The official release file from GitHub, pinned by its checksum: the Chocolatey package downloads from SourceForge, which at times refuses.
       - name: Install Doxygen
-        run: choco install doxygen.install -y
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP\doxygen.zip"
+          $dir = "$env:RUNNER_TEMP\doxygen"
+          curl.exe -fsSL --retry 5 --retry-all-errors -o $zip https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.windows.x64.bin.zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "e84f54cfd49ef06b0b16536056dbec0c496323de28abcce53a4269463de35eaf") { throw "The Doxygen download does not have the expected checksum" }
+          Expand-Archive $zip -DestinationPath $dir
+          & "$dir\doxygen.exe" --version
+          $dir >> $env:GITHUB_PATH
       - name: Configure
         run: cmake --preset windows
       - name: Build
