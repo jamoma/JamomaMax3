@@ -228,6 +228,10 @@
 			<digest>Apply a state text</digest>
 			<description>What closing the state editor does: the words are joined with spaces and the two characters backslash n stand for a line break. Lines that cannot be read and parameters that do not exist are reported; the others are sent.</description>
 		</method>
+		<method name="presets/unsaved">
+			<digest>Are the presets unsaved?</digest>
+			<description>Answers presets/unsaved 1 on the dump outlet if the presets differ from the file last read or written, else 0. The same message is sent whenever this changes.</description>
+		</method>
 		<method name="alias/remove">
 			<arglist />
 			<digest>Remove the alias of the model</digest>

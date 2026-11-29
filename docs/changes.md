@@ -191,6 +191,9 @@ Corrections after the author went through the help patchers:
   old `j.reference_interface.maxpat`. It follows the node, shows a node that is gone as `(gone)`, offers the allowed values in menus, opens locked
   in presentation (the old window opened for editing), and a second request for an address brings its window forward. The windows belong to
   the `j.model` and close with it. Attributes the core does not let a patch set are shown only, and so is the value of a return.
+- **Unsaved presets** show (new): a dot on the menu circle of `j.ui`, and `presets/unsaved 0|1` from the dump outlet of `j.model` (and in the
+  `dump` of `j.ui`). Presets are unsaved while they differ from the file last read or written; a change with `preset:edit` counts, a recall does
+  not. Nothing is asked when a patch is closed.
 - **Open Preset Interface** is gone from the menu code. The old object made the item but never showed it, and the window is not built.
 
 ## Audio (milestone 6)

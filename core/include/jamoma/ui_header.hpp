@@ -15,6 +15,9 @@ inline constexpr double kHeaderIconEnd = 18.0;  /**< The circle with the triangl
 inline constexpr double kHeaderAddressX = 20.0; /**< Where the address is written. */
 inline constexpr double kHeaderAddressEnd = 100.0; /**< Clicks on the address up to here open its menu. */
 inline constexpr double kHeaderButtonStep = 16.0;  /**< From one round button to the next. */
+inline constexpr double kUnsavedMarkX = 16.0;      /**< The middle of the mark of unsaved presets, at the upper right of the circle: from the left. */
+inline constexpr double kUnsavedMarkY = 4.0;       /**< The same from the top. */
+inline constexpr double kUnsavedMarkRadius = 3.0;  /**< Its radius. */
 
 /** What a click on the header reaches. */
 enum class HeaderPart { Nothing, PresetMenu, ModelMenu, Active, Panel, Bypass, Mute, Mix, Gain };

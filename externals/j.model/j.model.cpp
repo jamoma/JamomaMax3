@@ -61,6 +61,8 @@ class j_model : public c74::min::object<j_model> {
     std::string last_file_;                    /**< The presets file used last. */
     jamoma_max::InspectorWindows inspectors_;  /**< The inspector windows opened by this object. */
     jamoma_max::TextEditor editor_;            /**< The editor window of `preset:edit`. */
+    std::shared_ptr<void> unsaved_watch_;      /**< Hears of changes of the presets. */
+    bool unsaved_ = false;                     /**< Whether the presets were last reported as unsaved. */
     std::optional<std::string> state_opened_; /**< The text the state editor was opened with, until it is applied. */
     bool placing_ = false;                     /**< True while place() runs. */
     std::string prefix_;                       /**< The address of the parent model the model sits below (empty: at the root). */
@@ -215,6 +217,12 @@ public:
         }
         c74::max::object_method(static_cast<c74::max::t_object*>(const_cast<void*>(static_cast<const void*>(patcher_))), c74::max::gensym("vis"));
         answer_open("model:internal/open", name_);
+        return {};
+    }};
+
+    /** `presets/unsaved`: answers on the dump outlet whether the presets differ from the file last read or written (1) or not (0). */
+    message<> presets_unsaved{this, "presets/unsaved", MIN_FUNCTION {
+        answer_unsaved(model_ && model_->presets().unsaved());
         return {};
     }};
 
@@ -597,6 +605,24 @@ private:
         open(name.data()); // last: opening a window runs other code
     }
 
+    /** Sends `presets/unsaved <0|1>` out of the dump outlet. @param unsaved The state. */
+    void answer_unsaved(bool unsaved)
+    {
+        c74::max::t_atom a;
+        c74::max::atom_setlong(&a, unsaved ? 1 : 0);
+        c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("presets/unsaved"), 1, &a);
+    }
+
+    /** Reports whether the presets are unsaved when that changes. */
+    void follow_unsaved()
+    {
+        if (!model_ || model_->presets().unsaved() == unsaved_) {
+            return;
+        }
+        unsaved_ = !unsaved_;
+        answer_unsaved(unsaved_);
+    }
+
     /** @return The 1-based position of the current preset as text, or empty. */
     std::string current_key() const
     {
@@ -621,6 +647,9 @@ private:
         std::stringstream text;
         text << in.rdbuf();
         if (apply_presets_text(text.str(), "preset:read " + path)) {
+            if (model_) {
+                model_->presets().mark_saved();
+            }
             last_file_ = path;
             presets = symbol(path);
         }
@@ -657,6 +686,12 @@ private:
             return;
         }
         out << jamoma::write_presets_text(model_->presets().presets());
+        out.close();
+        if (!out) {
+            c74::max::object_error(maxobj(), "preset:write: cannot write %s", path.c_str());
+            return;
+        }
+        model_->presets().mark_saved();
         last_file_ = path;
         presets = symbol(path);
     }
@@ -761,9 +796,12 @@ private:
         std::string description = model_ ? model_->description() : std::string(static_cast<symbol>(this->description.get()).c_str());
         int priority_value = model_ ? model_->priority() : static_cast<int>(this->priority.get());
         std::vector<jamoma::Preset> kept;
+        std::string saved; // what counts as saved moves with the presets
         const auto levels = audio_ ? audio_->levels() : jamoma::audio::AudioAmenities::Levels{}; // the audio settings move with the model
         if (model_) {
             kept = model_->presets().presets();
+            saved = model_->presets().saved_text();
+            unsaved_watch_.reset();
         }
         if (model_) {
             active_sub_ = jamoma::Subscription();
@@ -780,6 +818,8 @@ private:
         if (!kept.empty()) {
             model_->presets().replace_all(std::move(kept));
         }
+        model_->presets().restore_saved_text(std::move(saved));
+        unsaved_watch_ = model_->presets().observe([this] { follow_unsaved(); });
         make_amenities(levels);
         jamoma::Registry::instance().contexts().add(patcher_, model_.get());
         placing_ = false;

@@ -14,7 +14,7 @@
  * model directly; the reference, help and internal items are sent to the j.model, which opens the window, and out of the outlet as messages
  * (`model:reference/open`, `model:help/open`, `model:internal/open`) for a patch. Edit Current State opens the state editor of the j.model. `menu:list presets|model` answers every line of a menu as `menu:item <text> <enabled>` and `menu:choose presets|model <text>`
  * chooses one. The text is drawn, not edited (Min has no text field). The message `dump` answers `model:address <address>` or `model:waiting`, then
- * `preset:count <n>`, `presets <name>...` and `preset:current <name>`, on the outlet; this is what the own test reads.
+ * `preset:count <n>`, `presets/unsaved <0|1>` (a dot on the menu circle shows it too), `presets <name>...` and `preset:current <name>`, on the outlet; this is what the own test reads.
  *
  * If the outlet feeds an inlet of a subpatcher (a second panel of the view), a round button with a plus sign is shown in the header; a click on it,
  * or the message `panel`, sends `bang` out of the outlet, gives the subpatcher the address of the model as its title and opens it. `dump` then
@@ -347,6 +347,7 @@ private:
         return {};
     }};
     bool watching_ = false;   /**< Whether window_watch_ runs (it starts when the panel is first drawn with a second panel). */
+    std::shared_ptr<void> presets_watch_; /**< Redraws the mark when the presets of the model change. */
     bool shown_open_ = false; /**< Whether the button was last drawn as open. */
 
     static constexpr double kWindowWatchMs = 250.0; /**< How often the window of the second panel is looked at. */
@@ -438,6 +439,11 @@ private:
                     audio_watches_[i]->set_address(address.empty() ? jamoma::Address() : jamoma::Address::parse(address + "/audio/" + kAudio[i]));
                 }
             }
+        }
+        // the model may be another object at the same address: watch its presets afresh
+        presets_watch_.reset();
+        if (jamoma::Model* m = model()) {
+            presets_watch_ = m->presets().observe([this] { jamoma_max::defer_call(maxobj(), alive_.weak(), [this] { redraw(); }); });
         }
         redraw();
     }
@@ -737,6 +743,11 @@ private:
                 c74::max::jgraphics_line_to(g, 9.5, kHeader / 2.0 + 4.0);
                 c74::max::jgraphics_close_path(g);
                 c74::max::jgraphics_fill(g);
+                if (jamoma::Model* now = model(); now != nullptr && now->presets().unsaved()) { // a dot: the presets are not in the file
+                    colour(g, {1.0, 0.6, 0.15, 1.0});
+                    c74::max::jgraphics_arc(g, jamoma::kUnsavedMarkX, jamoma::kUnsavedMarkY, jamoma::kUnsavedMarkRadius, 0.0, JGRAPHICS_2PI);
+                    c74::max::jgraphics_fill(g);
+                }
             }
             {
                 // a round button with a letter or sign, as those of the audio controls: filled with the highlight while on, a ring while off
@@ -1049,6 +1060,11 @@ private:
         c74::max::t_atom count;
         c74::max::atom_setlong(&count, m == nullptr ? 0 : static_cast<c74::max::t_atom_long>(m->presets().names().size()));
         c74::max::outlet_anything(out.max_outlet(), c74::max::gensym("preset:count"), 1, &count);
+        if (m != nullptr) {
+            c74::max::t_atom unsaved;
+            c74::max::atom_setlong(&unsaved, m->presets().unsaved() ? 1 : 0);
+            c74::max::outlet_anything(out.max_outlet(), c74::max::gensym("presets/unsaved"), 1, &unsaved);
+        }
         if (m == nullptr || m->presets().names().empty()) {
             return;
         }

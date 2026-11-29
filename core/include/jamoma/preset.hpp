@@ -104,6 +104,14 @@ public:
      * @param entries The entries. @return What happened (`found` is true).
      */
     RecallReport apply(const std::vector<PresetEntry>& entries);
+    /** @return True if the presets differ from those last marked as saved (a new manager starts saved, with none). */
+    bool unsaved() const;
+    /** @brief Takes the present presets as the saved ones (after a file was read or written) and tells the observers. */
+    void mark_saved();
+    /** @return The saved presets in the text form (to move them to another manager). */
+    const std::string& saved_text() const noexcept { return saved_text_; }
+    /** @brief Sets what counts as saved, for a model that is made again. @param text A saved_text(). */
+    void restore_saved_text(std::string text);
     /** @brief Removes a preset. @param name_or_index Its name or 1-based position. @return False if there is none. */
     bool remove(std::string_view name_or_index);
     /** @brief Renames a preset. @param from Its name or 1-based position. @param to The new name (not taken). @return False if not possible. */
@@ -156,6 +164,7 @@ private:
     Address model_;                  /**< The model. */
     std::vector<Preset> presets_;    /**< The presets. */
     std::optional<std::size_t> current_; /**< The current preset. */
+    std::string saved_text_;         /**< The saved presets in the text form. */
 };
 
 } // namespace jamoma

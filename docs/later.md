@@ -6,7 +6,7 @@ Ideas that are wanted but belong to no milestone yet. Nothing here is decided in
 
 When presets were created, renamed or deleted since the patch was opened, the changes are lost without a word if the patch is closed before the presets file is written. Neither the old `j.model` and `j.ui` (as far as their sources were searched) nor the new ones warn about this.
 
-Proposed, as its own small feature, in this order:
+Steps 1 and 2 were built in milestone 7. Proposed, as its own small feature, in this order:
 
 1. **Show unsaved changes:** a small mark in the header of `j.ui`, and a report from `j.model` that a patch can react to.
 2. **Compare with the file:** "unsaved" means that the presets differ from what was last read or written (so Update Current Preset and reordering count, and undoing a change removes the mark).

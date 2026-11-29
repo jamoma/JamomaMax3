@@ -75,6 +75,7 @@ add_executable(jamoma_core_tests
     tests/preset_test.cpp
     tests/preset_files_test.cpp
     tests/preset_state_test.cpp
+    tests/preset_unsaved_test.cpp
     tests/remote_test.cpp
     tests/explorer_test.cpp
     tests/receiver_test.cpp

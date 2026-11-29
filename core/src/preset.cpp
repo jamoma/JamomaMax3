@@ -14,6 +14,7 @@
 
 #include "jamoma/data.hpp"
 #include "jamoma/model.hpp"
+#include "jamoma/preset_files.hpp"
 #include "jamoma/priority.hpp"
 
 namespace jamoma {
@@ -111,6 +112,20 @@ std::vector<std::string> PresetManager::names() const
         out.push_back(p.name);
     }
     return out;
+}
+
+bool PresetManager::unsaved() const { return write_presets_text(presets_) != saved_text_; }
+
+void PresetManager::mark_saved()
+{
+    saved_text_ = write_presets_text(presets_);
+    changed();
+}
+
+void PresetManager::restore_saved_text(std::string text)
+{
+    saved_text_ = std::move(text);
+    changed();
 }
 
 std::vector<PresetEntry> PresetManager::state() const
