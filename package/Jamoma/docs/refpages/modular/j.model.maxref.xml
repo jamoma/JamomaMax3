@@ -208,6 +208,18 @@
 			<digest>Replace the presets by a text</digest>
 			<description>What closing the editor window does: the words are joined with spaces and the two characters backslash n stand for a line break. A text without presets changes nothing.</description>
 		</method>
+		<method name="model:reference/open">
+			<digest>Open the model's reference page</digest>
+			<description>Opens the Max reference page of the model's class (the file class.model.maxref.xml). The dump outlet answers with the file name, or with missing, and the console says that there is none.</description>
+		</method>
+		<method name="model:help/open">
+			<digest>Open the model's help patcher</digest>
+			<description>Opens the help patcher of the model's class (the file class.model.maxhelp). The dump outlet answers with the file name, or with missing, and the console says that there is none.</description>
+		</method>
+		<method name="model:internal/open">
+			<digest>Show the model's patcher</digest>
+			<description>Opens the window of the patcher the model is in. The dump outlet answers with the model's name.</description>
+		</method>
 		<method name="alias/remove">
 			<arglist />
 			<digest>Remove the alias of the model</digest>

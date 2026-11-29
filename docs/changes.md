@@ -178,6 +178,13 @@ Corrections after the author went through the help patchers:
 - The model `osc_receive` listens on UDP port 12000 by default (before: 11111, on which some network equipment broadcasts packets that are not OSC, filling the Max console with errors). A patcher that sends to 11111 has to send to 12000, or set the `port` parameter of the model to 11111.
 - The left outlet of `j.view` reports again, as `<name> <value>`, the changes seen by the named remotes of the view (`j.remote <address> <name>`, relative addresses only) and by the parameters and returns in the view patcher. Not as before: two remotes with the same name are both reported under that name (the old namespace numbered the second one), views inside a view do not pass their reports on, and the elements of `j.remote_array` are not reported. Messages sent into the view are still repeated out of the outlet.
 
+## The menus of `j.ui` (milestone 7)
+
+- **Open Model Reference Page**, **Open Model Help Patch** and **Open Model Internal** open their window again: `j.model` answers
+  `model:reference/open`, `model:help/open` and `model:internal/open`, as the old object did. `j.ui` still sends the message out of its outlet.
+  New: the dump outlet of `j.model` answers each with the file or model name, or `missing`, and a model without a reference page or help patcher
+  gives one line in the console.
+
 ## Audio (milestone 6)
 
 - Audio read by address (`j.receive~`) is one block late, however the patch was built (the old object was 0 or 1 block late). A part of a patch that is muted from the start may be 2 blocks late after it is unmuted, if its source is processed after the receiver.

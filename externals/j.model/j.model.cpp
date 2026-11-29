@@ -171,6 +171,30 @@ public:
         return {};
     }};
 
+    /** `model:reference/open`: opens the Max reference page `<class>.model`; the dump outlet answers with the file name, or `missing`. */
+    message<> reference_open{this, "model:reference/open", MIN_FUNCTION {
+        if (args.empty()) {
+            open_document("model:reference/open", ".model.maxref.xml", "reference page", c74::max::classname_openrefpage);
+        }
+        return {};
+    }};
+
+    /** `model:help/open`: opens the help patcher of `<class>.model`; the dump outlet answers with the file name, or `missing`. */
+    message<> help_open{this, "model:help/open", MIN_FUNCTION {
+        open_document("model:help/open", ".model.maxhelp", "help patcher", c74::max::classname_openhelp);
+        return {};
+    }};
+
+    /** `model:internal/open`: shows the window of the model's patcher; the dump outlet answers with the model's name. */
+    message<> internal_open{this, "model:internal/open", MIN_FUNCTION {
+        if (patcher_ == nullptr) {
+            return {};
+        }
+        c74::max::object_method(static_cast<c74::max::t_object*>(const_cast<void*>(static_cast<const void*>(patcher_))), c74::max::gensym("vis"));
+        answer_open("model:internal/open", name_);
+        return {};
+    }};
+
     /** `preset:new [<position>] <name>`: stores the present state of the parameters as a preset (an existing name is stored again in place). */
     message<> preset_new{this, "preset:new", MIN_FUNCTION {
         std::vector<std::string> w = words(args);
@@ -463,6 +487,34 @@ private:
     static bool is_number(const std::string& text)
     {
         return !text.empty() && text.find_first_not_of("0123456789") == std::string::npos;
+    }
+
+    /** Sends `<message> <what>` out of the dump outlet. @param message The message answered. @param what The file or name, or `missing`. */
+    void answer_open(const char* message, const std::string& what)
+    {
+        c74::max::t_atom a;
+        c74::max::atom_setsym(&a, c74::max::gensym(what.c_str()));
+        c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym(message), 1, &a);
+    }
+
+    /**
+     * Opens a document of the model's class if its file is in the Max search path, else says in the console that there is none.
+     * @param message The message answered. @param suffix What follows the class in the file name. @param kind What to call it in the console.
+     * @param open The Max function that opens it, given `<class>.model`.
+     */
+    void open_document(const char* message, const char* suffix, const char* kind, void (*open)(char*))
+    {
+        const std::optional<std::string> cls = jamoma_max::patcher_class(patcher_);
+        const std::string stem = cls ? *cls : patcher_name();
+        const std::string file = stem + suffix;
+        if (jamoma_max::find_file(file).empty()) {
+            c74::max::object_error(maxobj(), "%s: %s.model has no %s", message, stem.c_str(), kind);
+            answer_open(message, "missing");
+            return;
+        }
+        std::string name = stem + ".model";
+        answer_open(message, file);
+        open(name.data()); // last: opening a window runs other code
     }
 
     /** @return The 1-based position of the current preset as text, or empty. */

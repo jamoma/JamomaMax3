@@ -6,6 +6,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ### New features
 
+- **The model menu of `j.ui`** opens the reference page, the help patcher and the patcher of the model; `j.model` takes `model:reference/open`, `model:help/open` and `model:internal/open`.
 - **`j.stats`.**
 - **`j.dcblock~`, `j.stereo_balance~`, `j.overdrive~`, `j.limiter~`.** `j.stereo_balance~` is the former `j.panorama~`, which still works as an alias.
 - **Audio models:** `input~`, `output~`, `degrade~`, `saturation~`, `limiter~`, `equalizer~`, `spectral_shift~`, `record~`, `balance~` (without its module) and `filter~`, with help patchers.

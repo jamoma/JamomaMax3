@@ -11,8 +11,8 @@
  * view can be turned to) and of what is below the model (user-defined and generic parameters, messages and returns); a choice there is sent out of the
  * outlet as `model:reference/open <address>`. Initialize Model State, the preset file items (Load / Save Presets File, Edit Presets File, sent to the j.model of the model), Create New Preset (asks for the name; a taken name is numbered, an empty one
  * becomes `preset <n>`; `preset:name <name>` does the same from a patch), Update and Delete Current Preset and the preset names (recall) act on the
- * model directly; the reference, help and internal items are sent out of the outlet as messages (`model:reference/open`, `model:help/open`,
- * `model:internal/open`) for a patch to act on. Edit Current State and Open Preset Interface are
+ * model directly; the reference, help and internal items are sent to the j.model, which opens the window, and out of the outlet as messages
+ * (`model:reference/open`, `model:help/open`, `model:internal/open`) for a patch. Edit Current State and Open Preset Interface are
  * not built and are grey. `menu:list presets|model` answers every line of a menu as `menu:item <text> <enabled>` and `menu:choose presets|model <text>`
  * chooses one. The text is drawn, not edited (Min has no text field). The message `dump` answers `model:address <address>` or `model:waiting`, then
  * `preset:count <n>`, `presets <name>...` and `preset:current <name>`, on the outlet; this is what the own test reads.
@@ -832,7 +832,15 @@ private:
         if (m == nullptr) {
             return {};
         }
-        const auto to_model = [this](const char* selector) { return [this, selector] { send_symbol(selector, model_); }; };
+        const auto to_model = [this](const char* selector) { // to the j.model, which opens the window, and out of the outlet for a patch
+            return [this, selector] {
+                const std::weak_ptr<int> alive = alive_.weak();
+                send_symbol(selector, model_);
+                if (!alive.expired()) {
+                    call_model(selector);
+                }
+            };
+        };
         const auto in_model = [this](const char* selector) { return [this, selector] { call_model(selector); }; }; // as the old object: no cord needed
         const auto current = m->presets().current();
         std::vector<Line> lines = {
