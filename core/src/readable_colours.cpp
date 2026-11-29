@@ -28,9 +28,6 @@ double luminance(const Rgba& c) { return 0.2126 * linear(c.r) + 0.7152 * linear(
 const Rgba kBlack{0, 0, 0, 1}; /**< Black. */
 const Rgba kWhite{1, 1, 1, 1}; /**< White. */
 
-/** The contrast between bar and track that keeps the bar easy to tell from the track. */
-constexpr double kBarSeparation = 1.3;
-
 /**
  * @brief The first colour on the way from one colour to another that the text can be read on and that differs enough from the track.
  * @param from Where to start. @param to Where to go. @param text The text colour. @param track The track.
@@ -112,6 +109,41 @@ SliderColours readable_colours(const SliderColours& wanted, const Adjustable& ad
     }
     if (adjustable.knob && contrast_ratio(out.knob, out.track) < kLineContrast) {
         out.knob = out.text;
+    }
+    return out;
+}
+
+SliderColours slider_colours_on(const SliderColours& wanted, const Adjustable& adjustable, const Rgba& patcher)
+{
+    SliderColours given = wanted;
+    if (adjustable.track && contrast_ratio(given.track, patcher) < kHeaderSeparation) {
+        given.track = header_for(patcher);
+    }
+    if (adjustable.border && contrast_ratio(given.border, patcher) < kLineContrast) {
+        // towards black or white, whichever is further from the patcher (it has at least 4.58)
+        const Rgba end = contrast_ratio(kBlack, patcher) > contrast_ratio(kWhite, patcher) ? kBlack : kWhite;
+        constexpr int kSteps = 200;
+        for (int i = 1; i <= kSteps; ++i) {
+            Rgba c = end;
+            c.a = static_cast<double>(i) / kSteps;
+            given.border = seen_on(c, patcher);
+            if (contrast_ratio(given.border, patcher) >= kLineContrast) {
+                break;
+            }
+        }
+    }
+    SliderColours out = readable_colours(given, adjustable);
+    if (adjustable.bar && contrast_ratio(out.bar, out.track) < kBarSeparation) {
+        const Rgba black{0, 0, 0, out.bar.a}, white{1, 1, 1, out.bar.a};
+        const bool light_text = luminance(out.text) > 0.18;
+        bool found = false;
+        Rgba bar = readable_towards(out.bar, light_text ? black : white, out.text, out.track, kBarSeparation, found); // away from the text
+        if (!found) {
+            bar = readable_towards(out.bar, light_text ? white : black, out.text, out.track, kBarSeparation, found);
+        }
+        if (found) {
+            out.bar = bar;
+        }
     }
     return out;
 }

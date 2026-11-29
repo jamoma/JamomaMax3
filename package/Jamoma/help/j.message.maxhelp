@@ -10,7 +10,7 @@
         },
         "classnamespace": "box",
         "rect": [ 241.0, 81.0, 1165.0, 902.0 ],
-        "default_fontsize": 10.0,
+        "default_fontsize": 12.0,
         "gridsize": [ 5.0, 5.0 ],
         "toolbars_unpinned_last_save": 15,
         "showrootpatcherontab": 0,
@@ -709,7 +709,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 262.0, 280.0, 125.0, 20.0 ],
+                    "patching_rect": [ 262.0, 280.0, 150.0, 22.0 ],
                     "style": "default",
                     "text": "p \"Dataspace & Ramp\""
                 }
@@ -1558,7 +1558,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 121.0, 152.5, 52.0, 20.0 ],
+                    "patching_rect": [ 121.0, 152.5, 62.0, 22.0 ],
                     "text": "p Range"
                 }
             },
@@ -2505,7 +2505,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 213.0, 249.0, 73.0, 20.0 ],
+                    "patching_rect": [ 213.0, 249.0, 88.0, 22.0 ],
                     "style": "default",
                     "text": "p Dataspace"
                 }
@@ -2532,7 +2532,7 @@
                         "boxes": [],
                         "lines": []
                     },
-                    "patching_rect": [ 486.0, 428.5, 26.0, 20.0 ],
+                    "patching_rect": [ 486.0, 428.5, 31.0, 22.0 ],
                     "style": "default",
                     "text": "p ?"
                 }
@@ -3145,7 +3145,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 177.0, 207.0, 77.0, 20.0 ],
+                    "patching_rect": [ 177.0, 207.0, 92.0, 22.0 ],
                     "style": "default",
                     "text": "p Ramp/Ease"
                 }
@@ -3881,7 +3881,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 72.5, 115.0, 44.0, 20.0 ],
+                    "patching_rect": [ 72.5, 115.0, 53.0, 22.0 ],
                     "style": "default",
                     "text": "p Type"
                 }
@@ -4622,7 +4622,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 384.0, 365.0, 54.0, 20.0 ],
+                    "patching_rect": [ 384.0, 365.0, 65.0, 22.0 ],
                     "saved_object_attributes": {
                         "style": "default"
                     },

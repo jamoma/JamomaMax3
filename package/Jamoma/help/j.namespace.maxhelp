@@ -8013,7 +8013,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-2",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -8026,12 +8026,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										10.0,
-										10.0,
-										274.0,
-										58.0
-									]
+									"patching_rect": [ 10.0, 10.0, 253.0, 58.0 ]
 								}
 							}
 						],
@@ -10650,7 +10645,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-2",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -10663,12 +10658,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										10.0,
-										10.0,
-										625.0,
-										55.0
-									]
+									"patching_rect": [ 10.0, 10.0, 253.0, 58.0 ]
 								}
 							}
 						],
@@ -15294,7 +15284,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-2",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -15307,12 +15297,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										10.0,
-										10.0,
-										274.0,
-										58.0
-									]
+									"patching_rect": [ 10.0, 10.0, 253.0, 58.0 ]
 								}
 							}
 						],
@@ -17724,7 +17709,7 @@
 				"type": "iLaX"
 			},
 			{
-				"name": "j.panorama~.mxo",
+				"name": "j.stereo_balance~.mxo",
 				"type": "iLaX"
 			},
 			{

@@ -854,10 +854,10 @@
 					"patching_rect": [
 						19.0,
 						216.5,
-						109.0,
+						126.0,
 						20.0
 					],
-					"text": "j.panorama~ 2"
+					"text": "j.stereo_balance~ 2"
 				}
 			},
 			{
@@ -1091,7 +1091,7 @@
 				"type": "iLaX"
 			},
 			{
-				"name": "j.panorama~.mxo",
+				"name": "j.stereo_balance~.mxo",
 				"type": "iLaX"
 			},
 			{

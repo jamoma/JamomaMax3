@@ -10,7 +10,7 @@
         },
         "classnamespace": "box",
         "rect": [ 296.0, 168.0, 1228.0, 810.0 ],
-        "default_fontsize": 10.0,
+        "default_fontsize": 12.0,
         "gridsize": [ 5.0, 5.0 ],
         "toolbarvisible": 0,
         "showrootpatcherontab": 0,
@@ -1837,7 +1837,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-1",
                                     "ignoreclick": 1,
                                     "jsarguments": [ "j.map" ],
@@ -1846,7 +1846,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 12.0, 13.0, 708.5, 53.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 115.0, 58.0 ]
                                 }
                             }
                         ],
@@ -2081,7 +2081,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-23",
                                     "ignoreclick": 1,
                                     "jsarguments": [ "j.map" ],
@@ -2090,7 +2090,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 12.0, 13.0, 708.5, 53.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 115.0, 58.0 ]
                                 }
                             },
                             {
@@ -2592,7 +2592,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-1",
                                     "ignoreclick": 1,
                                     "jsarguments": [ "j.map" ],
@@ -2601,7 +2601,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 12.0, 13.0, 710.5, 54.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 115.0, 58.0 ]
                                 }
                             },
                             {
@@ -4010,7 +4010,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-7",
                                     "ignoreclick": 1,
                                     "jsarguments": [ "j.map" ],
@@ -4019,7 +4019,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 12.0, 13.0, 708.5, 53.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 115.0, 58.0 ]
                                 }
                             },
                             {

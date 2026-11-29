@@ -112,24 +112,17 @@
                             },
                             {
                                 "box": {
-                                    "args": [ "@name", "midiin.model", "@description", "Receive and output messages from a MIDI device." ],
-                                    "bgmode": 1,
                                     "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
+                                    "filename": "helpdetails.js",
                                     "id": "obj-12",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "j.maxhelpui.maxpat",
+                                    "ignoreclick": 1,
+                                    "jsarguments": [ "midiin.model" ],
+                                    "maxclass": "jsui",
                                     "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "patching_rect": [ 0.0, 2.0, 696.0, 70.0 ],
-                                    "prototypename": "bphelp",
-                                    "varname": "maxhelpui",
-                                    "viewvisibility": 1
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 0.0, 2.0, 700.0, 80.0 ]
                                 }
                             },
                             {
@@ -319,21 +312,6 @@
                                     "numoutlets": 0,
                                     "patching_rect": [ 323.0, 113.0, 414.0, 60.0 ],
                                     "text": "USAGE\r1. Click on init to refresh the menu with the connected devices. \r2. Select device to use\r"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "border": 0,
-                                    "filename": "helpname.js",
-                                    "id": "obj-21",
-                                    "ignoreclick": 1,
-                                    "jsarguments": [ "hi" ],
-                                    "maxclass": "jsui",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "parameter_enable": 0,
-                                    "patching_rect": [ 10.0, 10.0, 43.30400466918945, 57.599853515625 ]
                                 }
                             }
                         ],

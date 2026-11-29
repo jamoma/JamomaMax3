@@ -22,6 +22,76 @@ def cleaned(*boxes, **patcher_keys):
     return p
 
 
+class HelpFontSizeTests(unittest.TestCase):
+    def test_help_patchers_get_12_for_a_default_size_of_10_also_in_subpatchers(self):
+        inner = {"boxes": [], "lines": [], "default_fontsize": 10.0}
+        p = {"boxes": [box("newobj", "p sub", patcher=inner)], "lines": [], "default_fontsize": 10.0}
+        cp.clean(p, help_patcher=True)
+        self.assertEqual((p["default_fontsize"], inner["default_fontsize"]), (12.0, 12.0))
+
+    def test_other_patchers_keep_a_default_size_of_10(self):
+        self.assertEqual(cleaned(default_fontsize=10.0)["default_fontsize"], 10.0)
+
+
+def tab(text, x, *boxes):
+    """A subpatcher entry shown as a tab at x."""
+    inner = {"boxes": list(boxes), "lines": [], "showontab": 1}
+    return box("newobj", text, patcher=inner, patching_rect=[x, 100.0, 50.0, 22.0])
+
+
+def headers(patcher):
+    """(script, argument) of every header in a patcher."""
+    return [(e["box"]["filename"], e["box"]["jsarguments"][0]) for e in patcher["boxes"] if e["box"]["maxclass"] == "jsui"]
+
+
+def old_header(**keys):
+    """The bpatcher header of the old help patchers."""
+    return box("bpatcher", name="j.maxhelpui.maxpat", patching_rect=[0.0, 0.0, 600.0, 70.0], **keys)
+
+
+class HeaderTests(unittest.TestCase):
+    def test_a_help_patcher_without_tabs_gets_helpdetails_for_the_old_header(self):
+        p = {"boxes": [old_header()], "lines": []}
+        cp.clean(p, help_patcher=True, help_name="a.model")
+        self.assertEqual(headers(p), [("helpdetails.js", "a.model")])
+
+    def test_the_leftmost_tab_gets_helpdetails_and_the_others_helpname_but_not_the_question_mark(self):
+        p = {"boxes": [tab("p ?", 300.0), tab("p More", 100.0, old_header()), tab("p Basic", 10.0, old_header())], "lines": []}
+        cp.clean(p, help_patcher=True, help_name="j.x")
+        inner = {e["box"]["text"]: e["box"]["patcher"] for e in p["boxes"]}
+        self.assertEqual(headers(inner["p Basic"]), [("helpdetails.js", "j.x")])
+        self.assertEqual(headers(inner["p More"]), [("helpname.js", "j.x")])
+        self.assertEqual(headers(inner["p ?"]), [])
+        self.assertEqual(headers(p), [])
+
+    def test_wrong_and_extra_headers_are_put_right(self):
+        details = box("jsui", filename="helpdetails.js", jsarguments=["j.x"], patching_rect=[10.0, 10.0, 500.0, 100.0])
+        stray = box("jsui", filename="helpname.js", jsarguments=["hi"], patching_rect=[10.0, 10.0, 50.0, 58.0])
+        stray["box"]["id"] = "obj-2"
+        p = {"boxes": [tab("p Basic", 10.0, old_header(), stray), tab("p More", 100.0, details)], "lines": []}
+        cp.clean(p, help_patcher=True, help_name="j.x")
+        self.assertEqual(headers(p["boxes"][0]["box"]["patcher"]), [("helpdetails.js", "j.x")])
+        self.assertEqual(headers(p["boxes"][1]["box"]["patcher"]), [("helpname.js", "j.x")])
+
+    def test_a_pane_without_header_gets_one_and_its_content_moves_below_it(self):
+        comment = box("comment", "here", patching_rect=[20.0, 30.0, 100.0, 20.0])
+        comment["box"]["id"] = "obj-5"
+        more = tab("p More", 100.0, comment)
+        more["box"]["patcher"]["lines"] = [{"patchline": {"source": ["obj-5", 0], "destination": ["obj-5", 0], "midpoints": [1.0, 40.0]}}]
+        p = {"boxes": [tab("p Basic", 10.0), more], "lines": []}
+        cp.clean(p, help_patcher=True, help_name="j.x")
+        pane = more["box"]["patcher"]
+        self.assertEqual(headers(pane), [("helpname.js", "j.x")])
+        self.assertEqual(comment["box"]["patching_rect"], [20.0, 75.0, 100.0, 20.0])
+        self.assertEqual(pane["lines"][0]["patchline"]["midpoints"], [1.0, 85.0])
+        self.assertEqual(len({e["box"]["id"] for e in pane["boxes"]}), len(pane["boxes"]))
+
+    def test_the_old_header_leaves_the_dependency_list(self):
+        p = {"boxes": [old_header()], "lines": [], "dependency_cache": [{"name": "j.maxhelpui.maxpat"}, {"name": "j.maxhelpuiResize.js"}, {"name": "j.x.mxo"}]}
+        cp.clean(p, help_patcher=True, help_name="j.x")
+        self.assertEqual(p["dependency_cache"], [{"name": "j.x.mxo"}])
+
+
 class ColourTests(unittest.TestCase):
     def test_comments_objects_messages_and_panels_lose_their_colours(self):
         c = [1.0, 0.0, 0.0, 1.0]

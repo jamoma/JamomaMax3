@@ -3,16 +3,20 @@
 
 /**
  * @file j.textslider.cpp
- * @brief j.textslider: a slider that shows a text and, while the mouse is over it, its value.
+ * @brief j.textslider: a slider that shows a text and its value.
  *
- * One inlet, one outlet (the value). The arithmetic is jamoma/slider.hpp, the behaviour that of the old object (docs/inventory/j.textslider.md):
+ * One inlet, one outlet (the value, after the symbol of `prepend` if there is one; `noprepend` removes it). The arithmetic is jamoma/slider.hpp, the behaviour that of the old object (docs/inventory/j.textslider.md):
  * `int` and `float` give a value that is output as it is and drawn limited to the range, `set` the same without output, `bang` outputs it.
  * A click jumps to the position (`clickjump`), a drag moves it (Command: whole numbers; Shift: fine), Control and a double click give
  * `defaultvalue`. Values are accepted on any thread and output on it; drawing happens on the main thread.
  *
+ * The text is on the left and the value on the right, both centred from top to bottom; when there is not room for both, the text is shown and the
+ * value takes its place while the mouse is over the slider (jamoma::slider_layout). The font is Arial in the size of `fontsize` (12). Max's own font
+ * attributes are not switched on: asking Max for them (JBOX_FONTATTR) also replaces textcolor with an attribute of Max's that has no value here.
+ *
  * Colours follow the Max theme: a colour attribute that has its default takes the theme's colour for that part (track and border
- * `live_control_bg`, bar `live_selection`, text `live_control_fg`, knob `live_value_bar`), and those theme colours are adjusted where needed so that
- * the text can be read (jamoma/readable_colours.hpp). A colour the user sets is used as it is.
+ * `live_control_bg`, bar `live_selection`, text `live_control_fg`, knob `live_value_bar`), and those colours are adjusted where needed so that
+ * the slider stands out on the patcher and the text can be read (jamoma/readable_colours.hpp). A colour the user sets is used as it is.
  */
 
 #include <atomic>
@@ -30,10 +34,11 @@ using namespace c74::min;
 using namespace c74::min::ui;
 
 /** The j.textslider external. */
-class j_textslider : public c74::min::object<j_textslider>, public c74::min::ui_operator<160, 20> {
+class j_textslider : public c74::min::object<j_textslider>, public c74::min::ui_operator<160, 22> {
     // State comes before the attributes: Min runs every attribute setter with its default while constructing them.
     std::atomic<double> value_{0.0};   /**< The value last given (not limited to the range). */
     std::atomic<bool> over_{false};    /**< Whether the mouse is over the box. */
+    bool dragging_ = false;            /**< Whether the mouse button is held after a click on the box. */
     double anchor_ = 0.0;              /**< The value the drag moves. */
     double last_x_ = 0.0;              /**< Where the pointer was across at the last drag step. */
     double last_y_ = 0.0;              /**< Where the pointer was down at the last drag step. */
@@ -93,19 +98,43 @@ public:
         return {low, high};
     }}};
 
-    /** Where the text starts: pixels from the left and from the top. */
-    attribute<numbers> textpos{this, "textpos", {10.0, 4.0}, title{"Text position"},
-        setter{MIN_FUNCTION {
-            refresh();
-            return jamoma_max::values_or_default(args, {10.0, 4.0});
-        }}};
-
     /** The text shown. */
     attribute<symbol> text_attribute{this, "text", "textslider", title{"Displayed Text"},
         setter{MIN_FUNCTION { refresh(); return args; }}}; // not named text: Min's ui_operator calls the object's text()
 
+    /** The size of the text and the value. */
+    attribute<double> fontsize{this, "fontsize", 12.0, title{"Font Size"},
+        setter{MIN_FUNCTION {
+            const double size = args.empty() ? 12.0 : static_cast<double>(args[0]);
+            refresh();
+            return {size >= 1.0 ? size : 12.0};
+        }}};
+
     /** The unit shown after the value. */
     attribute<symbol> unit{this, "unit", "", title{"Displayed Unit"}, setter{MIN_FUNCTION { refresh(); return args; }}};
+
+    /** A symbol put in front of every value that is output (`position 1.4`); empty (the default) for the value alone. */
+    attribute<symbol, threadsafe::yes> prepend_symbol{this, "prepend", "", title{"Prepend to Output"}};
+
+    /** `noprepend`: the value is output alone again. */
+    message<threadsafe::yes> m_noprepend{this, "noprepend", MIN_FUNCTION {
+        prepend_symbol = symbol("");
+        return {};
+    }};
+
+    /**
+     * Gives `prepend` a setter that also takes no value, as an emptied field of the Inspector sends: Min ignores a symbol attribute without a value,
+     * so the old one would stay.
+     */
+    message<> maxclass_setup{this, "maxclass_setup", MIN_FUNCTION {
+        c74::max::t_class* c = args[0];
+        auto* attribute_of_class = static_cast<c74::max::t_object*>(c74::max::class_attr_get(c, c74::max::gensym("prepend")));
+        if (attribute_of_class != nullptr) {
+            c74::max::object_method(attribute_of_class, c74::max::gensym("setmethod"), c74::max::gensym("set"),
+                reinterpret_cast<c74::max::method>(set_prepend));
+        }
+        return {};
+    }};
 
     /** Which movement of the mouse moves the value: horizontal, vertical or both (the larger one). */
     attribute<symbol> tracking{this, "tracking", "horizontal", title{"Mouse Tracking"}, range{"horizontal", "vertical", "both"}};
@@ -113,8 +142,8 @@ public:
     /** Whether a click jumps to the value under the pointer. */
     attribute<int> clickjump{this, "clickjump", 1, title{"Jump to Value on Mouse Down"}, style::onoff};
 
-    /** Whether the value is shown while the mouse is over the box. */
-    attribute<int> showvalue{this, "showvalue", 1, title{"Shows Value while editing & hovering"}, style::onoff,
+    /** Whether the value is shown: beside the text, or in its place while the mouse is over a box without room for both. */
+    attribute<int> showvalue{this, "showvalue", 1, title{"Show Value"}, style::onoff,
         setter{MIN_FUNCTION { refresh(); return args; }}};
 
     /** The value of Control and a double click. */
@@ -142,7 +171,7 @@ public:
 
     /** Outputs the value. */
     message<threadsafe::yes> m_bang{this, "bang", MIN_FUNCTION {
-        out.send(value_.load());
+        send_value(value_.load());
         return {};
     }};
 
@@ -158,6 +187,7 @@ public:
         event e{args};
         last_x_ = e.x();
         last_y_ = e.y();
+        dragging_ = true;
         if (static_cast<int>(clickjump.get()) != 0) {
             double v = jamoma::slider_value_at(e.x(), e.target().width(), low(), high());
             if (e.is_command_key_down()) {
@@ -183,6 +213,13 @@ public:
         return {};
     }};
 
+    /** The button is released: a drag is over. */
+    message<> mouseup{this, "mouseup", MIN_FUNCTION {
+        dragging_ = false;
+        redraw();
+        return {};
+    }};
+
     /** Control and a double click give the default value. */
     message<> mousedoubleclick{this, "mousedoubleclick", MIN_FUNCTION {
         event e{args};
@@ -193,14 +230,14 @@ public:
         return {};
     }};
 
-    /** The pointer arrives: the value is shown. */
+    /** The pointer arrives: a box without room for text and value shows the value. */
     message<> mouseenter{this, "mouseenter", MIN_FUNCTION {
         over_ = true;
         redraw();
         return {};
     }};
 
-    /** The pointer leaves: the text is shown. */
+    /** The pointer leaves: such a box shows the text again. */
     message<> mouseleave{this, "mouseleave", MIN_FUNCTION {
         over_ = false;
         redraw();
@@ -217,8 +254,33 @@ private:
     void give(double v)
     {
         value_ = v;
-        out.send(v);
+        send_value(v);
         refresh();
+    }
+
+    /**
+     * The setter of `prepend` as Max calls it: no value counts as the empty symbol; the rest is Min's own setter.
+     * @param self The object. @param attribute_of_class The attribute. @param count The number of values. @param values The values.
+     * @return Max's error code.
+     */
+    static c74::max::t_max_err set_prepend(
+        c74::max::t_object* self, c74::max::t_object* attribute_of_class, long count, c74::max::t_atom* values)
+    {
+        c74::max::t_atom none;
+        c74::max::atom_setsym(&none, c74::max::gensym(""));
+        return c74::min::min_attr_setter<j_textslider>(reinterpret_cast<c74::min::minwrap<j_textslider>*>(self), attribute_of_class,
+            count > 0 ? count : 1, count > 0 ? values : &none);
+    }
+
+    /** Outputs a value, after the symbol of `prepend` if there is one. @param v The value. */
+    void send_value(double v)
+    {
+        const symbol first = prepend_symbol.get();
+        if (std::string(first.c_str()).empty()) {
+            out.send(v);
+        } else {
+            out.send(first, v);
+        }
     }
 
     /** Asks for a redraw on the main thread (once for a burst of values). */
@@ -237,7 +299,7 @@ private:
      * The colour of one part: the attribute if the user set it, else the colour of that part in the current Max theme (the default of the
      * attribute if the theme has none).
      * @param value The attribute. @param fallback Its default. @param theme The name of the theme colour.
-     * @param[out] follows Set to true if the theme colour is used. @return The colour.
+     * @param[out] follows Set to true if the colour is automatic (the attribute has its default). @return The colour.
      */
     static jamoma::Rgba theme_colour(const numbers& value, const jamoma::Rgba& fallback, const char* theme, bool& follows)
     {
@@ -245,7 +307,7 @@ private:
                                  value.size() > 2 ? value[2] : fallback.b, value.size() > 3 ? value[3] : fallback.a};
         const bool is_default = std::fabs(given.r - fallback.r) < 1e-4 && std::fabs(given.g - fallback.g) < 1e-4
                                 && std::fabs(given.b - fallback.b) < 1e-4 && std::fabs(given.a - fallback.a) < 1e-4;
-        follows = false;
+        follows = is_default;
         if (!is_default) {
             return given;
         }
@@ -253,22 +315,28 @@ private:
         if (c74::max::jcolor_getcolor(c74::max::gensym(theme), &on, &off) != 0) {
             return given;
         }
-        follows = true;
         return {on.red, on.green, on.blue, on.alpha};
     }
 
-    /** @return The colours to draw with now: the theme's or the user's, with the theme colours adjusted so that the text can be read. */
-    jamoma::SliderColours drawing_colours()
+    /**
+     * @param view The patcher view that is drawn.
+     * @return The colours to draw with now: the user's, and for the others the theme's, adjusted to the patcher and so that the text can be read.
+     */
+    jamoma::SliderColours drawing_colours(c74::max::t_object* view)
     {
         jamoma::SliderColours c;
         jamoma::Adjustable follows;
-        bool track = false, border = false;
-        c.track = theme_colour(bgcolor.get(), {0.172, 0.172, 0.172, 1.0}, "live_control_bg", track);
+        c.track = theme_colour(bgcolor.get(), {0.172, 0.172, 0.172, 1.0}, "live_control_bg", follows.track);
         c.bar = theme_colour(fgcolor.get(), {0.199, 0.347, 0.529, 1.0}, "live_selection", follows.bar);
         c.text = theme_colour(textcolor.get(), {0.85, 0.85, 0.85, 1.0}, "live_control_fg", follows.text);
         c.knob = theme_colour(knobcolor.get(), {0.594, 0.721, 0.928, 1.0}, "live_value_bar", follows.knob);
-        c.border = theme_colour(bordercolor.get(), {0.35, 0.35, 0.35, 1.0}, "live_control_bg", border);
-        return jamoma::readable_colours(c, follows);
+        c.border = theme_colour(bordercolor.get(), {0.35, 0.35, 0.35, 1.0}, "live_control_bg", follows.border);
+        c74::max::t_object* patcher = nullptr;
+        c74::max::object_obex_lookup(maxobj(), c74::max::gensym("#P"), &patcher);
+        const bool locked = view != nullptr && c74::max::object_attr_getlong(view, c74::max::gensym("locked")) != 0;
+        const jamoma::Rgba behind
+            = jamoma_max::patcher_colour(patcher, locked ? "locked_bgcolor" : "editing_bgcolor", {0.235, 0.235, 0.235, 1.0});
+        return jamoma::slider_colours_on(c, follows, behind);
     }
 
     /** Draws the slider into a target. @param t The target. */
@@ -276,7 +344,7 @@ private:
     {
         c74::max::t_jgraphics* g = t;
         const double w = t.width(), h = t.height();
-        const jamoma::SliderColours colours = drawing_colours();
+        const jamoma::SliderColours colours = drawing_colours(t.view());
         colour(g, colours.track);
         c74::max::jgraphics_rectangle(g, 0, 0, w, h);
         c74::max::jgraphics_fill(g);
@@ -296,18 +364,48 @@ private:
             c74::max::jgraphics_line_to(g, position, h - 1.0);
             c74::max::jgraphics_stroke(g);
         }
-        const std::string shown = over_ && static_cast<int>(showvalue.get()) != 0
-            ? jamoma::slider_value_text(value_.load(), static_cast<symbol>(unit.get()).c_str())
-            : std::string(static_cast<symbol>(text_attribute.get()).c_str());
-        const numbers at = textpos.get();
-        colour(g, colours.text);
-        c74::max::jgraphics_save(g);
-        c74::max::jgraphics_clip(g, 0, 0, w, h);
-        c74::max::jgraphics_select_font_face(g, "Arial", c74::max::JGRAPHICS_FONT_SLANT_NORMAL, c74::max::JGRAPHICS_FONT_WEIGHT_NORMAL);
-        c74::max::jgraphics_set_font_size(g, 10.0);
-        c74::max::jgraphics_move_to(g, at.empty() ? 10.0 : at[0], (at.size() < 2 ? 4.0 : at[1]) + 10.0);
-        c74::max::jgraphics_show_text(g, shown.c_str());
-        c74::max::jgraphics_restore(g);
+        draw_texts(g, w, h, colours.text);
+    }
+
+    /** Draws the text and the value where jamoma::slider_layout puts them. @param g The graphics context. @param w The width of the box.
+     * @param h Its height. @param c The colour of the text. */
+    void draw_texts(c74::max::t_jgraphics* g, double w, double h, const jamoma::Rgba& c)
+    {
+        c74::max::t_jfont* font = c74::max::jfont_create("Arial", c74::max::JGRAPHICS_FONT_SLANT_NORMAL, c74::max::JGRAPHICS_FONT_WEIGHT_NORMAL,
+            static_cast<double>(fontsize.get()));
+        const std::string name = static_cast<symbol>(text_attribute.get()).c_str();
+        const std::string number = jamoma::slider_value_text(value_.load(), static_cast<symbol>(unit.get()).c_str());
+        const auto width_of = [font](const std::string& s) {
+            double width = 0.0, height = 0.0;
+            if (!s.empty()) {
+                c74::max::jfont_text_measure(font, s.c_str(), &width, &height);
+                width = std::ceil(width) + 2.0; // a layout exactly as wide as the text would shorten it
+            }
+            return width;
+        };
+        const jamoma::SliderLayout places = jamoma::slider_layout(
+            w, width_of(name), width_of(number), static_cast<int>(showvalue.get()) != 0, over_ || dragging_);
+        const c74::max::t_jrgba ink{c.r, c.g, c.b, c.a};
+        const auto write = [&](const std::string& s, double left, double room, int side) {
+            if (s.empty() || room <= 0.0) {
+                return;
+            }
+            c74::max::t_jtextlayout* layout = c74::max::jtextlayout_create();
+            c74::max::jtextlayout_settextcolor(layout, const_cast<c74::max::t_jrgba*>(&ink));
+            c74::max::jtextlayout_set(layout, s.c_str(), font, left, 0.0, room, h,
+                static_cast<c74::max::t_jgraphics_text_justification>(side | c74::max::JGRAPHICS_TEXT_JUSTIFICATION_VCENTERED),
+                c74::max::JGRAPHICS_TEXTLAYOUT_USEELLIPSIS);
+            c74::max::jtextlayout_draw(layout, g);
+            c74::max::jtextlayout_destroy(layout);
+        };
+        if (places.text) {
+            write(name, places.text_left, places.text_width, c74::max::JGRAPHICS_TEXT_JUSTIFICATION_LEFT);
+        }
+        if (places.value) { // alone, the value stands where the text would
+            write(number, places.value_left, places.value_width,
+                places.text ? c74::max::JGRAPHICS_TEXT_JUSTIFICATION_RIGHT : c74::max::JGRAPHICS_TEXT_JUSTIFICATION_LEFT);
+        }
+        c74::max::jfont_destroy(font);
     }
 };
 

@@ -1144,7 +1144,7 @@
 				"type": "iLaX"
 			},
 			{
-				"name": "j.panorama~.mxo",
+				"name": "j.stereo_balance~.mxo",
 				"type": "iLaX"
 			},
 			{

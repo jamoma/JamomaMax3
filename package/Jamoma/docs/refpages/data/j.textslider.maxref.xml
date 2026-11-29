@@ -5,7 +5,7 @@
 		Slider with a text and a value display
 	</digest>
 	<description>
-		A horizontal slider that shows a text and, while the mouse is over it, its value. A click or a drag changes the value; with the Command key the values are whole numbers, with the Shift key the drag is fine, and a double click with the Control key gives <m>defaultvalue</m>. Its colors follow the Max theme unless you set them.
+		A horizontal slider that shows a text on the left and its value on the right, centred from top to bottom. When there is not room for both, it shows the text, and the value while the mouse is over it. A click or a drag changes the value; with the Command key the values are whole numbers, with the Shift key the drag is fine, and a double click with the Control key gives <m>defaultvalue</m>. Its colors follow the Max theme and stand out on the patcher unless you set them; its text is Arial in the size of <m>fontsize</m>.
 	</description>
 	<metadatalist>
 		<metadata name="author">
@@ -47,7 +47,7 @@
 				Output the value
 			</digest>
 			<description>
-				Sends the value out of the outlet.
+				Sends the value out of the outlet, after the symbol of <m>prepend</m> if there is one.
 			</description>
 		</method>
 		<method name="int">
@@ -83,6 +83,15 @@
 				Keeps the number and draws it, without sending it out.
 			</description>
 		</method>
+		<method name="noprepend">
+			<arglist />
+			<digest>
+				Output the value alone
+			</digest>
+			<description>
+				Removes the symbol of <m>prepend</m>, so that the value is output alone again.
+			</description>
+		</method>
 		<method name="paint">
 			<arglist />
 			<digest>
@@ -110,6 +119,15 @@
 				A drag moves the value.
 			</description>
 		</method>
+		<method name="mouseup">
+			<arglist />
+			<digest>
+				End a change
+			</digest>
+			<description>
+				The mouse button is released.
+			</description>
+		</method>
 		<method name="mousedoubleclick">
 			<arglist />
 			<digest>
@@ -125,7 +143,7 @@
 				Show the value
 			</digest>
 			<description>
-				The mouse arrives: the value is shown if <m>showvalue</m> is on.
+				The mouse arrives: a slider without room for text and value shows the value if <m>showvalue</m> is on.
 			</description>
 		</method>
 		<method name="mouseleave">
@@ -134,7 +152,7 @@
 				Show the text
 			</digest>
 			<description>
-				The mouse leaves: the text is shown.
+				The mouse leaves: such a slider shows the text again.
 			</description>
 		</method>
 	</methodlist>
@@ -144,7 +162,7 @@
 				Background color
 			</digest>
 			<description>
-				The color of the background. At its default it follows the Max theme (<m>live_control_bg</m>); a color you set is used as it is, and the attribute name without values gives the default back.
+				The color of the background. At its default it follows the Max theme (<m>live_control_bg</m>), or a shade of the patcher background where that would be hard to tell from the patcher; a color you set is used as it is, and the attribute name without values gives the default back.
 			</description>
 		</attribute>
 		<attribute name="fgcolor" get="1" set="1" type="float" size="4">
@@ -160,7 +178,7 @@
 				Border color
 			</digest>
 			<description>
-				The color of the border. At its default it follows the Max theme (<m>live_control_bg</m>); a color you set is used as it is, and the attribute name without values gives the default back.
+				The color of the border. At its default it follows the Max theme (<m>live_control_bg</m>), or a grey that stands out on the patcher; a color you set is used as it is, and the attribute name without values gives the default back.
 			</description>
 		</attribute>
 		<attribute name="textcolor" get="1" set="1" type="float" size="4">
@@ -195,12 +213,20 @@
 				The text shown on the slider.
 			</description>
 		</attribute>
-		<attribute name="textpos" get="1" set="1" type="float" size="2">
+		<attribute name="fontsize" get="1" set="1" type="float" size="1">
 			<digest>
-				Text position
+				Font size
 			</digest>
 			<description>
-				Where the text starts: pixels from the left and from the top (default 10 4).
+				The size of the text and the value (default 12).
+			</description>
+		</attribute>
+		<attribute name="prepend" get="1" set="1" type="symbol" size="1">
+			<digest>
+				Symbol in front of the output
+			</digest>
+			<description>
+				A symbol put in front of every value that is output, for example <m>position</m>, which gives messages such as <m>position 1.4</m>. Empty by default: the value alone is output. <m>noprepend</m>, <m>prepend</m> without a value, or emptying the field in the Inspector removes it.
 			</description>
 		</attribute>
 		<attribute name="unit" get="1" set="1" type="symbol" size="1">
@@ -216,7 +242,7 @@
 				Show the value
 			</digest>
 			<description>
-				When on (the default), the value is shown instead of the text while the mouse is over the slider.
+				When on (the default), the value is shown to the right of the text, or in its place while the mouse is over a slider without room for both.
 			</description>
 		</attribute>
 		<attribute name="tracking" get="1" set="1" type="symbol" size="1">

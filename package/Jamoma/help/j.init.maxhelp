@@ -10,7 +10,7 @@
         },
         "classnamespace": "box",
         "rect": [ 395.0, 111.0, 1105.0, 793.0 ],
-        "default_fontsize": 10.0,
+        "default_fontsize": 12.0,
         "gridsize": [ 5.0, 5.0 ],
         "toolbarvisible": 0,
         "showrootpatcherontab": 0,

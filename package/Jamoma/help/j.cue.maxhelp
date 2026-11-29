@@ -1835,7 +1835,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-10",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -1848,12 +1848,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										12.0,
-										10.0,
-										149.5,
-										54.0
-									]
+									"patching_rect": [ 10.0, 10.0, 115.0, 58.0 ]
 								}
 							},
 							{
@@ -4237,7 +4232,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-13",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -4250,12 +4245,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										12.0,
-										10.0,
-										122.5,
-										58.0
-									]
+									"patching_rect": [ 10.0, 10.0, 115.0, 58.0 ]
 								}
 							},
 							{
@@ -5201,7 +5191,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-7",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -5214,12 +5204,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										11.5,
-										9.5,
-										141.5,
-										57.0
-									]
+									"patching_rect": [ 10.0, 10.0, 115.0, 58.0 ]
 								}
 							},
 							{
@@ -6131,7 +6116,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-12",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -6144,12 +6129,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										12.0,
-										10.0,
-										141.5,
-										57.0
-									]
+									"patching_rect": [ 10.0, 10.0, 115.0, 58.0 ]
 								}
 							},
 							{

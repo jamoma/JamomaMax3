@@ -100,13 +100,28 @@
 						"boxes": [
 							{
 								"box": {
+									"border": 0,
+									"filename": "helpname.js",
+									"id": "obj-900",
+									"ignoreclick": 1,
+									"jsarguments": [ "equalizer~.model" ],
+									"maxclass": "jsui",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [ "" ],
+									"parameter_enable": 0,
+									"patching_rect": [ 10.0, 10.0, 368.0, 58.0 ]
+								}
+							},
+							{
+								"box": {
 									"id": "obj-6",
 									"maxclass": "comment",
 									"numinlets": 1,
 									"numoutlets": 0,
 									"patching_rect": [
 										68.0,
-										21.0,
+										75.0,
 										330.0,
 										20.0
 									],
@@ -122,7 +137,7 @@
 									"numoutlets": 0,
 									"patching_rect": [
 										23.5,
-										265.0,
+										319.0,
 										443.0,
 										20.0
 									],
@@ -156,7 +171,7 @@
 									],
 									"patching_rect": [
 										20.0,
-										294.0,
+										348.0,
 										450.0,
 										420.0
 									],
@@ -177,7 +192,7 @@
 									"numoutlets": 0,
 									"patching_rect": [
 										50.0,
-										197.0,
+										251.0,
 										374.0,
 										20.0
 									],
@@ -194,7 +209,7 @@
 									"numoutlets": 0,
 									"patching_rect": [
 										298.0,
-										95.0,
+										149.0,
 										130.0,
 										100.0
 									],
@@ -228,7 +243,7 @@
 									],
 									"patching_rect": [
 										44.0,
-										82.0,
+										136.0,
 										150.0,
 										105.0
 									],
@@ -436,8 +451,8 @@
 									"patching_rect": [
 										10.0,
 										10.0,
-										433.0,
-										79.0
+										700.0,
+										80.0
 									]
 								}
 							},
@@ -1252,7 +1267,7 @@
 				"type": "iLaX"
 			},
 			{
-				"name": "j.panorama~.mxo",
+				"name": "j.stereo_balance~.mxo",
 				"type": "iLaX"
 			},
 			{

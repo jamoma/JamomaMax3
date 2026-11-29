@@ -16,7 +16,7 @@
 		],
 		"bglocked": 0,
 		"openinpresentation": 0,
-		"default_fontsize": 10.0,
+		"default_fontsize": 12.0,
 		"default_fontface": 0,
 		"default_fontname": "Arial",
 		"gridonopen": 1,
@@ -1576,7 +1576,7 @@
 							{
 								"box": {
 									"border": 0,
-									"filename": "helpdetails.js",
+									"filename": "helpname.js",
 									"id": "obj-21",
 									"ignoreclick": 1,
 									"jsarguments": [
@@ -1589,12 +1589,7 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [
-										8.0,
-										9.0,
-										694.0,
-										53.0
-									]
+									"patching_rect": [ 10.0, 10.0, 138.0, 58.0 ]
 								}
 							}
 						],
@@ -2710,6 +2705,7 @@
 							{
 								"box": {
 									"id": "obj-7",
+									"local": 1,
 									"maxclass": "ezdac~",
 									"numinlets": 2,
 									"numoutlets": 0,

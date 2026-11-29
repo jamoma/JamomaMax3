@@ -366,19 +366,6 @@ private:
     }
 
     /**
-     * A colour of the patcher, as Max has it from the theme or the patcher's own settings.
-     * @param patcher The patcher (may be null). @param name The attribute of the patcher. @param fallback Used if it cannot be read. @return The colour.
-     */
-    static jamoma::Rgba patcher_colour(c74::max::t_object* patcher, const char* name, const jamoma::Rgba& fallback)
-    {
-        c74::max::t_jrgba c{};
-        if (patcher == nullptr || c74::max::object_attr_getjrgba(patcher, c74::max::gensym(name), &c) != 0) {
-            return fallback;
-        }
-        return {c.red, c.green, c.blue, c.alpha};
-    }
-
-    /**
      * @param view The patcher view that is drawn.
      * @return The colours to draw with now: the user's, and for the others those derived from the patcher and the Max theme.
      */
@@ -394,8 +381,8 @@ private:
         c74::max::t_object* patcher = own_patcher();
         const bool locked = view != nullptr && c74::max::object_attr_getlong(view, c74::max::gensym("locked")) != 0;
         const jamoma::PanelSurroundings around{
-            patcher_colour(patcher, locked ? "locked_bgcolor" : "editing_bgcolor", {0.235, 0.235, 0.235, 1.0}),
-            patcher_colour(patcher, "textcolor", {0.85, 0.85, 0.85, 1.0}),
+            jamoma_max::patcher_colour(patcher, locked ? "locked_bgcolor" : "editing_bgcolor", {0.235, 0.235, 0.235, 1.0}),
+            jamoma_max::patcher_colour(patcher, "textcolor", {0.85, 0.85, 0.85, 1.0}),
             theme_colour("live_value_bar", {0.594, 0.721, 0.928, 1.0})};
         return jamoma::panel_colours(given, chosen, around);
     }

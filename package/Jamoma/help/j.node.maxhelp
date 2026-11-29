@@ -10,7 +10,7 @@
         },
         "classnamespace": "box",
         "rect": [ 396.0, 206.0, 1175.0, 700.0 ],
-        "default_fontsize": 10.0,
+        "default_fontsize": 12.0,
         "gridsize": [ 5.0, 5.0 ],
         "toolbarvisible": 0,
         "showrootpatcherontab": 0,
@@ -23,7 +23,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 290.0, 164.0, 43.0, 20.0 ],
+                    "patching_rect": [ 290.0, 164.0, 52.0, 22.0 ],
                     "text": "j.model"
                 }
             },
@@ -354,7 +354,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-21",
                                     "ignoreclick": 1,
                                     "jsarguments": [ "j.node" ],
@@ -363,7 +363,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 12.0, 11.0, 559.25, 54.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 138.0, 58.0 ]
                                 }
                             }
                         ],
@@ -398,7 +398,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 169.75, 112.0, 105.0, 20.0 ],
+                    "patching_rect": [ 169.75, 112.0, 126.0, 22.0 ],
                     "text": "p \"Nodes & priorities\""
                 }
             },
@@ -423,7 +423,7 @@
                         "boxes": [],
                         "lines": []
                     },
-                    "patching_rect": [ 331.0, 112.0, 24.0, 20.0 ],
+                    "patching_rect": [ 331.0, 112.0, 29.0, 22.0 ],
                     "text": "p ?"
                 }
             },
@@ -644,7 +644,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 113.75, 112.0, 43.0, 20.0 ],
+                    "patching_rect": [ 113.75, 112.0, 52.0, 22.0 ],
                     "text": "p Basic"
                 }
             }

@@ -177,7 +177,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-1",
                                     "ignoreclick": 1,
                                     "jsarguments": [ "j.oscroute" ],
@@ -186,7 +186,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 12.0, 11.0, 543.0, 50.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 230.0, 58.0 ]
                                 }
                             },
                             {
@@ -1372,7 +1372,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-1",
                                     "ignoreclick": 1,
                                     "jsarguments": [ "j.oscroute" ],
@@ -1381,7 +1381,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 12.0, 11.0, 534.0, 54.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 230.0, 58.0 ]
                                 }
                             },
                             {

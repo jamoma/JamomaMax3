@@ -15,7 +15,7 @@
             1165.0,
             697.0
         ],
-        "default_fontsize": 10.0,
+        "default_fontsize": 12.0,
         "gridsize": [
             10.0,
             5.0
@@ -53,8 +53,8 @@
                     "patching_rect": [
                         487.0,
                         311.0,
-                        24.0,
-                        20.0
+                        29.0,
+                        22.0
                     ],
                     "text": "p ?"
                 }
@@ -2391,7 +2391,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-13",
                                     "ignoreclick": 1,
                                     "jsarguments": [
@@ -2404,12 +2404,7 @@
                                         ""
                                     ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [
-                                        4.0,
-                                        2.0,
-                                        354.5,
-                                        55.0
-                                    ]
+                                    "patching_rect": [ 10.0, 10.0, 92.0, 58.0 ]
                                 }
                             }
                         ],
@@ -2586,7 +2581,7 @@
                             {
                                 "box": {
                                     "border": 0,
-                                    "filename": "helpdetails.js",
+                                    "filename": "helpname.js",
                                     "id": "obj-1",
                                     "ignoreclick": 1,
                                     "jsarguments": [
@@ -2599,12 +2594,7 @@
                                         ""
                                     ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [
-                                        4.0,
-                                        2.0,
-                                        354.5,
-                                        55.0
-                                    ]
+                                    "patching_rect": [ 10.0, 10.0, 92.0, 58.0 ]
                                 }
                             },
                             {

@@ -887,7 +887,7 @@
           213.4,
           22.0
          ],
-         "text": "r j_panorama~_stereo_centre_begin"
+         "text": "r j_stereo_balance~_alias_centre_begin"
         }
        },
        {
@@ -1013,7 +1013,7 @@
           213.4,
           22.0
          ],
-         "text": "r j_panorama~_stereo_centre_begin"
+         "text": "r j_stereo_balance~_alias_centre_begin"
         }
        },
        {
@@ -1139,7 +1139,7 @@
           213.4,
           22.0
          ],
-         "text": "r j_panorama~_stereo_centre_begin"
+         "text": "r j_stereo_balance~_alias_centre_begin"
         }
        },
        {
@@ -1265,7 +1265,7 @@
           213.4,
           22.0
          ],
-         "text": "r j_panorama~_stereo_centre_begin"
+         "text": "r j_stereo_balance~_alias_centre_begin"
         }
        },
        {
@@ -1447,7 +1447,7 @@
           213.4,
           22.0
          ],
-         "text": "s j_panorama~_stereo_centre_begin"
+         "text": "s j_stereo_balance~_alias_centre_begin"
         }
        },
        {
@@ -2181,7 +2181,7 @@
       364.2,
       22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.panorama~/stereo/left_side_min"
+     "text": "test.assert Jamoma/Modular/j.stereo_balance~/alias/left_side_min"
     }
    },
    {
@@ -2199,7 +2199,7 @@
       364.2,
       22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.panorama~/stereo/left_side_max"
+     "text": "test.assert Jamoma/Modular/j.stereo_balance~/alias/left_side_max"
     }
    },
    {
@@ -2217,7 +2217,7 @@
       370.0,
       22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.panorama~/stereo/right_side_min"
+     "text": "test.assert Jamoma/Modular/j.stereo_balance~/alias/right_side_min"
     }
    },
    {
@@ -2235,7 +2235,7 @@
       370.0,
       22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.panorama~/stereo/right_side_max"
+     "text": "test.assert Jamoma/Modular/j.stereo_balance~/alias/right_side_max"
     }
    },
    {
@@ -2343,7 +2343,7 @@
           201.8,
           22.0
          ],
-         "text": "r j_panorama~_stereo_left_begin"
+         "text": "r j_stereo_balance~_alias_left_begin"
         }
        },
        {
@@ -2469,7 +2469,7 @@
           201.8,
           22.0
          ],
-         "text": "r j_panorama~_stereo_left_begin"
+         "text": "r j_stereo_balance~_alias_left_begin"
         }
        },
        {
@@ -2595,7 +2595,7 @@
           201.8,
           22.0
          ],
-         "text": "r j_panorama~_stereo_left_begin"
+         "text": "r j_stereo_balance~_alias_left_begin"
         }
        },
        {
@@ -2721,7 +2721,7 @@
           201.8,
           22.0
          ],
-         "text": "r j_panorama~_stereo_left_begin"
+         "text": "r j_stereo_balance~_alias_left_begin"
         }
        },
        {
@@ -2904,7 +2904,7 @@
           201.8,
           22.0
          ],
-         "text": "s j_panorama~_stereo_left_begin"
+         "text": "s j_stereo_balance~_alias_left_begin"
         }
        },
        {
@@ -3696,7 +3696,7 @@
       358.4,
       22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.panorama~/stereo/all_left_min"
+     "text": "test.assert Jamoma/Modular/j.stereo_balance~/alias/all_left_min"
     }
    },
    {
@@ -3714,7 +3714,7 @@
       358.4,
       22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.panorama~/stereo/all_left_max"
+     "text": "test.assert Jamoma/Modular/j.stereo_balance~/alias/all_left_max"
     }
    },
    {
@@ -3732,7 +3732,7 @@
       381.6,
       22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.panorama~/stereo/right_silent_min"
+     "text": "test.assert Jamoma/Modular/j.stereo_balance~/alias/right_silent_min"
     }
    },
    {
@@ -3750,7 +3750,7 @@
       381.6,
       22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.panorama~/stereo/right_silent_max"
+     "text": "test.assert Jamoma/Modular/j.stereo_balance~/alias/right_silent_max"
     }
    },
    {
@@ -3856,7 +3856,7 @@
           219.2,
           22.0
          ],
-         "text": "r j_panorama~_stereo_unknown_begin"
+         "text": "r j_stereo_balance~_alias_unknown_begin"
         }
        },
        {
@@ -3982,7 +3982,7 @@
           219.2,
           22.0
          ],
-         "text": "r j_panorama~_stereo_unknown_begin"
+         "text": "r j_stereo_balance~_alias_unknown_begin"
         }
        },
        {
@@ -4136,7 +4136,7 @@
           219.2,
           22.0
          ],
-         "text": "s j_panorama~_stereo_unknown_begin"
+         "text": "s j_stereo_balance~_alias_unknown_begin"
         }
        },
        {
@@ -4792,7 +4792,7 @@
       486.0,
       22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.panorama~/stereo/an_unknown_shape_pans_linearly_min"
+     "text": "test.assert Jamoma/Modular/j.stereo_balance~/alias/an_unknown_shape_pans_linearly_min"
     }
    },
    {
@@ -4810,7 +4810,7 @@
       486.0,
       22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.panorama~/stereo/an_unknown_shape_pans_linearly_max"
+     "text": "test.assert Jamoma/Modular/j.stereo_balance~/alias/an_unknown_shape_pans_linearly_max"
     }
    },
    {

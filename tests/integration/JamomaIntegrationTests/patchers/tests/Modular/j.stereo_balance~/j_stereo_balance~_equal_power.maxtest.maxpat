@@ -60,7 +60,7 @@
 					"outlettype" : [ "" ],
 					"patching_rect" : [ 312.5, 790.5, 315.0, 49.0 ],
 					"style" : "default",
-					"text" : "test.assert Jamoma/Modular/j.panorama~/equal_power/equal_power_pan/lookup/left @tags Jamoma DSP"
+					"text" : "test.assert Jamoma/Modular/j.stereo_balance~/equal_power/equal_power_pan/lookup/left @tags Jamoma DSP"
 				}
 
 			}
@@ -74,7 +74,7 @@
 					"outlettype" : [ "" ],
 					"patching_rect" : [ 312.5, 350.5, 328.0, 49.0 ],
 					"style" : "default",
-					"text" : "test.assert Jamoma/Modular/j.panorama~/equal_power/equal_power_pan/calculate/left @tags Jamoma DSP"
+					"text" : "test.assert Jamoma/Modular/j.stereo_balance~/equal_power/equal_power_pan/calculate/left @tags Jamoma DSP"
 				}
 
 			}
@@ -88,7 +88,7 @@
 					"outlettype" : [ "" ],
 					"patching_rect" : [ 660.5, 790.5, 330.0, 49.0 ],
 					"style" : "default",
-					"text" : "test.assert Jamoma/Modular/j.panorama~/equal_power/equal_power_pan/lookup/right @tags Jamoma DSP"
+					"text" : "test.assert Jamoma/Modular/j.stereo_balance~/equal_power/equal_power_pan/lookup/right @tags Jamoma DSP"
 				}
 
 			}
@@ -102,7 +102,7 @@
 					"outlettype" : [ "" ],
 					"patching_rect" : [ 660.5, 350.5, 341.0, 49.0 ],
 					"style" : "default",
-					"text" : "test.assert Jamoma/Modular/j.panorama~/equal_power/equal_power_pan/calculate/right @tags Jamoma DSP"
+					"text" : "test.assert Jamoma/Modular/j.stereo_balance~/equal_power/equal_power_pan/calculate/right @tags Jamoma DSP"
 				}
 
 			}
@@ -116,7 +116,7 @@
 					"outlettype" : [ "" ],
 					"patching_rect" : [ 1015.5, 790.5, 346.0, 49.0 ],
 					"style" : "default",
-					"text" : "test.assert Jamoma/Modular/j.panorama~/equal_power/equal_power_pan/lookup/center @tags Jamoma DSP"
+					"text" : "test.assert Jamoma/Modular/j.stereo_balance~/equal_power/equal_power_pan/lookup/center @tags Jamoma DSP"
 				}
 
 			}
@@ -130,7 +130,7 @@
 					"outlettype" : [ "" ],
 					"patching_rect" : [ 1015.5, 350.5, 346.0, 49.0 ],
 					"style" : "default",
-					"text" : "test.assert Jamoma/Modular/j.panorama~/equal_power/equal_power_pan/calculate/center @tags Jamoma DSP"
+					"text" : "test.assert Jamoma/Modular/j.stereo_balance~/equal_power/equal_power_pan/calculate/center @tags Jamoma DSP"
 				}
 
 			}
@@ -322,7 +322,7 @@
 					"outlettype" : [ "signal", "signal", "" ],
 					"patching_rect" : [ 660.5, 489.0, 105.0, 76.0 ],
 					"style" : "default",
-					"text" : "j.panorama~ 1 @position 1. @mode lookup @shape equalPower"
+					"text" : "j.stereo_balance~ 1 @position 1. @mode lookup @shape equalPower"
 				}
 
 			}
@@ -377,7 +377,7 @@
 					"outlettype" : [ "signal", "signal", "" ],
 					"patching_rect" : [ 1015.5, 489.0, 118.0, 76.0 ],
 					"style" : "default",
-					"text" : "j.panorama~ 1 @position 0. @mode lookup @shape equalPower"
+					"text" : "j.stereo_balance~ 1 @position 0. @mode lookup @shape equalPower"
 				}
 
 			}
@@ -573,7 +573,7 @@
 					"outlettype" : [ "signal", "signal", "" ],
 					"patching_rect" : [ 312.5, 489.0, 112.0, 76.0 ],
 					"style" : "default",
-					"text" : "j.panorama~ 1 @position -1. @mode lookup @shape equalPower"
+					"text" : "j.stereo_balance~ 1 @position -1. @mode lookup @shape equalPower"
 				}
 
 			}
@@ -691,7 +691,7 @@
 					"outlettype" : [ "signal", "signal", "" ],
 					"patching_rect" : [ 660.5, 49.0, 105.0, 76.0 ],
 					"style" : "default",
-					"text" : "j.panorama~ 1 @position 1. @mode calculate @shape equalPower"
+					"text" : "j.stereo_balance~ 1 @position 1. @mode calculate @shape equalPower"
 				}
 
 			}
@@ -744,7 +744,7 @@
 					"outlettype" : [ "signal", "signal", "" ],
 					"patching_rect" : [ 1015.5, 49.0, 117.0, 76.0 ],
 					"style" : "default",
-					"text" : "j.panorama~ 1 @position 0. @mode calculate @shape equalPower"
+					"text" : "j.stereo_balance~ 1 @position 0. @mode calculate @shape equalPower"
 				}
 
 			}
@@ -989,7 +989,7 @@
 					"outlettype" : [ "signal", "signal", "" ],
 					"patching_rect" : [ 312.5, 49.0, 112.0, 76.0 ],
 					"style" : "default",
-					"text" : "j.panorama~ 1 @position -1. @mode calculate @shape equalPower"
+					"text" : "j.stereo_balance~ 1 @position -1. @mode calculate @shape equalPower"
 				}
 
 			}
@@ -1817,7 +1817,7 @@
 				"type" : "iLaX"
 			}
 , 			{
-				"name" : "j.panorama~.mxo",
+				"name" : "j.stereo_balance~.mxo",
 				"type" : "iLaX"
 			}
 , 			{

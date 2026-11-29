@@ -24,7 +24,7 @@ HELP_OBJECTS = ["j.parameter", "j.message", "j.return", "j.model", "j.init", "j.
 
 #: The dataspaces the core has (see jamoma::Dataspace::names()); a j.unit that asks for another one is replaced by a comment.
 KNOWN_DATASPACES = {"gain", "time", "position", "temperature", "color", "angle", "distance", "speed", "orientation", "none"}
-#: Patchers of the package that old help patchers load as a bpatcher: they work, so they are kept.
+#: The old header of the help patchers: left in place here, and replaced by clean_patcher with the header of Max.
 PACKAGE_PATCHERS = {"j.maxhelpui"}
 
 
@@ -109,7 +109,7 @@ def main():
         data = json.loads(source.read_text(encoding="utf-8"))
         replaced = []
         migrate_patcher(data["patcher"], implemented, replaced)
-        clean_patcher.clean(data["patcher"])  # default colours, Arial, no size 13
+        clean_patcher.clean(data["patcher"], help_patcher=True, help_name=name)  # default colours, Arial, sizes, headers
         (out_dir / f"{name}.maxhelp").write_text(json.dumps(data, indent="\t") + "\n", encoding="utf-8")
         print(f"{name}.maxhelp: replaced {len(replaced)}: {', '.join(sorted(set(replaced)))}")
     return 0

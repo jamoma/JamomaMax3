@@ -21,7 +21,7 @@
 			0.0
 		],
 		"openinpresentation": 0,
-		"default_fontsize": 10.0,
+		"default_fontsize": 12.0,
 		"default_fontface": 0,
 		"default_fontname": "Arial",
 		"gridonopen": 0,
@@ -60,25 +60,17 @@
 			},
 			{
 				"box": {
-					"args": [
-						"@name",
-						"j.stats",
-						"@description",
-						"Calculate statistics on running data"
-					],
-					"bgmode": 1,
+					"border": 0,
+					"filename": "helpdetails.js",
 					"id": "obj-57",
-					"maxclass": "bpatcher",
-					"name": "j.maxhelpui.maxpat",
+					"ignoreclick": 1,
+					"jsarguments": [ "j.stats" ],
+					"maxclass": "jsui",
 					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						0.0,
-						0.0,
-						623.0,
-						70.0
-					],
-					"varname": "maxhelpui"
+					"numoutlets": 1,
+					"outlettype": [ "" ],
+					"parameter_enable": 0,
+					"patching_rect": [ 0.0, 0.0, 623.0, 105.0 ]
 				}
 			},
 			{
@@ -672,7 +664,7 @@
 							0.0
 						],
 						"openinpresentation": 0,
-						"default_fontsize": 10.0,
+						"default_fontsize": 12.0,
 						"default_fontface": 0,
 						"default_fontname": "Arial",
 						"gridonopen": 0,
@@ -979,7 +971,7 @@
 						"default_fontface": 0,
 						"globalpatchername": "",
 						"default_fontname": "Arial",
-						"default_fontsize": 10.0,
+						"default_fontsize": 12.0,
 						"fontname": "Arial"
 					},
 					"text": "p autoscale"
@@ -1105,7 +1097,7 @@
 							0.0
 						],
 						"openinpresentation": 0,
-						"default_fontsize": 10.0,
+						"default_fontsize": 12.0,
 						"default_fontface": 0,
 						"default_fontname": "Arial",
 						"gridonopen": 0,
@@ -1404,7 +1396,7 @@
 						"default_fontface": 0,
 						"globalpatchername": "",
 						"default_fontname": "Arial",
-						"default_fontsize": 10.0,
+						"default_fontsize": 12.0,
 						"fontname": "Arial"
 					},
 					"text": "p display"

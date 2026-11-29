@@ -16,6 +16,7 @@
 
 #include "c74_min.h"
 
+#include "jamoma/readable_colours.hpp"
 #include "jamoma/registry.hpp"
 
 namespace jamoma_max {
@@ -377,5 +378,18 @@ private:
     std::shared_ptr<void> handle_; /**< The observer registration for models. */
     std::shared_ptr<void> views_;  /**< The observer registration for views. */
 };
+
+/**
+ * @brief A colour of a patcher, as Max has it from the theme or the patcher's own settings (for example `locked_bgcolor`).
+ * @param patcher The patcher (may be null). @param name The attribute of the patcher. @param fallback Used if it cannot be read. @return The colour.
+ */
+inline jamoma::Rgba patcher_colour(c74::max::t_object* patcher, const char* name, const jamoma::Rgba& fallback)
+{
+    c74::max::t_jrgba c{};
+    if (patcher == nullptr || c74::max::object_attr_getjrgba(patcher, c74::max::gensym(name), &c) != 0) {
+        return fallback;
+    }
+    return {c.red, c.green, c.blue, c.alpha};
+}
 
 } // namespace jamoma_max

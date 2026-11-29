@@ -10,7 +10,7 @@
         },
         "classnamespace": "box",
         "rect": [ 100.0, 100.0, 762.0, 500.0 ],
-        "default_fontsize": 10.0,
+        "default_fontsize": 12.0,
         "gridsize": [ 5.0, 5.0 ],
         "boxes": [
             {
@@ -25,24 +25,17 @@
             },
             {
                 "box": {
-                    "args": [ "@name", "qmetro.model", "@description", "A qmetro module (like metro, but can drop frames)" ],
-                    "bgmode": 1,
-                    "border": 1,
-                    "clickthrough": 0,
-                    "enablehscroll": 0,
-                    "enablevscroll": 0,
+                    "border": 0,
+                    "filename": "helpdetails.js",
                     "id": "obj-10",
-                    "lockeddragscroll": 0,
-                    "lockedsize": 0,
-                    "maxclass": "bpatcher",
-                    "name": "j.maxhelpui.maxpat",
-                    "numinlets": 0,
-                    "numoutlets": 0,
-                    "offset": [ 0.0, 0.0 ],
-                    "patching_rect": [ 0.0, 0.0, 762.0, 70.0 ],
-                    "prototypename": "bphelp",
-                    "varname": "maxhelpui",
-                    "viewvisibility": 1
+                    "ignoreclick": 1,
+                    "jsarguments": [ "qmetro.model" ],
+                    "maxclass": "jsui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 0.0, 0.0, 762.0, 80.0 ]
                 }
             },
             {

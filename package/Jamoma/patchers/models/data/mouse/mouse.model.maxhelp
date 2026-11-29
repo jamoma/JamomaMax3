@@ -82,24 +82,17 @@
             },
             {
                 "box": {
-                    "args": [ "@name", "mouse.model", "@description", "Outputting mouse information" ],
-                    "bgmode": 1,
                     "border": 0,
-                    "clickthrough": 0,
-                    "enablehscroll": 0,
-                    "enablevscroll": 0,
+                    "filename": "helpdetails.js",
                     "id": "obj-19",
-                    "lockeddragscroll": 0,
-                    "lockedsize": 0,
-                    "maxclass": "bpatcher",
-                    "name": "j.maxhelpui.maxpat",
+                    "ignoreclick": 1,
+                    "jsarguments": [ "mouse.model" ],
+                    "maxclass": "jsui",
                     "numinlets": 1,
-                    "numoutlets": 0,
-                    "offset": [ 0.0, 0.0 ],
-                    "patching_rect": [ 2.0, 2.0, 349.0, 68.0 ],
-                    "prototypename": "bphelp",
-                    "varname": "maxhelpui",
-                    "viewvisibility": 1
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 2.0, 2.0, 700.0, 80.0 ]
                 }
             },
             {

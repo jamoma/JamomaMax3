@@ -16,7 +16,7 @@
 		],
 		"bglocked": 0,
 		"openinpresentation": 0,
-		"default_fontsize": 10.0,
+		"default_fontsize": 12.0,
 		"default_fontface": 0,
 		"default_fontname": "Arial",
 		"gridonopen": 1,
@@ -190,24 +190,6 @@
 									],
 									"style": "",
 									"text": "NB: when using with j.ramp, j.function_edit need its @prefix attribute set to 1 so that sent messages are properly formatted"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-6",
-									"maxclass": "comment",
-									"numinlets": 1,
-									"numoutlets": 0,
-									"patching_rect": [
-										12.0,
-										68.0,
-										625.0,
-										21.0
-									],
-									"style": "",
-									"text": "A simple gui widget to ease edition of functions and their related parameters with Jamoma externals (ie. j.map, j.ramp)"
 								}
 							},
 							{

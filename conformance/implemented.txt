@@ -37,6 +37,7 @@ j.in~
 j.out~
 j.receive~
 j.dcblock~
+j.stereo_balance~
 j.panorama~
 j.overdrive~
 j.limiter~

@@ -72,3 +72,46 @@ TEST_CASE("slider_value_text_has_three_decimals_and_the_unit", "[slider]")
     CHECK(jamoma::slider_value_text(-12.3456, "dB") == "-12.346 dB");
     CHECK(jamoma::slider_value_text(std::numeric_limits<double>::quiet_NaN(), "ms") == "nan ms");
 }
+
+/** Text and value are both shown, left and right with the padding, when there is room. */
+TEST_CASE("slider_shows_text_and_value_when_there_is_room", "[slider]")
+{
+    const jamoma::SliderLayout l = jamoma::slider_layout(160.0, 40.0, 30.0, true, false);
+    CHECK(l.text);
+    CHECK(l.value);
+    CHECK(l.text_left == Approx(10.0));
+    CHECK(l.text_width == Approx(140.0 - 30.0 - 8.0)); // up to the gap before the value
+    CHECK(l.value_left == Approx(120.0));              // ends 10 from the right
+    CHECK(l.value_width == Approx(30.0));
+    CHECK(jamoma::slider_layout(98.0, 40.0, 30.0, true, false).value); // 10 + 40 + 8 + 30 + 10: just fits
+    CHECK(jamoma::slider_layout(160.0, 40.0, 30.0, true, true).text);  // the mouse changes nothing here
+}
+
+/** Without room for both the text stays; while the mouse is over the slider the value takes its place. */
+TEST_CASE("slider_without_room_shows_the_text_or_under_the_mouse_the_value", "[slider]")
+{
+    const jamoma::SliderLayout idle = jamoma::slider_layout(97.0, 40.0, 30.0, true, false);
+    CHECK(idle.text);
+    CHECK_FALSE(idle.value);
+    CHECK(idle.text_left == Approx(10.0));
+    CHECK(idle.text_width == Approx(77.0));
+    const jamoma::SliderLayout over = jamoma::slider_layout(97.0, 40.0, 30.0, true, true);
+    CHECK_FALSE(over.text);
+    CHECK(over.value);
+    CHECK(over.value_left == Approx(10.0)); // in the place of the text
+    CHECK(over.value_width == Approx(77.0));
+}
+
+/** The value can be switched off; an empty text leaves the room to the value; a tiny slider gives no negative widths. */
+TEST_CASE("slider_layout_without_value_or_text_or_room", "[slider]")
+{
+    const jamoma::SliderLayout hidden = jamoma::slider_layout(160.0, 40.0, 30.0, false, true);
+    CHECK(hidden.text);
+    CHECK_FALSE(hidden.value);
+    const jamoma::SliderLayout only_value = jamoma::slider_layout(50.0, 0.0, 30.0, true, false);
+    CHECK(only_value.value); // no text, so no gap either
+    CHECK(only_value.value_left == Approx(10.0));
+    const jamoma::SliderLayout tiny = jamoma::slider_layout(5.0, 40.0, 30.0, true, true);
+    CHECK(tiny.text_width == 0.0);
+    CHECK(tiny.value_width == 0.0);
+}

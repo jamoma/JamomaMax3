@@ -2,10 +2,10 @@
 // SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
 
 /**
- * @file j.panorama~.cpp
- * @brief j.panorama~: a panner with two outputs.
+ * @file j.stereo_balance~.cpp
+ * @brief j.stereo_balance~ (formerly j.panorama~, still an alias): the balance of a stereo signal, or the panning of a single one.
  *
- * `j.panorama~ [inputs]` (2 without an argument): with one input it feeds both outputs, with more the first goes left and the second right, each times
+ * `j.stereo_balance~ [inputs]` (2 without an argument): with one input it feeds both outputs, with more the first goes left and the second right, each times
  * its gain. Attributes `position` (-1 to 1), `shape` (equalPower, squareRoot, linear), `mode` (lookup, calculate), `mute` and `bypass` (faded over 10 ms).
  */
 
@@ -22,8 +22,8 @@
 
 using namespace c74::min;
 
-/** The j.panorama~ external. */
-class j_panorama_tilde : public c74::min::object<j_panorama_tilde>, public c74::min::vector_operator<> {
+/** The j.stereo_balance~ external. */
+class j_stereo_balance_tilde : public c74::min::object<j_stereo_balance_tilde>, public c74::min::vector_operator<> {
     // State comes before the attributes: Min runs every attribute setter with its default while constructing them.
     jamoma_max::ProcessingPorts ports_;                /**< Inlets, outlets, mute and bypass. */
     std::atomic<double> position_{0.0};                /**< The attribute position. */
@@ -35,7 +35,7 @@ public:
     const c74::min::flags class_flags { c74::min::documentation_flags::do_not_generate };
 
     /** Creates the object. @param args The creation atoms: the number of channels (2), then attributes. */
-    explicit j_panorama_tilde(const atoms& args = {})
+    explicit j_stereo_balance_tilde(const atoms& args = {})
     {
         const std::size_t channels = jamoma_max::channel_argument(args);
         if (c74::min::dummy()) {
@@ -108,10 +108,10 @@ public:
 
     /** Class setup: every attribute answers when its name is sent without a value, and to `get<name>`, as the old objects did. */
     message<> maxclass_setup{this, "maxclass_setup", MIN_FUNCTION {
-        jamoma_max::answer_queries<j_panorama_tilde>(args[0], {"mute", "bypass", "position", "shape", "mode"});
+        jamoma_max::answer_queries<j_stereo_balance_tilde>(args[0], {"mute", "bypass", "position", "shape", "mode"});
         jamoma_max::answer_get_messages(args[0], {"mute", "bypass", "position", "shape", "mode"});
         return {};
     }};
 };
 
-MIN_EXTERNAL(j_panorama_tilde);
+MIN_EXTERNAL(j_stereo_balance_tilde);

@@ -10,16 +10,24 @@
   `j.ui`, which get their default colours (they follow the Max theme).
 * Every font is Arial; a bold variant (`Lato Black`, `… Heavy`, `… Bold`) becomes Arial with the bold face.
 * Font size 13 becomes 12.
+* In help patchers (`.maxhelp`) a default font size of 10 becomes 12.
+* In help patchers every pane has the header of Max: the first tab (the leftmost; the patcher itself if there are no tabs) `jsui helpdetails.js`,
+  every other tab but `p ?` `jsui helpname.js`, with the name of the patcher as argument. The old header (the bpatcher `j.maxhelpui.maxpat`) is
+  replaced. A pane that had no header has its content moved down where it would lie under the new one.
 
 Run it only on patchers that are being imported: it rewrites the whole file, so a patcher that has been arranged in Max by hand and saved is not
 to be run through it without being asked.
 """
 
 import json
+import os
 import sys
 
 #: Jamoma objects whose custom colours go like those of other boxes.
 DEFAULT_COLOURS = {"j.textslider", "j.ui"}
+
+#: The header of the old help patchers.
+OLD_HEADER = "j.maxhelpui.maxpat"
 
 #: Words in a font name that mean bold.
 BOLD = ("bold", "black", "heavy")
@@ -52,17 +60,81 @@ def _fonts(keys, name_key, size_key) -> None:
         keys[size_key] = 12.0
 
 
-def clean(patcher) -> None:
-    """Cleans a patcher dictionary (and the patchers inside it) in place."""
+def _is_header(box) -> bool:
+    """True for a header of a help patcher: the old bpatcher or a jsui running one of Max's header scripts."""
+    if box.get("name") == OLD_HEADER:
+        return True
+    return box.get("maxclass") == "jsui" and str(box.get("filename", "")).startswith(("helpname", "helpdetails"))
+
+
+def _move_down(pane, distance) -> None:
+    """Moves everything in a pane down: the boxes and the bends of the patch cords."""
+    for entry in pane["boxes"]:
+        rect = entry["box"]["patching_rect"]
+        rect[1] += distance
+    for line in pane.get("lines", []):
+        points = line["patchline"].get("midpoints", [])
+        points[1::2] = [y + distance for y in points[1::2]]
+
+
+def _header(pane, script, name) -> None:
+    """Gives a pane exactly one header, running this script for this name."""
+    found = [e for e in pane["boxes"] if _is_header(e["box"])]
+    rest = [e for e in pane["boxes"] if not _is_header(e["box"])]
+    width = 700.0 if script == "helpdetails.js" else 23.0 * len(name)
+    height = 74.0 if script == "helpdetails.js" else 58.0
+    old = found[0]["box"] if found else None
+    if old is not None and old.get("filename") == script:
+        rect = old["patching_rect"]
+    else:
+        rect = [10.0, 10.0, width, height]
+        pane["boxes"] = rest
+        covered = [e["box"]["patching_rect"][1] for e in rest
+                   if e["box"]["patching_rect"][0] < rect[0] + width and e["box"]["patching_rect"][1] < rect[1] + height + 4]
+        if covered:
+            _move_down(pane, rect[1] + height + 7 - min(covered))
+    if old is not None:
+        ident = old["id"]
+    else:
+        used = {e["box"]["id"] for e in rest}
+        ident = next(f"obj-{n}" for n in range(900, 10000) if f"obj-{n}" not in used)
+    new = {"box": {"border": 0, "filename": script, "id": ident, "ignoreclick": 1, "jsarguments": [name], "maxclass": "jsui",
+                   "numinlets": 1, "numoutlets": 1, "outlettype": [""], "parameter_enable": 0, "patching_rect": rect}}
+    for key in ("presentation", "presentation_rect"):
+        if old is not None and key in old:
+            new["box"][key] = old[key]
+    pane["boxes"] = [new] + rest
+    ids = {e["box"]["id"] for e in pane["boxes"]}
+    pane["lines"] = [l for l in pane.get("lines", []) if l["patchline"]["source"][0] in ids and l["patchline"]["destination"][0] in ids]
+
+
+def help_headers(patcher, name) -> None:
+    """Puts the headers of a help patcher right (see the module description); name is the object or model the help is about."""
+    tabs = [e["box"] for e in patcher.get("boxes", [])
+            if "patcher" in e["box"] and e["box"]["patcher"].get("showontab") and e["box"].get("text") != "p ?"]
+    tabs.sort(key=lambda b: b["patching_rect"][0])
+    for number, pane in enumerate([b["patcher"] for b in tabs] or [patcher]):
+        _header(pane, "helpdetails.js" if number == 0 else "helpname.js", name)
+    if "dependency_cache" in patcher:
+        patcher["dependency_cache"] = [d for d in patcher["dependency_cache"] if not str(d.get("name", "")).startswith("j.maxhelpui")]
+
+
+def clean(patcher, help_patcher=False, help_name=None) -> None:
+    """Cleans a patcher dictionary (and the patchers inside it) in place; help_patcher raises a default font size of 10 to 12, and
+    help_name (the object or model of a help patcher, given for the outermost patcher only) puts its headers right."""
+    if help_name:
+        help_headers(patcher, help_name)
     _drop_colours(patcher)
     _fonts(patcher, "default_fontname", "default_fontsize")
+    if help_patcher and patcher.get("default_fontsize") == 10:
+        patcher["default_fontsize"] = 12.0
     for entry in patcher.get("boxes", []):
         box = entry["box"]
         if not _is_jamoma(box) or box.get("maxclass") in DEFAULT_COLOURS:
             _drop_colours(box)
         _fonts(box, "fontname", "fontsize")
         if "patcher" in box:
-            clean(box["patcher"])
+            clean(box["patcher"], help_patcher)
 
 
 def main(paths) -> int:
@@ -70,7 +142,8 @@ def main(paths) -> int:
     for path in paths:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
-        clean(data["patcher"])
+        is_help = path.endswith(".maxhelp")
+        clean(data["patcher"], is_help, os.path.basename(path)[: -len(".maxhelp")] if is_help else None)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent="\t")
             f.write("\n")

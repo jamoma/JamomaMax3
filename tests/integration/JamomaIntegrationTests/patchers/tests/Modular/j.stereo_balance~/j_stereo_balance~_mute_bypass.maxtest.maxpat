@@ -85,7 +85,7 @@
 					"outlettype" : [ "" ],
 					"patching_rect" : [ 666.5, 300.5, 249.0, 35.0 ],
 					"style" : "default",
-					"text" : "test.assert Jamoma/Modular/j.panorama~/mute_bypass/bypass @tags Jamoma DSP"
+					"text" : "test.assert Jamoma/Modular/j.stereo_balance~/mute_bypass/bypass @tags Jamoma DSP"
 				}
 
 			}
@@ -226,7 +226,7 @@
 					"outlettype" : [ "signal", "signal", "" ],
 					"patching_rect" : [ 666.5, 95.5, 221.0, 22.0 ],
 					"style" : "default",
-					"text" : "j.panorama~ 1 @position 0. @bypass 1"
+					"text" : "j.stereo_balance~ 1 @position 0. @bypass 1"
 				}
 
 			}
@@ -240,7 +240,7 @@
 					"outlettype" : [ "" ],
 					"patching_rect" : [ 257.5, 300.5, 241.0, 35.0 ],
 					"style" : "default",
-					"text" : "test.assert Jamoma/Modular/j.panorama~/mute_bypass/mute @tags Jamoma DSP"
+					"text" : "test.assert Jamoma/Modular/j.stereo_balance~/mute_bypass/mute @tags Jamoma DSP"
 				}
 
 			}
@@ -266,7 +266,7 @@
 					"outlettype" : [ "signal", "signal", "" ],
 					"patching_rect" : [ 257.5, 95.5, 218.0, 22.0 ],
 					"style" : "default",
-					"text" : "j.panorama~ 1 @position 0. @mute 1"
+					"text" : "j.stereo_balance~ 1 @position 0. @mute 1"
 				}
 
 			}
@@ -615,7 +615,7 @@
 				"type" : "iLaX"
 			}
 , 			{
-				"name" : "j.panorama~.mxo",
+				"name" : "j.stereo_balance~.mxo",
 				"type" : "iLaX"
 			}
 , 			{

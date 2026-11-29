@@ -3,7 +3,7 @@
 
 /**
  * @file max_audio_object.hpp
- * @brief What the processing objects (j.dcblock~, j.panorama~, j.overdrive~, j.limiter~) share: the channel argument, a signal inlet and outlet for
+ * @brief What the processing objects (j.dcblock~, j.stereo_balance~, j.overdrive~, j.limiter~) share: the channel argument, a signal inlet and outlet for
  * each channel, the dump outlet at the right, and `mute` and `bypass` faded over 10 ms.
  */
 

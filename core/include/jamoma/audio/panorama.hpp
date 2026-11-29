@@ -3,7 +3,7 @@
 
 /**
  * @file panorama.hpp
- * @brief The gains of the panner (j.panorama~), as the old Jamoma panorama computed them.
+ * @brief The gains of the panner (j.stereo_balance~), as the old Jamoma panorama computed them.
  */
 
 #pragma once
