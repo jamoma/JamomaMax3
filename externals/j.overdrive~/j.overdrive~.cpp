@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
 
 /**
- * @file j.overdrive~.cpp
+ * @file
  * @brief j.overdrive~: soft saturation.
  *
  * `j.overdrive~ [channels]` (2 without an argument), with one more signal inlet at the right that sets `drive` while a signal is connected. Attributes `drive` (1 to 10), `preamp` (dB), `mode` (0 power curve, 1 sine curve), `dcBlocker`,

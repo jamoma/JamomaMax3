@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
 
 /**
- * @file j.in~.cpp
+ * @file
  * @brief j.in~: the way audio enters a model.
  *
  * `j.in~ [instance]`: one signal inlet and one outlet that goes to the algorithm. The object is the node `audio/in[.instance]` of its model (a

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
 
 /**
- * @file j.out~.cpp
+ * @file
  * @brief j.out~: the way audio leaves a model.
  *
  * `j.out~ [instance]`: one signal inlet from the algorithm and one outlet. The object is the node `audio/out[.instance]` of its model (a

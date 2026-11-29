@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
 
 /**
- * @file j.stereo_balance~.cpp
+ * @file
  * @brief j.stereo_balance~ (formerly j.panorama~, still an alias): the balance of a stereo signal, or the panning of a single one.
  *
  * `j.stereo_balance~ [inputs]` (2 without an argument): with one input it feeds both outputs, with more the first goes left and the second right, each times

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
 
 /**
- * @file j.limiter~.cpp
+ * @file
  * @brief j.limiter~: a look-ahead limiter.
  *
  * `j.limiter~ [channels]` (2 without an argument), one gain for all channels. Attributes `preamp`, `postamp`, `threshold` (dB), `lookahead` (1 to 511

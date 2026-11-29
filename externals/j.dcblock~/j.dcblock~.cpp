@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
 
 /**
- * @file j.dcblock~.cpp
+ * @file
  * @brief j.dcblock~: removes a constant offset from each channel (y = x - x1 + 0.9997 y1).
  *
  * `j.dcblock~ [channels]`: a signal inlet and outlet for each channel (2 without an argument), a dump outlet. Attributes `mute` and `bypass` (faded over

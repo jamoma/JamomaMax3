@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
 
 /**
- * @file j.receive~.cpp
+ * @file
  * @brief j.receive~: receives audio by address, without a patch cord.
  *
  * `j.receive~ <address>`: the left outlet is the sum of the signal inlet and of every source the address matches (an output of a model after its
