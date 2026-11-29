@@ -92,6 +92,26 @@ class HeaderTests(unittest.TestCase):
         self.assertEqual(p["dependency_cache"], [{"name": "j.x.mxo"}])
 
 
+class ModuleNameTests(unittest.TestCase):
+    def test_a_bpatcher_of_an_old_jmod_name_loads_the_module(self):
+        p = cleaned(box("bpatcher", name="jmod.filter~.maxpat", args=["f"]), dependency_cache=[{"name": "jmod.filter~.maxpat"}, {"name": "j.x.mxo"}])
+        self.assertEqual(p["boxes"][0]["box"]["name"], "filter~.module.maxpat")
+        self.assertEqual([d["name"] for d in p["dependency_cache"]], ["filter~.module.maxpat", "j.x.mxo"])
+
+    def test_an_object_of_an_old_jmod_name_becomes_the_module_also_in_subpatchers(self):
+        inner = {"boxes": [box("newobj", "jmod.degrade~ crush @x 1")], "lines": []}
+        p = cleaned(box("newobj", "p sub", patcher=inner))
+        self.assertEqual(inner["boxes"][0]["box"]["text"], "degrade~.module crush @x 1")
+
+    def test_a_name_that_already_ends_with_module_is_not_doubled(self):
+        p = cleaned(box("bpatcher", name="jmod.qmetro.module.maxpat"))
+        self.assertEqual(p["boxes"][0]["box"]["name"], "qmetro.module.maxpat")
+
+    def test_other_texts_stay(self):
+        p = cleaned(box("comment", "jmod.filter~ was its name"), box("newobj", "print jmod.x"))
+        self.assertEqual([e["box"]["text"] for e in p["boxes"]], ["jmod.filter~ was its name", "print jmod.x"])
+
+
 class ColourTests(unittest.TestCase):
     def test_comments_objects_messages_and_panels_lose_their_colours(self):
         c = [1.0, 0.0, 0.0, 1.0]
@@ -109,6 +129,11 @@ class ColourTests(unittest.TestCase):
         self.assertEqual(p["boxes"][0]["box"]["color"], c)
         self.assertEqual(p["boxes"][1]["box"]["headercolor"], c)
         self.assertEqual(p["boxes"][2]["box"]["bgcolor"], c)
+
+    def test_filter_graphs_keep_their_colours(self):
+        c = [0.1, 0.1, 0.1, 0.0]
+        p = cleaned(box("filtergraph~", bgcolor=c, curvecolor=c))
+        self.assertEqual((p["boxes"][0]["box"]["bgcolor"], p["boxes"][0]["box"]["curvecolor"]), (c, c))
 
     def test_textsliders_get_the_default_colours(self):
         c = [0.6, 0.0, 0.4, 0.7]

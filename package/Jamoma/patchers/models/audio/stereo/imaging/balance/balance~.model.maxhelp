@@ -229,17 +229,24 @@
 							},
 							{
 								"box": {
+									"annotation": "none",
+									"args": [ "balance" ],
+									"bgmode": 0,
+									"border": 0,
+									"clickthrough": 0,
+									"enablehscroll": 0,
+									"enablevscroll": 0,
 									"id": "obj-4",
-									"maxclass": "comment",
-									"text": "[balance~.view: not in this version yet]",
+									"lockeddragscroll": 0,
+									"maxclass": "bpatcher",
+									"name": "balance~.view.maxpat",
 									"numinlets": 1,
-									"numoutlets": 0,
-									"patching_rect": [
-										304.0,
-										225.0,
-										220.0,
-										20.0
-									]
+									"numoutlets": 1,
+									"offset": [ 0.0, 0.0 ],
+									"outlettype": [ "" ],
+									"patching_rect": [ 304.0, 225.0, 150.0, 70.0 ],
+									"presentation_rect": [ 555.0, 449.0, 150.0, 70.0 ],
+									"viewvisibility": 1
 								}
 							},
 							{

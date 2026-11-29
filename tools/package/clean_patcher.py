@@ -7,9 +7,11 @@
 
 * Custom colours go: of comments, objects, messages, panels and every other box, and of the patcher backgrounds (subpatchers too). Jamoma objects
   (`j.…` boxes and bpatchers) keep theirs, except `j.textslider` and
-  `j.ui`, which get their default colours (they follow the Max theme).
+  `j.ui`, which get their default colours (they follow the Max theme). `filtergraph~` keeps its colours too: views stack several of them, and
+  transparent backgrounds and curves of their own colour are what make each one visible.
 * Every font is Arial; a bold variant (`Lato Black`, `… Heavy`, `… Bold`) becomes Arial with the bold face.
 * Font size 13 becomes 12.
+* A module under its name from before Jamoma 0.6, `jmod.<name>` (a bpatcher, an object or a dependency), gets its present name `<name>.module`.
 * In help patchers (`.maxhelp`) a default font size of 10 becomes 12.
 * In help patchers every pane has the header of Max: the first tab (the leftmost; the patcher itself if there are no tabs) `jsui helpdetails.js`,
   every other tab but `p ?` `jsui helpname.js`, with the name of the patcher as argument. The old header (the bpatcher `j.maxhelpui.maxpat`) is
@@ -28,6 +30,32 @@ DEFAULT_COLOURS = {"j.textslider", "j.ui"}
 
 #: The header of the old help patchers.
 OLD_HEADER = "j.maxhelpui.maxpat"
+
+def module_name(name) -> str:
+    """The present name of a module for its old one (`jmod.<name>`, with or without `.maxpat`); other names are returned as they are."""
+    if not name.startswith("jmod."):
+        return name
+    stem, suffix = (name[: -len(".maxpat")], ".maxpat") if name.endswith(".maxpat") else (name, "")
+    stem = stem[len("jmod."):]
+    return (stem if stem.endswith(".module") else stem + ".module") + suffix
+
+
+def _modules(patcher) -> None:
+    """Gives the bpatchers, objects and dependencies of one patcher the present names of modules."""
+    for entry in patcher.get("boxes", []):
+        box = entry["box"]
+        if box.get("maxclass") == "bpatcher" and "name" in box:
+            box["name"] = module_name(str(box["name"]))
+        elif box.get("maxclass") == "newobj" and str(box.get("text", "")).startswith("jmod."):
+            first, space, rest = str(box["text"]).partition(" ")
+            box["text"] = module_name(first) + space + rest
+    for dependency in patcher.get("dependency_cache", []):
+        if "name" in dependency:
+            dependency["name"] = module_name(str(dependency["name"]))
+
+
+#: Max objects whose colours are part of how a patcher works, and stay.
+KEEP_COLOURS = {"filtergraph~"}
 
 #: Words in a font name that mean bold.
 BOLD = ("bold", "black", "heavy")
@@ -124,13 +152,14 @@ def clean(patcher, help_patcher=False, help_name=None) -> None:
     help_name (the object or model of a help patcher, given for the outermost patcher only) puts its headers right."""
     if help_name:
         help_headers(patcher, help_name)
+    _modules(patcher)
     _drop_colours(patcher)
     _fonts(patcher, "default_fontname", "default_fontsize")
     if help_patcher and patcher.get("default_fontsize") == 10:
         patcher["default_fontsize"] = 12.0
     for entry in patcher.get("boxes", []):
         box = entry["box"]
-        if not _is_jamoma(box) or box.get("maxclass") in DEFAULT_COLOURS:
+        if box.get("maxclass") not in KEEP_COLOURS and (not _is_jamoma(box) or box.get("maxclass") in DEFAULT_COLOURS):
             _drop_colours(box)
         _fonts(box, "fontname", "fontsize")
         if "patcher" in box:

@@ -53,6 +53,7 @@ input~.model
 equalizer~.model
 spectral_shift~.model
 balance~.model
+balance~.view
 degrade~.view
 degrade~.module
 saturation~.view
@@ -71,3 +72,6 @@ spectral_shift~.view
 spectral_shift~.module
 equalizer~.view.small
 equalizer~.view.large
+filter~.model
+filter~.view
+filter~.module

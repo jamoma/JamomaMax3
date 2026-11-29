@@ -5,7 +5,7 @@
  * @file j.view.cpp
  * @brief j.view: declares the patcher as the view of a model and sends messages to the parameters of that model.
  *
- * The model is named by the first argument (an absolute address, or one relative to the model of the patcher that contains the view);
+ * The model is named by the first argument (an absolute address, or one relative to the model of the view or model patcher that contains the view);
  * without an argument the view binds to the model of the same class in the containing patcher (`qmetro.view` and `qmetro.model`).
  * The message `model:address <address>` names another model later on. The binding follows models coming and going: the view says `model:address <address>` on its dump outlet while it is bound and
  * `model:waiting` while it is not. A message `<parameter> <value...>` is sent to that parameter of the model and echoed out of the left outlet.
@@ -89,6 +89,9 @@ public:
         });
         return {};
     }};
+
+    /** A bang does nothing: the panel button of j.ui sends one into the second panel, so that a patch there can prepare. */
+    message<threadsafe::yes> m_bang{this, "bang", MIN_FUNCTION { return {}; }};
 
     /** Answers `model:address <address>` while bound, else `model:waiting`, on the dump outlet. */
     message<> dump{this, "dump", MIN_FUNCTION {

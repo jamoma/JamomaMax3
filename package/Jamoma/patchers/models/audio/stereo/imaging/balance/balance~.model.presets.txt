@@ -6,7 +6,7 @@ audio/mute 0
 audio/gain 0.000000
 position 0.000000
 shape EqualPower
-Mode FastMode
+mode FastMode
 
 
 #################################
@@ -18,7 +18,7 @@ audio/mute 0
 audio/gain 0.000000
 position -1.000000
 shape EqualPower
-Mode FastMode
+mode FastMode
 
 
 #################################
@@ -30,4 +30,4 @@ audio/mute 0
 audio/gain 0.000000
 position 1.000000
 shape EqualPower
-Mode FastMode
+mode FastMode

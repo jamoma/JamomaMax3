@@ -253,10 +253,11 @@ inline const void* enclosing_view(const void* patcher)
  * @brief The address of the model a view patcher is bound to, if there is one now.
  *
  * With a model argument (that of j.view, else the first argument the view's patcher was loaded with): an absolute address is used as it is, a relative one is
- * taken below the model of the patcher that contains the view (the root if there is none). Without one, the patcher that contains the view is searched for a model patcher of the same class (`qmetro.view`
+ * taken below the model of what contains the view: of the nearest enclosing view (the one it is bound to; while that view waits, so does this one) or of
+ * the nearest enclosing model patcher, whichever is closer (the root if there is neither). Without one, the patcher that contains the view is searched for a model patcher of the same class (`qmetro.view`
  * finds `qmetro.model`). The answer is worked out from what exists now, so it follows models coming and going.
  * @param view_patcher The patcher of the view.
- * @return The address of the model, or nothing while there is none (the view is waiting).
+ * @return The address of the model (or the address below a model that the view names), or nothing while there is no model (the view is waiting).
  */
 inline std::optional<std::string> view_model_address(const void* view_patcher)
 {
@@ -271,7 +272,15 @@ inline std::optional<std::string> view_model_address(const void* view_patcher)
     std::string address;
     if (!argument->empty()) {
         std::string base;
-        for (const void* p = container; p != nullptr; p = parent_patcher(p)) {
+        for (const void* p = container; p != nullptr && (*argument)[0] != '/'; p = parent_patcher(p)) {
+            if (jamoma::Registry::instance().views().find(p)) { // a view inside a view: below the model of the outer one
+                const std::optional<std::string> outer = view_model_address(p);
+                if (!outer) {
+                    return std::nullopt;
+                }
+                base = *outer;
+                break;
+            }
             if (const jamoma::Model* model = jamoma::Registry::instance().contexts().find(p)) {
                 base = model->address().str();
                 break;
@@ -290,15 +299,19 @@ inline std::optional<std::string> view_model_address(const void* view_patcher)
     if (address.empty()) {
         return std::nullopt;
     }
-    jamoma::Node* node = jamoma::Registry::instance().names().lookup(jamoma::Address::parse(address));
-    auto* model = node != nullptr ? dynamic_cast<jamoma::Model*>(node->object()) : nullptr;
-    if (model == nullptr) {
-        return std::nullopt;
-    }
-    // A model that is being removed is told to the observers while it is still in the namespace: it counts only while a patcher has it.
-    for (const auto& entry : jamoma::Registry::instance().contexts().all()) {
-        if (entry.second == model) {
-            return address;
+    // The address is that of a model, or lies below one: a view of one part of a model, such as one filter of an equalizer. Such a part may not be
+    // there yet (or any more) while the equalizer has fewer filters; the objects of the view follow the namespace themselves, so the view counts as
+    // bound as soon as the model is there.
+    for (jamoma::Address at = jamoma::Address::parse(address); !at.path().empty(); at = at.parent()) {
+        jamoma::Node* node = jamoma::Registry::instance().names().lookup(at);
+        if (auto* model = node != nullptr ? dynamic_cast<jamoma::Model*>(node->object()) : nullptr) {
+            // A model that is being removed is told to the observers while it is still in the namespace: it counts only while a patcher has it.
+            for (const auto& entry : jamoma::Registry::instance().contexts().all()) {
+                if (entry.second == model) {
+                    return address;
+                }
+            }
+            return std::nullopt;
         }
     }
     return std::nullopt;

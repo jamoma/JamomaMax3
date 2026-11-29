@@ -325,7 +325,7 @@
                     "offset": [ 0.0, 0.0 ],
                     "outlettype": [ "" ],
                     "patching_rect": [ 47.0, 186.0, 150.0, 70.0 ],
-                    "varname": "jmod.qmetro",
+                    "varname": "qmetro.module",
                     "viewvisibility": 1
                 }
             },

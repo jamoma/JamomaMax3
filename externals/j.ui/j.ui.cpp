@@ -183,7 +183,7 @@ public:
         case jamoma::HeaderPart::PresetMenu: open_menu(Menu::Presets, e); break;
         case jamoma::HeaderPart::ModelMenu: open_menu(Menu::Model, e); break;
         case jamoma::HeaderPart::Active: switch_active(-1); break;
-        case jamoma::HeaderPart::Panel: open_panel(); break;
+        case jamoma::HeaderPart::Panel: toggle_panel(); break;
         case jamoma::HeaderPart::Mute: set_control("mute", -1.0); break;
         case jamoma::HeaderPart::Bypass: set_control("bypass", -1.0); break;
         case jamoma::HeaderPart::Mix: break;  // a dial is dragged, see mousedown
@@ -221,6 +221,27 @@ public:
         drag_value_ = std::clamp(drag_value_ - (e.y() - drag_y_) * factor, gain ? -96.0 : 0.0, gain ? 12.0 : 100.0);
         drag_y_ = e.y();
         set_control(gain ? "gain" : "mix", drag_value_);
+        return {};
+    }};
+
+    /** A double click on a dial gives its control the default of the parameter (audio/gain 0 dB, audio/mix 100 percent). */
+    message<> mousedoubleclick{this, "mousedoubleclick", MIN_FUNCTION {
+        event e{args};
+        const double width = e.target().width();
+        if (width <= kButtonsFrom) {
+            return {};
+        }
+        const jamoma::HeaderPart part = jamoma::header_part(e.x(), e.y(), width, shown_controls());
+        if (part != jamoma::HeaderPart::Gain && part != jamoma::HeaderPart::Mix) {
+            return {};
+        }
+        const char* name = part == jamoma::HeaderPart::Gain ? "gain" : "mix";
+        const jamoma::Data* data = audio_data(name);
+        const jamoma::Value value = data != nullptr ? data->default_value() : jamoma::Value{};
+        if (!value.empty()) {
+            drag_value_ = value[0].as_double(); // a drag that goes on starts from there
+            set_control(name, drag_value_);
+        }
         return {};
     }};
 
@@ -285,9 +306,9 @@ public:
         return {};
     }};
 
-    /** `panel`: what a click on the panel button does; nothing if the outlet feeds no subpatcher. */
+    /** `panel`: what a click on the panel button does (open, or close if open); nothing if the outlet feeds no subpatcher. */
     message<> panel{this, "panel", MIN_FUNCTION {
-        open_panel();
+        toggle_panel();
         return {};
     }};
 
@@ -317,6 +338,19 @@ public:
     message<> maxclass_setup{this, "maxclass_setup", MIN_FUNCTION { return {}; }};
 
 private:
+    /** Looks now and then whether the window of the second panel was opened or closed, however that happened, and draws the button anew. */
+    timer<timer_options::defer_delivery> window_watch_{this, MIN_FUNCTION {
+        const bool open = panel_open();
+        if (open != shown_open_) {
+            redraw();
+        }
+        window_watch_.delay(kWindowWatchMs);
+        return {};
+    }};
+    bool watching_ = false;   /**< Whether window_watch_ runs (it starts when the panel is first drawn with a second panel). */
+    bool shown_open_ = false; /**< Whether the button was last drawn as open. */
+
+    static constexpr double kWindowWatchMs = 250.0; /**< How often the window of the second panel is looked at. */
     static constexpr double kHeader = jamoma::kHeaderHeight; /**< The height of the header. */
     static constexpr double kButtonsFrom = 40.0; /**< A panel narrower than this shows nothing in its header. */
     static constexpr double kActiveRadius = 6.5; /**< The radius of the active button. */
@@ -567,7 +601,66 @@ private:
         return nullptr;
     }
 
-    /** Sends `bang` (so that the patch can prepare), titles the second panel with the address of the model and opens it. */
+    /**
+     * Fits the window of a view to the panel in it (its first j.ui, as placed in the presentation if the view opens in it): nothing to the right of
+     * the panel or below it. The window stays where it is, and the patcher does not count as changed, so the saved size is not touched.
+     * @param view The patcher of the view.
+     */
+    static void fit_window(c74::max::t_object* view)
+    {
+        const bool presentation = c74::max::object_attr_getlong(view, c74::max::gensym("openinpresentation")) != 0;
+        for (c74::max::t_object* box = c74::max::jpatcher_get_firstobject(view); box != nullptr; box = c74::max::jbox_get_nextobject(box)) {
+            if (c74::max::jbox_get_maxclass(box) != c74::max::gensym("j.ui")) {
+                continue;
+            }
+            c74::max::t_rect panel{}, window{};
+            if (presentation) {
+                c74::max::jbox_get_presentation_rect(box, &panel);
+            } else {
+                c74::max::jbox_get_patching_rect(box, &panel);
+            }
+            if (panel.width <= 0 || panel.height <= 0 || c74::max::jpatcher_get_rect(view, &window) != 0) {
+                return;
+            }
+            window.width = panel.x + panel.width;
+            window.height = panel.y + panel.height;
+            const char changed = c74::max::jpatcher_get_dirty(view);
+            c74::max::jpatcher_set_rect(view, &window);
+            c74::max::jpatcher_set_dirty(view, changed);
+            return;
+        }
+    }
+
+    /** @return Whether a window shows the second panel (opened by the button or in any other way). */
+    bool panel_open() const
+    {
+        c74::max::t_object* second = panel_patcher();
+        if (second == nullptr) {
+            return false;
+        }
+        for (c74::max::t_object* view = c74::max::jpatcher_get_firstview(second); view != nullptr; view = c74::max::patcherview_get_nextview(view)) {
+            if (c74::max::patcherview_get_visible(view) != 0) { // a closed window may keep its view, hidden
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** What the button of the second panel does: closes its window if it is open, else opens it. */
+    void toggle_panel()
+    {
+        if (panel_open()) {
+            c74::max::object_method(panel_patcher(), c74::max::gensym("wclose"));
+            redraw();
+            return;
+        }
+        open_panel();
+    }
+
+    /**
+     * Sends `bang` (so that the patch can prepare) and opens the second panel, titled with the address of the model. A second panel that is a view
+     * is titled with the model that view is bound to, and its window fitted to its panel.
+     */
     void open_panel()
     {
         if (panel_patcher() == nullptr) {
@@ -582,10 +675,19 @@ private:
         if (second == nullptr) {
             return;
         }
-        if (!model_.empty()) {
-            c74::max::object_attr_setsym(second, c74::max::gensym("title"), c74::max::gensym(model_.c_str()));
+        const bool is_view = jamoma::Registry::instance().views().find(second).has_value();
+        std::string title = model_;
+        if (is_view) {
+            title = jamoma_max::view_model_address(second).value_or(model_);
+        }
+        if (!title.empty()) {
+            c74::max::object_attr_setsym(second, c74::max::gensym("title"), c74::max::gensym(title.c_str()));
+        }
+        if (is_view) {
+            fit_window(second);
         }
         c74::max::object_method(second, c74::max::gensym("vis"));
+        redraw();
     }
 
     /** Creates a preset of the model with the wanted name, or one that is free. @param wanted The name asked for. */
@@ -638,28 +740,40 @@ private:
                 c74::max::jgraphics_fill(g);
             }
             {
-                if (panel_patcher() != nullptr) { // the button of the second panel: a ring with a plus sign
-                    const double x = jamoma::control_x(w, shown_controls(), jamoma::HeaderPart::Panel), y = kHeader / 2.0;
-                    colour(g, colours.text);
+                // a round button with a letter or sign, as those of the audio controls: filled with the highlight while on, a ring while off
+                const auto round_button = [&](double x, bool on, const auto& sign) {
+                    const double y = kHeader / 2.0;
                     c74::max::jgraphics_set_line_width(g, 1.5);
+                    colour(g, on ? colours.highlight : colours.header);
+                    c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
+                    c74::max::jgraphics_fill(g);
+                    colour(g, on ? colours.highlight : colours.text);
                     c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
                     c74::max::jgraphics_stroke(g);
-                    c74::max::jgraphics_move_to(g, x - 3.5, y);
-                    c74::max::jgraphics_line_to(g, x + 3.5, y);
-                    c74::max::jgraphics_move_to(g, x, y - 3.5);
-                    c74::max::jgraphics_line_to(g, x, y + 3.5);
-                    c74::max::jgraphics_stroke(g);
-                }
-                if (active_data() != nullptr) { // the active button: filled while the model is on, a ring while it is off
-                    c74::max::jgraphics_set_line_width(g, 1.5);
-                    c74::max::jgraphics_arc(g, jamoma::control_x(w, shown_controls(), jamoma::HeaderPart::Active), kHeader / 2.0, kActiveRadius, 0.0, JGRAPHICS_2PI);
-                    if (is_active()) {
-                        colour(g, colours.highlight);
-                        c74::max::jgraphics_fill(g);
-                    } else {
-                        colour(g, colours.text);
-                        c74::max::jgraphics_stroke(g);
+                    colour(g, on ? colours.header : colours.text); // the header colour can be seen on the highlight
+                    sign(x, y);
+                };
+                if (panel_patcher() != nullptr) { // the button of the second panel: a plus sign, lit while its window is open
+                    shown_open_ = panel_open();
+                    if (!watching_) {
+                        watching_ = true;
+                        window_watch_.delay(kWindowWatchMs);
                     }
+                    round_button(jamoma::control_x(w, shown_controls(), jamoma::HeaderPart::Panel), shown_open_, [&](double x, double y) {
+                        c74::max::jgraphics_move_to(g, x - 3.5, y);
+                        c74::max::jgraphics_line_to(g, x + 3.5, y);
+                        c74::max::jgraphics_move_to(g, x, y - 3.5);
+                        c74::max::jgraphics_line_to(g, x, y + 3.5);
+                        c74::max::jgraphics_stroke(g);
+                    });
+                }
+                if (active_data() != nullptr) { // the active button, lit while the model is on
+                    round_button(jamoma::control_x(w, shown_controls(), jamoma::HeaderPart::Active), is_active(), [&](double x, double y) {
+                        c74::max::jgraphics_select_font_face(g, "Arial", c74::max::JGRAPHICS_FONT_SLANT_NORMAL, c74::max::JGRAPHICS_FONT_WEIGHT_BOLD);
+                        c74::max::jgraphics_set_font_size(g, 9.0);
+                        c74::max::jgraphics_move_to(g, x - 2.6, y + 3.0);
+                        c74::max::jgraphics_show_text(g, "a");
+                    });
                 }
             }
         }
@@ -896,6 +1010,9 @@ private:
             c74::max::t_atom one;
             c74::max::atom_setlong(&one, 1);
             c74::max::outlet_anything(out.max_outlet(), c74::max::gensym("panel"), 1, &one);
+            c74::max::t_atom open;
+            c74::max::atom_setlong(&open, panel_open() ? 1 : 0);
+            c74::max::outlet_anything(out.max_outlet(), c74::max::gensym("panel/open"), 1, &open);
         }
         if (active_data() != nullptr) {
             c74::max::t_atom on;

@@ -35,10 +35,10 @@
 		<method name="panel">
 			<arglist />
 			<digest>
-				Open the second panel
+				Open or close the second panel
 			</digest>
 			<description>
-				If the outlet feeds an inlet of a subpatcher, sends <m>bang</m> out of the outlet, gives the subpatcher the address of the model as its title and opens it, as a click on the button with the plus sign does. Otherwise nothing happens.
+				If the outlet feeds an inlet of a subpatcher, sends <m>bang</m> out of the outlet, gives the subpatcher the address of the model as its title and opens it, as a click on the button with the plus sign does. If its window is already open, the message and the click close it instead; the button is lit while the window is open. A subpatcher that is a view is titled with the address of the model that view is bound to, and its window is fitted to the first <o>j.ui</o> in it (the saved size is not changed). Otherwise nothing happens.
 			</description>
 		</method>
 		<method name="preset:name">
@@ -81,7 +81,7 @@
 				Report the state
 			</digest>
 			<description>
-				The <m>dump</m> message answers <m>model:address</m> and the address (or <m>model:waiting</m>), <m>preset:count</m> and the number of presets, <m>presets</m> and their names and <m>preset:current</m> and the current preset, out the outlet. If the model has the parameter <m>data/active</m>, <m>active</m> and 0 or 1 follow the address. <m>panel</m> 1 follows if there is a second panel.
+				The <m>dump</m> message answers <m>model:address</m> and the address (or <m>model:waiting</m>), <m>preset:count</m> and the number of presets, <m>presets</m> and their names and <m>preset:current</m> and the current preset, out the outlet. If the model has the parameter <m>data/active</m>, <m>active</m> and 0 or 1 follow the address. <m>panel</m> 1 and <m>panel/open</m> 0 or 1 follow if there is a second panel.
 			</description>
 		</method>
 		<method name="paint">
@@ -153,6 +153,15 @@
 			</digest>
 			<description>
 				A press on the gain or mix dial starts a drag.
+			</description>
+		</method>
+		<method name="mousedoubleclick">
+			<arglist />
+			<digest>
+				Reset a dial
+			</digest>
+			<description>
+				A double click on the gain or mix dial gives <m>audio/gain</m> or <m>audio/mix</m> its default value (0 dB, 100 percent).
 			</description>
 		</method>
 		<method name="mousedrag">

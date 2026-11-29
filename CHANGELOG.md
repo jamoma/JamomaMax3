@@ -8,8 +8,8 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 - **`j.stats`.**
 - **`j.dcblock~`, `j.stereo_balance~`, `j.overdrive~`, `j.limiter~`.** `j.stereo_balance~` is the former `j.panorama~`, which still works as an alias.
-- **Audio models:** `input~`, `output~`, `degrade~`, `saturation~`, `limiter~`, `equalizer~`, `spectral_shift~`, `record~`, and `balance~` (without its view and module), with help patchers.
-- **Audio controls in `j.ui`:** gain and mix dials and mute and bypass buttons, and the messages `gain`, `mix`, `mute` and `bypass`.
+- **Audio models:** `input~`, `output~`, `degrade~`, `saturation~`, `limiter~`, `equalizer~`, `spectral_shift~`, `record~`, `balance~` (without its module) and `filter~`, with help patchers.
+- **Audio controls in `j.ui`:** gain and mix dials and mute and bypass buttons, and the messages `gain`, `mix`, `mute` and `bypass`. A double click on a dial gives its default value.
 - **`j.receive~`** receives audio by address, for example the meters of a view.
 - **Audio in models:** `j.in~` and `j.out~`, with mute, bypass, wet/dry mix and gain that change without clicks, and the model parameters `audio/mute`, `audio/bypass`, `audio/mix` and `audio/gain`.
 - **The remaining dataspaces:** `color`, `angle`, `distance`, `speed`, `orientation` and `none`, and the `speed` unit of `time`. All dataspaces of the old library are now built.
@@ -27,6 +27,8 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **The model `osc_receive`** (with its view and help patcher) receives OSC messages over UDP and sends them to the addresses they name.
 - **Models are named by their argument** without `#1` in the patcher: `osc_receive.model osc_rcv`, or a model in a bpatcher with an argument, registers under that name, as in the old version.
 - **`j.ui`: the messages `preset:name <name>` and `panel`** create a preset of that name, and open the second panel of a view (the subpatcher the outlet feeds), as the menu and the plus button of the header do.
+- **The second panel of `j.ui`,** when it is a view, opens titled with the model that view is bound to (for example `/output/limiter`), in a window fitted to its panel.
+- **The `+` button of `j.ui` is a toggle:** it is lit while the second panel is open and closes it. The active button shows an `a`.
 - **`j.ui` fits the colour theme of Max.** Left at their defaults, its colours are automatic: a faint panel that lets the patcher show through, a header that stands out from it, and a title and active button that stay readable on every theme. The title takes the text colour of the patcher and the lit button the highlight of the theme, or a readable colour where those would be hard to see; automatic colours also adapt to colours you set. A colour you set yourself is used as it is, and the name of the attribute sent without values gives the automatic colour back. A change shows at once. The Inspector shows the default values, not the colours drawn. The help patchers of `j.ui` and `j.textslider` have a new tab, colours, that shows how this works.
 - **`j.textslider` follows the colour theme of Max.** A colour that is left at its default takes the theme's colour for that part (track and border, bar, text, line), and these are adjusted where needed so that the slider stands out on the patcher, also at its lowest value, and the text stays readable on every theme. A colour you set yourself is used as it is, and the name of the attribute sent without values gives the automatic colour back. A change of colour, text, unit or font size shows at once.
 - **`j.ui`: the attribute `snap`** (default 1) decides whether the size of the object snaps to the grid of the interface: whole units of 150 pixels across and 35 pixels down, at least one unit in each direction. This is how the old `j.ui` behaved, always; with `@snap 0` the object can now have any size.

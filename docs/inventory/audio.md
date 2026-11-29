@@ -72,7 +72,7 @@ All have a model, module, presets file and help patcher; all but `balance~` a vi
 |---|---|---|---|---|
 | `degrade~` | `distortion/degrade` | in, out L R | Max `degrade~` | `bitdepth`, `samplerate_ratio` |
 | `saturation~` | `distortion/saturation` | in, out L R | one `j.overdrive~` | `active` (→ `bypass`), `preamp`, `mode` (menu s-shaped, sinus → 0, 1), `depth` 0..99 → `drive` 1..10 |
-| `limiter~` | `dynamics/limiter` | in, out L R | one `j.limiter~`; `limiter.parametersAndMessages`; `limiter~.panel.widget` | `clear`, `active`, `dcblocker/active`, `mode`, `release`, `lookahead` 0..256, `threshold`, `postamp`, `preamp` |
+| `limiter~` | `dynamics/limiter` | in, out L R | one `j.limiter~`; `limiter.parametersAndMessages` (the folder also had `limiter~.panel.widget`, which nothing loads; deleted 29 November 2026) | `clear`, `active`, `dcblocker/active`, `mode`, `release`, `lookahead` 0..256, `threshold`, `postamp`, `preamp` |
 | `balance~` | `imaging/balance` | out L R only | `j.panorama~ 2` between inlets and `j.out~` | `mode`, `shape`, `position` (presets use `EqualPower`, `FastMode`) |
 | `record~` | `output/record` | in L R only | `sfrecord~ 2`; `record.parametersAndMessages` | `file/type`, `file/path`, `active`, `samptype`, `file/time` |
 | `output~` | `output/output` | out L R only | `saturation~`, `limiter~`, `balance~`, `record~` (all `@amenities none`), `j.stats 50 50`, `adstatus`, `dac~ 1 2` | `cpu`, `audio/active`, `dspStatus`, `ch.1`, `ch.2` |

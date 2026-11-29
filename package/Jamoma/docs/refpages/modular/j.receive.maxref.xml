@@ -5,7 +5,7 @@
 		Value or signal observer
 	</digest>
 	<description>
-		Subscribe to a model parameter or some other parameter node, and output new value whenever the value of the node change.
+		Subscribe to a model parameter or some other parameter node, and output new value whenever the value of the node change. The address <m>model:address</m> instead gives the address of the model the patcher belongs to (in a view, of the model it is bound to), once there is one and again when it changes.
 	</description>
 	<metadatalist>
 		<metadata name="author">
