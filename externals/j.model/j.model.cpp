@@ -59,6 +59,7 @@ class j_model : public c74::min::object<j_model> {
     bool in_default_ = false;                  /**< True while the default preset is recalled (it must not start itself again). */
     std::string last_file_;                    /**< The presets file used last. */
     jamoma_max::TextEditor editor_;            /**< The editor window of `preset:edit`. */
+    std::optional<std::string> state_opened_; /**< The text the state editor was opened with, until it is applied. */
     bool placing_ = false;                     /**< True while place() runs. */
     std::string prefix_;                       /**< The address of the parent model the model sits below (empty: at the root). */
     jamoma_max::Alive alive_;                  /**< Lets deferred calls see that the object is gone. */
@@ -192,6 +193,30 @@ public:
         }
         c74::max::object_method(static_cast<c74::max::t_object*>(const_cast<void*>(static_cast<const void*>(patcher_))), c74::max::gensym("vis"));
         answer_open("model:internal/open", name_);
+        return {};
+    }};
+
+    /**
+     * `state:edit`: opens a text editor window with the present values of the parameters, one `<address> <value>` line each; closing it sends the
+     * edited lines to their parameters, unless the text is as it was. The model has one editor window, for this or for preset:edit: while one is
+     * open it is brought to the front.
+     */
+    message<> state_edit{this, "state:edit", MIN_FUNCTION {
+        if (!model_) {
+            return {};
+        }
+        const std::string text = jamoma::write_state_text(model_->presets().state());
+        const std::optional<std::string> cls = jamoma_max::patcher_class(patcher_);
+        if (editor_.open(maxobj(), (cls ? *cls : name_) + " state editor", text,
+                         [this](const std::string& edited) { apply_state_text(edited, "state:edit"); })) {
+            state_opened_ = text;
+        }
+        return {};
+    }};
+
+    /** `state:edit/apply <text>`: what closing the state editor does, for a patch or a test (the text as in preset:edit/apply). */
+    message<> state_edit_apply{this, "state:edit/apply", MIN_FUNCTION {
+        apply_state_text(text_of_words(args), "state:edit/apply");
         return {};
     }};
 
@@ -371,14 +396,7 @@ public:
      * characters `\n` stand for a line break.
      */
     message<> preset_edit_apply{this, "preset:edit/apply", MIN_FUNCTION {
-        std::string text;
-        for (const std::string& w : words(args)) {
-            text += (text.empty() ? "" : " ") + w;
-        }
-        for (std::size_t at = text.find("\\n"); at != std::string::npos; at = text.find("\\n", at + 1)) {
-            text.replace(at, 2, "\n");
-        }
-        apply_presets_text(text, "preset:edit/apply");
+        apply_presets_text(text_of_words(args), "preset:edit/apply");
         return {};
     }};
 
@@ -481,6 +499,46 @@ private:
             }
         }
         return out;
+    }
+
+    /** @return The words joined with spaces, the two characters `\n` made a line break. @param a The atoms of the words. */
+    static std::string text_of_words(const atoms& a)
+    {
+        std::string text;
+        for (const std::string& w : words(a)) {
+            text += (text.empty() ? "" : " ") + w;
+        }
+        for (std::size_t at = text.find("\\n"); at != std::string::npos; at = text.find("\\n", at + 1)) {
+            text.replace(at, 2, "\n");
+        }
+        return text;
+    }
+
+    /**
+     * Sends the lines of a state text to their parameters; a text that says what the state editor was opened with sends nothing.
+     * Problems and missing parameters are reported in the console.
+     * @param text The text. @param label What to call the source in console messages.
+     */
+    void apply_state_text(const std::string& text, const std::string& label)
+    {
+        const std::optional<std::string> opened = std::move(state_opened_);
+        state_opened_.reset();
+        if (!model_ || (opened && jamoma::same_state_text(*opened, text))) {
+            return;
+        }
+        const jamoma::StateRead read = jamoma::read_state_text(text);
+        for (const std::string& problem : read.problems) {
+            c74::max::object_warn(maxobj(), "%s: %s", label.c_str(), problem.c_str());
+        }
+        const std::weak_ptr<int> alive = alive_.weak(); // a command may lead to this object being deleted
+        c74::max::t_object* const self = maxobj();
+        const jamoma::RecallReport report = model_->presets().apply(read.entries);
+        if (alive.expired()) {
+            return;
+        }
+        for (const jamoma::Address& address : report.skipped) {
+            c74::max::object_warn(self, "%s: there is no parameter %s", label.c_str(), address.str().c_str());
+        }
     }
 
     /** @return True if the text is a whole number. @param text The text. */

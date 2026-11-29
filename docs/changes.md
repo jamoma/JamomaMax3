@@ -184,6 +184,10 @@ Corrections after the author went through the help patchers:
   `model:reference/open`, `model:help/open` and `model:internal/open`, as the old object did. `j.ui` still sends the message out of its outlet.
   New: the dump outlet of `j.model` answers each with the file or model name, or `missing`, and a model without a reference page or help patcher
   gives one line in the console.
+- **Edit Current State** opens the text window again (messages `state:edit` and `state:edit/apply` of `j.model` are new). It holds one
+  `<address> <value>` line for each parameter, addresses relative to the model. A window closed without a change sends nothing; the old object
+  recalled the text all the same. A double click on the panel no longer opens it.
+- **Open Preset Interface** is gone from the menu code. The old object made the item but never showed it, and the window is not built.
 
 ## Audio (milestone 6)
 

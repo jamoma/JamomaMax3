@@ -220,6 +220,14 @@
 			<digest>Show the model's patcher</digest>
 			<description>Opens the window of the patcher the model is in. The dump outlet answers with the model's name.</description>
 		</method>
+		<method name="state:edit">
+			<digest>Edit the current state in a text window</digest>
+			<description>Opens a text editor window with the present values of the model's parameters, one line each: the address relative to the model and the value. Closing the window sends the lines to their parameters, unless the text is as it was. A model has one editor window, for this or for preset:edit.</description>
+		</method>
+		<method name="state:edit/apply">
+			<digest>Apply a state text</digest>
+			<description>What closing the state editor does: the words are joined with spaces and the two characters backslash n stand for a line break. Lines that cannot be read and parameters that do not exist are reported; the others are sent.</description>
+		</method>
 		<method name="alias/remove">
 			<arglist />
 			<digest>Remove the alias of the model</digest>

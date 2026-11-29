@@ -12,8 +12,7 @@
  * outlet as `model:reference/open <address>`. Initialize Model State, the preset file items (Load / Save Presets File, Edit Presets File, sent to the j.model of the model), Create New Preset (asks for the name; a taken name is numbered, an empty one
  * becomes `preset <n>`; `preset:name <name>` does the same from a patch), Update and Delete Current Preset and the preset names (recall) act on the
  * model directly; the reference, help and internal items are sent to the j.model, which opens the window, and out of the outlet as messages
- * (`model:reference/open`, `model:help/open`, `model:internal/open`) for a patch. Edit Current State and Open Preset Interface are
- * not built and are grey. `menu:list presets|model` answers every line of a menu as `menu:item <text> <enabled>` and `menu:choose presets|model <text>`
+ * (`model:reference/open`, `model:help/open`, `model:internal/open`) for a patch. Edit Current State opens the state editor of the j.model. `menu:list presets|model` answers every line of a menu as `menu:item <text> <enabled>` and `menu:choose presets|model <text>`
  * chooses one. The text is drawn, not edited (Min has no text field). The message `dump` answers `model:address <address>` or `model:waiting`, then
  * `preset:count <n>`, `presets <name>...` and `preset:current <name>`, on the outlet; this is what the own test reads.
  *
@@ -847,7 +846,7 @@ private:
             {"Open Model Reference Page", to_model("model:reference/open")},
             {"Open Model Help Patch", to_model("model:help/open")},
             {"Open Model Internal", to_model("model:internal/open")},
-            {"Edit Current State", {}},
+            {"Edit Current State", in_model("state:edit")},
             {"Initialize Model State", [this] { if (jamoma::Model* now = model()) { now->init(); } }},
             {"", {}},
             {"Load Presets File", in_model("preset:read")},
@@ -857,7 +856,6 @@ private:
             {"Create New Preset", [this] { ask_for_preset(); }},
             {"Update Current Preset", {}},
             {"Delete Current Preset", {}},
-            {"Open Preset Interface", {}},
         };
         if (current) {
             const std::string number = std::to_string(*current + 1);
