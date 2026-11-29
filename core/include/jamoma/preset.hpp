@@ -97,6 +97,13 @@ public:
      * @param weighted Pairs of a preset (name or 1-based position) and a factor (negative counts as 0). @return What happened; nothing is sent if a preset is unknown or the factors sum to 0.
      */
     RecallReport mix(const std::vector<std::pair<std::string, double>>& weighted);
+    /** @return The present state: what a new preset would store, the parameters in recall order. */
+    std::vector<PresetEntry> state() const;
+    /**
+     * @brief Sends entries that belong to no preset to their nodes, in order, as commands; no preset changes, and the current one stays.
+     * @param entries The entries. @return What happened (`found` is true).
+     */
+    RecallReport apply(const std::vector<PresetEntry>& entries);
     /** @brief Removes a preset. @param name_or_index Its name or 1-based position. @return False if there is none. */
     bool remove(std::string_view name_or_index);
     /** @brief Renames a preset. @param from Its name or 1-based position. @param to The new name (not taken). @return False if not possible. */
@@ -137,10 +144,8 @@ public:
 private:
     /** @return The 0-based index a name or 1-based position text refers to. @param key The text. */
     std::optional<std::size_t> find(std::string_view key) const;
-    /** @return The parameters below the model now, as entries in order of priority, name, instance. */
-    std::vector<PresetEntry> store() const;
     /** Sends entries to their nodes as commands. @param entries The entries. @param report Where to count and list what was skipped. */
-    void apply(const std::vector<PresetEntry>& entries, RecallReport& report);
+    void send_entries(const std::vector<PresetEntry>& entries, RecallReport& report);
 
     /** Tells the observers. */
     void changed();

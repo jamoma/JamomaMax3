@@ -113,7 +113,7 @@ std::vector<std::string> PresetManager::names() const
     return out;
 }
 
-std::vector<PresetEntry> PresetManager::store() const
+std::vector<PresetEntry> PresetManager::state() const
 {
     std::vector<std::pair<std::string, Data*>> found;
     if (Node* node = ns_.lookup(model_)) {
@@ -150,7 +150,7 @@ bool PresetManager::new_preset(std::string_view name, std::optional<std::size_t>
     if (name.empty()) {
         return false;
     }
-    std::vector<PresetEntry> entries = store();
+    std::vector<PresetEntry> entries = state();
     for (std::size_t i = 0; i < presets_.size(); ++i) {
         if (presets_[i].name == name) {
             presets_[i].entries = std::move(entries);
@@ -175,7 +175,7 @@ bool PresetManager::update(std::string_view name_or_index)
     if (!index) {
         return false;
     }
-    presets_[*index].entries = store();
+    presets_[*index].entries = state();
     current_ = *index;
     changed();
     return true;
@@ -201,11 +201,19 @@ RecallReport PresetManager::recall(std::string_view name_or_index)
     report.found = true;
     current_ = *index;
     changed();
-    apply(std::vector<PresetEntry>(presets_[*index].entries), report); // a copy: a command may run observers that change the list
+    send_entries(std::vector<PresetEntry>(presets_[*index].entries), report); // a copy: a command may run observers that change the list
     return report;
 }
 
-void PresetManager::apply(const std::vector<PresetEntry>& entries, RecallReport& report)
+RecallReport PresetManager::apply(const std::vector<PresetEntry>& entries)
+{
+    RecallReport report;
+    report.found = true;
+    send_entries(entries, report);
+    return report;
+}
+
+void PresetManager::send_entries(const std::vector<PresetEntry>& entries, RecallReport& report)
 {
     for (const PresetEntry& entry : entries) {
         Node* node = ns_.lookup(model_.append(entry.address));
@@ -272,7 +280,7 @@ RecallReport PresetManager::interpolate(std::string_view a, std::string_view b, 
             out.push_back(e);
         }
     }
-    apply(out, report);
+    send_entries(out, report);
     return report;
 }
 
@@ -340,7 +348,7 @@ RecallReport PresetManager::mix(const std::vector<std::pair<std::string, double>
         }
         out.push_back({address, std::move(v)});
     }
-    apply(out, report);
+    send_entries(out, report);
     return report;
 }
 
