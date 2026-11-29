@@ -7,6 +7,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 ### New features
 
 - **The model menu of `j.ui`** opens the reference page, the help patcher and the patcher of the model; `j.model` takes `model:reference/open`, `model:help/open` and `model:internal/open`.
+- **An inspector** shows and edits the attributes of a parameter, message or return, with menus for the allowed values.
 - **Edit Current State** shows the values of a model as text that can be copied into a cue script, and applies what is changed.
 - **`j.stats`.**
 - **`j.dcblock~`, `j.stereo_balance~`, `j.overdrive~`, `j.limiter~`.** `j.stereo_balance~` is the former `j.panorama~`, which still works as an alias.

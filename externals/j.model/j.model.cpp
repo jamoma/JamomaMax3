@@ -38,6 +38,7 @@
 #include "max_context.hpp"
 #include "max_editor.hpp"
 #include "max_files.hpp"
+#include "max_inspector.hpp"
 #include "max_queries.hpp"
 
 using namespace c74::min;
@@ -58,6 +59,7 @@ class j_model : public c74::min::object<j_model> {
     std::shared_ptr<void> init_watch_;         /**< Recalls the default preset whenever the model has been initialised (a parent model may do it). */
     bool in_default_ = false;                  /**< True while the default preset is recalled (it must not start itself again). */
     std::string last_file_;                    /**< The presets file used last. */
+    jamoma_max::InspectorWindows inspectors_;  /**< The inspector windows opened by this object. */
     jamoma_max::TextEditor editor_;            /**< The editor window of `preset:edit`. */
     std::optional<std::string> state_opened_; /**< The text the state editor was opened with, until it is applied. */
     bool placing_ = false;                     /**< True while place() runs. */
@@ -172,11 +174,31 @@ public:
         return {};
     }};
 
-    /** `model:reference/open`: opens the Max reference page `<class>.model`; the dump outlet answers with the file name, or `missing`. */
+    /**
+     * `model:reference/open`: opens the Max reference page `<class>.model`; the dump outlet answers with the file name, or `missing`.
+     * `model:reference/open <address>` opens the inspector of a parameter, message or return instead (an address relative to the model or
+     * absolute); the dump outlet answers `opened`, `front` (its window is open already) or `missing`.
+     */
     message<> reference_open{this, "model:reference/open", MIN_FUNCTION {
         if (args.empty()) {
             open_document("model:reference/open", ".model.maxref.xml", "reference page", c74::max::classname_openrefpage);
+            return {};
         }
+        const std::vector<std::string> w = words(args);
+        if (!model_ || w[0].empty()) {
+            return {};
+        }
+        const std::string address = w[0][0] == '/' ? w[0] : model_->address().str() + "/" + w[0];
+        const std::weak_ptr<int> alive = alive_.weak(); // opening a window runs other code
+        const jamoma_max::InspectorWindows::Result result = inspectors_.open(address);
+        if (alive.expired()) {
+            return {};
+        }
+        using Result = jamoma_max::InspectorWindows::Result;
+        if (result == Result::Missing) {
+            c74::max::object_error(maxobj(), "model:reference/open: j.reference_interface.maxpat cannot be loaded");
+        }
+        answer_open("model:reference/open", result == Result::Opened ? "opened" : result == Result::Front ? "front" : "missing");
         return {};
     }};
 

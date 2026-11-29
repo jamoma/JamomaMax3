@@ -8,8 +8,8 @@
  * The panel shows the address of the model it is bound to (the model of its patcher, or the one a j.view in it is bound to), or
  * `waiting for a model:address`. The header is laid out as in the old object (ui_header.hpp): at the far left a circle with a downward triangle opens
  * the menu of the model and its presets; a click on the address next to it opens the menu of the model's class (the models of the same class, which a
- * view can be turned to) and of what is below the model (user-defined and generic parameters, messages and returns); a choice there is sent out of the
- * outlet as `model:reference/open <address>`. Initialize Model State, the preset file items (Load / Save Presets File, Edit Presets File, sent to the j.model of the model), Create New Preset (asks for the name; a taken name is numbered, an empty one
+ * view can be turned to) and of what is below the model (user-defined and generic parameters, messages and returns); a choice there opens the inspector
+ * (through the j.model) and is sent out of the outlet as `model:reference/open <address>`. Initialize Model State, the preset file items (Load / Save Presets File, Edit Presets File, sent to the j.model of the model), Create New Preset (asks for the name; a taken name is numbered, an empty one
  * becomes `preset <n>`; `preset:name <name>` does the same from a patch), Update and Delete Current Preset and the preset names (recall) act on the
  * model directly; the reference, help and internal items are sent to the j.model, which opens the window, and out of the outlet as messages
  * (`model:reference/open`, `model:help/open`, `model:internal/open`) for a patch. Edit Current State opens the state editor of the j.model. `menu:list presets|model` answers every line of a menu as `menu:item <text> <enabled>` and `menu:choose presets|model <text>`
@@ -874,11 +874,11 @@ private:
     }
 
     /**
-     * Sends a message without arguments to the j.model object of the model (which asks for a file, or opens its editor).
+     * Sends a message to the j.model object of the model (which asks for a file, or opens a window).
      * Nothing may be done after the call that needs this object: a file dialog runs its own event loop.
-     * @param selector The message.
+     * @param selector The message. @param argument Its argument (empty: none).
      */
-    void call_model(const char* selector)
+    void call_model(const char* selector, const std::string& argument = {})
     {
         jamoma::Model* m = model();
         if (m == nullptr) {
@@ -892,7 +892,9 @@ private:
             for (c74::max::t_object* box = c74::max::jpatcher_get_firstobject(patcher); box != nullptr; box = c74::max::jbox_get_nextobject(box)) {
                 c74::max::t_object* object = c74::max::jbox_get_object(box);
                 if (object != nullptr && c74::max::object_classname(object) == c74::max::gensym("j.model")) {
-                    c74::max::object_method_typed(object, c74::max::gensym(selector), 0, nullptr, nullptr);
+                    c74::max::t_atom a;
+                    c74::max::atom_setsym(&a, c74::max::gensym(argument.c_str()));
+                    c74::max::object_method_typed(object, c74::max::gensym(selector), argument.empty() ? 0 : 1, argument.empty() ? nullptr : &a, nullptr);
                     return;
                 }
             }
@@ -945,7 +947,14 @@ private:
             lines.push_back({"", {}});
             lines.push_back({heading, {}});
             for (const std::string& name : *names) {
-                lines.push_back({name, [this, name] { send_symbol("model:reference/open", model_ + "/" + name); }});
+                lines.push_back({name, [this, name] { // the inspector of the j.model, and the message out of the outlet for a patch
+                    const std::string address = model_ + "/" + name;
+                    const std::weak_ptr<int> alive = alive_.weak();
+                    send_symbol("model:reference/open", address);
+                    if (!alive.expired()) {
+                        call_model("model:reference/open", address);
+                    }
+                }});
             }
         }
         return lines;

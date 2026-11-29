@@ -187,6 +187,10 @@ Corrections after the author went through the help patchers:
 - **Edit Current State** opens the text window again (messages `state:edit` and `state:edit/apply` of `j.model` are new). It holds one
   `<address> <value>` line for each parameter, addresses relative to the model. A window closed without a change sends nothing; the old object
   recalled the text all the same. A double click on the panel no longer opens it.
+- **The inspector** (a choice in the address menu, or `model:reference/open <address>` to `j.model`) is written new; it takes the name of the
+  old `j.reference_interface.maxpat`. It follows the node, shows a node that is gone as `(gone)`, offers the allowed values in menus, opens locked
+  in presentation (the old window opened for editing), and a second request for an address brings its window forward. The windows belong to
+  the `j.model` and close with it. Attributes the core does not let a patch set are shown only, and so is the value of a return.
 - **Open Preset Interface** is gone from the menu code. The old object made the item but never showed it, and the window is not built.
 
 ## Audio (milestone 6)

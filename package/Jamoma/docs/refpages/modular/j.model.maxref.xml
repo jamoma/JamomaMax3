@@ -210,7 +210,7 @@
 		</method>
 		<method name="model:reference/open">
 			<digest>Open the model's reference page</digest>
-			<description>Opens the Max reference page of the model's class (the file class.model.maxref.xml). The dump outlet answers with the file name, or with missing, and the console says that there is none.</description>
+			<description>Opens the Max reference page of the model's class (the file class.model.maxref.xml). The dump outlet answers with the file name, or with missing, and the console says that there is none. With the address of a parameter, message or return (relative to the model or absolute) it opens the inspector of that node instead, j.reference_interface, and answers opened, front (its window is open already) or missing.</description>
 		</method>
 		<method name="model:help/open">
 			<digest>Open the model's help patcher</digest>
