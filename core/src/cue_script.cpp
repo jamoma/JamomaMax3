@@ -8,7 +8,8 @@
 
 #include "jamoma/cue_script.hpp"
 
-#include <algorithm>
+#include <cstdint>
+#include <set>
 
 #include "words.hpp"
 
@@ -86,6 +87,122 @@ CueScript read_cue_script(std::string_view text)
         script.cues.back().steps.push_back(std::move(step));
     }
     return script;
+}
+
+/** What the player holds; a run keeps it alive while it sends, so that a line may destroy the player. */
+struct CueScriptPlayer::State {
+    /** @param c The clock. @param h The surroundings. */
+    State(Clock& c, Host h) : clock(c), host(std::make_shared<const Host>(std::move(h))) {}
+
+    Clock& clock;                            /**< Times the waits. */
+    std::shared_ptr<const Host> host;        /**< The surroundings (shared with the clock's callback). */
+    std::shared_ptr<const CueScript> script = std::make_shared<const CueScript>(); /**< The script in use. */
+    std::uint64_t run = 0;                   /**< Counts the runs; what belongs to an earlier one does nothing. */
+    bool running = false;                    /**< Whether a cue runs or waits. */
+    std::set<std::string> unanswered;        /**< The addresses reported in this run. */
+
+    /** Ends the running cue. */
+    void end()
+    {
+        ++run;
+        running = false;
+        clock.cancel();
+    }
+};
+
+namespace {
+
+/** @param address The address of a line. @return True for `view/freeze` and `view/highlight`, which old scripts send and nothing takes. */
+bool is_ignored(const Address& address)
+{
+    const auto& path = address.path();
+    if (path.size() < 2 || path[path.size() - 2].name != "view")
+        return false;
+    const std::string& last = path.back().name;
+    return last == "freeze" || last == "highlight";
+}
+
+} // namespace
+
+CueScriptPlayer::CueScriptPlayer(Clock& clock, Host host) : state_(std::make_shared<State>(clock, std::move(host))) {}
+
+CueScriptPlayer::~CueScriptPlayer() { state_->end(); }
+
+void CueScriptPlayer::set_script(CueScript script)
+{
+    state_->end();
+    state_->script = std::make_shared<const CueScript>(std::move(script));
+}
+
+const CueScript& CueScriptPlayer::script() const { return *state_->script; }
+
+void CueScriptPlayer::stop() { state_->end(); }
+
+bool CueScriptPlayer::running() const { return state_->running; }
+
+/** Sends the lines of a run from one step up to the next wait or the end. */
+struct CueScriptPlayer::Runner {
+    /**
+     * @param state The player's state, kept alive meanwhile. @param run The run the call belongs to. @param script The script the run started
+     * with. @param cue The cue. @param next The first step to take.
+     */
+    static void step(const std::shared_ptr<State>& state, std::uint64_t run, const std::shared_ptr<const CueScript>& script, const ScriptCue* cue,
+                     std::size_t next)
+    {
+        const std::shared_ptr<const Host> host = state->host;
+        if (state->run != run)
+            return;
+        if (next == 0) {
+            host->started(cue->name);
+            if (state->run != run)
+                return;
+        }
+        for (; next < cue->steps.size(); ++next) {
+            const ScriptStep& line = cue->steps[next];
+            if (line.kind == ScriptStep::Kind::Wait) {
+                std::weak_ptr<State> weak = state;
+                state->clock.schedule(line.wait_ms, [host, weak, run, script, cue, next] {
+                    host->later([weak, run, script, cue, next] {
+                        if (const auto alive = weak.lock())
+                            step(alive, run, script, cue, next + 1);
+                    });
+                });
+                return;
+            }
+            if (is_ignored(line.address))
+                continue;
+            const bool answered = host->send(line.address, line.value);
+            if (state->run != run)
+                return;
+            if (!answered && state->unanswered.insert(line.address.str()).second)
+                host->report("line " + std::to_string(line.line) + ": nothing answers to " + line.address.str());
+        }
+        if (state->run != run)
+            return;
+        state->running = false;
+        host->finished(cue->name);
+    }
+};
+
+bool CueScriptPlayer::cue(std::string_view name)
+{
+    const std::shared_ptr<State> state = state_; // the report may destroy the player
+    const std::shared_ptr<const CueScript> script = state->script;
+    const ScriptCue* found = script->find(name);
+    if (found == nullptr) {
+        state->host->report("no cue called " + std::string(name));
+        return false;
+    }
+    state->end();
+    state->running = true;
+    state->unanswered.clear();
+    const std::uint64_t run = state->run;
+    std::weak_ptr<State> weak = state;
+    state->host->later([weak, run, script, found] {
+        if (const auto alive = weak.lock())
+            Runner::step(alive, run, script, found, 0);
+    });
+    return true;
 }
 
 } // namespace jamoma

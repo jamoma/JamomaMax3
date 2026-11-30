@@ -8,13 +8,17 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <functional>
+#include <memory>
 #include <string>
 #include <vector>
 
 #include "jamoma/cue_script.hpp"
+#include "manual_clock.hpp"
 
 using jamoma::Atom;
 using jamoma::CueScript;
+using jamoma::CueScriptPlayer;
 using jamoma::ScriptStep;
 using jamoma::Value;
 using jamoma::read_cue_script;
@@ -183,6 +187,50 @@ CUE audio_off	# (fold)
 
 # (end))DEMO";
 
+/** A player with a clock and a queue of put-off work that the test drives by hand, and a record of what happened. */
+struct Rig {
+    /** @param text The script. */
+    explicit Rig(const std::string& text)
+    {
+        CueScriptPlayer::Host host;
+        host.send = [this](const jamoma::Address& a, const Value& v) {
+            sent.push_back(a.str() + (v.empty() ? std::string() : " " + jamoma::to_string(v)));
+            if (on_send)
+                on_send(a.str());
+            return a.str().find("/none") == std::string::npos;
+        };
+        host.later = [this](std::function<void()> f) { queue.push_back(std::move(f)); };
+        host.report = [this](const std::string& m) { reports.push_back(m); };
+        host.started = [this](const std::string& n) { events.push_back("started " + n); };
+        host.finished = [this](const std::string& n) { events.push_back("finished " + n); };
+        player = std::make_unique<CueScriptPlayer>(clock, host);
+        player->set_script(read_cue_script(text));
+    }
+    /** Runs the work that has been put off; what it puts off waits for the next call. */
+    void drain()
+    {
+        auto now = std::move(queue);
+        queue.clear();
+        for (auto& f : now)
+            f();
+    }
+    /** @return What was sent since the last call. */
+    std::vector<std::string> take()
+    {
+        auto out = std::move(sent);
+        sent.clear();
+        return out;
+    }
+    ManualClock clock;                              /**< The clock of the player. */
+    std::vector<std::function<void()>> queue;       /**< The put-off work. */
+    std::vector<std::string> sent, reports, events; /**< Sends, reports, and cues started and finished. */
+    std::function<void(const std::string&)> on_send; /**< Called with the address of each send. */
+    std::unique_ptr<CueScriptPlayer> player;        /**< The player. */
+};
+
+/** A list of sends. */
+using Sends = std::vector<std::string>;
+
 } // namespace
 
 TEST_CASE("cue script: a cue starts at CUE and takes the first word as its name")
@@ -274,4 +322,134 @@ TEST_CASE("cue script: the old demo script is read")
     REQUIRE(sweep[1].kind == ScriptStep::Kind::Wait);
     REQUIRE(sweep[1].wait_ms == 6000.0);
     REQUIRE(s.find("initialisation")->steps.size() > 20);
+}
+
+TEST_CASE("cue script player: lines go out up to a wait, after the current event")
+{
+    Rig r("CUE a\n/x 1\n/y 2\nWAIT 6000\n/z 3\n");
+    REQUIRE(r.player->cue("a"));
+    REQUIRE(r.player->running());
+    REQUIRE(r.take().empty());
+    r.drain();
+    REQUIRE(r.take() == Sends{"/x 1", "/y 2"});
+    REQUIRE(r.events == Sends{"started a"});
+    r.clock.advance(5999);
+    r.drain();
+    REQUIRE(r.take().empty());
+    r.clock.advance(1);
+    REQUIRE(r.take().empty()); // the clock only puts the work off
+    r.drain();
+    REQUIRE(r.take() == Sends{"/z 3"});
+    REQUIRE(r.events == Sends{"started a", "finished a"});
+    REQUIRE_FALSE(r.player->running());
+}
+
+TEST_CASE("cue script player: a new cue ends the one that waits")
+{
+    Rig r("CUE a\n/a 1\nWAIT 100\n/a 2\nCUE b\n/b 1\n");
+    r.player->cue("a");
+    r.drain();
+    r.clock.advance(100); // the rest of a is queued
+    r.player->cue("b");
+    r.drain();
+    r.clock.advance(1000);
+    r.drain();
+    REQUIRE(r.take() == Sends{"/a 1", "/b 1"});
+}
+
+TEST_CASE("cue script player: a line that starts a cue ends its own")
+{
+    Rig r("CUE a\n/go 1\n/a 2\nCUE b\n/b 1\n");
+    r.on_send = [&](const std::string& a) {
+        if (a == "/go")
+            r.player->cue("b");
+    };
+    r.player->cue("a");
+    r.drain();
+    REQUIRE(r.take() == Sends{"/go 1"});
+    r.drain();
+    REQUIRE(r.take() == Sends{"/b 1"});
+}
+
+TEST_CASE("cue script player: a cue that calls itself sends once each time round")
+{
+    Rig r("CUE a\n/again\n/never\n");
+    r.on_send = [&](const std::string&) { r.player->cue("a"); };
+    r.player->cue("a");
+    for (int i = 0; i < 5; ++i) {
+        r.drain();
+        REQUIRE(r.take() == Sends{"/again"});
+    }
+}
+
+TEST_CASE("cue script player: a line may read another script, stop the player or destroy it")
+{
+    for (int what = 0; what < 3; ++what) {
+        Rig r("CUE a\n/x 1\n/y 2\nWAIT 10\n/z 3\n");
+        r.on_send = [&, what](const std::string&) {
+            if (what == 0)
+                r.player->set_script(read_cue_script("CUE other\n"));
+            else if (what == 1)
+                r.player->stop();
+            else
+                r.player.reset();
+        };
+        r.player->cue("a");
+        r.drain();
+        r.clock.advance(100);
+        r.drain();
+        REQUIRE(r.take() == Sends{"/x 1"});
+        REQUIRE(r.events == Sends{"started a"});
+    }
+}
+
+TEST_CASE("cue script player: nothing put off runs after the player is gone")
+{
+    Rig r("CUE a\n/x 1\nWAIT 10\n/y 2\n");
+    r.player->cue("a");
+    r.player.reset();
+    r.drain();
+    REQUIRE(r.take().empty());
+    Rig s("CUE a\n/x 1\nWAIT 10\n/y 2\n");
+    s.player->cue("a");
+    s.drain();
+    s.clock.advance(10);
+    s.player.reset();
+    s.drain();
+    REQUIRE(s.take() == Sends{"/x 1"});
+}
+
+TEST_CASE("cue script player: a new script ends the cue, an unknown name does not")
+{
+    Rig r("CUE a\n/x 1\nWAIT 10\n/y 2\n");
+    r.player->cue("a");
+    r.drain();
+    REQUIRE_FALSE(r.player->cue("nothing"));
+    REQUIRE(r.reports.size() == 1);
+    r.clock.advance(10);
+    r.drain();
+    REQUIRE(r.take() == Sends{"/x 1", "/y 2"});
+    r.player->cue("a");
+    r.drain();
+    r.player->set_script(read_cue_script("CUE a\n/new 1\n"));
+    REQUIRE_FALSE(r.player->running());
+    r.clock.advance(10);
+    r.drain();
+    REQUIRE(r.take() == Sends{"/x 1"});
+    REQUIRE(r.player->script().names() == Sends{"a"});
+}
+
+TEST_CASE("cue script player: view freeze and highlight are skipped, what nothing answers is reported once a run")
+{
+    Rig r("CUE a\n/m/view/freeze 0\n/m/view/highlight green\n/none 1\n/none 2\nWAIT 1\n/none 3\n/other/none 4\n");
+    for (int run = 1; run <= 2; ++run) {
+        r.player->cue("a");
+        r.drain();
+        r.clock.advance(1);
+        r.drain();
+        REQUIRE(r.take() == Sends{"/none 1", "/none 2", "/none 3", "/other/none 4"});
+        REQUIRE(r.reports.size() == static_cast<std::size_t>(2 * run));
+    }
+    REQUIRE(r.reports[0].find("line 4") != std::string::npos);
+    REQUIRE(r.reports[0].find("/none") != std::string::npos);
 }
