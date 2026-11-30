@@ -557,7 +557,8 @@ private:
             dial(jamoma::HeaderPart::Mix, std::clamp(control_value("mix"), 0.0, 100.0) / 100.0, {0.1, 0.1, 0.5, 1.0}, {0.45, 0.45, 1.0, 1.0});
         }
         if (shown.mute) {
-            button(jamoma::HeaderPart::Mute, control_value("mute") != 0.0, {0.6, 0.2, 0.2, 1.0}, colours.text, "m", 3.8);
+            // a strong red with a white letter: the old dark red was faint on a dark header, and its letter dark in a light theme
+            button(jamoma::HeaderPart::Mute, control_value("mute") != 0.0, {0.85, 0.2, 0.18, 1.0}, {1.0, 1.0, 1.0, 1.0}, "m", 3.8);
         }
         if (shown.bypass) {
             // amber with a black letter: the old dark blue could hardly be told from a dark header
