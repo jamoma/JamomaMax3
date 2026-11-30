@@ -182,8 +182,9 @@ Corrections after the author went through the help patchers:
 
 - **Open Model Help Patch** and **Open Model Internal** open their window again: `j.model` answers `model:help/open` and `model:internal/open`, as
   the old object did. The help patcher opens without the reference sidebar. A model without a help patcher gives one line in the console.
-- **Open Model Reference Page** opens a page made from the running model, in the web browser: its parameters, messages and returns with their
-  attributes, as the old `<class>.model.html` pages (no longer the Max reference page). New: `model:reference/write [file]` writes it without
+- **Open Model Reference Page** opens a page made from the running model, in the web browser (no longer the Max reference page): parameters,
+  messages and returns as in the old `<class>.model.html` pages, in the colours of jamoma.org. Each row shows name, description, type, range and
+  unit, and opens to show the other attributes; the instances of an array share a row; generic items come last. New: `model:reference/write [file]` writes it without
   opening it. The dump outlet of `j.model` answers these messages with the file, or `missing`.
 - `j.ui` still sends the three messages out of its outlet; a `j.view` they reach now ignores them.
 - **Edit Current State** opens the text window again (messages `state:edit` and `state:edit/apply` of `j.model` are new). It holds one
