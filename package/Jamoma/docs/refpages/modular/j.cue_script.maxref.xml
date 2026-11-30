@@ -25,7 +25,7 @@
 				<arg name="file" type="symbol" optional="1" />
 			</arglist>
 			<digest>Read a script</digest>
-			<description>Reads the script of a file and takes it into use, which ends a running cue. Without a file a dialog asks for one. A file that cannot be opened, or has no cue, changes nothing. Lines that cannot be understood are reported with their numbers and skipped.</description>
+			<description>Reads the script of a file and takes it into use, which ends a running cue. Without a file a dialog asks for one. A file that cannot be opened, or has no cue, changes nothing. The file is watched: when it is saved with changes it is read again. Lines that cannot be understood are reported with their numbers and skipped.</description>
 		</method>
 		<method name="cue">
 			<arglist>
@@ -40,6 +40,35 @@
 			</arglist>
 			<digest>Take a text into use</digest>
 			<description>Takes the words as the script, as if read from a file; the two characters backslash and n stand for a line break.</description>
+		</method>
+		<method name="save">
+			<arglist>
+				<arg name="file" type="symbol" optional="1" />
+			</arglist>
+			<digest>Write the script</digest>
+			<description>Writes the script to a file and watches it. Without a file it writes to the file in use, and asks for one if there is none.</description>
+		</method>
+		<method name="view">
+			<arglist />
+			<digest>Show the script</digest>
+			<description>Opens the script in a text window. Closing it takes an edited text into use; the file changes only with save.</description>
+		</method>
+		<method name="edit_with">
+			<arglist>
+				<arg name="application" type="symbol" optional="1" />
+			</arglist>
+			<digest>Edit the file elsewhere</digest>
+			<description>Opens the file in an external editor: TextEdit (Notepad on Windows), or the application named. A script that is saved there is read again.</description>
+		</method>
+		<method name="get_state">
+			<arglist />
+			<digest>Show the present values</digest>
+			<description>Opens a text window with the present values of the parameters of every top-level model, in a form that can be pasted into a cue.</description>
+		</method>
+		<method name="get_state/dump">
+			<arglist />
+			<digest>Report the present values</digest>
+			<description>The lines of get_state leave the dump outlet as state messages.</description>
 		</method>
 	</methodlist>
 	<seealsolist>

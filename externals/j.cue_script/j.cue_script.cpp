@@ -11,12 +11,22 @@
  * from other threads are put off to it, and so are the lines that follow a `WAIT`.
  */
 
+#include <cstdio>
 #include <fstream>
 #include <functional>
 #include <memory>
 #include <sstream>
 #include <string>
 #include <vector>
+
+#if defined(_WIN32)
+#include <windows.h>
+#include <shellapi.h>
+#else
+#include <spawn.h>
+#include <sys/wait.h>
+extern char** environ;
+#endif
 
 #include "c74_min.h"
 
@@ -26,6 +36,7 @@
 #include "max_atoms.hpp"
 #include "max_clock.hpp"
 #include "max_context.hpp"
+#include "max_editor.hpp"
 #include "max_files.hpp"
 
 using namespace c74::min;
@@ -35,6 +46,14 @@ class j_cue_script : public c74::min::object<j_cue_script> {
     // The clock is declared before the player, which uses it up to its end.
     std::unique_ptr<jamoma_max::MaxClock> clock_;           /**< Times the waits. */
     std::unique_ptr<jamoma::CueScriptPlayer> player_;       /**< The script and the running cue. */
+    std::unique_ptr<jamoma_max::MaxClock> retry_;           /**< Waits for a watched file that is not there at the moment. */
+    std::string text_;                                      /**< The script in use. */
+    std::string file_;                                      /**< The file read or written last. */
+    std::string disk_;                                      /**< What that file held when it was last read or written. */
+    std::unique_ptr<jamoma_max::MaxClock> second_look_;     /**< Looks at the file once more after it has been watched afresh. */
+    c74::max::t_object* watcher_ = nullptr;                 /**< Watches that file, or null. */
+    jamoma_max::TextEditor editor_;                         /**< The window of `view` or `get_state`. */
+    bool viewing_ = false;                                  /**< Whether the window shows the script. */
     jamoma_max::Alive alive_;                               /**< Lets deferred calls see that the object is gone. */
 
 public:
@@ -48,6 +67,8 @@ public:
             return; // the instance Min builds during class setup has no Max object
         }
         clock_ = std::make_unique<jamoma_max::MaxClock>();
+        retry_ = std::make_unique<jamoma_max::MaxClock>();
+        second_look_ = std::make_unique<jamoma_max::MaxClock>();
         jamoma::CueScriptPlayer::Host host;
         host.send = [](const jamoma::Address& address, const jamoma::Value& value) {
             jamoma::Sender sender(jamoma::Registry::instance().names()); // one for each line: a line may come back to this object
@@ -60,6 +81,19 @@ public:
         host.started = [this](const std::string& name) { send("cue", {symbol(name)}); };
         host.finished = [this](const std::string& name) { send("done", {symbol(name)}); };
         player_ = std::make_unique<jamoma::CueScriptPlayer>(*clock_, std::move(host));
+    }
+
+    /** Stops watching the file. */
+    ~j_cue_script() override { unwatch(); }
+
+    /** @return The text window (the Max method edclose reaches it). */
+    jamoma_max::TextEditor& editor() { return editor_; }
+
+    /** What the Max method `filechanged` calls: the watched file was written, replaced or removed. */
+    void file_changed()
+    {
+        // later: this frees the watcher that is calling
+        jamoma_max::defer_call(maxobj(), alive_.weak(), [this] { reload(5); });
     }
 
     inlet<> input{this, "(anything) messages to the cue script"};   /**< The inlet. */
@@ -98,7 +132,61 @@ public:
         for (std::size_t at = text.find("\\n"); at != std::string::npos; at = text.find("\\n", at + 1)) {
             text.replace(at, 2, "\n");
         }
-        on_main([this, text] { take(text); });
+        on_main([this, text] { take_if_changed(text); });
+        return {};
+    }};
+
+    /** `save [<file>]`: writes the script to a file (without one: to the file in use, else a dialog asks) and watches that file. */
+    message<> m_save{this, "save", MIN_FUNCTION {
+        const std::string name = args.empty() ? std::string() : word_of(args[0]);
+        on_main([this, name] { save(name); });
+        return {};
+    }};
+
+    /** `view`: opens the script in a text window; closing it takes an edited text into use. */
+    message<> m_view{this, "view", MIN_FUNCTION {
+        on_main([this] { view(); });
+        return {};
+    }};
+
+    /** `edit_with [<application>]`: opens the script's file in an external editor. */
+    message<> m_edit_with{this, "edit_with", MIN_FUNCTION {
+        std::string application;
+        for (const atom& a : args) {
+            application += (application.empty() ? "" : " ") + word_of(a);
+        }
+        on_main([this, application] { edit_with(application); });
+        return {};
+    }};
+
+    /** `get_state`: opens a text window with the present values of every model's parameters, in the form of cue lines. */
+    message<> m_state{this, "get_state", MIN_FUNCTION {
+        on_main([this] {
+            editor_.close();
+            viewing_ = false;
+            editor_.open(maxobj(), "state", jamoma::write_models_state(jamoma::Registry::instance().names()), {});
+        });
+        return {};
+    }};
+
+    /** `get_state/dump`: the lines of get_state as `state ...` messages on the dump outlet, for a patch or a test. */
+    message<> m_state_dump{this, "get_state/dump", MIN_FUNCTION {
+        on_main([this] {
+            const jamoma::CueScript state = jamoma::read_cue_script("CUE state\n" + jamoma::write_models_state(jamoma::Registry::instance().names()));
+            const std::weak_ptr<int> alive = alive_.weak();
+            for (const jamoma::ScriptCue& cue : state.cues) {
+                for (const jamoma::ScriptStep& line : cue.steps) {
+                    if (alive.expired()) {
+                        return; // what is connected to the outlet deleted this object
+                    }
+                    atoms out{symbol(line.address.str())};
+                    for (const auto& a : jamoma_max::to_atoms(line.value)) {
+                        out.push_back(a);
+                    }
+                    send("state", out);
+                }
+            }
+        });
         return {};
     }};
 
@@ -136,7 +224,167 @@ private:
         }
         std::stringstream text;
         text << in.rdbuf();
-        take(text.str());
+        if (take(text.str()) && !alive.expired()) {
+            file_ = path;
+            disk_ = text.str();
+            watch();
+        }
+    }
+
+    /** @param text A script. @return The same without carriage returns and without line breaks at the end, to compare two scripts by. */
+    static std::string comparable(const std::string& text)
+    {
+        std::string out;
+        for (char c : text) {
+            if (c != '\r') {
+                out += c;
+            }
+        }
+        while (!out.empty() && out.back() == '\n') {
+            out.pop_back();
+        }
+        return out;
+    }
+
+    /** Takes a text into use only if it differs from the script in use, so that a running cue goes on otherwise. @param text The text. */
+    void take_if_changed(const std::string& text)
+    {
+        if (comparable(text) != comparable(text_)) {
+            take(text);
+        }
+    }
+
+    /** Frees the file watcher. */
+    void unwatch()
+    {
+        if (watcher_ != nullptr) {
+            c74::max::filewatcher_stop(watcher_);
+            c74::max::object_free(watcher_);
+            watcher_ = nullptr;
+        }
+    }
+
+    /** Watches the file in use afresh: an editor that replaces the file leaves a watcher behind. */
+    void watch()
+    {
+        unwatch();
+        char name[c74::max::MAX_PATH_CHARS]{};
+        short volume = 0;
+        if (!file_.empty() && c74::max::path_frompathname(file_.c_str(), &volume, name) == 0) {
+            watcher_ = static_cast<c74::max::t_object*>(c74::max::filewatcher_new(maxobj(), volume, name));
+            if (watcher_ != nullptr) {
+                c74::max::filewatcher_start(watcher_);
+            }
+        }
+        // the watcher compares times to the second: a save right after this one would pass unnoticed
+        second_look_->schedule(1100.0, [this, alive = alive_.weak()] {
+            jamoma_max::defer_call(maxobj(), alive, [this] {
+                std::ifstream in(file_, std::ios::binary);
+                std::stringstream text;
+                if (in && text << in.rdbuf() && text.str() != disk_) {
+                    reload(5);
+                }
+            });
+        });
+    }
+
+    /** Reads the watched file after a change. @param tries How often to look again if the file is not there. */
+    void reload(int tries)
+    {
+        std::ifstream in(file_, std::ios::binary);
+        if (!in) {
+            if (tries > 0) {
+                retry_->schedule(200.0, [this, tries, alive = alive_.weak()] {
+                    jamoma_max::defer_call(maxobj(), alive, [this, tries] { reload(tries - 1); });
+                });
+            }
+            return;
+        }
+        std::stringstream text;
+        text << in.rdbuf();
+        const bool changed = text.str() != disk_;
+        disk_ = text.str();
+        watch();
+        if (changed) { // a file that was only touched leaves an edit made in the view window in use
+            take_if_changed(disk_);
+        }
+    }
+
+    /** Writes the script to a file. @param name The file as named (empty: the one in use, else ask). */
+    void save(const std::string& name)
+    {
+        if (text_.empty()) {
+            c74::max::object_error(maxobj(), "save: there is no script");
+            send("error", {});
+            return;
+        }
+        const std::weak_ptr<int> alive = alive_.weak(); // as in read
+        std::string path = name.empty() ? file_ : jamoma_max::target_file(jamoma_max::patcher_of(maxobj()), name);
+        if (name.empty() && path.empty()) {
+            path = jamoma_max::ask_for_file(true, "cues.txt");
+            if (alive.expired() || path.empty()) {
+                return;
+            }
+        }
+        std::ofstream out;
+        if (!path.empty()) {
+            out.open(path, std::ios::binary | std::ios::trunc);
+        }
+        if (!out || !(out << text_) || !out.flush()) {
+            c74::max::object_error(maxobj(), "save: cannot write the file (save the patcher first, or give a full path)");
+            send("error", {});
+            return;
+        }
+        out.close();
+        file_ = path;
+        disk_ = text_;
+        watch();
+    }
+
+    /** Opens the window on the script, or brings it to the front. */
+    void view()
+    {
+        if (!viewing_) {
+            editor_.close();
+        }
+        viewing_ = true;
+        const std::string opened = text_;
+        editor_.open(maxobj(), "cue script", opened, [this, opened](const std::string& text) {
+            viewing_ = false;
+            if (comparable(text) != comparable(opened)) { // not edited: what the file brought meanwhile stays
+                take_if_changed(text);
+            }
+        });
+    }
+
+    /** Opens the file in an external editor. @param application The editor (empty: the system's own). */
+    void edit_with(const std::string& application)
+    {
+        if (file_.empty()) {
+            c74::max::object_error(maxobj(), "edit_with: read or save a script first");
+            send("error", {});
+            return;
+        }
+#if defined(_WIN32)
+        const std::vector<std::string> command = jamoma::editor_command(jamoma::EditorSystem::Windows, application, file_);
+        const std::string argument = "\"" + command.at(1) + "\"";
+        const bool started = reinterpret_cast<INT_PTR>(ShellExecuteA(nullptr, "open", command[0].c_str(), argument.c_str(), nullptr, SW_SHOWNORMAL)) > 32;
+#else
+        std::vector<std::string> command = jamoma::editor_command(jamoma::EditorSystem::Mac, application, file_);
+        std::vector<char*> argv;
+        for (std::string& word : command) {
+            argv.push_back(word.data());
+        }
+        argv.push_back(nullptr);
+        pid_t child = 0;
+        int status = 0;
+        const bool started = posix_spawn(&child, argv[0], nullptr, nullptr, argv.data(), environ) == 0
+            && waitpid(child, &status, 0) == child && WIFEXITED(status) && WEXITSTATUS(status) == 0; // `open` returns at once
+#endif
+        if (!started) {
+            c74::max::object_error(maxobj(), "edit_with: cannot open the file with %s", application.empty() ? "the editor" : application.c_str());
+            send("error", {});
+        }
     }
 
     /** Takes a text into use as the script, if it has a cue; reports its problems and tells the names. @param text The text. @return True if it was taken. */
@@ -155,10 +403,25 @@ private:
         for (const std::string& n : script.names()) {
             names.push_back(symbol(n));
         }
+        text_ = text;
         player_->set_script(std::move(script));
         send("cues", names);
         return true;
     }
 };
 
-MIN_EXTERNAL(j_cue_script);
+/** The Max method `filechanged` of a file watcher. @param self The Max object. */
+static void filechanged_thunk(c74::max::t_object* self, char*, short)
+{
+    reinterpret_cast<c74::min::minwrap<j_cue_script>*>(self)->m_min_object.file_changed();
+}
+
+/** Class setup, called by Max: the Min wrapper, then the methods Min does not offer. @param r Max's class registry. */
+void ext_main(void* r)
+{
+    c74::min::wrap_as_max_external<j_cue_script>("j_cue_script", __FILE__, r);
+    jamoma_max::add_edclose_method<j_cue_script>("j.cue_script");
+    if (c74::max::t_class* c = c74::max::class_findbyname(c74::max::gensym("box"), c74::max::gensym("j.cue_script"))) {
+        c74::max::class_addmethod(c, reinterpret_cast<c74::max::method>(&filechanged_thunk), "filechanged", c74::max::A_CANT, 0);
+    }
+}
