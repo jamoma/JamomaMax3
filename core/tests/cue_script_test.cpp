@@ -14,6 +14,8 @@
 #include <vector>
 
 #include "jamoma/cue_script.hpp"
+#include "jamoma/data.hpp"
+#include "jamoma/model.hpp"
 #include "manual_clock.hpp"
 
 using jamoma::Atom;
@@ -452,4 +454,65 @@ TEST_CASE("cue script player: view freeze and highlight are skipped, what nothin
     }
     REQUIRE(r.reports[0].find("line 4") != std::string::npos);
     REQUIRE(r.reports[0].find("/none") != std::string::npos);
+}
+
+namespace {
+
+/** A parameter of a given type, registered and holding a value. */
+struct Held {
+    /** @param ns The namespace. @param address The address. @param type The type. @param value The value. @param service The service. */
+    Held(jamoma::Namespace& ns, const std::string& address, jamoma::DataType type, const Value& value,
+         jamoma::Service service = jamoma::Service::Parameter)
+        : data(service), subscription(ns.subscribe(jamoma::Address::parse(address), data))
+    {
+        data.set_type(type);
+        data.command(value);
+    }
+    jamoma::Data data;                  /**< The data object. */
+    jamoma::Subscription subscription;  /**< Its registration. */
+};
+
+} // namespace
+
+TEST_CASE("cue script: the present values of every model, models in order of priority")
+{
+    jamoma::Namespace ns;
+    jamoma::Model b(ns, jamoma::Address::parse("/b"));
+    jamoma::Model a(ns, jamoma::Address::parse("/a"));
+    jamoma::Model sub(ns, jamoma::Address::parse("/a/sub"));
+    b.set_priority(2);
+    Held level(ns, "/a/level", jamoma::DataType::Integer, {Atom(3)});
+    Held inner(ns, "/a/sub/x", jamoma::DataType::Integer, {Atom(4)});
+    Held other(ns, "/b/y", jamoma::DataType::Integer, {Atom(5)});
+    Held go(ns, "/b/go", jamoma::DataType::Integer, {Atom(1)}, jamoma::Service::Message);
+    Held meter(ns, "/b/meter", jamoma::DataType::Integer, {Atom(1)}, jamoma::Service::Return);
+    Held empty(ns, "/b/none", jamoma::DataType::None, {});
+    REQUIRE(jamoma::write_models_state(ns) == "# Module b\n/b/y 5\n# Module a\n/a/level 3\n/a/sub/x 4\n");
+}
+
+TEST_CASE("cue script: present values read back as they were")
+{
+    jamoma::Namespace ns;
+    jamoma::Model m(ns, jamoma::Address::parse("/m"));
+    const Value words{Atom("two words"), Atom("a#b"), Atom("12"), Atom("say \"x\""), Atom(12.0), Atom(7)};
+    Held p(ns, "/m/p", jamoma::DataType::Generic, words);
+    const CueScript script = read_cue_script("CUE x\n" + jamoma::write_models_state(ns));
+    REQUIRE(script.problems.empty());
+    REQUIRE(script.cues.at(0).steps.size() == 1);
+    REQUIRE(script.cues[0].steps[0].address.str() == "/m/p");
+    REQUIRE(script.cues[0].steps[0].value == p.data.value());
+    REQUIRE(script.cues[0].steps[0].value.size() == words.size());
+}
+
+TEST_CASE("cue script: the command of the external editor")
+{
+    using jamoma::EditorSystem;
+    using jamoma::editor_command;
+    const std::string file = "/tmp/my \"cues\".txt";
+    REQUIRE(editor_command(EditorSystem::Mac, "", file) == Sends{"/usr/bin/open", "-a", "TextEdit", file});
+    REQUIRE(editor_command(EditorSystem::Mac, "textedit", file) == Sends{"/usr/bin/open", "-a", "TextEdit", file});
+    REQUIRE(editor_command(EditorSystem::Mac, "TextMate.app", file) == Sends{"/usr/bin/open", "-a", "TextMate.app", file});
+    REQUIRE(editor_command(EditorSystem::Windows, "", file) == Sends{"notepad.exe", file});
+    REQUIRE(editor_command(EditorSystem::Windows, "notepad", file) == Sends{"notepad.exe", file});
+    REQUIRE(editor_command(EditorSystem::Windows, "C:/e.exe", file) == Sends{"C:/e.exe", file});
 }

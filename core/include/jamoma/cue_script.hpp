@@ -20,6 +20,7 @@
 #include "jamoma/address.hpp"
 #include "jamoma/atom.hpp"
 #include "jamoma/export.hpp"
+#include "jamoma/namespace.hpp"
 #include "jamoma/ramp.hpp"
 
 namespace jamoma {
@@ -56,6 +57,26 @@ struct JAMOMA_API CueScript {
 
 /** @brief Reads a script. Lines before the first cue are ignored. @param text The text (UTF-8, any line endings). @return The cues and the problems. */
 JAMOMA_API CueScript read_cue_script(std::string_view text);
+
+/**
+ * @brief Writes the present values of the parameters of every model at the top level, in a form that can be pasted into a cue: for each model,
+ * in order of priority and then name, `# Module <name>` and one line `<address> <value...>` per parameter.
+ * @param ns The namespace. @return The text.
+ */
+JAMOMA_API std::string write_models_state(const Namespace& ns);
+
+/** The systems an external editor can be started on. */
+enum class EditorSystem {
+    Mac,    /**< macOS. */
+    Windows /**< Windows. */
+};
+
+/**
+ * @brief The program and arguments that open a file in an external editor (no shell is involved).
+ * @param system The system. @param application The editor's name or path; empty, `textedit` or `notepad` for the system's own. @param file The file.
+ * @return The program first, then its arguments.
+ */
+JAMOMA_API std::vector<std::string> editor_command(EditorSystem system, std::string_view application, std::string_view file);
 
 /**
  * @brief Runs the cues of a script.

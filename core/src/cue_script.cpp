@@ -8,9 +8,14 @@
 
 #include "jamoma/cue_script.hpp"
 
+#include <algorithm>
+#include <cctype>
 #include <cstdint>
 #include <set>
+#include <utility>
 
+#include "jamoma/model.hpp"
+#include "jamoma/priority.hpp"
 #include "words.hpp"
 
 namespace jamoma {
@@ -87,6 +92,49 @@ CueScript read_cue_script(std::string_view text)
         script.cues.back().steps.push_back(std::move(step));
     }
     return script;
+}
+
+std::string write_models_state(const Namespace& ns)
+{
+    std::vector<std::pair<std::string, Model*>> models;
+    for (Node* node : ns.root()->children()) {
+        auto* model = dynamic_cast<Model*>(node->object());
+        if (model != nullptr && model->address().path().size() == 1) {
+            const std::string address = model->address().str();
+            if (std::none_of(models.begin(), models.end(), [model](const auto& m) { return m.second == model; })) // an alias shows it again
+                models.emplace_back(address.substr(1), model);
+        }
+    }
+    std::sort(models.begin(), models.end(), [](const auto& a, const auto& b) {
+        const int p = a.second->priority(), q = b.second->priority();
+        return p != q ? priority_before(p, q) : a.first < b.first;
+    });
+    std::string out;
+    for (const auto& [name, model] : models) {
+        out += "# Module " + name + "\n";
+        for (const PresetEntry& entry : model->presets().state()) {
+            out += "/" + name + "/" + entry.address.str();
+            for (const Atom& atom : entry.value)
+                out += " " + text::written_word(atom);
+            out += "\n";
+        }
+    }
+    return out;
+}
+
+std::vector<std::string> editor_command(EditorSystem system, std::string_view application, std::string_view file)
+{
+    std::string app(application);
+    std::string lower = app;
+    std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    if (system == EditorSystem::Windows) {
+        if (app.empty() || lower == "notepad" || lower == "textedit")
+            app = "notepad.exe";
+        return {app, std::string(file)};
+    }
+    if (app.empty() || lower == "textedit" || lower == "notepad")
+        app = "TextEdit";
+    return {"/usr/bin/open", "-a", app, std::string(file)};
 }
 
 /** What the player holds; a run keeps it alive while it sends, so that a line may destroy the player. */
