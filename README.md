@@ -7,7 +7,7 @@ Licence: BSD 3-clause (see `LICENSE`).
 ## What works
 
 - **The modular framework:** models, parameters, messages and returns in one OSC-addressed namespace (`j.model`, `j.parameter`, `j.message`,
-  `j.return` and their arrays), with ranges, dataspaces, ramps and priorities; `j.send`, `j.receive`, `j.view`, `j.remote`.
+  `j.return` and their arrays), with ranges, dataspaces, ramps and priorities; `j.send`, `j.receive`, `j.view`, `j.remote`; `j.namespace_menu` to choose an address from a menu.
 - **The panel** (`j.ui`): the menus of the model, presets, the current state as text, an inspector for parameters, messages and returns, and the
   audio controls.
 - **Presets and cues**, in the old file formats, and `j.map`, `j.namespace`, `j.cue`.
@@ -72,4 +72,4 @@ package that Max uses:
 | 4 | `j.namespace`, `j.map`, `j.cue`, `j.textslider` | [m4](docs/conformance/m4-results.md) |
 | 5 | Arrays and the models that need them | [m5](docs/conformance/m5-results.md) |
 | 6 | Audio | [m6](docs/conformance/m6-results.md) |
-| 7 | The menus of the panel, inspector, state editor, unsaved presets | [m7](docs/conformance/m7-results.md) |
+| 7 | The menus of the panel, inspector, state editor, unsaved presets, namespace menu, mapper view | [m7](docs/conformance/m7-results.md) |

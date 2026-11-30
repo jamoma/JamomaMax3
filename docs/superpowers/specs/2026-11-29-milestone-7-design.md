@@ -138,3 +138,6 @@ The layout of the inspector, the wording of messages and console lines, the look
 After the second review (30 November 2026, author): the inspector is drawn by a new C++ object, `j.inspector` (rows grow with their text; possible
 values follow the current one); **Add Band** and **Remove Band** act at the band shown through `array/insert` and `array/remove`; the reference
 page is a short table that opens for details, with arrays in one row, in the colours of jamoma.org.
+
+After later reviews (30 November 2026, author): the namespace browser became a native menu (see `2026-11-30-namespace-menu-design.md`), and the
+`mapper` views, `j.send` and the colours of `j.ui` were changed as listed in `docs/conformance/m7-results.md`.

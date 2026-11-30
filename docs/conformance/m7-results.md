@@ -1,22 +1,52 @@
 # Milestone 7 results
 
-**Headline:** every item of the two `j.ui` menus does something: a reference page made from the running model opens in the browser, the help
-patcher and the model's patcher open, **Edit Current State** shows the values as text, and choosing a parameter, message or return opens an
-inspector that shows its attributes. Unsaved and altered presets are marked. The package has a `package-info.json` (version 0.7.0) and the README is
-current. All tests pass on macOS. The changes made after the author's review have **not** been checked by the author, and the branch has not run on
-the server.
+**Headline:** every item of the two `j.ui` menus does something, unsaved and altered presets are marked, the namespace browser is a native menu,
+and the large `mapper` view works again. The author has checked the changes of all review rounds. **The full test run has not been repeated since
+the first review round**, and the later commits have not run on the server.
 
 ## Review by the author, 30 November 2026
 
-Passed: all listening checks of milestone 6, **Open Model Internal**, **Edit Current State**, closing and reopening the inspector, the unsaved mark
-in both themes. Changed afterwards:
+**First round.** Passed: all listening checks of milestone 6, **Open Model Internal**, **Edit Current State**, closing and reopening the inspector,
+the unsaved mark in both themes. Changed afterwards:
 - The help patcher opens without the reference sidebar; views ignore the panel's menu messages.
 - The inspector only shows. The reference page is a generated HTML page. The state editor sends only the edited lines.
 - An altered current preset is marked in the menu. The panels of the model views follow the theme.
 - **Add Band** and **Remove Band** work: `j.send` ignored `:inc` and `:dec` addresses. `preset:recall` is accepted again.
-- The inspector and state editor staying open after a model was deleted could not be reproduced: deleting by script closed both. Not changed.
 
-## Run of 30 November 2026, after the review
+**Second round.** **Add Band** and **Remove Band** act at the band shown; the inspector became the object `j.inspector`; the reference page became a
+short table that opens for details; **Open Model Help Patch** showed nothing and was repaired; the small `mapper` view lost its second **+** button.
+The author confirmed these, and that the inspector and state editor close when the `equalizer~.model` box itself is deleted.
+
+**Third round and after.**
+- Numbers are written out (`100.0`, not `1e+02`); both `j.ui` menus begin with the model class; the reference page keeps a readable width;
+  the description of `limiter/active` was corrected.
+- The namespace browser. Repairs to its window did not give it the behaviour of a pop-up (a click elsewhere was not reported to it), so the author
+  chose a native menu: `j.namespace_menu` ([design](../superpowers/specs/2026-11-30-namespace-menu-design.md)). The window and its search are gone.
+- The `mapper`: choosing an address fetches its range; input and output can be cleared; the large view shows the curve and position lines again and
+  has numbers for the thresholds; the output up threshold takes effect; actions are sent only when a threshold is crossed.
+- `j.send` without an address sends each message to the address it names (it kept the first one).
+- `j.ui`: a lit bypass button is amber, a lit mute button a stronger red, and the active and **+** buttons keep their ring.
+
+The author approved these in Max, among them the numbers, the menus, the reference page, the namespace menu (second click, Esc, tick, light
+theme, mapping), the button colours, and the `mapper` position lines and thresholds.
+
+## Tests run after the second and third rounds
+
+Only tests of what was changed, on macOS 27.2 arm64, Max 9. Each row is the run at the time of the change.
+
+| Change | What ran | Result |
+|---|---|---|
+| Round 2 | Local checks and both sanitizers; load check of patchers | pass; the load check was stopped after 88 of 106, all fine |
+| Namespace menu | Its unit tests, package references, test layout, Doxygen; the menu, address field and three `mapper` Max tests; two help patchers | pass |
+| Mapper view and thresholds, `j.send` | All `j.send`, `mapper` and `j.map` Max tests; two help patchers; package references and reference pages | pass |
+| Actions only on crossing | All `mapper`, `j.map` and `j.ui` Max tests | 22 of 23; `j.ui/audio_controls` failed its gain and mix levels once and passed twice when run again |
+| Button colours and rings | none (drawing only) | |
+
+**Still to run:** every Max test; all core unit tests (those of the written-out numbers and of the reference page's layout have not run at all) and
+both sanitizers; all tool tests; the load check of every help, model, module and view patcher, including the new help patchers of
+`j.namespace_menu` and `j.inspector`.
+
+## Full run of 30 November 2026, after the first review
 
 macOS 27.2 arm64, Max 9.
 
@@ -46,7 +76,7 @@ Console errors in the full run are those the tests provoke on purpose, and "Node
 
 ## Differences from the old objects
 
-In `docs/changes.md`, "The menus of `j.ui` (milestone 7)".
+In `docs/changes.md`, "The menus of `j.ui` (milestone 7)", which also holds the changes to the namespace browser and the `mapper`.
 
 ## Found on the way
 
@@ -72,12 +102,5 @@ Left, minor:
 
 ## Not covered
 
-- By eye: the changes after the review.
-- Windows with Max.
-
-## Checks for the author
-
-1. The views of `input~`, `output~` and the large `equalizer~` and `mapper` views in a light and a dark theme.
-2. **Open Model Reference Page** (the browser opens the page) and **Open Model Help Patch** (no sidebar).
-3. **Add Band** and **Remove Band**; the dot on an altered preset; the inspector.
-4. Delete the `equalizer~.model` box itself, not its view, with the inspector and state editor open: both windows should close.
+- Windows with Max. The code written after the first review round that has not run on the server has not been built on Windows.
+- An independent review of what was changed after the second review round.
