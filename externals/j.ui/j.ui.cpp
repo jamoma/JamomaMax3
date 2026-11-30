@@ -534,7 +534,7 @@ private:
             c74::max::jgraphics_arc(g, x, y, 1.5, 0.0, JGRAPHICS_2PI);
             c74::max::jgraphics_fill(g);
         };
-        const auto button = [&](jamoma::HeaderPart part, bool on, const jamoma::Rgba& lit, const char* letter, double offset) {
+        const auto button = [&](jamoma::HeaderPart part, bool on, const jamoma::Rgba& lit, const jamoma::Rgba& on_lit, const char* letter, double offset) {
             const double x = jamoma::control_x(w, shown, part);
             c74::max::jgraphics_set_line_width(g, 1.5);
             colour(g, on ? lit : colours.panel);
@@ -543,6 +543,7 @@ private:
             colour(g, colours.text);
             c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
             c74::max::jgraphics_stroke(g);
+            colour(g, on ? on_lit : colours.text);
             c74::max::jgraphics_select_font_face(g, "Arial", c74::max::JGRAPHICS_FONT_SLANT_NORMAL, c74::max::JGRAPHICS_FONT_WEIGHT_BOLD);
             c74::max::jgraphics_set_font_size(g, 9.0);
             c74::max::jgraphics_move_to(g, x - offset, y + 3.0);
@@ -556,10 +557,11 @@ private:
             dial(jamoma::HeaderPart::Mix, std::clamp(control_value("mix"), 0.0, 100.0) / 100.0, {0.1, 0.1, 0.5, 1.0}, {0.45, 0.45, 1.0, 1.0});
         }
         if (shown.mute) {
-            button(jamoma::HeaderPart::Mute, control_value("mute") != 0.0, {0.6, 0.2, 0.2, 1.0}, "m", 3.8);
+            button(jamoma::HeaderPart::Mute, control_value("mute") != 0.0, {0.6, 0.2, 0.2, 1.0}, colours.text, "m", 3.8);
         }
         if (shown.bypass) {
-            button(jamoma::HeaderPart::Bypass, control_value("bypass") != 0.0, {0.2, 0.3, 0.6, 1.0}, "b", 2.6);
+            // amber with a black letter: the old dark blue could hardly be told from a dark header
+            button(jamoma::HeaderPart::Bypass, control_value("bypass") != 0.0, {0.95, 0.65, 0.1, 1.0}, {0.0, 0.0, 0.0, 1.0}, "b", 2.6);
         }
     }
 
