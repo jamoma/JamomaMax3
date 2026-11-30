@@ -1,6 +1,6 @@
 # Milestone 8: cue scripts
 
-Design, 1 December 2026. **Not yet approved.** Decisions marked **(author)** were made by the author; those marked **(builder's call)** were not
+Design, 1 December 2026. **Approved by the author.** Decisions marked **(author)** were made by the author; those marked **(builder's call)** were not
 discussed and may be changed.
 
 ## Intent
