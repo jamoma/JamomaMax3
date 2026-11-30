@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="j.cue_script" module="" category="Jamoma">
+	<digest>Runs hand-written cue scripts</digest>
+	<description>Reads a text file of cues and runs them: a line CUE and a name begins a cue, a line of an address and a value sends the value there, WAIT and a time in milliseconds pauses the cue, and # starts a comment. This is the engine of the cue_script model.</description>
+	<metadatalist>
+		<metadata name="author">Jamoma</metadata>
+		<metadata name="tag">Jamoma</metadata>
+	</metadatalist>
+	<inletlist>
+		<inlet id="0" type="anything">
+			<digest>read, cue and more</digest>
+		</inlet>
+	</inletlist>
+	<outletlist>
+		<outlet id="0" type="anything">
+			<digest>Dump outlet</digest>
+			<description>cues and the names when a script has been taken into use, cue and a name when a cue starts, done and a name when its last line has been sent, error when a file cannot be used.</description>
+		</outlet>
+	</outletlist>
+	<objarglist />
+	<methodlist>
+		<method name="read">
+			<arglist>
+				<arg name="file" type="symbol" optional="1" />
+			</arglist>
+			<digest>Read a script</digest>
+			<description>Reads the script of a file and takes it into use, which ends a running cue. Without a file a dialog asks for one. A file that cannot be opened, or has no cue, changes nothing. Lines that cannot be understood are reported with their numbers and skipped.</description>
+		</method>
+		<method name="cue">
+			<arglist>
+				<arg name="name" type="symbol" optional="0" />
+			</arglist>
+			<digest>Run a cue</digest>
+			<description>Starts the cue after the current event. Its lines are sent up to the next WAIT, and the rest after the waits. Starting a cue ends the one that runs; ramps already started go on. A line may start a cue, its own too. A name that is not in the script is reported and changes nothing.</description>
+		</method>
+		<method name="script/apply">
+			<arglist>
+				<arg name="text" type="list" optional="0" />
+			</arglist>
+			<digest>Take a text into use</digest>
+			<description>Takes the words as the script, as if read from a file; the two characters backslash and n stand for a line break.</description>
+		</method>
+	</methodlist>
+	<seealsolist>
+		<seealso name="j.cue" />
+	</seealsolist>
+</c74object>
