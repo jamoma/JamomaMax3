@@ -112,6 +112,12 @@ public:
     const std::string& saved_text() const noexcept { return saved_text_; }
     /** @brief Sets what counts as saved, for a model that is made again. @param text A saved_text(). */
     void restore_saved_text(std::string text);
+    /**
+     * @brief Tells whether the values have left the current preset: some parameter it names holds something else than it says. A line with a ramp
+     * is compared with the value the ramp ends at; lines with a unit and lines for parameters that do not exist are not compared.
+     * @return False if there is no current preset.
+     */
+    bool altered() const;
     /** @brief Removes a preset. @param name_or_index Its name or 1-based position. @return False if there is none. */
     bool remove(std::string_view name_or_index);
     /** @brief Renames a preset. @param from Its name or 1-based position. @param to The new name (not taken). @return False if not possible. */

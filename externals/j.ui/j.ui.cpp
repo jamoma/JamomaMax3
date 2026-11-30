@@ -12,7 +12,7 @@
  * (through the j.model) and is sent out of the outlet as `model:reference/open <address>`. Initialize Model State, the preset file items (Load / Save Presets File, Edit Presets File, sent to the j.model of the model), Create New Preset (asks for the name; a taken name is numbered, an empty one
  * becomes `preset <n>`; `preset:name <name>` does the same from a patch), Update and Delete Current Preset and the preset names (recall) act on the
  * model directly; the reference, help and internal items are sent to the j.model, which opens the window, and out of the outlet as messages
- * (`model:reference/open`, `model:help/open`, `model:internal/open`) for a patch. Edit Current State opens the state editor of the j.model. `menu:list presets|model` answers every line of a menu as `menu:item <text> <enabled>` and `menu:choose presets|model <text>`
+ * (`model:reference/open`, `model:help/open`, `model:internal/open`) for a patch. Edit Current State opens the state editor of the j.model. `menu:list presets|model` answers every line of a menu as `menu:item <text> <enabled>` (with `altered` after it for the current preset once its values were changed; the menu shows a dot there in place of the tick) and `menu:choose presets|model <text>`
  * chooses one. The text is drawn, not edited (Min has no text field). The message `dump` answers `model:address <address>` or `model:waiting`, then
  * `preset:count <n>`, `presets/unsaved <0|1>` (a dot on the menu circle shows it too), `presets <name>...` and `preset:current <name>`, on the outlet; this is what the own test reads.
  *
@@ -275,10 +275,11 @@ public:
             return {};
         }
         for (const Line& line : menu_lines(menu_named(args[0]))) {
-            c74::max::t_atom a[2];
+            c74::max::t_atom a[3];
             c74::max::atom_setsym(&a[0], c74::max::gensym(line.text.empty() ? "-" : line.text.c_str()));
             c74::max::atom_setlong(&a[1], line.action ? 1 : 0);
-            c74::max::outlet_anything(out.max_outlet(), c74::max::gensym("menu:item"), 2, a);
+            c74::max::atom_setsym(&a[2], c74::max::gensym("altered"));
+            c74::max::outlet_anything(out.max_outlet(), c74::max::gensym("menu:item"), line.altered ? 3 : 2, a);
         }
         return {};
     }};
@@ -827,6 +828,7 @@ private:
         std::string text;             /**< What it says; empty for a separator. */
         std::function<void()> action; /**< What choosing it does; empty for a heading, a separator or an item that is grey. */
         bool ticked = false;          /**< Whether it has a tick. */
+        bool altered = false;         /**< The current preset, whose values have been changed since: a dot in place of the tick. */
     };
 
     /** @return The menu of a name (`model`, else the one of the presets). @param name The name. */
@@ -879,7 +881,9 @@ private:
         }
         for (std::size_t i = 0; i < names.size(); ++i) {
             const std::string number = std::to_string(i + 1);
-            lines.push_back({names[i], [this, number] { if (jamoma::Model* now = model()) { now->presets().recall(number); } }, current && *current == i});
+            const bool is_current = current && *current == i;
+            const bool left = is_current && m->presets().altered();
+            lines.push_back({names[i], [this, number] { if (jamoma::Model* now = model()) { now->presets().recall(number); } }, is_current && !left, left});
         }
         return lines;
     }
@@ -998,7 +1002,7 @@ private:
             if (shown[i].text.empty()) {
                 c74::max::jpopupmenu_addseparator(menu);
             } else {
-                c74::max::jpopupmenu_additem(menu, static_cast<int>(i + 1), shown[i].text.c_str(), nullptr, shown[i].ticked ? 1 : 0,
+                c74::max::jpopupmenu_additem(menu, static_cast<int>(i + 1), (shown[i].altered ? "\xe2\x97\x8f " + shown[i].text : shown[i].text).c_str(), nullptr, shown[i].ticked ? 1 : 0,
                                              shown[i].action ? 0 : 1, nullptr);
             }
         }

@@ -130,7 +130,7 @@
                                         325.0,
                                         116.0
                                     ],
-                                    "text": "Click the model address the view currently binds to and see a dropdown menu of the parameters, messages and returns in the model. Choose one to inspect and edit its attributes."
+                                    "text": "Click the model address the view currently binds to and see a dropdown menu of the parameters, messages and returns in the model. Choose one to see its attributes."
                                 }
                             },
                             {

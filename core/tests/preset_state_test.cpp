@@ -144,3 +144,38 @@ TEST_CASE("state text round trips numbers that are not finite")
     CHECK(read.entries[2].value == entries[2].value);
     CHECK(read.entries[3].value == entries[3].value);
 }
+
+/** Only the lines that differ from those the editor was opened with are to be sent. */
+TEST_CASE("changed state entries are those that differ from the opened text")
+{
+    const std::string opened = "a 1\nb 2.5\nc two\n";
+    const auto edited = jamoma::read_state_text("a 1\nb 3.5\nc two\nd 4\n").entries;
+    const auto changed = jamoma::changed_state_entries(opened, edited);
+    REQUIRE(changed.size() == 2);
+    CHECK(changed[0].address.str() == "b");
+    CHECK(changed[1].address.str() == "d");
+    CHECK(jamoma::changed_state_entries(opened, jamoma::read_state_text(opened).entries).empty());
+}
+
+/** The current preset is altered once a parameter no longer holds what it says. */
+TEST_CASE("altered tells whether the values left the current preset")
+{
+    StateRig r;
+    CHECK_FALSE(r.presets.altered()); // no current preset
+    r.presets.new_preset("one");
+    r.presets.recall("one");
+    CHECK_FALSE(r.presets.altered());
+    r.late.command({7.0});
+    CHECK(r.presets.altered());
+    r.late.command({2.0});
+    CHECK_FALSE(r.presets.altered());
+}
+
+/** A preset line with a ramp is compared with where the ramp ends; one with a unit, or for a missing parameter, says nothing. */
+TEST_CASE("altered ignores ramp times, units and missing parameters")
+{
+    StateRig r;
+    r.presets.set_entries("one", {entry("a_late", {Atom(std::int64_t{2}), Atom(std::string("ramp")), Atom(std::int64_t{100})}),
+                                  entry("z_early", {5.0, Atom(std::string("dB"))}), entry("nowhere", {1.0})});
+    CHECK_FALSE(r.presets.altered());
+}

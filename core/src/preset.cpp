@@ -114,6 +114,43 @@ std::vector<std::string> PresetManager::names() const
     return out;
 }
 
+bool PresetManager::altered() const
+{
+    if (!current_ || *current_ >= presets_.size()) {
+        return false;
+    }
+    for (const PresetEntry& entry : presets_[*current_].entries) {
+        Node* node = ns_.lookup(model_.append(entry.address));
+        auto* data = node != nullptr ? dynamic_cast<Data*>(node->object()) : nullptr;
+        if (data == nullptr) {
+            continue;
+        }
+        Value wanted = entry.value;
+        const std::size_t n = wanted.size();
+        if (n >= 3 && wanted[n - 2].is_symbol() && wanted[n - 2].as_symbol() == "ramp") {
+            wanted.resize(n - 2);
+        }
+        const Value held = data->value();
+        if (wanted.size() == held.size() + 1 && wanted.back().is_symbol()) {
+            continue; // a unit: the value is not in the terms of the parameter
+        }
+        bool same = wanted.size() == held.size();
+        for (std::size_t i = 0; same && i < held.size(); ++i) {
+            if (wanted[i].is_symbol() || held[i].is_symbol()) {
+                same = wanted[i].to_string() == held[i].to_string();
+            } else {
+                const double a = wanted[i].as_double();
+                const double b = held[i].as_double();
+                same = a == b || std::fabs(a - b) <= 1e-9 * std::max(std::fabs(a), std::fabs(b));
+            }
+        }
+        if (!same) {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool PresetManager::unsaved() const { return write_presets_text(presets_) != saved_text_; }
 
 void PresetManager::mark_saved()

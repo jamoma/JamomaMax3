@@ -48,6 +48,11 @@ JAMOMA_API StateRead read_state_text(std::string_view text);
  * @param a One text. @param b The other. @return True if they say the same.
  */
 JAMOMA_API bool same_state_text(std::string_view a, std::string_view b);
+/**
+ * @brief Picks the lines of an edited state that are not among those the editor was opened with.
+ * @param opened The text the editor was opened with. @param edited The entries of the edited text. @return Those that are new or say something else.
+ */
+JAMOMA_API std::vector<PresetEntry> changed_state_entries(std::string_view opened, const std::vector<PresetEntry>& edited);
 /** @brief Reads the XML form. @param text The file content. @return The presets and the problems. */
 JAMOMA_API ReadResult read_presets_xml(std::string_view text);
 /** @brief Writes the XML form. @param presets The presets. @return The file content. */

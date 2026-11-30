@@ -15,6 +15,8 @@
 #include <array>
 #include <cstdio>
 #include <cstdlib>
+#include <cctype>
+#include <filesystem>
 #include <fstream>
 #include <map>
 #include <set>
@@ -30,6 +32,7 @@
 #include "jamoma/data.hpp"
 #include "jamoma/explorer.hpp"
 #include "jamoma/model.hpp"
+#include "jamoma/model_page.hpp"
 #include "jamoma/preset_files.hpp"
 #include "jamoma/receiver.hpp"
 #include "jamoma/registry.hpp"
@@ -177,13 +180,18 @@ public:
     }};
 
     /**
-     * `model:reference/open`: opens the Max reference page `<class>.model`; the dump outlet answers with the file name, or `missing`.
-     * `model:reference/open <address>` opens the inspector of a parameter, message or return instead (an address relative to the model or
-     * absolute); the dump outlet answers `opened`, `front` (its window is open already) or `missing`.
+     * `model:reference/open`: writes the page of the model (its parameters, messages and returns with their attributes) to a temporary file and
+     * opens it in the web browser; the dump outlet answers with the file. `model:reference/open <address>` opens the inspector of a parameter,
+     * message or return instead (an address relative to the model or absolute); the dump outlet answers `opened`, `front` (its window is open
+     * already) or `missing`.
      */
     message<> reference_open{this, "model:reference/open", MIN_FUNCTION {
         if (args.empty()) {
-            open_document("model:reference/open", ".model.maxref.xml", "reference page", c74::max::classname_openrefpage);
+            const std::string path = write_page("model:reference/open", {});
+            if (!path.empty()) {
+                answer_open("model:reference/open", path);
+                browse(path); // last: opening runs other code
+            }
             return {};
         }
         const std::vector<std::string> w = words(args);
@@ -204,9 +212,19 @@ public:
         return {};
     }};
 
+    /** `model:reference/write [<file>]`: writes the page of the model without opening it (to the temporary file if none is named). */
+    message<> reference_write{this, "model:reference/write", MIN_FUNCTION {
+        const std::vector<std::string> w = words(args);
+        const std::string path = write_page("model:reference/write", w.empty() ? std::string() : w[0]);
+        if (!path.empty()) {
+            answer_open("model:reference/write", path);
+        }
+        return {};
+    }};
+
     /** `model:help/open`: opens the help patcher of `<class>.model`; the dump outlet answers with the file name, or `missing`. */
     message<> help_open{this, "model:help/open", MIN_FUNCTION {
-        open_document("model:help/open", ".model.maxhelp", "help patcher", c74::max::classname_openhelp);
+        open_help();
         return {};
     }};
 
@@ -278,12 +296,25 @@ public:
         return {};
     }};
 
-    /** `preset <name or position>`: recalls a preset. */
-    message<> preset_recall{this, "preset", MIN_FUNCTION {
+    /** `preset <name or position>`: recalls a preset. (Max's `send` and `receive` take the word for their own and cannot carry this message.) */
+    message<> preset_short{this, "preset", MIN_FUNCTION {
+        recall_preset(args);
+        return {};
+    }};
+
+    /** `preset:recall <name or position>`: the same, by the name the old object gave it. */
+    message<> preset_recall{this, "preset:recall", MIN_FUNCTION {
+        recall_preset(args);
+        return {};
+    }};
+
+    /** Recalls a preset and reports what could not be done. @param args The name or the position. */
+    void recall_preset(const atoms& args)
+    {
         const std::vector<std::string> w = words(args);
         if (w.empty() || !model_) {
             c74::max::object_error(maxobj(), "preset needs a name or a position");
-            return {};
+            return;
         }
         const jamoma::RecallReport report = model_->presets().recall(w[0]);
         if (!report.found) {
@@ -292,8 +323,8 @@ public:
             c74::max::object_warn(maxobj(), "preset %s: %d entries skipped because their parameter does not exist (first: %s)", w[0].c_str(),
                                   static_cast<int>(report.skipped.size()), report.skipped[0].str().c_str());
         }
-        return {};
-    }};
+        return;
+    }
 
     /** `preset:delete <name or position>`. */
     message<> preset_delete{this, "preset:delete", MIN_FUNCTION {
@@ -563,7 +594,9 @@ private:
         }
         const std::weak_ptr<int> alive = alive_.weak(); // a command may lead to this object being deleted
         c74::max::t_object* const self = maxobj();
-        const jamoma::RecallReport report = model_->presets().apply(read.entries);
+        // after an editor, only what was edited is sent: a value changed elsewhere meanwhile stays
+        const jamoma::RecallReport report =
+            model_->presets().apply(opened ? jamoma::changed_state_entries(*opened, read.entries) : read.entries);
         if (alive.expired()) {
             return;
         }
@@ -586,24 +619,80 @@ private:
         c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym(message), 1, &a);
     }
 
-    /**
-     * Opens a document of the model's class if its file is in the Max search path, else says in the console that there is none.
-     * @param message The message answered. @param suffix What follows the class in the file name. @param kind What to call it in the console.
-     * @param open The Max function that opens it, given `<class>.model`.
-     */
-    void open_document(const char* message, const char* suffix, const char* kind, void (*open)(char*))
+    /** Opens the help patcher of the model's class if its file is in the Max search path, else says in the console that there is none. */
+    void open_help()
     {
-        const std::optional<std::string> cls = jamoma_max::patcher_class(patcher_);
-        const std::string stem = cls ? *cls : patcher_name();
-        const std::string file = stem + suffix;
-        if (jamoma_max::find_file(file).empty()) {
-            c74::max::object_error(maxobj(), "%s: %s.model has no %s", message, stem.c_str(), kind);
-            answer_open(message, "missing");
+        const std::string stem = class_or_name();
+        char file[c74::max::MAX_FILENAME_CHARS];
+        std::snprintf(file, sizeof file, "%s.model.maxhelp", stem.c_str());
+        const std::string name = file;
+        short volume = 0;
+        c74::max::t_fourcc type = 0;
+        if (c74::max::locatefile_extended(file, &volume, &type, nullptr, 0) != 0) {
+            c74::max::object_error(maxobj(), "model:help/open: %s.model has no help patcher", stem.c_str());
+            answer_open("model:help/open", "missing");
             return;
         }
-        std::string name = stem + ".model";
-        answer_open(message, file);
-        open(name.data()); // last: opening a window runs other code
+        answer_open("model:help/open", name);
+        c74::max::fileload(file, volume); // as a double click on the file: classname_openhelp adds the reference sidebar. Last: it runs other code.
+    }
+
+    /** @return The class of the model (without `.model`), or its name if its patcher has none. */
+    std::string class_or_name() const
+    {
+        const std::optional<std::string> cls = jamoma_max::patcher_class(patcher_);
+        return cls ? *cls : patcher_name();
+    }
+
+    /**
+     * Writes the page of the model to a file. @param label What to call the source in console messages. @param file The file the user named;
+     * empty for `<class>.model.html` in a folder `Jamoma` of the temporary files. @return The native path of the file, or empty if it failed.
+     */
+    std::string write_page(const std::string& label, const std::string& file)
+    {
+        if (!model_) {
+            return {};
+        }
+        const std::string cls = class_or_name();
+        std::string path;
+        if (file.empty()) {
+            std::error_code error;
+            const std::filesystem::path folder = std::filesystem::temp_directory_path(error) / "Jamoma";
+            std::filesystem::create_directories(folder, error);
+            path = (folder / (cls + ".model.html")).string();
+        } else {
+            path = jamoma_max::target_file(patcher_, file);
+        }
+        std::ofstream out(path, std::ios::binary | std::ios::trunc);
+        out << jamoma::model_page_html(jamoma::Registry::instance().names(), model_->address(), cls, model_->description());
+        out.close();
+        if (path.empty() || !out) {
+            c74::max::object_error(maxobj(), "%s: cannot write %s", label.c_str(), path.c_str());
+            return {};
+        }
+        return path;
+    }
+
+    /** Opens a file in the web browser. @param path Its native path. */
+    static void browse(const std::string& path)
+    {
+        std::string url = path.empty() || path[0] != '/' ? "file:///" : "file://";
+        for (const char c : path) {
+            const auto byte = static_cast<unsigned char>(c);
+            if (std::isalnum(byte) != 0 || std::string("/-_.~:").find(c) != std::string::npos) {
+                url += c;
+            } else if (c == '\\') {
+                url += '/';
+            } else {
+                char code[4];
+                std::snprintf(code, sizeof code, "%%%02X", byte);
+                url += code;
+            }
+        }
+        c74::max::t_atom a;
+        c74::max::atom_setsym(&a, c74::max::gensym(url.c_str()));
+        c74::max::t_object* const max = c74::max::gensym("max")->s_thing;
+        c74::max::object_method_typed(max, c74::max::gensym("launchbrowser"), 1, &a, nullptr);
     }
 
     /** Sends `presets/unsaved <0|1>` out of the dump outlet. @param unsaved The state. */

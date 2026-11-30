@@ -189,6 +189,25 @@ StateRead read_state_text(std::string_view text)
     return result;
 }
 
+std::vector<PresetEntry> changed_state_entries(std::string_view opened, const std::vector<PresetEntry>& edited)
+{
+    const std::vector<PresetEntry> before = read_state_text(opened).entries;
+    std::vector<PresetEntry> changed;
+    for (const PresetEntry& entry : edited) {
+        bool unchanged = false;
+        for (const PresetEntry& old : before) {
+            if (old.address.str() == entry.address.str()) {
+                unchanged = value_text(old.value) == value_text(entry.value); // as written, so that "not a number" equals itself
+                break;
+            }
+        }
+        if (!unchanged) {
+            changed.push_back(entry);
+        }
+    }
+    return changed;
+}
+
 bool same_state_text(std::string_view a, std::string_view b)
 {
     const auto plain = [](std::string_view text) {

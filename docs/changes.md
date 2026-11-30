@@ -180,20 +180,28 @@ Corrections after the author went through the help patchers:
 
 ## The menus of `j.ui` (milestone 7)
 
-- **Open Model Reference Page**, **Open Model Help Patch** and **Open Model Internal** open their window again: `j.model` answers
-  `model:reference/open`, `model:help/open` and `model:internal/open`, as the old object did. `j.ui` still sends the message out of its outlet.
-  New: the dump outlet of `j.model` answers each with the file or model name, or `missing`, and a model without a reference page or help patcher
-  gives one line in the console.
+- **Open Model Help Patch** and **Open Model Internal** open their window again: `j.model` answers `model:help/open` and `model:internal/open`, as
+  the old object did. The help patcher opens without the reference sidebar. A model without a help patcher gives one line in the console.
+- **Open Model Reference Page** opens a page made from the running model, in the web browser: its parameters, messages and returns with their
+  attributes, as the old `<class>.model.html` pages (no longer the Max reference page). New: `model:reference/write [file]` writes it without
+  opening it. The dump outlet of `j.model` answers these messages with the file, or `missing`.
+- `j.ui` still sends the three messages out of its outlet; a `j.view` they reach now ignores them.
 - **Edit Current State** opens the text window again (messages `state:edit` and `state:edit/apply` of `j.model` are new). It holds one
-  `<address> <value>` line for each parameter, addresses relative to the model. A window closed without a change sends nothing; the old object
-  recalled the text all the same. A double click on the panel no longer opens it.
+  `<address> <value>` line for each parameter, addresses relative to the model. Closing it sends only the lines that were edited; the old object
+  recalled the whole text. A double click on the panel no longer opens it.
 - **The inspector** (a choice in the address menu, or `model:reference/open <address>` to `j.model`) is written new; it takes the name of the
-  old `j.reference_interface.maxpat`. It follows the node, shows a node that is gone as `(gone)`, offers the allowed values in menus, opens locked
-  in presentation (the old window opened for editing), and a second request for an address brings its window forward. The windows belong to
-  the `j.model` and close with it. Attributes the core does not let a patch set are shown only, and so is the value of a return.
+  old `j.reference_interface.maxpat`. It shows the attributes and follows the node, and changes nothing (the old window could edit them). A node
+  that is gone is shown as `(gone)`. It opens locked in presentation, a second request for an address brings its window forward, and the windows
+  belong to the `j.model` and close with it.
 - **Unsaved presets** show (new): a dot on the menu circle of `j.ui`, and `presets/unsaved 0|1` from the dump outlet of `j.model` (and in the
   `dump` of `j.ui`). Presets are unsaved while they differ from the file last read or written; a change with `preset:edit` counts, a recall does
   not. Nothing is asked when a patch is closed.
+- **An altered preset** shows (new): once a value has left the current preset, its line in the menu has a dot in place of the tick
+  (`menu:list` adds `altered`). Lines of a preset with a unit are not compared.
+- `preset:recall <name or position>` is a message of `j.model` again, beside `preset`.
+- An address ending in `:inc` or `:dec` steps a parameter again (the **Add Band** and **Remove Band** buttons of the large equalizer view).
+- The panels of the model views (`input~`, `output~`, the large `equalizer~` and `mapper` views) follow the Max theme (`live_surface_bg`), so that
+  their text and dials can be read in light themes; the old views had fixed or Max's default dark panels.
 - **Open Preset Interface** is gone from the menu code. The old object made the item but never showed it, and the window is not built.
 
 ## Audio (milestone 6)

@@ -126,3 +126,11 @@ the package has its description and the README is current; all tests pass here a
 ## 9. Left to the builder
 
 The layout of the inspector, the wording of messages and console lines, the look of the unsaved mark, and the order of the tasks after the experiment of 6.3.
+
+## 10. Changes after the author's review (30 November 2026)
+
+- 6.1: the reference page is an HTML page made from the running model, opened in the browser (author).
+- 6.2: closing the state editor sends only the edited lines (author).
+- 6.3: the inspector only shows; nothing can be edited in it (author). The menus, toggles and typed fields are gone.
+- New: an altered current preset is marked in the menu with a dot (author). The model views must be readable in the light and dark themes.
+- 6.4: no question is asked at closing (author).

@@ -16,6 +16,7 @@ add_library(jamoma_core SHARED
     src/model.cpp
     src/preset.cpp
     src/preset_files.cpp
+    src/model_page.cpp
     src/remote.cpp
     src/explorer.cpp
     src/receiver.cpp
@@ -76,6 +77,7 @@ add_executable(jamoma_core_tests
     tests/preset_files_test.cpp
     tests/preset_state_test.cpp
     tests/preset_unsaved_test.cpp
+    tests/model_page_test.cpp
     tests/remote_test.cpp
     tests/explorer_test.cpp
     tests/receiver_test.cpp

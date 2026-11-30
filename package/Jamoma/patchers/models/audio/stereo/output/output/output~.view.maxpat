@@ -973,9 +973,12 @@
             {
                 "box": {
                     "angle": 0.0,
-                    "bgcolor": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 1 ],
                     "id": "obj-32",
                     "maxclass": "panel",
+                    "bgcolor": [ 0.5, 0.5, 0.5, 0.1 ],
+                    "border": 1,
+                    "bordercolor": [ 0.5, 0.5, 0.5, 0.4 ],
+                    "saved_attribute_attributes": { "bgcolor": { "expression": "themecolor.live_surface_bg" }, "bordercolor": { "expression": "themecolor.live_surface_frame" } },
                     "mode": 0,
                     "numinlets": 1,
                     "numoutlets": 0,
@@ -1345,9 +1348,12 @@
             {
                 "box": {
                     "angle": 0.0,
-                    "bgcolor": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 1 ],
                     "id": "obj-19",
                     "maxclass": "panel",
+                    "bgcolor": [ 0.5, 0.5, 0.5, 0.1 ],
+                    "border": 1,
+                    "bordercolor": [ 0.5, 0.5, 0.5, 0.4 ],
+                    "saved_attribute_attributes": { "bgcolor": { "expression": "themecolor.live_surface_bg" }, "bordercolor": { "expression": "themecolor.live_surface_frame" } },
                     "mode": 0,
                     "numinlets": 1,
                     "numoutlets": 0,
@@ -1361,9 +1367,12 @@
             {
                 "box": {
                     "angle": 0.0,
-                    "bgcolor": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 1 ],
                     "id": "obj-109",
                     "maxclass": "panel",
+                    "bgcolor": [ 0.5, 0.5, 0.5, 0.1 ],
+                    "border": 1,
+                    "bordercolor": [ 0.5, 0.5, 0.5, 0.4 ],
+                    "saved_attribute_attributes": { "bgcolor": { "expression": "themecolor.live_surface_bg" }, "bordercolor": { "expression": "themecolor.live_surface_frame" } },
                     "mode": 0,
                     "numinlets": 1,
                     "numoutlets": 0,
@@ -1377,9 +1386,12 @@
             {
                 "box": {
                     "angle": 0.0,
-                    "bgcolor": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 1 ],
                     "id": "obj-78",
                     "maxclass": "panel",
+                    "bgcolor": [ 0.5, 0.5, 0.5, 0.1 ],
+                    "border": 1,
+                    "bordercolor": [ 0.5, 0.5, 0.5, 0.4 ],
+                    "saved_attribute_attributes": { "bgcolor": { "expression": "themecolor.live_surface_bg" }, "bordercolor": { "expression": "themecolor.live_surface_frame" } },
                     "mode": 0,
                     "numinlets": 1,
                     "numoutlets": 0,
@@ -1425,9 +1437,12 @@
             {
                 "box": {
                     "angle": 0.0,
-                    "bgcolor": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 1 ],
                     "id": "obj-112",
                     "maxclass": "panel",
+                    "bgcolor": [ 0.5, 0.5, 0.5, 0.1 ],
+                    "border": 1,
+                    "bordercolor": [ 0.5, 0.5, 0.5, 0.4 ],
+                    "saved_attribute_attributes": { "bgcolor": { "expression": "themecolor.live_surface_bg" }, "bordercolor": { "expression": "themecolor.live_surface_frame" } },
                     "mode": 0,
                     "numinlets": 1,
                     "numoutlets": 0,

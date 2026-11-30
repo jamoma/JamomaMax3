@@ -38,6 +38,12 @@ bool Sender::send(const Value& value)
             if (attribute == "value") {
                 data->command(value);
                 reached = true;
+            } else if (attribute == "inc") { // a message to the object, as the old objects; a bang steps once
+                data->inc(value);
+                reached = true;
+            } else if (attribute == "dec") {
+                data->dec(value);
+                reached = true;
             } else if (data->set_attribute(attribute, value)) {
                 reached = true;
             }

@@ -124,6 +124,10 @@ public:
             message.erase(message.begin());
         }
         const std::string name = static_cast<symbol>(message[0]).c_str();
+        // The items of the menu of j.ui leave its outlet too, which may feed this view (as its second panel): they are for the model, not for it.
+        if (name == "model:reference/open" || name == "model:help/open" || name == "model:internal/open") {
+            return {};
+        }
         const jamoma::Value value = jamoma_max::to_value(atoms(message.begin() + 1, message.end()));
         const std::optional<std::string> model = jamoma_max::view_model_address(patcher_);
         if (!model) {

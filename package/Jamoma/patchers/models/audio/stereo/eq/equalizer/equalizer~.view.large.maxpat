@@ -2151,10 +2151,12 @@
             {
                 "box": {
                     "angle": 0.0,
-                    "bgcolor": [ 0.66, 0.66, 0.66, 1.0 ],
-                    "border": 1,
                     "id": "obj-16",
                     "maxclass": "panel",
+                    "bgcolor": [ 0.5, 0.5, 0.5, 0.1 ],
+                    "border": 1,
+                    "bordercolor": [ 0.5, 0.5, 0.5, 0.4 ],
+                    "saved_attribute_attributes": { "bgcolor": { "expression": "themecolor.live_surface_bg" }, "bordercolor": { "expression": "themecolor.live_surface_frame" } },
                     "mode": 0,
                     "numinlets": 1,
                     "numoutlets": 0,
