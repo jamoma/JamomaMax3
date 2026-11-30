@@ -85,6 +85,10 @@ TEST_CASE("model page lists parameters and messages and returns with attributes"
     CHECK(at(page, ">level</span>") > returns);
     CHECK(at(page, ">audio/mute</span>") > generics);
     at(page, "Expand all");
+    at(page, "max-width: 1100px"); // narrow and centred in a large window
+    at(page, "65ch");
+    at(page, "<main style=\"--name: "); // names are not broken
+    at(page, "summary.row:hover");
 }
 
 /** The instances of an array share one row; what differs between them is told in the details. */

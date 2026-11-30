@@ -1016,7 +1016,7 @@
 						22.0
 					],
 					"style": "",
-					"text": "model:address"
+					"text": "model:address /jamomabrowser/idle"
 				}
 			},
 			{

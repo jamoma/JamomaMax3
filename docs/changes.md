@@ -212,6 +212,13 @@ Corrections after the author went through the help patchers:
   with `pcontrol`, and an empty subpatcher that gave `j.ui` its button; the first button lay on the active button. The large view still binds to
   its model only once its window is used.
 - **Open Preset Interface** is gone from the menu code. The old object made the item but never showed it, and the window is not built.
+- **Both menus of `j.ui`** begin with the class of the model, in grey (new in the menu of the model and its presets). Choosing the line closes
+  the menu and does nothing else.
+- **Numbers** that become text (reference page, inspector, state editor, presets files) are written out: `100.0` and `16000.0`, no longer
+  `1e+02` and `1.6e+04`. Only very large and very small numbers have an exponent.
+- **The namespace browser** lets go of the menu that used it before another one takes it, so that choosing the output in the `mapper` no
+  longer sets its input too.
+- `limiter~`: the description of `limiter/active` speaks of the limiter, no longer of the saturation effect.
 
 ## Audio (milestone 6)
 

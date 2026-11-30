@@ -81,6 +81,17 @@ std::string Atom::to_string() const
         }
     }
     std::string text(buffer);
+    // An everyday number is written out (100, not 1e+02): the shortest number of decimals that reads back exactly. Only very large and very
+    // small numbers keep the exponent.
+    if (text.find_first_of("eE") != std::string::npos && std::fabs(d) >= 1e-6 && std::fabs(d) < 1e17) {
+        for (int decimals = 0; decimals <= 22; ++decimals) {
+            std::snprintf(buffer, sizeof buffer, "%.*f", decimals, d);
+            if (std::strtod(buffer, nullptr) == d) {
+                text = buffer;
+                break;
+            }
+        }
+    }
     if (text.find_first_of(".eE") == std::string::npos) {
         text += ".0";
     }

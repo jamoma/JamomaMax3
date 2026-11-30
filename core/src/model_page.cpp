@@ -189,16 +189,21 @@ void section(std::string& page, const char* id, const char* heading, const std::
 /** The look of the page, in the colours of jamoma.org. */
 constexpr const char* kStyle =
     "body { margin: 0; background: #ddddd9; color: #3f4040; font: 14px 'Helvetica Neue', Helvetica, Arial, sans-serif; }\n"
-    "header { background: #3a3e44; color: #cccdcc; padding: 12px 24px; display: flex; justify-content: space-between; align-items: baseline; }\n"
+    "header { background: #3a3e44; color: #cccdcc; }\n"
+    ".wide { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 24px; max-width: 1100px; margin: 0 auto; box-sizing: border-box; }\n"
     "header h1 { margin: 0; font-size: 24px; font-weight: 500; color: #fff; }\n"
     "header a { color: #cccdcc; font-size: 18px; text-decoration: none; }\n"
-    ".page { display: flex; align-items: flex-start; }\n"
+    ".page { display: flex; align-items: flex-start; max-width: 1100px; margin: 0 auto; }\n"
     "nav { position: sticky; top: 0; width: 160px; flex: none; padding: 24px; }\n"
     "nav a { display: block; color: #3f4040; text-decoration: none; padding: 4px 0; border-bottom: 1px solid #c7c6b9; }\n"
-    "main { flex: 1; padding: 8px 24px 48px 0; min-width: 0; }\n"
+    "main { flex: 1; padding: 8px 24px 48px 0; min-width: 0; overflow-x: auto; }\n"
     "h2 { font-weight: 500; border-bottom: 1px solid #c7c6b9; padding-bottom: 4px; margin-top: 28px; }\n"
-    ".row { display: grid; grid-template-columns: 2fr 4fr 1fr 1.5fr 1fr; gap: 12px; padding: 6px 8px; border-bottom: 1px solid #c7c6b9; }\n"
+    // names and types stay whole; the description gives way, and wraps at a comfortable line
+    ".row { display: grid; grid-template-columns: var(--name) minmax(14em, 65ch) 5em minmax(6em, 9em) minmax(4em, 6em); gap: 16px; padding: 6px 8px;"
+    " border-bottom: 1px solid #c7c6b9; }\n"
     ".row span { overflow-wrap: anywhere; }\n"
+    ".row span.name, .row span:nth-child(3) { white-space: nowrap; overflow-wrap: normal; }\n"
+    "summary.row:hover { background: #e9e9e6; }\n"
     ".head { color: #86898e; }\n"
     ".row.head, summary.row { padding-left: 24px; }\n" // room for the triangle
     "summary { cursor: pointer; position: relative; list-style: none; }\n"
@@ -229,19 +234,28 @@ std::string model_page_html(Namespace& ns, const Address& model, std::string_vie
 
     const std::string title = escaped(model_class) + ".model";
     std::string page = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>" + title + "</title>\n<style>\n" + kStyle +
-                       "</style>\n</head>\n<body>\n<header><h1>" + title + "</h1><a href=\"https://jamoma.org\">jamoma.org</a></header>\n"
+                       "</style>\n</head>\n<body>\n<header><div class=\"wide\"><h1>" + title + "</h1><a href=\"https://jamoma.org\">jamoma.org</a></div></header>\n"
                        "<div class=\"page\">\n<nav><a href=\"#parameters\">Parameters</a><a href=\"#messages\">Messages</a>"
-                       "<a href=\"#returns\">Returns</a><a href=\"#generic\">Generic</a></nav>\n<main>\n";
+                       "<a href=\"#returns\">Returns</a><a href=\"#generic\">Generic</a></nav>\n";
+    const std::vector<Row> parts[] = {
+        rows_of(contents.parameters, ns, model), rows_of(contents.messages, ns, model), rows_of(contents.returns, ns, model),
+        rows_of(joined(joined(contents.generic_parameters, contents.generic_messages), contents.generic_returns), ns, model)};
+    std::size_t longest = 8; // the names set the width of their column, so that none is broken
+    for (const std::vector<Row>& part : parts) {
+        for (const Row& row : part) {
+            longest = std::max(longest, label_of(row).size());
+        }
+    }
+    page += "<main style=\"--name: " + std::to_string(longest + longest / 4 + 1) + "ch\">\n";
     if (!description.empty()) {
         page += "<p>" + escaped(description) + "</p>\n";
     }
     page += "<p>Address: <code>" + escaped(model.str()) + "</code></p>\n"
             "<button type=\"button\" onclick=\"document.querySelectorAll('details').forEach(function (d) { d.open = true; })\">Expand all</button>\n";
-    section(page, "parameters", "Parameters", rows_of(contents.parameters, ns, model));
-    section(page, "messages", "Messages", rows_of(contents.messages, ns, model));
-    section(page, "returns", "Returns", rows_of(contents.returns, ns, model));
-    section(page, "generic", "Generic",
-            rows_of(joined(joined(contents.generic_parameters, contents.generic_messages), contents.generic_returns), ns, model));
+    section(page, "parameters", "Parameters", parts[0]);
+    section(page, "messages", "Messages", parts[1]);
+    section(page, "returns", "Returns", parts[2]);
+    section(page, "generic", "Generic", parts[3]);
     page += "</main>\n</div>\n</body>\n</html>\n";
     return page;
 }

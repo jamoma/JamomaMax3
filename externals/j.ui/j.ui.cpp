@@ -12,8 +12,11 @@
  * (through the j.model) and is sent out of the outlet as `model:reference/open <address>`. Initialize Model State, the preset file items (Load / Save Presets File, Edit Presets File, sent to the j.model of the model), Create New Preset (asks for the name; a taken name is numbered, an empty one
  * becomes `preset <n>`; `preset:name <name>` does the same from a patch), Update and Delete Current Preset and the preset names (recall) act on the
  * model directly; the reference, help and internal items are sent to the j.model, which opens the window, and out of the outlet as messages
- * (`model:reference/open`, `model:help/open`, `model:internal/open`) for a patch. Edit Current State opens the state editor of the j.model. `menu:list presets|model` answers every line of a menu as `menu:item <text> <enabled>` (with `altered` after it for the current preset once its values were changed; the menu shows a dot there in place of the tick) and `menu:choose presets|model <text>`
- * chooses one. The text is drawn, not edited (Min has no text field). The message `dump` answers `model:address <address>` or `model:waiting`, then
+ * (`model:reference/open`, `model:help/open`, `model:internal/open`) for a patch. Edit Current State opens the state editor of the j.model. Both
+ * menus begin with a grey line, the class of the model, which only closes the menu. `menu:list presets|model` answers every line of a menu as
+ * `menu:item <text> <enabled>` (with `altered` after it for the current preset once its values were changed; the menu shows a dot there in place of
+ * the tick) and `menu:choose presets|model <text>` chooses one. The text is drawn, not edited (Min has no text field). The message `dump` answers
+ * `model:address <address>` or `model:waiting`, then
  * `preset:count <n>`, `presets/unsaved <0|1>` (a dot on the menu circle shows it too), `presets <name>...` and `preset:current <name>`, on the outlet; this is what the own test reads.
  *
  * If the outlet feeds an inlet of a subpatcher (a second panel of the view), a round button with a plus sign is shown in the header; a click on it,
@@ -829,7 +832,22 @@ private:
         std::function<void()> action; /**< What choosing it does; empty for a heading, a separator or an item that is grey. */
         bool ticked = false;          /**< Whether it has a tick. */
         bool altered = false;         /**< The current preset, whose values have been changed since: a dot in place of the tick. */
+        bool heading = false;         /**< The line with the model's class at the top: grey, and choosing it only closes the menu. */
     };
+
+    /** @return The line at the top of both menus: the class of a model. @param m The model. */
+    static Line class_line(const jamoma::Model* m)
+    {
+        std::optional<std::string> name;
+        for (const auto& entry : jamoma::Registry::instance().contexts().all()) {
+            if (entry.second == m) {
+                name = jamoma_max::patcher_class(entry.first);
+            }
+        }
+        Line line{"Model class: " + (name ? *name : std::string("?")), {}};
+        line.heading = true;
+        return line;
+    }
 
     /** @return The menu of a name (`model`, else the one of the presets). @param name The name. */
     static Menu menu_named(const atom& name) { return std::string(static_cast<symbol>(name).c_str()) == "model" ? Menu::Model : Menu::Presets; }
@@ -856,6 +874,7 @@ private:
         const auto in_model = [this](const char* selector) { return [this, selector] { call_model(selector); }; }; // as the old object: no cord needed
         const auto current = m->presets().current();
         std::vector<Line> lines = {
+            class_line(m),
             {"Open Model Reference Page", to_model("model:reference/open")},
             {"Open Model Help Patch", to_model("model:help/open")},
             {"Open Model Internal", to_model("model:internal/open")},
@@ -872,8 +891,8 @@ private:
         };
         if (current) {
             const std::string number = std::to_string(*current + 1);
-            lines[11].action = [this, number] { if (jamoma::Model* now = model()) { now->presets().update(number); } };
-            lines[12].action = [this, number] { if (jamoma::Model* now = model()) { now->presets().remove(number); } };
+            lines[12].action = [this, number] { if (jamoma::Model* now = model()) { now->presets().update(number); } };
+            lines[13].action = [this, number] { if (jamoma::Model* now = model()) { now->presets().remove(number); } };
         }
         const std::vector<std::string> names = m->presets().names();
         if (!names.empty()) {
@@ -942,7 +961,7 @@ private:
                 own_class = jamoma_max::patcher_class(entry.first);
             }
         }
-        std::vector<Line> lines{{"Model class: " + (own_class ? *own_class : std::string("?")), {}}};
+        std::vector<Line> lines{class_line(m)};
         const void* view = own_view();
         for (const auto& entry : all) {
             if (own_class && jamoma_max::patcher_class(entry.first) == own_class) {
@@ -998,12 +1017,13 @@ private:
             return;
         }
         c74::max::t_jpopupmenu* menu = c74::max::jpopupmenu_create();
+        c74::max::t_jrgba grey{0.5, 0.5, 0.5, 1.0}; // for the heading: grey text on a line that can be chosen, so that a click closes the menu
         for (std::size_t i = 0; i < shown.size(); ++i) {
             if (shown[i].text.empty()) {
                 c74::max::jpopupmenu_addseparator(menu);
             } else {
-                c74::max::jpopupmenu_additem(menu, static_cast<int>(i + 1), (shown[i].altered ? "\xe2\x97\x8f " + shown[i].text : shown[i].text).c_str(), nullptr, shown[i].ticked ? 1 : 0,
-                                             shown[i].action ? 0 : 1, nullptr);
+                c74::max::jpopupmenu_additem(menu, static_cast<int>(i + 1), (shown[i].altered ? "\xe2\x97\x8f " + shown[i].text : shown[i].text).c_str(),
+                                             shown[i].heading ? &grey : nullptr, shown[i].ticked ? 1 : 0, shown[i].action || shown[i].heading ? 0 : 1, nullptr);
             }
         }
         const std::weak_ptr<int> alive = alive_.weak(); // the menu runs its own event loop: this object may be deleted meanwhile

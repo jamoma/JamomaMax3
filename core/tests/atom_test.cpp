@@ -92,3 +92,15 @@ TEST_CASE("value prints space separated")
     REQUIRE(jamoma::to_string(v) == "1 2.5 x");
     REQUIRE(jamoma::to_string(jamoma::Value{}) == "");
 }
+
+/** Everyday numbers are written out, and read back exactly; only very large and very small ones have an exponent. */
+TEST_CASE("to_string writes everyday numbers without an exponent")
+{
+    CHECK(jamoma::Atom(100.0).to_string() == "100.0");
+    CHECK(jamoma::Atom(16000.0).to_string() == "16000.0");
+    CHECK(jamoma::Atom(-1000.0).to_string() == "-1000.0");
+    CHECK(jamoma::Atom(0.000025).to_string() == "0.000025");
+    CHECK(jamoma::Atom(120000.5).to_string() == "120000.5");
+    CHECK(jamoma::Atom(1e300).to_string() == "1e+300");
+    CHECK(jamoma::Atom(1e-12).to_string() == "1e-12");
+}

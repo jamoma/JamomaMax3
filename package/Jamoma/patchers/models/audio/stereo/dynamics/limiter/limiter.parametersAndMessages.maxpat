@@ -150,7 +150,7 @@
 						89.0
 					],
 					"style": "",
-					"text": "j.parameter active @type boolean @description \"When not active, the saturation effect is bypassed.\"",
+					"text": "j.parameter active @type boolean @description \"When not active, the limiter is bypassed.\"",
 					"varname": "mode[1]"
 				}
 			},
