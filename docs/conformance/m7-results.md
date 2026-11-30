@@ -43,8 +43,9 @@ Only tests of what was changed, on macOS 27.2 arm64, Max 9. Each row is the run 
 | Button colours and rings | none (drawing only) | |
 
 **Still to run:** every Max test; all core unit tests (those of the written-out numbers and of the reference page's layout have not run at all) and
-both sanitizers; all tool tests; the load check of every help, model, module and view patcher, including the new help patchers of
-`j.namespace_menu` and `j.inspector`.
+both sanitizers; all tool tests; the load check of every help, model, module and view patcher.
+
+The new help patchers of `j.namespace_menu` and `j.inspector` opened without errors and were looked at in Max.
 
 ## Full run of 30 November 2026, after the first review
 

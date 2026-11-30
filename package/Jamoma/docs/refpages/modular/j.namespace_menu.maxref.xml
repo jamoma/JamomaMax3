@@ -2,7 +2,7 @@
 <?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
 <c74object name="j.namespace_menu" module="" category="Jamoma">
 	<digest>A menu of the namespace, to choose an address from</digest>
-	<description>Opens a native menu at the mouse with the nodes of the namespace in submenus that follow their addresses. For an input it lists parameters and returns, for an output parameters and messages, without an argument all three. A node that can be chosen and has nodes below it comes first in its own submenu. Names are in alphabetical order, instances in numerical order, and the address given by set is ticked. The chosen address leaves the left outlet; closing the menu in any other way sends nothing.</description>
+	<description>Opens a native menu at the mouse to choose an address from: for an input among parameters and returns, for an output among parameters and messages.</description>
 	<metadatalist>
 		<metadata name="author">Jamoma</metadata>
 		<metadata name="tag">Jamoma</metadata>
@@ -30,7 +30,7 @@
 		<method name="bang">
 			<arglist />
 			<digest>Open the menu</digest>
-			<description>Opens the menu at the mouse.</description>
+			<description>Opens the menu at the mouse, with the nodes of the namespace in submenus that follow their addresses. A node that can be chosen and has nodes below it comes first in its own submenu. Names are in alphabetical order, instances in numerical order, and the address given by set is ticked. The chosen address leaves the left outlet; closing the menu in any other way sends nothing. Without an argument the menu lists parameters, messages and returns.</description>
 		</method>
 		<method name="set">
 			<arglist>

@@ -12,7 +12,7 @@
         "rect": [
             80.0,
             100.0,
-            940.0,
+            970.0,
             640.0
         ],
         "default_fontname": "Arial",
@@ -179,13 +179,33 @@
             },
             {
                 "box": {
+                    "id": "lb",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "patching_rect": [
+                        20.0,
+                        375.0,
+                        225.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        ""
+                    ],
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "text": "loadmess address /inspector_help/level"
+                }
+            },
+            {
+                "box": {
                     "id": "a1",
                     "maxclass": "message",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "patching_rect": [
                         20.0,
-                        385.0,
+                        405.0,
                         175.0,
                         22.0
                     ],
@@ -204,8 +224,8 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "patching_rect": [
-                        210.0,
-                        385.0,
+                        205.0,
+                        405.0,
                         175.0,
                         22.0
                     ],
@@ -225,7 +245,7 @@
                     "numoutlets": 0,
                     "patching_rect": [
                         20.0,
-                        410.0,
+                        430.0,
                         160.0,
                         20.0
                     ],
@@ -242,7 +262,7 @@
                     "numoutlets": 1,
                     "patching_rect": [
                         20.0,
-                        450.0,
+                        460.0,
                         60.0,
                         22.0
                     ],
@@ -262,7 +282,7 @@
                     "numoutlets": 1,
                     "patching_rect": [
                         90.0,
-                        450.0,
+                        460.0,
                         65.0,
                         22.0
                     ],
@@ -282,7 +302,7 @@
                     "numoutlets": 1,
                     "patching_rect": [
                         165.0,
-                        450.0,
+                        460.0,
                         130.0,
                         22.0
                     ],
@@ -296,13 +316,47 @@
             },
             {
                 "box": {
+                    "id": "gc",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [
+                        20.0,
+                        485.0,
+                        320.0,
+                        20.0
+                    ],
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "text": "ask what is shown; the answers are in the Max console"
+                }
+            },
+            {
+                "box": {
+                    "id": "to",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [
+                        20.0,
+                        520.0,
+                        125.0,
+                        22.0
+                    ],
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "text": "s inspector_help_in"
+                }
+            },
+            {
+                "box": {
                     "id": "print",
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [
-                        480.0,
-                        560.0,
+                        20.0,
+                        590.0,
                         90.0,
                         22.0
                     ],
@@ -313,13 +367,33 @@
             },
             {
                 "box": {
+                    "id": "from",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "patching_rect": [
+                        520.0,
+                        115.0,
+                        125.0,
+                        22.0
+                    ],
+                    "outlettype": [
+                        ""
+                    ],
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "text": "r inspector_help_in"
+                }
+            },
+            {
+                "box": {
                     "id": "i",
                     "maxclass": "j.inspector",
                     "numinlets": 1,
                     "numoutlets": 1,
                     "patching_rect": [
-                        480.0,
-                        120.0,
+                        520.0,
+                        150.0,
                         420.0,
                         420.0
                     ],
@@ -336,7 +410,7 @@
                     "numoutlets": 0,
                     "patching_rect": [
                         20.0,
-                        500.0,
+                        330.0,
                         400.0,
                         35.0
                     ],
@@ -344,26 +418,6 @@
                     "fontsize": 12.0,
                     "text": "The inspector only shows: nothing can be changed in it. It takes the height of its rows.",
                     "linecount": 2
-                }
-            },
-            {
-                "box": {
-                    "id": "lb",
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "patching_rect": [
-                        210.0,
-                        340.0,
-                        225.0,
-                        22.0
-                    ],
-                    "outlettype": [
-                        ""
-                    ],
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "text": "loadmess address /inspector_help/level"
                 }
             }
         ],
@@ -383,11 +437,23 @@
             {
                 "patchline": {
                     "source": [
+                        "lb",
+                        0
+                    ],
+                    "destination": [
+                        "to",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
                         "a1",
                         0
                     ],
                     "destination": [
-                        "i",
+                        "to",
                         0
                     ]
                 }
@@ -399,7 +465,7 @@
                         0
                     ],
                     "destination": [
-                        "i",
+                        "to",
                         0
                     ]
                 }
@@ -411,7 +477,7 @@
                         0
                     ],
                     "destination": [
-                        "i",
+                        "to",
                         0
                     ]
                 }
@@ -423,7 +489,7 @@
                         0
                     ],
                     "destination": [
-                        "i",
+                        "to",
                         0
                     ]
                 }
@@ -432,6 +498,18 @@
                 "patchline": {
                     "source": [
                         "c",
+                        0
+                    ],
+                    "destination": [
+                        "to",
+                        0
+                    ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [
+                        "from",
                         0
                     ],
                     "destination": [
@@ -448,18 +526,6 @@
                     ],
                     "destination": [
                         "print",
-                        0
-                    ]
-                }
-            },
-            {
-                "patchline": {
-                    "source": [
-                        "lb",
-                        0
-                    ],
-                    "destination": [
-                        "i",
                         0
                     ]
                 }

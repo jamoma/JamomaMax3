@@ -2,7 +2,7 @@
 <?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
 <c74object name="j.inspector" module="" category="Jamoma">
 	<digest>Draws the attributes of a parameter, message or return.</digest>
-	<description>Shows one row for each attribute of the node at an address: its name, what it holds, and below that, in dimmer text, the values it may hold for type, clipmode, dataspace, unit, ramp/drive and ramp/function. The rows follow the node and are as high as their text needs; the object takes their height. Nothing can be changed in it. It is the content of j.reference_interface, which j.ui and j.model open.</description>
+	<description>Shows the attributes of a parameter, message or return, one row each, with the possible values. Nothing can be changed in it.</description>
 	<metadatalist>
 		<metadata name="author">Jamoma</metadata>
 		<metadata name="tag">Jamoma</metadata>
@@ -23,7 +23,7 @@
 				<arg name="address" type="symbol" optional="0" />
 			</arglist>
 			<digest>The node to show</digest>
-			<description>An absolute address. A node that is not there is shown as gone until it comes.</description>
+			<description>An absolute address. A node that is not there is shown as gone until it comes. Each row shows the name of an attribute, what it holds and, below that in dimmer text, the values it may hold for type, clipmode, dataspace, unit, ramp/drive and ramp/function. The rows follow the node and are as high as their text needs; the object takes their height. It is the content of j.reference_interface, which j.ui and j.model open.</description>
 		</method>
 		<method name="get">
 			<arglist>

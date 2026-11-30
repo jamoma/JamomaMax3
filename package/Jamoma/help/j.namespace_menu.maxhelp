@@ -13,7 +13,7 @@
             80.0,
             100.0,
             760.0,
-            560.0
+            620.0
         ],
         "default_fontname": "Arial",
         "default_fontsize": 12.0,
@@ -478,13 +478,30 @@
             },
             {
                 "box": {
+                    "id": "pc",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [
+                        20.0,
+                        510.0,
+                        240.0,
+                        20.0
+                    ],
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "text": "For patches, without the menu:"
+                }
+            },
+            {
+                "box": {
                     "id": "list",
                     "maxclass": "message",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "patching_rect": [
-                        560.0,
-                        145.0,
+                        20.0,
+                        535.0,
                         70.0,
                         22.0
                     ],
@@ -503,8 +520,8 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [
-                        520.0,
-                        170.0,
+                        100.0,
+                        535.0,
                         220.0,
                         20.0
                     ],
@@ -515,30 +532,13 @@
             },
             {
                 "box": {
-                    "id": "print",
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "patching_rect": [
-                        560.0,
-                        200.0,
-                        70.0,
-                        22.0
-                    ],
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "text": "print items"
-                }
-            },
-            {
-                "box": {
                     "id": "choose",
                     "maxclass": "message",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "patching_rect": [
-                        410.0,
-                        235.0,
+                        20.0,
+                        565.0,
                         180.0,
                         22.0
                     ],
@@ -557,14 +557,31 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [
-                        595.0,
-                        235.0,
+                        210.0,
+                        565.0,
                         150.0,
                         20.0
                     ],
                     "fontname": "Arial",
                     "fontsize": 12.0,
-                    "text": "choose without the menu"
+                    "text": "choose an item"
+                }
+            },
+            {
+                "box": {
+                    "id": "print",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [
+                        390.0,
+                        540.0,
+                        70.0,
+                        22.0
+                    ],
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "text": "print items"
                 }
             }
         ],
