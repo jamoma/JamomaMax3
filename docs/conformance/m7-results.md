@@ -1,8 +1,8 @@
 # Milestone 7 results
 
 **Headline:** every item of the two `j.ui` menus does something, unsaved and altered presets are marked, the namespace browser is a native menu,
-and the large `mapper` view works again. The author has checked the changes of all review rounds. **The full test run has not been repeated since
-the first review round**, and the later commits have not run on the server.
+and the large `mapper` view works again. The author has checked the changes of all review rounds. Every local test passes on the final code
+(run of 30 November 2026, below).
 
 ## Review by the author, 30 November 2026
 
@@ -30,6 +30,23 @@ The author confirmed these, and that the inspector and state editor close when t
 The author approved these in Max, among them the numbers, the menus, the reference page, the namespace menu (second click, Esc, tick, light
 theme, mapping), the button colours, and the `mapper` position lines and thresholds.
 
+## Full run of 30 November 2026, final code
+
+macOS 27.2 arm64, Max 9, on commit `3117022`.
+
+| What | Result |
+|---|---|
+| Every Max test, one test per Max launch | **262 of 262 pass** (1277 assertions) |
+| Core unit tests, with the tool checks; also under AddressSanitizer + UndefinedBehaviorSanitizer and under ThreadSanitizer | all 577 pass in each |
+| Tool tests (`python3 -m unittest discover` in each folder of `tools`) | 150 pass |
+| Reference pages and package references | no differences |
+| Help, model, module and view patchers, the inspector and the namespace components (`j.namespace.maxhelp` left out) | 109 opened, no missing object or load error |
+| Doxygen | no warnings |
+
+Console errors in this run are those the tests provoke on purpose (in `j.reference_interface/shows` a `set` that the inspector must ignore, and
+the test's own `int` objects receiving its string value), and "Node for Max process manager quit" at each quit. `j.ui/audio_controls`, which
+failed once in an earlier targeted run, passed.
+
 ## Tests run after the second and third rounds
 
 Only tests of what was changed, on macOS 27.2 arm64, Max 9. Each row is the run at the time of the change.
@@ -41,9 +58,6 @@ Only tests of what was changed, on macOS 27.2 arm64, Max 9. Each row is the run 
 | Mapper view and thresholds, `j.send` | All `j.send`, `mapper` and `j.map` Max tests; two help patchers; package references and reference pages | pass |
 | Actions only on crossing | All `mapper`, `j.map` and `j.ui` Max tests | 22 of 23; `j.ui/audio_controls` failed its gain and mix levels once and passed twice when run again |
 | Button colours and rings | none (drawing only) | |
-
-**Still to run:** every Max test; all core unit tests (those of the written-out numbers and of the reference page's layout have not run at all) and
-both sanitizers; all tool tests; the load check of every help, model, module and view patcher.
 
 The new help patchers of `j.namespace_menu` and `j.inspector` opened without errors and were looked at in Max.
 
@@ -103,5 +117,5 @@ Left, minor:
 
 ## Not covered
 
-- Windows with Max. The code written after the first review round that has not run on the server has not been built on Windows.
+- Windows with Max.
 - An independent review of what was changed after the second review round.
