@@ -208,6 +208,9 @@ Corrections after the author went through the help patchers:
   settings, after the one shown and shows it; **Remove Band** removes the one shown. The old buttons added and removed the last band.
 - The panels of the model views (`input~`, `output~`, the large `equalizer~` and `mapper` views) follow the Max theme (`live_surface_bg`), so that
   their text and dials can be read in light themes; the old views had fixed or Max's default dark panels.
+- The small `mapper` view opens the large one with the panel button of `j.ui`, as other views do. The old view had a second button of its own
+  with `pcontrol`, and an empty subpatcher that gave `j.ui` its button; the first button lay on the active button. The large view still binds to
+  its model only once its window is used.
 - **Open Preset Interface** is gone from the menu code. The old object made the item but never showed it, and the window is not built.
 
 ## Audio (milestone 6)
