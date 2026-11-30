@@ -5673,6 +5673,7 @@
 			}
 		],
 		"lines": [
+            {"patchline": {"destination": ["obj-68", 0], "source": ["obj-17", 0]}},
 			{
 				"patchline": {
 					"destination": [

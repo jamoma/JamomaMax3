@@ -12,6 +12,9 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **The menus of `j.ui`** begin with the class of the model.
 - **The reference page** keeps a readable width in a large window, and does not break names and types in a narrow one.
 - **Numbers** are written out (`100.0`, not `1e+02`) wherever they become text, except very large and very small ones.
+- **The large `mapper` view** has number boxes for the thresholds.
+- **Fixed:** the curve and position lines of the large `mapper` view are visible again, and its output up threshold takes effect.
+- **Fixed:** `j.send` without an address sends each message to the address it names; it kept the first one, so only the first threshold action of a `mapper` worked.
 - **The namespace browser is a menu** (`j.namespace_menu`): submenus follow the addresses, and a `mapper` offers only what its input or output can use.
 - **The mapper views** set the minimum and maximum from the range of what is chosen as input or output.
 - **The `mapper` views** have a button that clears the input or the output; setting `output` to `none` now releases it.

@@ -222,6 +222,10 @@ Corrections after the author went through the help patchers:
 - **The namespace browser is a menu** (new). The button of `j.namespacebrowser.view` opens a native menu (`j.namespace_menu`) with submenus that
   follow the addresses, where the old object opened a window with a search field. A `mapper` input is offered parameters and returns, an output
   parameters and messages. There is no search; an address can still be typed in the field.
+- **The large `mapper` view** has a number for each threshold (new; they could only be set by message). Its pad shows the curve and the red
+  position lines again, on a light ground in every theme.
+- **The output up threshold of the `mapper`** now takes effect: the old model had no connection from it to `j.map`, so it stayed at 1 and
+  returned to 1 when the output was chosen again.
 - `limiter~`: the description of `limiter/active` speaks of the limiter, no longer of the saturation effect.
 
 ## Audio (milestone 6)
