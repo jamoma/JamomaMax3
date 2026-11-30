@@ -218,6 +218,18 @@ public:
         return {};
     }};
 
+    /** `array/remove <n>`: removes instance n; the later ones move down a number with their values and settings. */
+    c74::min::message<threadsafe::yes> array_remove{this, "array/remove", MIN_FUNCTION {
+        change_one(args, "array/remove", true);
+        return {};
+    }};
+
+    /** `array/insert <n>`: puts a new instance at number n (from 1 to one more than the size); that one and the later ones move up. */
+    c74::min::message<threadsafe::yes> array_insert{this, "array/insert", MIN_FUNCTION {
+        change_one(args, "array/insert", false);
+        return {};
+    }};
+
     /** Increases the selected instances by their step size (times the argument). */
     c74::min::message<threadsafe::yes> inc{this, "inc", MIN_FUNCTION {
         if (array_ && !array_->inc(to_value(args))) {
@@ -358,6 +370,28 @@ private:
 
     /** Says that there is nothing to send to. */
     void report_empty() { c74::max::object_error(this->maxobj(), "the array is empty"); }
+
+    /**
+     * Removes or inserts one instance on the main thread, and says in the console why it could not.
+     * @param args The number of the instance. @param label The message. @param remove True to remove, false to insert.
+     */
+    void change_one(const c74::min::atoms& args, const char* label, bool remove)
+    {
+        if (args.empty() || (args[0].type() != c74::min::message_type::int_argument && args[0].type() != c74::min::message_type::float_argument)) {
+            c74::max::object_error(this->maxobj(), "%s needs the number of an instance", label);
+            return;
+        }
+        const long number = static_cast<long>(args[0]);
+        run_on_main(this->maxobj(), alive_.weak(), [this, number, label, remove] {
+            if (!array_) {
+                return;
+            }
+            const auto index = static_cast<std::size_t>(number < 0 ? 0 : number);
+            if (!(remove ? array_->remove(index) : array_->insert(index, joined_))) {
+                c74::max::object_error(this->maxobj(), "%s %ld: not possible with %d instances", label, number, static_cast<int>(array_->size()));
+            }
+        });
+    }
 
     /** Says what is wrong with a name. @param name The name. */
     void report_bad_name(const std::string& name)

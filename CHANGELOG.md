@@ -7,6 +7,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 ### New features
 
 - **The model menu of `j.ui`** opens a reference page made from the running model, the help patcher and the patcher of the model; `j.model` takes `model:reference/open`, `model:reference/write`, `model:help/open` and `model:internal/open`.
+- **`array/insert` and `array/remove`** for the array objects; **Add Band** and **Remove Band** of the equalizer act at the band shown.
 - **An altered preset** is marked in the menu of `j.ui`.
 - **An inspector** shows the attributes of a parameter, message or return.
 - **Unsaved presets** are marked in `j.ui` and reported by `j.model`.

@@ -159,6 +159,20 @@
 				This message select which j.parameter_array's instance to address
 			</description>
 		</method>
+		<method name="array/remove">
+			<arglist>
+				<arg name="number" type="int" optional="0" />
+			</arglist>
+			<digest>Remove one instance</digest>
+			<description>Removes the instance of that number. The later ones move down a number with their values and attributes, and are output under their new numbers.</description>
+		</method>
+		<method name="array/insert">
+			<arglist>
+				<arg name="number" type="int" optional="0" />
+			</arglist>
+			<digest>Put a new instance at a number</digest>
+			<description>Puts a new instance, with the attributes of the array and its default value, at that number (from 1 to one more than the size). The instances from there on move up a number.</description>
+		</method>
 		<method name="array/resize">
 			<arglist>
 				<arg name="length" type="int" optional="0" />

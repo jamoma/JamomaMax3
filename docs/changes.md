@@ -199,7 +199,11 @@ Corrections after the author went through the help patchers:
 - **An altered preset** shows (new): once a value has left the current preset, its line in the menu has a dot in place of the tick
   (`menu:list` adds `altered`). Lines of a preset with a unit are not compared.
 - `preset:recall <name or position>` is a message of `j.model` again, beside `preset`.
-- An address ending in `:inc` or `:dec` steps a parameter again (the **Add Band** and **Remove Band** buttons of the large equalizer view).
+- An address ending in `:inc` or `:dec` steps a parameter again.
+- `j.parameter_array`, `j.message_array` and `j.return_array` take `array/insert <n>` and `array/remove <n>` (new): an instance is put in or taken
+  out at that number, and the later ones move with their values and attributes.
+- `equalizer~.model` has the messages `band/insert <n>` and `band/remove <n>` (new). **Add Band** of the large view puts a band, with the default
+  settings, after the one shown and shows it; **Remove Band** removes the one shown. The old buttons added and removed the last band.
 - The panels of the model views (`input~`, `output~`, the large `equalizer~` and `mapper` views) follow the Max theme (`live_surface_bg`), so that
   their text and dials can be read in light themes; the old views had fixed or Max's default dark panels.
 - **Open Preset Interface** is gone from the menu code. The old object made the item but never showed it, and the window is not built.
