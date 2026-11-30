@@ -44,6 +44,9 @@
 		"style": "",
 		"subpatcher_template": "",
 		"boxes": [
+            {"box": {"id": "obj-110", "maxclass": "newobj", "text": "t b b", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [313.0, 165.0, 40.0, 22.0]}},
+            {"box": {"id": "obj-111", "maxclass": "message", "text": "1", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [343.0, 191.0, 30.0, 22.0]}},
+            {"box": {"id": "obj-112", "maxclass": "newobj", "text": "value jamomabrowser_asked", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 1, "outlettype": [""], "patching_rect": [343.0, 217.0, 160.0, 22.0]}},
             {"box": {"id": "obj-101", "maxclass": "newobj", "text": "receive /jamomabrowser/chosen", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 1, "outlettype": [""], "patching_rect": [492.0, 569.0, 180.0, 22.0]}},
             {"box": {"id": "obj-102", "maxclass": "newobj", "text": "gate", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [492.0, 599.0, 40.0, 22.0]}},
             {"box": {"id": "obj-103", "maxclass": "message", "text": "0", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [452.0, 569.0, 30.0, 22.0]}},
@@ -1246,6 +1249,10 @@
 			}
 		],
 		"lines": [
+            {"patchline": {"destination": ["obj-110", 0], "source": ["obj-5", 1]}},
+            {"patchline": {"destination": ["obj-111", 0], "source": ["obj-110", 1]}},
+            {"patchline": {"destination": ["obj-112", 0], "source": ["obj-111", 0]}},
+            {"patchline": {"destination": ["obj-4", 0], "source": ["obj-110", 0]}},
             {"patchline": {"destination": ["obj-103", 0], "source": ["obj-7", 0]}},
             {"patchline": {"destination": ["obj-102", 0], "source": ["obj-103", 0]}},
             {"patchline": {"destination": ["obj-102", 0], "source": ["obj-5", 0]}},
@@ -1774,20 +1781,6 @@
 					"source": [
 						"obj-5",
 						2
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-4",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-5",
-						1
 					]
 				}
 			},

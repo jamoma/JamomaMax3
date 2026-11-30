@@ -16,6 +16,9 @@
    402.0
   ],
   "boxes": [
+            {"box": {"id": "ask_t", "maxclass": "newobj", "text": "t l b", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [1909.2, 30.0, 40.0, 22.0]}},
+            {"box": {"id": "ask_one", "maxclass": "message", "text": "1", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [1939.2, 56.0, 30.0, 22.0]}},
+            {"box": {"id": "ask_value", "maxclass": "newobj", "text": "value jamomabrowser_asked", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 1, "outlettype": [""], "patching_rect": [1939.2, 82.0, 160.0, 22.0]}},
    {
     "box": {
      "id": "about",
@@ -1740,18 +1743,10 @@
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "w_r0",
-      0
-     ],
-     "destination": [
-      "w",
-      0
-     ]
-    }
-   },
+            {"patchline": {"destination": ["ask_t", 0], "source": ["w_r0", 0]}},
+            {"patchline": {"destination": ["ask_one", 0], "source": ["ask_t", 1]}},
+            {"patchline": {"destination": ["ask_value", 0], "source": ["ask_one", 0]}},
+            {"patchline": {"destination": ["w", 0], "source": ["ask_t", 0]}},
    {
     "patchline": {
      "source": [

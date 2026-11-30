@@ -225,6 +225,8 @@ Corrections after the author went through the help patchers:
   now releases both. The old model dropped it on the way to the output, which went on addressing the old parameter. Minimum and maximum stay.
 - **Opening the namespace browser changes nothing:** a view takes only an address that is chosen in the browser. Before, it could take the
   browser's present address (`0.0` the first time) as soon as the browser was opened from it. The search field starts empty.
+- **The namespace browser closes itself when no view asked for it** (new). With *Restore Windows* on, Max opened a browser left open at
+  quitting again; it has no title bar and no view listened to it. Opened by hand from the package folder, it closes too.
 - `limiter~`: the description of `limiter/active` speaks of the limiter, no longer of the saturation effect.
 
 ## Audio (milestone 6)
