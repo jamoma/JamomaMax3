@@ -223,6 +223,8 @@ Corrections after the author went through the help patchers:
 - **The namespace browser** takes the colours of the Max theme, and its top field is labelled **Search:**.
 - **Input and output of the `mapper` can be cleared:** the new **⨯** beside each browser button sets `input` or `output` to `none`, and `none`
   now releases both. The old model dropped it on the way to the output, which went on addressing the old parameter. Minimum and maximum stay.
+- **Opening the namespace browser changes nothing:** a view takes only an address that is chosen in the browser. Before, it could take the
+  browser's present address (`0.0` the first time) as soon as the browser was opened from it. The search field starts empty.
 - `limiter~`: the description of `limiter/active` speaks of the limiter, no longer of the saturation effect.
 
 ## Audio (milestone 6)

@@ -45,6 +45,9 @@
 		"subpatcher_template": "",
 		"defaultfocusbox": "textedit",
 		"boxes": [
+            {"box": {"id": "obj-101", "maxclass": "newobj", "text": "route none", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [-403.5, 33.0, 70.0, 22.0]}},
+            {"box": {"id": "obj-102", "maxclass": "message", "text": "clear", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [-403.5, 59.0, 40.0, 22.0]}},
+            {"box": {"id": "obj-103", "maxclass": "newobj", "text": "send /jamomabrowser/chosen", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 0, "outlettype": [], "patching_rect": [-403.5, 3.0, 170.0, 22.0]}},
             {"box": {"id": "obj-100", "maxclass": "comment", "text": "Search:", "fontname": "Arial", "fontsize": 12.0, "fontface": 1, "numinlets": 1, "numoutlets": 0, "patching_rect": [20.0, 20.0, 52.0, 20.0], "presentation": 1, "presentation_rect": [1.0, 0.0, 52.0, 20.0]}},
 			{
 				"box": {
@@ -86,7 +89,7 @@
 						22.0
 					],
 					"style": "",
-					"text": "j.parameter address @type generic"
+					"text": "j.parameter address @type string"
 				}
 			},
 			{
@@ -417,7 +420,7 @@
 			},
 			{
 				"box": {
-                    "saved_attribute_attributes": {"bgcolor": {"expression": "themecolor.live_surface_bg"}, "textcolor": {"expression": "themecolor.live_control_fg"}, "hcellcolor": {"expression": "themecolor.live_control_selection"}, "gridlinecolor": {"expression": "themecolor.live_surface_bg"}, "bordercolor": {"expression": "themecolor.live_surface_frame"}},
+                    "saved_attribute_attributes": {"bgcolor": {"expression": "themecolor.patcherbrowser_results_background"}, "textcolor": {"expression": "themecolor.patcherbrowser_results_textcolor"}, "fgcolor": {"expression": "themecolor.patcherbrowser_results_textcolor"}, "hcellcolor": {"expression": "themecolor.patcherbrowser_results_selected"}, "gridlinecolor": {"expression": "themecolor.patcherbrowser_results_background"}, "bordercolor": {"expression": "themecolor.live_surface_frame"}},
 					"border": 0,
 					"cols": 1,
 					"colwidth": 367,
@@ -552,7 +555,7 @@
 			},
 			{
 				"box": {
-                    "saved_attribute_attributes": {"bgcolor": {"expression": "themecolor.live_surface_bg"}, "textcolor": {"expression": "themecolor.live_control_fg"}, "hcellcolor": {"expression": "themecolor.live_control_selection"}, "gridlinecolor": {"expression": "themecolor.live_surface_bg"}, "bordercolor": {"expression": "themecolor.live_surface_frame"}},
+                    "saved_attribute_attributes": {"bgcolor": {"expression": "themecolor.patcherbrowser_results_background"}, "textcolor": {"expression": "themecolor.patcherbrowser_results_textcolor"}, "fgcolor": {"expression": "themecolor.patcherbrowser_results_textcolor"}, "hcellcolor": {"expression": "themecolor.patcherbrowser_results_selected"}, "gridlinecolor": {"expression": "themecolor.patcherbrowser_results_background"}, "bordercolor": {"expression": "themecolor.live_surface_frame"}},
 					"border": 0,
 					"cols": 1,
 					"colwidth": 500,
@@ -590,7 +593,7 @@
 			},
 			{
 				"box": {
-                    "saved_attribute_attributes": {"bgcolor": {"expression": "themecolor.live_surface_bg"}, "textcolor": {"expression": "themecolor.live_control_fg"}, "hcellcolor": {"expression": "themecolor.live_control_selection"}, "gridlinecolor": {"expression": "themecolor.live_surface_bg"}, "bordercolor": {"expression": "themecolor.live_surface_frame"}},
+                    "saved_attribute_attributes": {"bgcolor": {"expression": "themecolor.patcherbrowser_results_background"}, "textcolor": {"expression": "themecolor.patcherbrowser_results_textcolor"}, "fgcolor": {"expression": "themecolor.patcherbrowser_results_textcolor"}, "hcellcolor": {"expression": "themecolor.patcherbrowser_results_selected"}, "gridlinecolor": {"expression": "themecolor.patcherbrowser_results_background"}, "bordercolor": {"expression": "themecolor.live_surface_frame"}},
 					"border": 0,
 					"cols": 1,
 					"colwidth": 500,
@@ -3422,7 +3425,7 @@
 					"presentation_rect": [ 54.0, 0.0, 324.0, 20.0 ],
 					"style": "default",
 					"tabmode": 0,
-					"text": "/degrade~/audio/bypass",
+					"text": "",
 					"varname": "textedit"
 				}
 			},
@@ -4022,6 +4025,11 @@
 			}
 		],
 		"lines": [
+            {"patchline": {"destination": ["obj-101", 0], "source": ["obj-32", 0]}},
+            {"patchline": {"destination": ["obj-50", 0], "source": ["obj-101", 1]}},
+            {"patchline": {"destination": ["obj-102", 0], "source": ["obj-101", 0]}},
+            {"patchline": {"destination": ["obj-40", 0], "source": ["obj-102", 0]}},
+            {"patchline": {"destination": ["obj-103", 0], "source": ["obj-38", 1]}},
 			{
 				"patchline": {
 					"destination": [
@@ -4358,20 +4366,6 @@
 					"hidden": 0,
 					"source": [
 						"obj-30",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-50",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-32",
 						0
 					]
 				}

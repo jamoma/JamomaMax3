@@ -44,6 +44,9 @@
 		"style": "",
 		"subpatcher_template": "",
 		"boxes": [
+            {"box": {"id": "obj-101", "maxclass": "newobj", "text": "receive /jamomabrowser/chosen", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 1, "outlettype": [""], "patching_rect": [492.0, 569.0, 180.0, 22.0]}},
+            {"box": {"id": "obj-102", "maxclass": "newobj", "text": "gate", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [492.0, 599.0, 40.0, 22.0]}},
+            {"box": {"id": "obj-103", "maxclass": "message", "text": "0", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [452.0, 569.0, 30.0, 22.0]}},
 			{
 				"box": {
 					"id": "obj-47",
@@ -1243,6 +1246,11 @@
 			}
 		],
 		"lines": [
+            {"patchline": {"destination": ["obj-103", 0], "source": ["obj-7", 0]}},
+            {"patchline": {"destination": ["obj-102", 0], "source": ["obj-103", 0]}},
+            {"patchline": {"destination": ["obj-102", 0], "source": ["obj-5", 0]}},
+            {"patchline": {"destination": ["obj-102", 1], "source": ["obj-101", 0]}},
+            {"patchline": {"destination": ["obj-23", 0], "source": ["obj-102", 0]}},
 			{
 				"patchline": {
 					"destination": [
@@ -1399,26 +1407,6 @@
 					"hidden": 0,
 					"source": [
 						"obj-18",
-						1
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-23",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"midpoints": [
-						308.5,
-						678.0,
-						597.0,
-						678.0
-					],
-					"source": [
-						"obj-19",
 						1
 					]
 				}
