@@ -17,6 +17,7 @@
 
 #include "jamoma/data.hpp"
 #include "jamoma/preset_files.hpp"
+#include "words.hpp"
 
 namespace jamoma {
 
@@ -44,81 +45,6 @@ Address relative_of(const Address& address)
 {
     const std::string text = address.str();
     return text.size() > 1 && text[0] == '/' ? Address::parse(text.substr(1)) : address;
-}
-
-/** @param text A word of a cue line. @return The atom it stands for (a number if it is one). */
-Atom atom_of(const std::string& text)
-{
-    if (!text.empty()) {
-        const char* first = text.c_str();
-        char* end = nullptr;
-        const double d = std::strtod(first, &end);
-        if (end != first && *end == '\0' && std::isfinite(d)) {
-            if (text.find_first_of(".eE") == std::string::npos) {
-                std::int64_t i = 0;
-                const auto r = std::from_chars(first, first + text.size(), i);
-                if (r.ec == std::errc() && r.ptr == first + text.size())
-                    return Atom(i);
-            }
-            return Atom(d);
-        }
-    }
-    return Atom(text);
-}
-
-/** @param atom An atom. @return Its text as written in a cue file (symbols with white space or a comment sign are quoted). */
-std::string word_of(const Atom& atom)
-{
-    std::string text = atom.to_string();
-    if (!atom.is_symbol())
-        return text;
-    if (text.empty() || text.find_first_of(" \t\"#") != std::string::npos) {
-        std::string quoted = "\"";
-        for (char c : text) {
-            if (c == '"' || c == '\\')
-                quoted += '\\';
-            quoted += c;
-        }
-        return quoted + "\"";
-    }
-    return text;
-}
-
-/** One word of a line and whether it was quoted. */
-struct Word {
-    std::string text;      /**< The word without quotes. */
-    bool quoted = false;   /**< Whether it was written in quotes. */
-};
-
-/** @brief Splits a line into words, honouring quotes; a `#` outside quotes starts a comment. @param line The line. @return The words. */
-std::vector<Word> words_of(const std::string& line)
-{
-    std::vector<Word> out;
-    std::size_t i = 0;
-    while (i < line.size()) {
-        if (std::isspace(static_cast<unsigned char>(line[i]))) {
-            ++i;
-            continue;
-        }
-        if (line[i] == '#')
-            break;
-        Word w;
-        if (line[i] == '"') {
-            w.quoted = true;
-            ++i;
-            while (i < line.size() && line[i] != '"') {
-                if (line[i] == '\\' && i + 1 < line.size())
-                    ++i;
-                w.text += line[i++];
-            }
-            ++i;
-        } else {
-            while (i < line.size() && !std::isspace(static_cast<unsigned char>(line[i])))
-                w.text += line[i++];
-        }
-        out.push_back(std::move(w));
-    }
-    return out;
 }
 
 /** @param value A command value. @return Its ramp time if it ends with `ramp <number>`, else nothing. */
@@ -404,7 +330,7 @@ std::string CueList::write_text() const
         for (const PresetEntry& e : p.entries) {
             out += "\t/" + e.address.str();
             for (const Atom& a : e.value)
-                out += " " + word_of(a);
+                out += " " + text::written_word(a);
             out += "\n";
         }
         out += "\n";
@@ -458,7 +384,7 @@ std::vector<std::string> CueList::read_text(std::string_view text)
         }
         if (skipping)
             continue;
-        const std::vector<Word> words = words_of(trimmed);
+        const std::vector<text::Word> words = text::words_of(trimmed);
         if (words.empty())
             continue;
         std::string first = words[0].text;
@@ -478,7 +404,7 @@ std::vector<std::string> CueList::read_text(std::string_view text)
         PresetEntry entry;
         entry.address = relative_of(Address::parse(words[0].text));
         for (std::size_t i = 1; i < words.size(); ++i)
-            entry.value.push_back(words[i].quoted ? Atom(words[i].text) : atom_of(words[i].text));
+            entry.value.push_back(text::atom_of(words[i]));
         current->entries.push_back(std::move(entry));
     }
     if (cues.empty()) {

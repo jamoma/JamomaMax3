@@ -27,6 +27,8 @@ add_library(jamoma_core SHARED
     src/mapper.cpp
     src/explore.cpp
     src/cue.cpp
+    src/cue_script.cpp
+    src/words.cpp
     src/slider.cpp
     src/readable_colours.cpp
     src/array_name.cpp
@@ -92,6 +94,7 @@ add_executable(jamoma_core_tests
     tests/mapper_test.cpp
     tests/explore_nodes_test.cpp
     tests/cue_test.cpp
+    tests/cue_script_test.cpp
     tests/slider_test.cpp
     tests/readable_colours_test.cpp
     tests/array_name_test.cpp
