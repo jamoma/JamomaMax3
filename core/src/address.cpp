@@ -45,7 +45,11 @@ Address Address::parse(std::string_view text)
     // The attribute follows the first colon that is left: its name may hold slashes (`ramp/function`), a node name holds no colon.
     const auto colon = text.find(':');
     if (colon != std::string_view::npos) {
-        address.attribute_ = std::string(text.substr(colon + 1));
+        std::string_view attribute = text.substr(colon + 1);
+        if (!attribute.empty() && attribute.front() == '/') {
+            attribute.remove_prefix(1); // `x:/ramp/function`, as cue scripts write it
+        }
+        address.attribute_ = std::string(attribute);
         text = text.substr(0, colon);
     }
     address.absolute_ = !address.directory_.empty() || (!text.empty() && text.front() == '/');

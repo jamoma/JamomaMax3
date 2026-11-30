@@ -25,10 +25,10 @@ question; keep the mark. The author has not decided.
 
 Things to keep in mind: an object learns that it goes away when it is freed and cannot stop the close from there; several models in one patch, quitting Max and scripts that remove a bpatcher must not give a row of dialogs; marking the patcher as changed would offer to save the patch, which does not write the presets file.
 
-## Dataspaces and units (noted 30 November 2026)
+## Dataspaces and units (noted 30 November 2026, compared with the old library on 1 December 2026)
 
-Setting a node's dataspace keeps the old unit name, and setting the unit does not convert the stored value (`Data::set_dataspace` and
-`Data::set_unit` only store the names). This is older than milestone 7. Compare with the old library before changing it.
+On a change of dataspace the old library replaced a unit that the new dataspace does not have by its neutral unit; the new objects keep the
+name (`Data::set_dataspace`). Setting a unit converts the stored value in neither (see `docs/inventory/cue_script.md`).
 
 ## The namespace menu (noted 30 November 2026)
 

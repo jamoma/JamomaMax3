@@ -25,6 +25,18 @@ TEST_CASE("an attribute with a slash in its name")
     REQUIRE(Address::parse("/m").append(a).str() == "/m/my_line:ramp/function");
 }
 
+/** Old cue scripts write the attribute with a slash after the colon: `/model/gain:/ramp/function`. */
+TEST_CASE("a slash after the colon is not part of the attribute's name")
+{
+    const Address a = Address::parse("/output/audio/gain:/ramp/function");
+    REQUIRE(a.attribute() == "ramp/function");
+    REQUIRE(a.directory() == "");
+    REQUIRE(a.str() == "/output/audio/gain:ramp/function");
+    const Address d = Address::parse("app:/output/gain:/ramp/function");
+    REQUIRE(d.directory() == "app");
+    REQUIRE(d.attribute() == "ramp/function");
+}
+
 /** The full grammar: directory:/parent/name.instance:attribute. */
 TEST_CASE("parse reads path and instance and attribute")
 {
