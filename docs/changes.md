@@ -226,6 +226,8 @@ Corrections after the author went through the help patchers:
   position lines again, on a light ground in every theme.
 - **The output up threshold of the `mapper`** now takes effect: the old model had no connection from it to `j.map`, so it stayed at 1 and
   returned to 1 when the output was chosen again.
+- **Threshold actions of the `mapper` are sent only when their threshold is crossed.** The old model also sent an action when it was typed or
+  set, for example by a preset.
 - **A lit bypass button of `j.ui`** is amber with a black letter; the old dark blue could hardly be told from a dark header.
 - `limiter~`: the description of `limiter/active` speaks of the limiter, no longer of the saturation effect.
 
