@@ -45,6 +45,7 @@
 		"subpatcher_template": "",
 		"defaultfocusbox": "textedit",
 		"boxes": [
+            {"box": {"id": "obj-100", "maxclass": "comment", "text": "Search:", "fontname": "Arial", "fontsize": 12.0, "fontface": 1, "numinlets": 1, "numoutlets": 0, "patching_rect": [20.0, 20.0, 52.0, 20.0], "presentation": 1, "presentation_rect": [1.0, 0.0, 52.0, 20.0]}},
 			{
 				"box": {
 					"fontname": "Arial",
@@ -416,27 +417,8 @@
 			},
 			{
 				"box": {
+                    "saved_attribute_attributes": {"bgcolor": {"expression": "themecolor.live_surface_bg"}, "textcolor": {"expression": "themecolor.live_control_fg"}, "hcellcolor": {"expression": "themecolor.live_control_selection"}, "gridlinecolor": {"expression": "themecolor.live_surface_bg"}, "bordercolor": {"expression": "themecolor.live_surface_frame"}},
 					"border": 0,
-					"celldef": [
-						[
-							0,
-							0,
-							0,
-							1,
-							0.0,
-							0.0,
-							0.0,
-							1.0,
-							0,
-							0.0,
-							0.0,
-							0.0,
-							1.0,
-							-1,
-							-1,
-							-1
-						]
-					],
 					"cols": 1,
 					"colwidth": 367,
 					"fontface": 0,
@@ -570,6 +552,7 @@
 			},
 			{
 				"box": {
+                    "saved_attribute_attributes": {"bgcolor": {"expression": "themecolor.live_surface_bg"}, "textcolor": {"expression": "themecolor.live_control_fg"}, "hcellcolor": {"expression": "themecolor.live_control_selection"}, "gridlinecolor": {"expression": "themecolor.live_surface_bg"}, "bordercolor": {"expression": "themecolor.live_surface_frame"}},
 					"border": 0,
 					"cols": 1,
 					"colwidth": 500,
@@ -607,6 +590,7 @@
 			},
 			{
 				"box": {
+                    "saved_attribute_attributes": {"bgcolor": {"expression": "themecolor.live_surface_bg"}, "textcolor": {"expression": "themecolor.live_control_fg"}, "hcellcolor": {"expression": "themecolor.live_control_selection"}, "gridlinecolor": {"expression": "themecolor.live_surface_bg"}, "bordercolor": {"expression": "themecolor.live_surface_frame"}},
 					"border": 0,
 					"cols": 1,
 					"colwidth": 500,
@@ -3435,12 +3419,7 @@
 						26.0
 					],
 					"presentation": 1,
-					"presentation_rect": [
-						1.0,
-						0.0,
-						377.0,
-						20.0
-					],
+					"presentation_rect": [ 54.0, 0.0, 324.0, 20.0 ],
 					"style": "default",
 					"tabmode": 0,
 					"text": "/degrade~/audio/bypass",

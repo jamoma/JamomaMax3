@@ -12,6 +12,12 @@
         "rect": [ 34.0, 96.0, 798.0, 877.0 ],
         "openinpresentation": 1,
         "boxes": [
+            {"box": {"id": "obj-203", "maxclass": "newobj", "text": "t l l", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [635.0, 191.0, 40.0, 22.0]}},
+            {"box": {"id": "obj-204", "maxclass": "newobj", "text": "route none", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [635.0, 217.0, 70.0, 22.0]}},
+            {"box": {"id": "obj-205", "maxclass": "newobj", "text": "t b l", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [635.0, 243.0, 40.0, 22.0]}},
+            {"box": {"id": "obj-200", "maxclass": "newobj", "text": "t l l", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [924.0, 191.0, 40.0, 22.0]}},
+            {"box": {"id": "obj-201", "maxclass": "newobj", "text": "route none", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [924.0, 217.0, 70.0, 22.0]}},
+            {"box": {"id": "obj-202", "maxclass": "newobj", "text": "t b l", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [924.0, 243.0, 40.0, 22.0]}},
             {
                 "box": {
                     "fontface": 0,
@@ -953,6 +959,18 @@
             }
         ],
         "lines": [
+            {"patchline": {"destination": ["obj-203", 0], "source": ["obj-7", 0]}},
+            {"patchline": {"destination": ["obj-31", 0], "source": ["obj-203", 1]}},
+            {"patchline": {"destination": ["obj-204", 0], "source": ["obj-203", 0]}},
+            {"patchline": {"destination": ["obj-205", 0], "source": ["obj-204", 1]}},
+            {"patchline": {"destination": ["obj-13", 1], "source": ["obj-205", 1]}},
+            {"patchline": {"destination": ["obj-13", 0], "source": ["obj-205", 0]}},
+            {"patchline": {"destination": ["obj-200", 0], "source": ["obj-41", 0]}},
+            {"patchline": {"destination": ["obj-11", 0], "source": ["obj-200", 1]}},
+            {"patchline": {"destination": ["obj-201", 0], "source": ["obj-200", 0]}},
+            {"patchline": {"destination": ["obj-202", 0], "source": ["obj-201", 1]}},
+            {"patchline": {"destination": ["obj-14", 1], "source": ["obj-202", 1]}},
+            {"patchline": {"destination": ["obj-14", 0], "source": ["obj-202", 0]}},
             {"patchline": {"destination": ["obj-10", 0], "source": ["obj-12", 0]}},
             {
                 "patchline": {
@@ -1189,12 +1207,6 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-11", 0 ],
-                    "source": [ "obj-41", 0 ]
-                }
-            },
-            {
-                "patchline": {
                     "destination": [ "obj-16", 0 ],
                     "source": [ "obj-43", 0 ]
                 }
@@ -1318,12 +1330,6 @@
                 "patchline": {
                     "destination": [ "obj-87", 0 ],
                     "source": [ "obj-64", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-31", 0 ],
-                    "source": [ "obj-7", 0 ]
                 }
             },
             {
