@@ -227,6 +227,9 @@ Corrections after the author went through the help patchers:
   browser's present address (`0.0` the first time) as soon as the browser was opened from it. The search field starts empty.
 - **The namespace browser closes itself when no view asked for it** (new). With *Restore Windows* on, Max opened a browser left open at
   quitting again; it has no title bar and no view listened to it. Opened by hand from the package folder, it closes too.
+- **The namespace browser is a pop-up** of the view that opened it: it closes on a choice, on Esc, with its view, and when another window takes
+  the focus. Its clear button, now at the end of the search field, shows only while there is text (the old button was always there and looked like
+  a close button).
 - `limiter~`: the description of `limiter/active` speaks of the limiter, no longer of the saturation effect.
 
 ## Audio (milestone 6)

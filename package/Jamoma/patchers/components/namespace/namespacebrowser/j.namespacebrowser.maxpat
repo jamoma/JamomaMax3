@@ -45,6 +45,15 @@
 		"subpatcher_template": "",
 		"defaultfocusbox": "textedit",
 		"boxes": [
+            {"box": {"id": "obj-120", "maxclass": "comment", "text": "a pop-up: close when another window is clicked", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 0, "patching_rect": [900.0, 20.0, 280.0, 20.0]}},
+            {"box": {"id": "obj-121", "maxclass": "newobj", "text": "active", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 1, "outlettype": [""], "patching_rect": [900.0, 45.0, 50.0, 22.0]}},
+            {"box": {"id": "obj-122", "maxclass": "newobj", "text": "togedge", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [900.0, 70.0, 60.0, 22.0]}},
+            {"box": {"id": "obj-123", "maxclass": "newobj", "text": "deferlow", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 1, "outlettype": [""], "patching_rect": [900.0, 95.0, 60.0, 22.0]}},
+            {"box": {"id": "obj-124", "maxclass": "comment", "text": "the clear button is shown while there is text", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 0, "patching_rect": [900.0, 135.0, 280.0, 20.0]}},
+            {"box": {"id": "obj-125", "maxclass": "newobj", "text": "sel bang", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [900.0, 160.0, 60.0, 22.0]}},
+            {"box": {"id": "obj-126", "maxclass": "newobj", "text": "t b", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 1, "outlettype": [""], "patching_rect": [970.0, 190.0, 30.0, 22.0]}},
+            {"box": {"id": "obj-127", "maxclass": "message", "text": "script hide clearbutton", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [900.0, 220.0, 140.0, 22.0]}},
+            {"box": {"id": "obj-128", "maxclass": "message", "text": "script show clearbutton", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [1050.0, 220.0, 140.0, 22.0]}},
             {"box": {"id": "obj-110", "maxclass": "comment", "text": "close a window that no view asked for (Max opens the windows of the last session again)", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 0, "patching_rect": [700.0, 20.0, 480.0, 20.0]}},
             {"box": {"id": "obj-111", "maxclass": "newobj", "text": "loadbang", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 1, "outlettype": [""], "patching_rect": [700.0, 45.0, 60.0, 22.0]}},
             {"box": {"id": "obj-112", "maxclass": "newobj", "text": "del 300", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [700.0, 70.0, 50.0, 22.0]}},
@@ -376,7 +385,7 @@
 				}
 			},
 			{
-				"box": {
+				"box": { "varname": "typed",
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-54",
@@ -2439,7 +2448,7 @@
 				}
 			},
 			{
-				"box": {
+				"box": { "varname": "chooser",
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-38",
@@ -3313,7 +3322,7 @@
 				}
 			},
 			{
-				"box": {
+				"box": { "varname": "clearbutton", "hidden": 1, "hint": "Empty the search field",
 					"fontsize": 20.0,
 					"id": "obj-62",
 					"maxclass": "textbutton",
@@ -3339,7 +3348,7 @@
 						20.0
 					],
 					"style": "",
-					"text": "\u2a2f"
+					"text": "\u2297"
 				}
 			},
 			{
@@ -3431,7 +3440,7 @@
 						26.0
 					],
 					"presentation": 1,
-					"presentation_rect": [ 54.0, 0.0, 324.0, 20.0 ],
+					"presentation_rect": [ 54.0, 0.0, 298.0, 20.0 ],
 					"style": "default",
 					"tabmode": 0,
 					"text": "",
@@ -4034,6 +4043,19 @@
 			}
 		],
 		"lines": [
+            {"patchline": {"destination": ["obj-67", 0], "source": ["obj-102", 0]}},
+            {"patchline": {"destination": ["obj-122", 0], "source": ["obj-121", 0]}},
+            {"patchline": {"destination": ["obj-123", 0], "source": ["obj-122", 1]}},
+            {"patchline": {"destination": ["obj-21", 0], "source": ["obj-123", 0]}},
+            {"patchline": {"destination": ["obj-125", 0], "source": ["obj-47", 0]}},
+            {"patchline": {"destination": ["obj-127", 0], "source": ["obj-125", 0]}},
+            {"patchline": {"destination": ["obj-126", 0], "source": ["obj-125", 1]}},
+            {"patchline": {"destination": ["obj-128", 0], "source": ["obj-126", 0]}},
+            {"patchline": {"destination": ["obj-126", 0], "source": ["obj-101", 1]}},
+            {"patchline": {"destination": ["obj-127", 0], "source": ["obj-102", 0]}},
+            {"patchline": {"destination": ["obj-127", 0], "source": ["obj-65", 0]}},
+            {"patchline": {"destination": ["obj-10", 0], "source": ["obj-127", 0]}},
+            {"patchline": {"destination": ["obj-10", 0], "source": ["obj-128", 0]}},
             {"patchline": {"destination": ["obj-112", 0], "source": ["obj-111", 0]}},
             {"patchline": {"destination": ["obj-113", 0], "source": ["obj-112", 0]}},
             {"patchline": {"destination": ["obj-114", 0], "source": ["obj-113", 3]}},
@@ -4048,7 +4070,6 @@
             {"patchline": {"destination": ["obj-101", 0], "source": ["obj-32", 0]}},
             {"patchline": {"destination": ["obj-50", 0], "source": ["obj-101", 1]}},
             {"patchline": {"destination": ["obj-102", 0], "source": ["obj-101", 0]}},
-            {"patchline": {"destination": ["obj-40", 0], "source": ["obj-102", 0]}},
             {"patchline": {"destination": ["obj-103", 0], "source": ["obj-38", 1]}},
 			{
 				"patchline": {

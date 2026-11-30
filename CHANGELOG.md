@@ -14,6 +14,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **Numbers** are written out (`100.0`, not `1e+02`) wherever they become text, except very large and very small ones.
 - **The mapper views** set the minimum and maximum from the range of what is chosen as input or output.
 - **The `mapper` views** have a button that clears the input or the output; setting `output` to `none` now releases it.
+- **The namespace browser** behaves as a pop-up, with a clear button in its search field.
 - **Fixed:** a namespace browser that Max opens again at start now closes by itself.
 - **Fixed:** opening the namespace browser no longer writes `0.0`, or the last choice, into the field it was opened from.
 - **The namespace browser** follows the colours of the Max theme and labels its search field.
