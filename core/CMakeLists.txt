@@ -20,6 +20,7 @@ add_library(jamoma_core SHARED
     src/inspector.cpp
     src/remote.cpp
     src/explorer.cpp
+    src/namespace_menu.cpp
     src/receiver.cpp
     src/sender.cpp
     src/function_library.cpp
@@ -82,6 +83,7 @@ add_executable(jamoma_core_tests
     tests/inspector_test.cpp
     tests/remote_test.cpp
     tests/explorer_test.cpp
+    tests/namespace_menu_test.cpp
     tests/receiver_test.cpp
     tests/sender_test.cpp
     tests/ui_grid_test.cpp

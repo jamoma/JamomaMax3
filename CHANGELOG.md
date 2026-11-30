@@ -12,13 +12,9 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **The menus of `j.ui`** begin with the class of the model.
 - **The reference page** keeps a readable width in a large window, and does not break names and types in a narrow one.
 - **Numbers** are written out (`100.0`, not `1e+02`) wherever they become text, except very large and very small ones.
+- **The namespace browser is a menu** (`j.namespace_menu`): submenus follow the addresses, and a `mapper` offers only what its input or output can use.
 - **The mapper views** set the minimum and maximum from the range of what is chosen as input or output.
 - **The `mapper` views** have a button that clears the input or the output; setting `output` to `none` now releases it.
-- **The namespace browser** behaves as a pop-up, with a clear button in its search field.
-- **Fixed:** a namespace browser that Max opens again at start now closes by itself.
-- **Fixed:** opening the namespace browser no longer writes `0.0`, or the last choice, into the field it was opened from.
-- **The namespace browser** follows the colours of the Max theme and labels its search field.
-- **Fixed:** in the `mapper`, choosing the output from the namespace browser no longer sets the input too.
 - **An inspector** (`j.inspector`) shows the attributes of a parameter, message or return, with the possible values.
 - **Unsaved presets** are marked in `j.ui` and reported by `j.model`.
 - **Edit Current State** shows the values of a model as text that can be copied into a cue script, and applies what is changed.

@@ -1,6 +1,6 @@
 # The namespace browser as a native menu
 
-Design, 30 November 2026. **Status: waiting for the author's approval.** Decisions marked **(author)** were made by the author; those marked
+Design, 30 November 2026. **Approved by the author, with one change** (see "What it does"). Decisions marked **(author)** were made by the author; those marked
 **(builder's call)** were not discussed and may be changed.
 
 ## Intent
@@ -20,7 +20,8 @@ clicks elsewhere. The patched browser window cannot do this: it gets no report w
 
 - The button of `j.namespacebrowser.view` opens a native menu at the mouse.
 - The first level lists the models. Each opens submenus that follow the address, one level for each part (`degrade~` > `audio` > `gain`).
-- Listed are parameters, messages and returns, for input and output alike, as before **(builder's call)**.
+- A menu for an input lists parameters and returns; a menu for an output lists parameters and messages: the others cannot be used there
+  **(author)**. A menu that is told neither lists all three. A model or a branch without a listed node is left out.
 - A node that has a value and also nodes below it appears as the first item of its own submenu **(builder's call)**.
 - Names are in alphabetical order, instances in numerical order **(builder's call)**. The present address is ticked.
 - Choosing an item sends its address out of the view, as now. Closing the menu any other way sends nothing.
@@ -31,7 +32,7 @@ clicks elsewhere. The patched browser window cannot do this: it gets no report w
 - A new external, `j.namespace_menu` **(builder's call)**: `set <address>` (what to tick), `bang` (open), outlet: the chosen address. For
   patches and tests, `menu:list` and `menu:choose <address>`, as in `j.ui`.
 - The tree of the menu is built by a Max-free core class.
-- `j.namespacebrowser.view` keeps its inlet, outlets, size and address field, so the mapper views stay as they are. Typing an address in the
+- `j.namespacebrowser.view` keeps its inlet, outlets, size and address field; each mapper view tells it `input` or `output` as its argument. Typing an address in the
   field still works and is the way to reach an address without browsing.
 
 ## Removed **(builder's call)**

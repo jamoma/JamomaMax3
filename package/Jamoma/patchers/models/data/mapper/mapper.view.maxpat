@@ -214,7 +214,7 @@
                 }
             },
             {
-                "box": {
+                "box": { "args": [ "output" ],
                     "annotation": "none",
                     "bgmode": 0,
                     "border": 0,
@@ -237,7 +237,7 @@
                 }
             },
             {
-                "box": {
+                "box": { "args": [ "input" ],
                     "annotation": "none",
                     "bgmode": 0,
                     "border": 0,

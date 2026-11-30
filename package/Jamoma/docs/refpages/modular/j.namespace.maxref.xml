@@ -396,7 +396,7 @@
 		<seealso name="j.get_returns" />
 		<seealso name="j.message" />
 		<seealso name="j.model" />
-		<seealso name="j.namespacebrowser" />
+		<seealso name="j.namespace_menu" />
 		<seealso name="j.namespaceMenu" />
 		<seealso name="j.namespace_selector" />
 		<seealso name="j.parameter" />

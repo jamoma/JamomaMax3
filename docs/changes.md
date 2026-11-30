@@ -166,7 +166,6 @@ Corrections after the author went through the help patchers:
 - `<model>:initialized` can be followed by `j.receive` and `j.initialized` as before (0 while the model initialises, 1 when it is done). Models have no other attribute that can be followed this way.
 - `mapper`: the parts of its help patcher that show the audio model `degrade~` and the model `mouse` are replaced by comments; the same holds for `j.initialized.maxhelp`. The presets of `mapper` still name addresses of those models.
 - `j.map` answers its attributes when their names are sent without a value, as before (milestone 4 did not; `mapper` needs it for `function/parameters`).
-- The namespace browser (`j.namespacebrowser.view` and its window): the window's `j.model` is given the name `namespacebrowser`, which the old naming rule produced from the file name.
 - `j.route` behaves as the old object. An empty `searchstring` matches nothing (the old code read outside its text), positions left over from a longer earlier `searchpositions` are not searched any more, and there is no limit on the length of the search text.
 - Attribute queries: `j.map`, `j.route`, `j.remote`, `j.remote_array`, `j.send`, `j.receive`, `j.model`, `j.view`, `j.node`, `j.in`, `j.out`, `j.cue`, `j.namespace` and `j.unit` answer `<name> <value>` on the dump outlet to an attribute name sent without a value, and to `get<name>`, as the old objects did (before milestone 5 most did not). The data objects and data arrays answered the bare name before and answer `get<name>` since milestone 5 too. In `j.ui` and `j.textslider` a colour name without a value restores the automatic colour.
 - A `bang` to `j.remote` goes to the node, which outputs its value to every object on it (before milestone 5 it was lost).
@@ -216,20 +215,13 @@ Corrections after the author went through the help patchers:
   the menu and does nothing else.
 - **Numbers** that become text (reference page, inspector, state editor, presets files) are written out: `100.0` and `16000.0`, no longer
   `1e+02` and `1.6e+04`. Only very large and very small numbers have an exponent.
-- **The namespace browser** lets go of the menu that used it before another one takes it, so that choosing the output in the `mapper` no
-  longer sets its input too.
 - **The mapper views fetch the range** of an input or output as soon as it is chosen, as **Get** does (new; the old views left 0 and 1 until
   **Get** was pressed). A preset or a message that sets `input` or `output` leaves the minimum and maximum alone.
-- **The namespace browser** takes the colours of the Max theme, and its top field is labelled **Search:**.
-- **Input and output of the `mapper` can be cleared:** the new **⨯** beside each browser button sets `input` or `output` to `none`, and `none`
+- **Input and output of the `mapper` can be cleared:** the new **⨯** beside each address field sets `input` or `output` to `none`, and `none`
   now releases both. The old model dropped it on the way to the output, which went on addressing the old parameter. Minimum and maximum stay.
-- **Opening the namespace browser changes nothing:** a view takes only an address that is chosen in the browser. Before, it could take the
-  browser's present address (`0.0` the first time) as soon as the browser was opened from it. The search field starts empty.
-- **The namespace browser closes itself when no view asked for it** (new). With *Restore Windows* on, Max opened a browser left open at
-  quitting again; it has no title bar and no view listened to it. Opened by hand from the package folder, it closes too.
-- **The namespace browser is a pop-up** of the view that opened it: it closes on a choice, on Esc, with its view, and when another window takes
-  the focus. Its clear button, now at the end of the search field, shows only while there is text (the old button was always there and looked like
-  a close button).
+- **The namespace browser is a menu** (new). The button of `j.namespacebrowser.view` opens a native menu (`j.namespace_menu`) with submenus that
+  follow the addresses, where the old object opened a window with a search field. A `mapper` input is offered parameters and returns, an output
+  parameters and messages. There is no search; an address can still be typed in the field.
 - `limiter~`: the description of `limiter/active` speaks of the limiter, no longer of the saturation effect.
 
 ## Audio (milestone 6)
