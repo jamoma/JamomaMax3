@@ -634,7 +634,10 @@ private:
             return;
         }
         answer_open("model:help/open", name);
-        c74::max::fileload(file, volume); // as a double click on the file: classname_openhelp adds the reference sidebar. Last: it runs other code.
+        // Loaded as a double click would (classname_openhelp adds the reference sidebar), which alone gives no window: show it. Last: it runs other code.
+        if (void* loaded = c74::max::fileload(file, volume)) {
+            c74::max::object_method(static_cast<c74::max::t_object*>(loaded), c74::max::gensym("vis"));
+        }
     }
 
     /** @return The class of the model (without `.model`), or its name if its patcher has none. */
