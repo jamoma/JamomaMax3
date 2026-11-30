@@ -134,3 +134,7 @@ The layout of the inspector, the wording of messages and console lines, the look
 - 6.3: the inspector only shows; nothing can be edited in it (author). The menus, toggles and typed fields are gone.
 - New: an altered current preset is marked in the menu with a dot (author). The model views must be readable in the light and dark themes.
 - 6.4: no question is asked at closing (author).
+
+After the second review (30 November 2026, author): the inspector is drawn by a new C++ object, `j.inspector` (rows grow with their text; possible
+values follow the current one); **Add Band** and **Remove Band** act at the band shown through `array/insert` and `array/remove`; the reference
+page is a short table that opens for details, with arrays in one row, in the colours of jamoma.org.

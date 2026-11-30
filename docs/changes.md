@@ -190,8 +190,9 @@ Corrections after the author went through the help patchers:
 - **Edit Current State** opens the text window again (messages `state:edit` and `state:edit/apply` of `j.model` are new). It holds one
   `<address> <value>` line for each parameter, addresses relative to the model. Closing it sends only the lines that were edited; the old object
   recalled the whole text. A double click on the panel no longer opens it.
-- **The inspector** (a choice in the address menu, or `model:reference/open <address>` to `j.model`) is written new; it takes the name of the
-  old `j.reference_interface.maxpat`. It shows the attributes and follows the node, and changes nothing (the old window could edit them). A node
+- **The inspector** (a choice in the address menu, or `model:reference/open <address>` to `j.model`) is written new: a window around the new
+  object `j.inspector`, with the name of the old `j.reference_interface.maxpat`. It shows the attributes and follows the node, lists the possible
+  values of `type`, `clipmode`, `dataspace`, `unit`, `ramp/drive` and `ramp/function`, and changes nothing (the old window could edit them). A node
   that is gone is shown as `(gone)`. It opens locked in presentation, a second request for an address brings its window forward, and the windows
   belong to the `j.model` and close with it.
 - **Unsaved presets** show (new): a dot on the menu circle of `j.ui`, and `presets/unsaved 0|1` from the dump outlet of `j.model` (and in the

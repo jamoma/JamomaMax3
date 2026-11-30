@@ -85,6 +85,9 @@ public:
         }
         for (t_object* box = jpatcher_get_firstobject(patcher); box != nullptr; box = jbox_get_nextobject(box)) {
             if (jbox_get_varname(box) == gensym("inspector")) {
+                t_atom one;
+                atom_setlong(&one, 1);
+                object_method_typed(jbox_get_object(box), gensym("fitwindow"), 1, &one, nullptr); // the window takes the height of the rows
                 t_atom value;
                 atom_setsym(&value, gensym(address.c_str()));
                 object_method_typed(jbox_get_object(box), gensym("address"), 1, &value, nullptr);
