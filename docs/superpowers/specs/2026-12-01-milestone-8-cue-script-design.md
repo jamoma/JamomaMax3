@@ -94,7 +94,7 @@ Messages, as in the latest patch:
 
 ## The demo script and help patcher
 
-The demo script is the acceptance example. Addresses in it that no model has (at least `/input_help/balance`) are corrected or removed in the
+The demo script is the acceptance example: it shows almost all features that may be used **(author)**. All of its cues are run. Addresses in it that no model has (at least `/input_help/balance`) are corrected or removed in the
 package's copy, each listed in `docs/changes.md`; the old files stay as they are. The help patcher keeps its three audio models and is silent
 until the user turns it up.
 

@@ -15,6 +15,8 @@
 
 - Branch `milestone-8`. Commit per task; push, merge and tag only when the author asks. Commit messages end with
   `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
+- The old demo script is the main acceptance example (author: it shows almost all features that may be used). Its package copy changes only
+  addresses that cannot work, each listed.
 - Old behaviour is read only from `~/Developer/Jamoma/JamomaMax`; the old files are never changed.
 - Before building into the package or running Max: `pgrep -x Max` finds nothing. Announce before launching Max; never close the author's Max.
 - Max tests are readable (chains of named steps) and quiet (only silence reaches `dac~`). Never regenerate a patcher the author has saved.
@@ -248,8 +250,10 @@ JAMOMA_API std::vector<std::string> editor_command(EditorSystem system, std::str
 
 - [ ] **Step 1:** Import the help patcher (`migrate_help.py` / `clean_patcher.py`) and the demo script, correcting the addresses of Task 1's table;
   each correction is listed in `docs/changes.md`. The help patcher starts silent.
-- [ ] **Step 2:** Max test: the package's demo script with the three models and silent output: run `initialisation`, `sweep` (assert the frequency
-  during and after its wait) and `dataspaceDemo` (assert the gain after the linear-unit lines); no console warnings for its addresses.
+- [ ] **Step 2:** Max test: the package's demo script with the three models and silent output (the `dac~` of the test patcher gets only
+  silence, whatever the cues set): run all seven cues in order, `initialisation`, `audio_on`, `fade_in`, `sweep`, `dataspaceDemo`, `fade_out`,
+  `audio_off`, and after each assert the values it leaves; also the frequency during the wait of `sweep`, the gain after each unit line of
+  `dataspaceDemo` and its ramp function. No console warning for any address of the script.
 - [ ] **Step 3:** `docs/changes.md` (the differences marked builder's call in the spec); `CHANGELOG.md`; `docs/later.md`: the graphical cue tool
   (QLab-like), `cue_manager`, `j.cue` and the old `- cue` format, a stop command.
 - [ ] **Step 4:** Full run: configure, build, unit, `docs` (no warnings), tool tests, reference pages, package references, both sanitizers, load
