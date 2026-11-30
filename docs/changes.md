@@ -228,7 +228,8 @@ Corrections after the author went through the help patchers:
   returned to 1 when the output was chosen again.
 - **Threshold actions of the `mapper` are sent only when their threshold is crossed.** The old model also sent an action when it was typed or
   set, for example by a preset.
-- **A lit bypass button of `j.ui`** is amber with a black letter; the old dark blue could hardly be told from a dark header.
+- **A lit bypass button of `j.ui`** is amber with a black letter; the old dark blue could hardly be told from a dark header. The active
+  button and the **+** button keep their ring while lit, as the other buttons of the header do.
 - `limiter~`: the description of `limiter/active` speaks of the limiter, no longer of the saturation effect.
 
 ## Audio (milestone 6)

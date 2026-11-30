@@ -756,14 +756,14 @@ private:
                 }
             }
             {
-                // a round button with a letter or sign, as those of the audio controls: filled with the highlight while on, a ring while off
+                // a round button with a letter or sign, as those of the audio controls: a ring, filled with the highlight while on
                 const auto round_button = [&](double x, bool on, const auto& sign) {
                     const double y = kHeader / 2.0;
                     c74::max::jgraphics_set_line_width(g, 1.5);
                     colour(g, on ? colours.highlight : colours.header);
                     c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
                     c74::max::jgraphics_fill(g);
-                    colour(g, on ? colours.highlight : colours.text);
+                    colour(g, colours.text); // the ring of every button of the header, on or off
                     c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
                     c74::max::jgraphics_stroke(g);
                     colour(g, on ? colours.header : colours.text); // the header colour can be seen on the highlight
