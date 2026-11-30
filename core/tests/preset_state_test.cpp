@@ -172,7 +172,7 @@ TEST_CASE("altered tells whether the values left the current preset")
 }
 
 /** A preset line with a ramp is compared with where the ramp ends; one with a unit, or for a missing parameter, says nothing. */
-TEST_CASE("altered ignores ramp times, units and missing parameters")
+TEST_CASE("altered ignores ramp times and units and missing parameters")
 {
     StateRig r;
     r.presets.set_entries("one", {entry("a_late", {Atom(std::int64_t{2}), Atom(std::string("ramp")), Atom(std::int64_t{100})}),

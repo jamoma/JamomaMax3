@@ -35,7 +35,7 @@ std::size_t at(const std::string& page, const std::string& text)
 } // namespace
 
 /** The page names the model and lists parameters, messages and returns, each in its own part with its attributes. */
-TEST_CASE("model page lists parameters, messages and returns with attributes")
+TEST_CASE("model page lists parameters and messages and returns with attributes")
 {
     jamoma::Namespace ns;
     Data gain{Service::Parameter};
