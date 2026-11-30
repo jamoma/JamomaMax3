@@ -208,6 +208,38 @@
 			<digest>Replace the presets by a text</digest>
 			<description>What closing the editor window does: the words are joined with spaces and the two characters backslash n stand for a line break. A text without presets changes nothing.</description>
 		</method>
+		<method name="model:reference/open">
+			<digest>Open the model's reference page, or inspect a node</digest>
+			<description>Writes an HTML page that lists the model's parameters, messages and returns with their attributes, to a temporary file, and opens it in the web browser; the dump outlet answers with the file. With the address of a parameter, message or return (relative to the model or absolute) it opens the inspector of that node instead, j.reference_interface, and answers opened, front (its window is open already) or missing.</description>
+		</method>
+		<method name="model:reference/write">
+			<digest>Write the model's reference page</digest>
+			<description>Writes the page of model:reference/open to the named file (to the temporary file without a name) and does not open it.</description>
+		</method>
+		<method name="model:help/open">
+			<digest>Open the model's help patcher</digest>
+			<description>Opens the help patcher of the model's class (the file class.model.maxhelp). The dump outlet answers with the file name, or with missing, and the console says that there is none.</description>
+		</method>
+		<method name="model:internal/open">
+			<digest>Show the model's patcher</digest>
+			<description>Opens the window of the patcher the model is in. The dump outlet answers with the model's name.</description>
+		</method>
+		<method name="state:edit">
+			<digest>Edit the current state in a text window</digest>
+			<description>Opens a text editor window with the present values of the model's parameters, one line each: the address relative to the model and the value. Closing the window sends the lines you edited to their parameters; the others are left alone. A model has one editor window, for this or for preset:edit.</description>
+		</method>
+		<method name="state:edit/apply">
+			<digest>Apply a state text</digest>
+			<description>What closing the state editor does: the words are joined with spaces and the two characters backslash n stand for a line break. Lines that cannot be read and parameters that do not exist are reported; the others are sent.</description>
+		</method>
+		<method name="preset:recall">
+			<digest>Recall a preset</digest>
+			<description>The same as preset: recalls the preset of that name or position. Use this name through send and receive, which take the word preset for their own.</description>
+		</method>
+		<method name="presets/unsaved">
+			<digest>Are the presets unsaved?</digest>
+			<description>Answers presets/unsaved 1 on the dump outlet if the presets differ from the file last read or written, else 0. The same message is sent whenever this changes.</description>
+		</method>
 		<method name="alias/remove">
 			<arglist />
 			<digest>Remove the alias of the model</digest>

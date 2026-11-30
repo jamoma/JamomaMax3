@@ -99,7 +99,7 @@
 				Open a menu
 			</digest>
 			<description>
-				A click on the circle opens the menu of the model and its presets, a click on the address the menu of what is below the model; both open at the top of the panel.
+				A click on the circle opens the menu of the model and its presets, a click on the address the menu of what is below the model; both open at the top of the panel and begin with the class of the model.
 			</description>
 		</method>
 		<method name="gain">

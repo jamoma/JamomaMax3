@@ -6,6 +6,23 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ### New features
 
+- **The model menu of `j.ui`** opens a reference page made from the running model, the help patcher and the patcher of the model; `j.model` takes `model:reference/open`, `model:reference/write`, `model:help/open` and `model:internal/open`.
+- **`array/insert` and `array/remove`** for the array objects; **Add Band** and **Remove Band** of the equalizer act at the band shown.
+- **An altered preset** is marked in the menu of `j.ui`.
+- **The menus of `j.ui`** begin with the class of the model.
+- **The reference page** keeps a readable width in a large window, and does not break names and types in a narrow one.
+- **Numbers** are written out (`100.0`, not `1e+02`) wherever they become text, except very large and very small ones.
+- **Threshold actions of the `mapper`** are no longer sent when they are typed or set, only when a threshold is crossed.
+- **The bypass button of `j.ui`** is amber when it is on, and the mute button a stronger red.
+- **The large `mapper` view** has number boxes for the thresholds.
+- **Fixed:** the curve and position lines of the large `mapper` view are visible again, and its output up threshold takes effect.
+- **Fixed:** `j.send` without an address sends each message to the address it names; it kept the first one, so only the first threshold action of a `mapper` worked.
+- **The namespace browser is a menu** (`j.namespace_menu`): submenus follow the addresses, and a `mapper` offers only what its input or output can use.
+- **The mapper views** set the minimum and maximum from the range of what is chosen as input or output.
+- **The `mapper` views** have a button that clears the input or the output; setting `output` to `none` now releases it.
+- **An inspector** (`j.inspector`) shows the attributes of a parameter, message or return, with the possible values.
+- **Unsaved presets** are marked in `j.ui` and reported by `j.model`.
+- **Edit Current State** shows the values of a model as text that can be copied into a cue script, and applies what is changed.
 - **`j.stats`.**
 - **`j.dcblock~`, `j.stereo_balance~`, `j.overdrive~`, `j.limiter~`.** `j.stereo_balance~` is the former `j.panorama~`, which still works as an alias.
 - **Audio models:** `input~`, `output~`, `degrade~`, `saturation~`, `limiter~`, `equalizer~`, `spectral_shift~`, `record~`, `balance~` (without its module) and `filter~`, with help patchers.

@@ -12,7 +12,7 @@ namespace jamoma {
 
 Version version() noexcept
 {
-    return Version{0, 0, 1};
+    return Version{0, 7, 0};
 }
 
 int abi_version() noexcept

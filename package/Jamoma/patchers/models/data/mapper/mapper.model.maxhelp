@@ -712,12 +712,6 @@
 				"implicit": 1
 			},
 			{
-				"name": "j.get_onscreen_position.js",
-				"bootpath": "~/Documents/Developpements/Jamoma/Max/Jamoma/javascript",
-				"type": "TEXT",
-				"implicit": 1
-			},
-			{
 				"name": "mapper.view.large.maxpat",
 				"bootpath": "~/Documents/Developpements/Jamoma/Max/Jamoma/patchers/models/data/mapper",
 				"type": "JSON",

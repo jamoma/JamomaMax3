@@ -17,6 +17,7 @@
 
 #include "jamoma/data_array.hpp"
 #include "jamoma/model.hpp"
+#include "jamoma/receiver.hpp"
 #include "manual_clock.hpp"
 
 using jamoma::Address;
@@ -422,4 +423,113 @@ TEST_CASE("data_array_identity_of_an_instance", "[data_array]")
     r.array.resize(3, true);
     CHECK(r.array.identity(2) == second);
     CHECK(r.array.identity(3) != third);
+}
+
+/** Removing an instance in the middle moves the later ones down a number, with their values and attributes. */
+TEST_CASE("data_array_remove_moves_the_later_instances_down", "[data_array]")
+{
+    Rig r;
+    r.make("band.[4]/gain");
+    for (std::size_t i = 1; i <= 4; ++i) {
+        r.at("/band." + std::to_string(i) + "/gain")->command({10.0 * static_cast<double>(i)});
+    }
+    r.at("/band.3/gain")->set_attribute("description", Value{Atom(std::string("third"))});
+    r.log.clear();
+    REQUIRE(r.array.remove(2));
+    CHECK(r.array.size() == 3);
+    CHECK(r.array.name() == "band.[3]/gain");
+    CHECK(r.number("/band.1/gain") == 10.0);
+    CHECK(r.number("/band.2/gain") == 30.0);
+    CHECK(r.number("/band.3/gain") == 40.0);
+    CHECK(r.at("/band.4/gain") == nullptr);
+    CHECK(r.at("/band.2/gain")->description() == "third");
+    // what follows the outputs hears of each moved instance at its new number, and of no other
+    CHECK(r.log == std::vector<std::pair<std::size_t, Value>>{{2, Value{30.0}}, {3, Value{40.0}}});
+}
+
+/** An instance that moved reports later changes under its new number. */
+TEST_CASE("data_array_moved_instance_outputs_its_new_number", "[data_array]")
+{
+    Rig r;
+    r.make("band.[3]/gain");
+    REQUIRE(r.array.remove(1));
+    r.log.clear();
+    r.at("/band.2/gain")->command({7.0});
+    CHECK(r.log == std::vector<std::pair<std::size_t, Value>>{{2, Value{7.0}}});
+}
+
+/** The last instance goes without moving anything. */
+TEST_CASE("data_array_remove_last_and_refuse_what_does_not_exist", "[data_array]")
+{
+    Rig r;
+    r.make("band.[3]/gain");
+    r.log.clear();
+    CHECK_FALSE(r.array.remove(0));
+    CHECK_FALSE(r.array.remove(4));
+    CHECK(r.array.size() == 3);
+    REQUIRE(r.array.remove(3));
+    CHECK(r.array.size() == 2);
+    CHECK(r.log.empty());
+}
+
+/** A new instance goes where it is asked for, with the default settings, and the later ones move up. */
+TEST_CASE("data_array_insert_moves_the_later_instances_up", "[data_array]")
+{
+    Rig r;
+    r.make("band.[3]/gain");
+    r.array.set_attribute("default", Value{5.0});
+    for (std::size_t i = 1; i <= 3; ++i) {
+        r.at("/band." + std::to_string(i) + "/gain")->command({10.0 * static_cast<double>(i)});
+    }
+    r.log.clear();
+    REQUIRE(r.array.insert(2, true));
+    CHECK(r.array.size() == 4);
+    CHECK(r.number("/band.1/gain") == 10.0);
+    CHECK(r.number("/band.2/gain") == 5.0);
+    CHECK(r.number("/band.3/gain") == 20.0);
+    CHECK(r.number("/band.4/gain") == 30.0);
+    CHECK(r.at("/band.2/gain")->range() == Value{0.0, 100.0});
+    CHECK(r.log == std::vector<std::pair<std::size_t, Value>>{{2, Value{5.0}}, {3, Value{20.0}}, {4, Value{30.0}}});
+}
+
+/** A new instance may follow the last one, but not leave a gap, and an array does not grow beyond its limit. */
+TEST_CASE("data_array_insert_at_the_end_and_within_limits", "[data_array]")
+{
+    Rig r;
+    r.make("band.[2]/gain");
+    CHECK_FALSE(r.array.insert(0, false));
+    CHECK_FALSE(r.array.insert(4, false));
+    REQUIRE(r.array.insert(3, false));
+    CHECK(r.array.size() == 3);
+    REQUIRE(r.array.resize(jamoma::kMaxArraySize, false));
+    CHECK_FALSE(r.array.insert(1, false));
+}
+
+/** A receiver of an address follows to the instance that takes it over. */
+TEST_CASE("data_array_receiver_follows_the_address_after_remove", "[data_array]")
+{
+    Rig r;
+    r.make("band.[3]/gain");
+    r.at("/band.2/gain")->command({20.0});
+    r.at("/band.3/gain")->command({30.0});
+    std::vector<double> seen;
+    jamoma::Receiver receiver(r.ns, [](const Address&) {}, [&](const Value& v) { seen.push_back(v.at(0).as_double()); });
+    receiver.set_address(Address::parse("/band.2/gain"));
+    REQUIRE(r.array.remove(2));
+    r.at("/band.2/gain")->command({31.0});
+    CHECK(seen == std::vector<double>{20.0, 30.0, 31.0});
+}
+
+/** In Array format the whole list is output once for a change. */
+TEST_CASE("data_array_insert_and_remove_output_the_list_once", "[data_array]")
+{
+    Rig r;
+    r.make("band.[3]/gain");
+    r.array.set_format(ArrayFormat::Array);
+    r.log.clear();
+    REQUIRE(r.array.remove(1));
+    CHECK(r.log.size() == 1);
+    r.log.clear();
+    REQUIRE(r.array.insert(1, true));
+    CHECK(r.log.size() == 1);
 }

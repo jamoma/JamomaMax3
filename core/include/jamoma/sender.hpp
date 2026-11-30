@@ -22,6 +22,7 @@ namespace jamoma {
 /**
  * @brief Sends values to the nodes that match an address.
  *
+ * An address ending in `:inc` or `:dec` steps the value of each `Data` (with no value: by one step).
  * The attribute of the address (default `value`) decides what a send does for each matching node: for a `Data`, `value` is a command and any
  * other attribute is set by name; for a `Model`, `value` forwards the message to the member named by its first element, which must be a symbol
  * (the rest of the message is the command). Nodes are looked up on every send, so a target that was deleted is never touched and a new one

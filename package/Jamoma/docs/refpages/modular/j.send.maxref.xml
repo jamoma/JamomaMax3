@@ -108,7 +108,7 @@
 				Target node address
 			</digest>
 			<description>
-				The message <m>address</m> followed by an absolute or relative address set the target address.
+				The message <m>address</m> followed by an absolute or relative address set the target address. Without an address, each message that begins with an absolute address is sent, without it, to that address.
 			</description>
 		</method>
 		<method name="dump">

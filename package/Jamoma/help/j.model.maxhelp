@@ -1040,7 +1040,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
                                                     "patching_rect": [ 291.0, 175.5, 182.0, 78.0 ],
-                                                    "text": "Parameter values can be stored in presets and cues.\n\nThey represent the state of the model."
+                                                    "text": "Parameter values can be stored in presets and cues.\nThey represent the state of the model, which state:edit shows as text."
                                                 }
                                             },
                                             {

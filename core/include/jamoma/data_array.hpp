@@ -65,6 +65,17 @@ public:
     bool set_name(const std::string& name, const Address& prefix, bool init_new);
     /** @brief Changes the size. @param size The new size. @param init_new As for set_name. @return False without a name or above kMaxArraySize. */
     bool resize(std::size_t size, bool init_new);
+    /**
+     * @brief Removes one instance; the later ones move down a number with their values and settings, and are output under their new numbers.
+     * @param index The instance, from 1. @return False (nothing changes) if there is none.
+     */
+    bool remove(std::size_t index);
+    /**
+     * @brief Puts a new instance before the one with this number (or after the last); the later ones move up with their values and settings.
+     * @param index The number the new instance gets, from 1 to size() + 1. @param init_new As for set_name.
+     * @return False (nothing changes) for another number, without a name, or at kMaxArraySize.
+     */
+    bool insert(std::size_t index, bool init_new);
     /** @return The number of instances. */
     std::size_t size() const;
     /** @return The name with the present size in the bracket, or an empty string. */

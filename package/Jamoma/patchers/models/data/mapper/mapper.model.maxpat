@@ -2412,7 +2412,7 @@
 						"tags": "",
 						"style": "",
 						"subpatcher_template": "",
-						"boxes": [
+						"boxes": [ {"box": {"id": "obj-90", "maxclass": "message", "text": "none", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [113.0, 268.2, 40.0, 22.0]}},
 							{
 								"box": {
 									"fontname": "Arial",
@@ -2645,7 +2645,7 @@
 								}
 							}
 						],
-						"lines": [
+						"lines": [ {"patchline": {"destination": ["obj-90", 0], "source": ["obj-14", 0]}}, {"patchline": {"destination": ["obj-2", 0], "source": ["obj-90", 0]}},
 							{
 								"patchline": {
 									"destination": [
@@ -2705,20 +2705,6 @@
 									"source": [
 										"obj-14",
 										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-2",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-14",
-										0
 									]
 								}
 							},
@@ -2910,7 +2896,7 @@
 						"tags": "",
 						"style": "",
 						"subpatcher_template": "",
-						"boxes": [
+						"boxes": [ {"box": {"id": "obj-90", "maxclass": "message", "text": "none", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [-22.0, 235.0, 40.0, 22.0]}},
 							{
 								"box": {
 									"comment": "",
@@ -3143,7 +3129,7 @@
 								}
 							}
 						],
-						"lines": [
+						"lines": [ {"patchline": {"destination": ["obj-90", 0], "source": ["obj-15", 0]}}, {"patchline": {"destination": ["obj-1", 0], "source": ["obj-90", 0]}},
 							{
 								"patchline": {
 									"destination": [
@@ -3183,20 +3169,6 @@
 									"source": [
 										"obj-15",
 										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-1",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-15",
-										0
 									]
 								}
 							},
@@ -3476,1893 +3448,2109 @@
 			},
 			{
 				"box": {
+	"fontname": "Arial",
+	"fontsize": 12.0,
+	"id": "obj-34",
+	"maxclass": "newobj",
+	"numinlets": 1,
+	"numoutlets": 3,
+	"outlettype": [
+		"",
+		"",
+		""
+	],
+	"patcher": {
+		"fileversion": 1,
+		"appversion": {
+			"major": 7,
+			"minor": 0,
+			"revision": 5,
+			"architecture": "x86",
+			"modernui": 1
+		},
+		"rect": [
+			25.0,
+			69.0,
+			839.0,
+			522
+		],
+		"bglocked": 0,
+		"openinpresentation": 0,
+		"default_fontsize": 12.0,
+		"default_fontface": 0,
+		"default_fontname": "Arial",
+		"gridonopen": 1,
+		"gridsize": [
+			15.0,
+			15.0
+		],
+		"gridsnaponopen": 1,
+		"objectsnaponopen": 1,
+		"statusbarvisible": 2,
+		"toolbarvisible": 1,
+		"lefttoolbarpinned": 0,
+		"toptoolbarpinned": 0,
+		"righttoolbarpinned": 0,
+		"bottomtoolbarpinned": 0,
+		"toolbars_unpinned_last_save": 0,
+		"tallnewobj": 0,
+		"boxanimatetime": 200,
+		"enablehscroll": 1,
+		"enablevscroll": 1,
+		"devicewidth": 0.0,
+		"description": "",
+		"digest": "",
+		"tags": "",
+		"style": "",
+		"subpatcher_template": "",
+		"boxes": [
+			{
+				"box": {
 					"fontname": "Arial",
 					"fontsize": 12.0,
-					"id": "obj-34",
+					"id": "obj-5",
 					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 3,
+					"numinlets": 2,
+					"numoutlets": 1,
 					"outlettype": [
-						"",
-						"",
 						""
 					],
-					"patcher": {
-						"fileversion": 1,
-						"appversion": {
-							"major": 7,
-							"minor": 0,
-							"revision": 5,
-							"architecture": "x86",
-							"modernui": 1
-						},
-						"rect": [
-							25.0,
-							69.0,
-							839.0,
-							522
-						],
-						"bglocked": 0,
-						"openinpresentation": 0,
-						"default_fontsize": 12.0,
-						"default_fontface": 0,
-						"default_fontname": "Arial",
-						"gridonopen": 1,
-						"gridsize": [
-							15.0,
-							15.0
-						],
-						"gridsnaponopen": 1,
-						"objectsnaponopen": 1,
-						"statusbarvisible": 2,
-						"toolbarvisible": 1,
-						"lefttoolbarpinned": 0,
-						"toptoolbarpinned": 0,
-						"righttoolbarpinned": 0,
-						"bottomtoolbarpinned": 0,
-						"toolbars_unpinned_last_save": 0,
-						"tallnewobj": 0,
-						"boxanimatetime": 200,
-						"enablehscroll": 1,
-						"enablevscroll": 1,
-						"devicewidth": 0.0,
-						"description": "",
-						"digest": "",
-						"tags": "",
-						"style": "",
-						"subpatcher_template": "",
-						"boxes": [
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-5",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										230.5,
-										173.4,
-										34.0,
-										20.0
-									],
-									"style": "",
-									"text": "gate"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-3",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										51.0,
-										173.4,
-										34.0,
-										20.0
-									],
-									"style": "",
-									"text": "gate"
-								}
-							},
-							{
-								"box": {
-									"id": "obj-7",
-									"maxclass": "toggle",
-									"numinlets": 1,
-									"numoutlets": 1,
-									"outlettype": [
-										"int"
-									],
-									"parameter_enable": 0,
-									"patching_rect": [
-										51.0,
-										94.8,
-										18.0,
-										18.0
-									],
-									"style": ""
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-4",
-									"linecount": 2,
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 2,
-									"outlettype": [
-										"",
-										""
-									],
-									"patching_rect": [
-										51.0,
-										45.0,
-										235.0,
-										33.0
-									],
-									"style": "",
-									"text": "j.parameter output/threshold/active @type boolean @default 0 @repetitions/filter 1"
-								}
-							},
-							{
-								"box": {
-									"comment": "",
-									"id": "obj-1",
-									"maxclass": "outlet",
-									"numinlets": 1,
-									"numoutlets": 0,
-									"patching_rect": [
-										51.0,
-										461.4,
-										25.0,
-										25.0
-									],
-									"style": ""
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-47",
-									"linecount": 2,
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 2,
-									"outlettype": [
-										"",
-										""
-									],
-									"patching_rect": [
-										420.5,
-										219.0,
-										135.0,
-										33.0
-									],
-									"style": "",
-									"text": "j.return output/going.up @type boolean"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-45",
-									"linecount": 2,
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 2,
-									"outlettype": [
-										"",
-										""
-									],
-									"patching_rect": [
-										158.5,
-										219.0,
-										151.0,
-										33.0
-									],
-									"style": "",
-									"text": "j.return output/going.down @type boolean"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-44",
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										446.5,
-										397.8,
-										46.0,
-										20.0
-									],
-									"style": "",
-									"text": "j.send"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-43",
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										184.5,
-										397.8,
-										46.0,
-										20.0
-									],
-									"style": "",
-									"text": "j.send"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-35",
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 2,
-									"outlettype": [
-										"bang",
-										"int"
-									],
-									"patching_rect": [
-										388.5,
-										285.0,
-										243.0,
-										20.0
-									],
-									"style": "",
-									"text": "t b i"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-36",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 3,
-									"outlettype": [
-										"bang",
-										"bang",
-										"int"
-									],
-									"patching_rect": [
-										353.5,
-										251.4,
-										54.0,
-										20.0
-									],
-									"style": "",
-									"text": "uzi 3 1"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-37",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 2,
-									"outlettype": [
-										"",
-										""
-									],
-									"patching_rect": [
-										388.5,
-										365.4,
-										77.0,
-										20.0
-									],
-									"style": "",
-									"text": "route none"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-38",
-									"maxclass": "newobj",
-									"numinlets": 3,
-									"numoutlets": 3,
-									"outlettype": [
-										"bang",
-										"bang",
-										""
-									],
-									"patching_rect": [
-										313.0,
-										219.0,
-										100.0,
-										20.0
-									],
-									"style": "",
-									"text": "sel 0 1"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-39",
-									"linecount": 2,
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 3,
-									"outlettype": [
-										"",
-										"",
-										""
-									],
-									"patching_rect": [
-										388.5,
-										318.6,
-										245.0,
-										33.0
-									],
-									"style": "",
-									"text": "j.parameter_array output/going.up/action.[3] @type generic @default none"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-34",
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 2,
-									"outlettype": [
-										"bang",
-										"int"
-									],
-									"patching_rect": [
-										126.5,
-										285.0,
-										258.0,
-										20.0
-									],
-									"style": "",
-									"text": "t b i"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-31",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 3,
-									"outlettype": [
-										"bang",
-										"bang",
-										"int"
-									],
-									"patching_rect": [
-										91.5,
-										251.4,
-										54.0,
-										20.0
-									],
-									"style": "",
-									"text": "uzi 3 1"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-24",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 2,
-									"outlettype": [
-										"",
-										""
-									],
-									"patching_rect": [
-										126.5,
-										365.4,
-										77.0,
-										20.0
-									],
-									"style": "",
-									"text": "route none"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-23",
-									"maxclass": "newobj",
-									"numinlets": 3,
-									"numoutlets": 3,
-									"outlettype": [
-										"bang",
-										"bang",
-										""
-									],
-									"patching_rect": [
-										51.0,
-										219.0,
-										100.0,
-										20.0
-									],
-									"style": "",
-									"text": "sel 0 1"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-22",
-									"linecount": 2,
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 3,
-									"outlettype": [
-										"",
-										"",
-										""
-									],
-									"patching_rect": [
-										126.5,
-										318.6,
-										260.0,
-										33.0
-									],
-									"style": "",
-									"text": "j.parameter_array output/going.down/action.[3] @type generic @default none"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-2",
-									"maxclass": "newobj",
-									"numinlets": 5,
-									"numoutlets": 5,
-									"outlettype": [
-										"",
-										"",
-										"",
-										"",
-										""
-									],
-									"patching_rect": [
-										66.0,
-										136.2,
-										737.0,
-										20.0
-									],
-									"style": "",
-									"text": "route output/going/down output/going/up output/threshold/down output/threshold/up"
-								}
-							},
-							{
-								"box": {
-									"comment": "",
-									"id": "obj-29",
-									"maxclass": "inlet",
-									"numinlets": 0,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										82.0,
-										90.6,
-										25.0,
-										25.0
-									],
-									"style": ""
-								}
-							},
-							{
-								"box": {
-									"comment": "",
-									"id": "obj-30",
-									"maxclass": "outlet",
-									"numinlets": 1,
-									"numoutlets": 0,
-									"patching_rect": [
-										425.0,
-										461.4,
-										25.0,
-										25.0
-									],
-									"style": ""
-								}
-							},
-							{
-								"box": {
-									"comment": "",
-									"id": "obj-32",
-									"maxclass": "outlet",
-									"numinlets": 1,
-									"numoutlets": 0,
-									"patching_rect": [
-										604.5,
-										461.4,
-										25.0,
-										25.0
-									],
-									"style": ""
-								}
-							}
-						],
-						"lines": [
-							{
-								"patchline": {
-									"destination": [
-										"obj-1",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"midpoints": [
-										793.5,
-										442.8,
-										60.5,
-										442.8
-									],
-									"source": [
-										"obj-2",
-										4
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-3",
-										1
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-2",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-30",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-2",
-										2
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-32",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-2",
-										3
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-5",
-										1
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-2",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-24",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-22",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-31",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-23",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-43",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-24",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-2",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-29",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-23",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-3",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-45",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"midpoints": [
-										60.5,
-										209.4,
-										168.0,
-										209.4
-									],
-									"source": [
-										"obj-3",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-34",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-31",
-										2
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-22",
-										1
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-34",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-22",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-34",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-39",
-										1
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-35",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-39",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-35",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-35",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-36",
-										2
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-44",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-37",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-36",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-38",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-37",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-39",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-7",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-4",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-38",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"midpoints": [
-										240.0,
-										209.4,
-										322.5,
-										209.4
-									],
-									"source": [
-										"obj-5",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-47",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"midpoints": [
-										240.0,
-										209.4,
-										430.0,
-										209.4
-									],
-									"source": [
-										"obj-5",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-3",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-7",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-5",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-7",
-										0
-									]
-								}
-							}
-						]
-					},
 					"patching_rect": [
-						327.0,
-						742.8,
-						375.0,
-						22.0
+						230.5,
+						173.4,
+						34.0,
+						20.0
 					],
-					"saved_object_attributes": {
-						"description": "",
-						"digest": "",
-						"globalpatchername": "",
-						"style": "",
-						"tags": ""
-					},
 					"style": "",
-					"text": "p output/going"
+					"text": "gate"
 				}
 			},
 			{
 				"box": {
 					"fontname": "Arial",
 					"fontsize": 12.0,
-					"id": "obj-33",
+					"id": "obj-3",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						51.0,
+						173.4,
+						34.0,
+						20.0
+					],
+					"style": "",
+					"text": "gate"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-7",
+					"maxclass": "toggle",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						"int"
+					],
+					"parameter_enable": 0,
+					"patching_rect": [
+						51.0,
+						94.8,
+						18.0,
+						18.0
+					],
+					"style": ""
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-4",
+					"linecount": 2,
 					"maxclass": "newobj",
 					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						51.0,
+						45.0,
+						235.0,
+						33.0
+					],
+					"style": "",
+					"text": "j.parameter output/threshold/active @type boolean @default 0 @repetitions/filter 1"
+				}
+			},
+			{
+				"box": {
+					"comment": "",
+					"id": "obj-1",
+					"maxclass": "outlet",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						51.0,
+						461.4,
+						25.0,
+						25.0
+					],
+					"style": ""
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-47",
+					"linecount": 2,
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						420.5,
+						219.0,
+						135.0,
+						33.0
+					],
+					"style": "",
+					"text": "j.return output/going.up @type boolean"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-45",
+					"linecount": 2,
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						158.5,
+						219.0,
+						151.0,
+						33.0
+					],
+					"style": "",
+					"text": "j.return output/going.down @type boolean"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-44",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						446.5,
+						397.8,
+						46.0,
+						20.0
+					],
+					"style": "",
+					"text": "j.send"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-43",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						184.5,
+						397.8,
+						46.0,
+						20.0
+					],
+					"style": "",
+					"text": "j.send"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-37",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						388.5,
+						365.4,
+						77.0,
+						20.0
+					],
+					"style": "",
+					"text": "route none"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-38",
+					"maxclass": "newobj",
+					"numinlets": 3,
+					"numoutlets": 3,
+					"outlettype": [
+						"bang",
+						"bang",
+						""
+					],
+					"patching_rect": [
+						313.0,
+						219.0,
+						100.0,
+						20.0
+					],
+					"style": "",
+					"text": "sel 0 1"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-39",
+					"linecount": 2,
+					"maxclass": "newobj",
+					"numinlets": 2,
 					"numoutlets": 3,
 					"outlettype": [
 						"",
 						"",
 						""
 					],
-					"patcher": {
-						"fileversion": 1,
-						"appversion": {
-							"major": 7,
-							"minor": 0,
-							"revision": 5,
-							"architecture": "x86",
-							"modernui": 1
-						},
-						"rect": [
-							62.0,
-							471.0,
-							839.0,
-							522
-						],
-						"bglocked": 0,
-						"openinpresentation": 0,
-						"default_fontsize": 12.0,
-						"default_fontface": 0,
-						"default_fontname": "Arial",
-						"gridonopen": 1,
-						"gridsize": [
-							15.0,
-							15.0
-						],
-						"gridsnaponopen": 1,
-						"objectsnaponopen": 1,
-						"statusbarvisible": 2,
-						"toolbarvisible": 1,
-						"lefttoolbarpinned": 0,
-						"toptoolbarpinned": 0,
-						"righttoolbarpinned": 0,
-						"bottomtoolbarpinned": 0,
-						"toolbars_unpinned_last_save": 0,
-						"tallnewobj": 0,
-						"boxanimatetime": 200,
-						"enablehscroll": 1,
-						"enablevscroll": 1,
-						"devicewidth": 0.0,
-						"description": "",
-						"digest": "",
-						"tags": "",
-						"style": "",
-						"subpatcher_template": "",
-						"boxes": [
-							{
-								"box": {
-									"id": "obj-7",
-									"maxclass": "toggle",
-									"numinlets": 1,
-									"numoutlets": 1,
-									"outlettype": [
-										"int"
-									],
-									"parameter_enable": 0,
-									"patching_rect": [
-										48.0,
-										55.8,
-										18.0,
-										18.0
-									],
-									"style": ""
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-5",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										220.0,
-										159.6,
-										49.0,
-										22.0
-									],
-									"style": "",
-									"text": "gate"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-4",
-									"linecount": 2,
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 2,
-									"outlettype": [
-										"",
-										""
-									],
-									"patching_rect": [
-										48.0,
-										6.0,
-										235.0,
-										35.0
-									],
-									"style": "",
-									"text": "j.parameter input/threshold/active @type boolean @default 0 @repetitions/filter 1"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-3",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										48.0,
-										159.6,
-										49.0,
-										22.0
-									],
-									"style": "",
-									"text": "gate"
-								}
-							},
-							{
-								"box": {
-									"comment": "",
-									"id": "obj-1",
-									"maxclass": "outlet",
-									"numinlets": 1,
-									"numoutlets": 0,
-									"patching_rect": [
-										48.0,
-										477.6,
-										25.0,
-										25.0
-									],
-									"style": ""
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-47",
-									"linecount": 2,
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 2,
-									"outlettype": [
-										"",
-										""
-									],
-									"patching_rect": [
-										413.5,
-										212.4,
-										128.0,
-										35.0
-									],
-									"style": "",
-									"text": "j.return input/going.up @type boolean"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-45",
-									"linecount": 2,
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 2,
-									"outlettype": [
-										"",
-										""
-									],
-									"patching_rect": [
-										155.5,
-										212.4,
-										144.5,
-										35.0
-									],
-									"style": "",
-									"text": "j.return input/going.down @type boolean"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-44",
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										439.5,
-										408.0,
-										46.0,
-										22.0
-									],
-									"style": "",
-									"text": "j.send"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-43",
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										181.5,
-										408.0,
-										46.0,
-										22.0
-									],
-									"style": "",
-									"text": "j.send"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-35",
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 2,
-									"outlettype": [
-										"bang",
-										"int"
-									],
-									"patching_rect": [
-										381.5,
-										278.4,
-										232.0,
-										22.0
-									],
-									"style": "",
-									"text": "t b i"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-36",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 3,
-									"outlettype": [
-										"bang",
-										"bang",
-										"int"
-									],
-									"patching_rect": [
-										346.5,
-										244.8,
-										54.0,
-										22.0
-									],
-									"style": "",
-									"text": "uzi 3 1"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-37",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 2,
-									"outlettype": [
-										"",
-										""
-									],
-									"patching_rect": [
-										381.5,
-										375.6,
-										77.0,
-										22.0
-									],
-									"style": "",
-									"text": "route none"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-38",
-									"maxclass": "newobj",
-									"numinlets": 3,
-									"numoutlets": 3,
-									"outlettype": [
-										"bang",
-										"bang",
-										""
-									],
-									"patching_rect": [
-										306.0,
-										212.4,
-										100.0,
-										22.0
-									],
-									"style": "",
-									"text": "sel 0 1"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-39",
-									"linecount": 3,
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 3,
-									"outlettype": [
-										"",
-										"",
-										""
-									],
-									"patching_rect": [
-										381.5,
-										312.0,
-										232.0,
-										49.0
-									],
-									"style": "",
-									"text": "j.parameter_array input/going.up/action.[3] @type generic @default none"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-34",
-									"maxclass": "newobj",
-									"numinlets": 1,
-									"numoutlets": 2,
-									"outlettype": [
-										"bang",
-										"int"
-									],
-									"patching_rect": [
-										123.5,
-										278.4,
-										247.0,
-										22.0
-									],
-									"style": "",
-									"text": "t b i"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-31",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 3,
-									"outlettype": [
-										"bang",
-										"bang",
-										"int"
-									],
-									"patching_rect": [
-										88.5,
-										244.8,
-										54.0,
-										22.0
-									],
-									"style": "",
-									"text": "uzi 3 1"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-24",
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 2,
-									"outlettype": [
-										"",
-										""
-									],
-									"patching_rect": [
-										123.5,
-										375.6,
-										77.0,
-										22.0
-									],
-									"style": "",
-									"text": "route none"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-23",
-									"maxclass": "newobj",
-									"numinlets": 3,
-									"numoutlets": 3,
-									"outlettype": [
-										"bang",
-										"bang",
-										""
-									],
-									"patching_rect": [
-										48.0,
-										212.4,
-										100.0,
-										22.0
-									],
-									"style": "",
-									"text": "sel 0 1"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-22",
-									"linecount": 3,
-									"maxclass": "newobj",
-									"numinlets": 2,
-									"numoutlets": 3,
-									"outlettype": [
-										"",
-										"",
-										""
-									],
-									"patching_rect": [
-										123.5,
-										312.0,
-										247.0,
-										49.0
-									],
-									"style": "",
-									"text": "j.parameter_array input/going.down/action.[3] @type generic @default none"
-								}
-							},
-							{
-								"box": {
-									"fontname": "Arial",
-									"fontsize": 12.0,
-									"id": "obj-2",
-									"maxclass": "newobj",
-									"numinlets": 5,
-									"numoutlets": 5,
-									"outlettype": [
-										"",
-										"",
-										"",
-										"",
-										""
-									],
-									"patching_rect": [
-										78.0,
-										117.6,
-										707.0,
-										22.0
-									],
-									"style": "",
-									"text": "route input/going/down input/going/up input/threshold/down input/threshold/up"
-								}
-							},
-							{
-								"box": {
-									"comment": "",
-									"id": "obj-29",
-									"maxclass": "inlet",
-									"numinlets": 0,
-									"numoutlets": 1,
-									"outlettype": [
-										""
-									],
-									"patching_rect": [
-										78.0,
-										64.8,
-										25.0,
-										25.0
-									],
-									"style": ""
-								}
-							},
-							{
-								"box": {
-									"comment": "",
-									"id": "obj-30",
-									"maxclass": "outlet",
-									"numinlets": 1,
-									"numoutlets": 0,
-									"patching_rect": [
-										422.0,
-										477.6,
-										25.0,
-										25.0
-									],
-									"style": ""
-								}
-							},
-							{
-								"box": {
-									"comment": "",
-									"id": "obj-32",
-									"maxclass": "outlet",
-									"numinlets": 1,
-									"numoutlets": 0,
-									"patching_rect": [
-										594.0,
-										477.6,
-										25.0,
-										25.0
-									],
-									"style": ""
-								}
-							}
-						],
-						"lines": [
-							{
-								"patchline": {
-									"destination": [
-										"obj-1",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"midpoints": [
-										775.5,
-										454.2,
-										57.5,
-										454.2
-									],
-									"source": [
-										"obj-2",
-										4
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-3",
-										1
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-2",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-30",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-2",
-										2
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-32",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-2",
-										3
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-5",
-										1
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-2",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-24",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-22",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-31",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-23",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-43",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-24",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-2",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-29",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-23",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-3",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-45",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"midpoints": [
-										57.5,
-										202.8,
-										165.0,
-										202.8
-									],
-									"source": [
-										"obj-3",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-34",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-31",
-										2
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-22",
-										1
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-34",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-22",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-34",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-39",
-										1
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-35",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-39",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-35",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-35",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-36",
-										2
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-44",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-37",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-36",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-38",
-										1
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-37",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-39",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-7",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-4",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-38",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"midpoints": [
-										229.5,
-										202.8,
-										315.5,
-										202.8
-									],
-									"source": [
-										"obj-5",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-47",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"midpoints": [
-										229.5,
-										202.8,
-										423.0,
-										202.8
-									],
-									"source": [
-										"obj-5",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-3",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-7",
-										0
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
-										"obj-5",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-7",
-										0
-									]
-								}
-							}
-						]
-					},
 					"patching_rect": [
-						327.0,
-						538.8,
-						375.0,
+						388.5,
+						318.6,
+						245.0,
+						33.0
+					],
+					"style": "",
+					"text": "j.parameter_array output/going.up/action.[3] @type generic @default none"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-24",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						126.5,
+						365.4,
+						77.0,
+						20.0
+					],
+					"style": "",
+					"text": "route none"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-23",
+					"maxclass": "newobj",
+					"numinlets": 3,
+					"numoutlets": 3,
+					"outlettype": [
+						"bang",
+						"bang",
+						""
+					],
+					"patching_rect": [
+						51.0,
+						219.0,
+						100.0,
+						20.0
+					],
+					"style": "",
+					"text": "sel 0 1"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-22",
+					"linecount": 2,
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 3,
+					"outlettype": [
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						126.5,
+						318.6,
+						260.0,
+						33.0
+					],
+					"style": "",
+					"text": "j.parameter_array output/going.down/action.[3] @type generic @default none"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-2",
+					"maxclass": "newobj",
+					"numinlets": 5,
+					"numoutlets": 5,
+					"outlettype": [
+						"",
+						"",
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						66.0,
+						136.2,
+						737.0,
+						20.0
+					],
+					"style": "",
+					"text": "route output/going/down output/going/up output/threshold/down output/threshold/up"
+				}
+			},
+			{
+				"box": {
+					"comment": "",
+					"id": "obj-29",
+					"maxclass": "inlet",
+					"numinlets": 0,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						82.0,
+						90.6,
+						25.0,
+						25.0
+					],
+					"style": ""
+				}
+			},
+			{
+				"box": {
+					"comment": "",
+					"id": "obj-30",
+					"maxclass": "outlet",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						425.0,
+						461.4,
+						25.0,
+						25.0
+					],
+					"style": ""
+				}
+			},
+			{
+				"box": {
+					"comment": "",
+					"id": "obj-32",
+					"maxclass": "outlet",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						604.5,
+						461.4,
+						25.0,
+						25.0
+					],
+					"style": ""
+				}
+			},
+			{
+				"box": {
+					"id": "obj-100",
+					"maxclass": "newobj",
+					"text": "t b b b",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"bang",
+						"bang",
+						"bang"
+					],
+					"patching_rect": [
+						313.0,
+						249.0,
+						60.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-101",
+					"maxclass": "newobj",
+					"text": "j.receive output/going.up/action.1 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						643.0,
+						249.0,
+						300.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-102",
+					"maxclass": "newobj",
+					"text": "j.receive output/going.up/action.2 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						643.0,
+						279.0,
+						300.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-103",
+					"maxclass": "newobj",
+					"text": "j.receive output/going.up/action.3 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						643.0,
+						309.0,
+						300.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-104",
+					"maxclass": "newobj",
+					"text": "t b b b",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"bang",
+						"bang",
+						"bang"
+					],
+					"patching_rect": [
+						51.0,
+						249.0,
+						60.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-105",
+					"maxclass": "newobj",
+					"text": "j.receive output/going.down/action.1 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						381.0,
+						249.0,
+						300.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-106",
+					"maxclass": "newobj",
+					"text": "j.receive output/going.down/action.2 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						381.0,
+						279.0,
+						300.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-107",
+					"maxclass": "newobj",
+					"text": "j.receive output/going.down/action.3 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						381.0,
+						309.0,
+						300.0,
+						22.0
+					]
+				}
+			}
+		],
+		"lines": [
+			{
+				"patchline": {
+					"destination": [
+						"obj-1",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"midpoints": [
+						793.5,
+						442.8,
+						60.5,
+						442.8
+					],
+					"source": [
+						"obj-2",
+						4
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-3",
+						1
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-2",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-30",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-2",
+						2
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-32",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-2",
+						3
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-5",
+						1
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-2",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-43",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-24",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-2",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-29",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-23",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-3",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-45",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"midpoints": [
+						60.5,
+						209.4,
+						168.0,
+						209.4
+					],
+					"source": [
+						"obj-3",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-44",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-37",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-7",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-4",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-38",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"midpoints": [
+						240.0,
+						209.4,
+						322.5,
+						209.4
+					],
+					"source": [
+						"obj-5",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-47",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"midpoints": [
+						240.0,
+						209.4,
+						430.0,
+						209.4
+					],
+					"source": [
+						"obj-5",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-3",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-7",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-5",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-7",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-100",
+						0
+					],
+					"source": [
+						"obj-38",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-101",
+						0
+					],
+					"source": [
+						"obj-100",
+						2
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-37",
+						0
+					],
+					"source": [
+						"obj-101",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-102",
+						0
+					],
+					"source": [
+						"obj-100",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-37",
+						0
+					],
+					"source": [
+						"obj-102",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-103",
+						0
+					],
+					"source": [
+						"obj-100",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-37",
+						0
+					],
+					"source": [
+						"obj-103",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-104",
+						0
+					],
+					"source": [
+						"obj-23",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-105",
+						0
+					],
+					"source": [
+						"obj-104",
+						2
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-24",
+						0
+					],
+					"source": [
+						"obj-105",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-106",
+						0
+					],
+					"source": [
+						"obj-104",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-24",
+						0
+					],
+					"source": [
+						"obj-106",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-107",
+						0
+					],
+					"source": [
+						"obj-104",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-24",
+						0
+					],
+					"source": [
+						"obj-107",
+						0
+					]
+				}
+			}
+		]
+	},
+	"patching_rect": [
+		327.0,
+		742.8,
+		375.0,
+		22.0
+	],
+	"saved_object_attributes": {
+		"description": "",
+		"digest": "",
+		"globalpatchername": "",
+		"style": "",
+		"tags": ""
+	},
+	"style": "",
+	"text": "p output/going"
+}
+			},
+			{
+				"box": {
+	"fontname": "Arial",
+	"fontsize": 12.0,
+	"id": "obj-33",
+	"maxclass": "newobj",
+	"numinlets": 1,
+	"numoutlets": 3,
+	"outlettype": [
+		"",
+		"",
+		""
+	],
+	"patcher": {
+		"fileversion": 1,
+		"appversion": {
+			"major": 7,
+			"minor": 0,
+			"revision": 5,
+			"architecture": "x86",
+			"modernui": 1
+		},
+		"rect": [
+			62.0,
+			471.0,
+			839.0,
+			522
+		],
+		"bglocked": 0,
+		"openinpresentation": 0,
+		"default_fontsize": 12.0,
+		"default_fontface": 0,
+		"default_fontname": "Arial",
+		"gridonopen": 1,
+		"gridsize": [
+			15.0,
+			15.0
+		],
+		"gridsnaponopen": 1,
+		"objectsnaponopen": 1,
+		"statusbarvisible": 2,
+		"toolbarvisible": 1,
+		"lefttoolbarpinned": 0,
+		"toptoolbarpinned": 0,
+		"righttoolbarpinned": 0,
+		"bottomtoolbarpinned": 0,
+		"toolbars_unpinned_last_save": 0,
+		"tallnewobj": 0,
+		"boxanimatetime": 200,
+		"enablehscroll": 1,
+		"enablevscroll": 1,
+		"devicewidth": 0.0,
+		"description": "",
+		"digest": "",
+		"tags": "",
+		"style": "",
+		"subpatcher_template": "",
+		"boxes": [
+			{
+				"box": {
+					"id": "obj-7",
+					"maxclass": "toggle",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						"int"
+					],
+					"parameter_enable": 0,
+					"patching_rect": [
+						48.0,
+						55.8,
+						18.0,
+						18.0
+					],
+					"style": ""
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-5",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						220.0,
+						159.6,
+						49.0,
 						22.0
 					],
-					"saved_object_attributes": {
-						"description": "",
-						"digest": "",
-						"globalpatchername": "",
-						"style": "",
-						"tags": ""
-					},
 					"style": "",
-					"text": "p input/going"
+					"text": "gate"
 				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-4",
+					"linecount": 2,
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						48.0,
+						6.0,
+						235.0,
+						35.0
+					],
+					"style": "",
+					"text": "j.parameter input/threshold/active @type boolean @default 0 @repetitions/filter 1"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-3",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						48.0,
+						159.6,
+						49.0,
+						22.0
+					],
+					"style": "",
+					"text": "gate"
+				}
+			},
+			{
+				"box": {
+					"comment": "",
+					"id": "obj-1",
+					"maxclass": "outlet",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						48.0,
+						477.6,
+						25.0,
+						25.0
+					],
+					"style": ""
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-47",
+					"linecount": 2,
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						413.5,
+						212.4,
+						128.0,
+						35.0
+					],
+					"style": "",
+					"text": "j.return input/going.up @type boolean"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-45",
+					"linecount": 2,
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						155.5,
+						212.4,
+						144.5,
+						35.0
+					],
+					"style": "",
+					"text": "j.return input/going.down @type boolean"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-44",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						439.5,
+						408.0,
+						46.0,
+						22.0
+					],
+					"style": "",
+					"text": "j.send"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-43",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						181.5,
+						408.0,
+						46.0,
+						22.0
+					],
+					"style": "",
+					"text": "j.send"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-37",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						381.5,
+						375.6,
+						77.0,
+						22.0
+					],
+					"style": "",
+					"text": "route none"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-38",
+					"maxclass": "newobj",
+					"numinlets": 3,
+					"numoutlets": 3,
+					"outlettype": [
+						"bang",
+						"bang",
+						""
+					],
+					"patching_rect": [
+						306.0,
+						212.4,
+						100.0,
+						22.0
+					],
+					"style": "",
+					"text": "sel 0 1"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-39",
+					"linecount": 3,
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 3,
+					"outlettype": [
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						381.5,
+						312.0,
+						232.0,
+						49.0
+					],
+					"style": "",
+					"text": "j.parameter_array input/going.up/action.[3] @type generic @default none"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-24",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						123.5,
+						375.6,
+						77.0,
+						22.0
+					],
+					"style": "",
+					"text": "route none"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-23",
+					"maxclass": "newobj",
+					"numinlets": 3,
+					"numoutlets": 3,
+					"outlettype": [
+						"bang",
+						"bang",
+						""
+					],
+					"patching_rect": [
+						48.0,
+						212.4,
+						100.0,
+						22.0
+					],
+					"style": "",
+					"text": "sel 0 1"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-22",
+					"linecount": 3,
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 3,
+					"outlettype": [
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						123.5,
+						312.0,
+						247.0,
+						49.0
+					],
+					"style": "",
+					"text": "j.parameter_array input/going.down/action.[3] @type generic @default none"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-2",
+					"maxclass": "newobj",
+					"numinlets": 5,
+					"numoutlets": 5,
+					"outlettype": [
+						"",
+						"",
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						78.0,
+						117.6,
+						707.0,
+						22.0
+					],
+					"style": "",
+					"text": "route input/going/down input/going/up input/threshold/down input/threshold/up"
+				}
+			},
+			{
+				"box": {
+					"comment": "",
+					"id": "obj-29",
+					"maxclass": "inlet",
+					"numinlets": 0,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						78.0,
+						64.8,
+						25.0,
+						25.0
+					],
+					"style": ""
+				}
+			},
+			{
+				"box": {
+					"comment": "",
+					"id": "obj-30",
+					"maxclass": "outlet",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						422.0,
+						477.6,
+						25.0,
+						25.0
+					],
+					"style": ""
+				}
+			},
+			{
+				"box": {
+					"comment": "",
+					"id": "obj-32",
+					"maxclass": "outlet",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						594.0,
+						477.6,
+						25.0,
+						25.0
+					],
+					"style": ""
+				}
+			},
+			{
+				"box": {
+					"id": "obj-100",
+					"maxclass": "newobj",
+					"text": "t b b b",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"bang",
+						"bang",
+						"bang"
+					],
+					"patching_rect": [
+						306.0,
+						242.4,
+						60.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-101",
+					"maxclass": "newobj",
+					"text": "j.receive input/going.up/action.1 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						636.0,
+						242.4,
+						300.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-102",
+					"maxclass": "newobj",
+					"text": "j.receive input/going.up/action.2 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						636.0,
+						272.4,
+						300.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-103",
+					"maxclass": "newobj",
+					"text": "j.receive input/going.up/action.3 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						636.0,
+						302.4,
+						300.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-104",
+					"maxclass": "newobj",
+					"text": "t b b b",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"bang",
+						"bang",
+						"bang"
+					],
+					"patching_rect": [
+						48.0,
+						242.4,
+						60.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-105",
+					"maxclass": "newobj",
+					"text": "j.receive input/going.down/action.1 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						378.0,
+						242.4,
+						300.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-106",
+					"maxclass": "newobj",
+					"text": "j.receive input/going.down/action.2 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						378.0,
+						272.4,
+						300.0,
+						22.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-107",
+					"maxclass": "newobj",
+					"text": "j.receive input/going.down/action.3 @active 0",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						378.0,
+						302.4,
+						300.0,
+						22.0
+					]
+				}
+			}
+		],
+		"lines": [
+			{
+				"patchline": {
+					"destination": [
+						"obj-1",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"midpoints": [
+						775.5,
+						454.2,
+						57.5,
+						454.2
+					],
+					"source": [
+						"obj-2",
+						4
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-3",
+						1
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-2",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-30",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-2",
+						2
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-32",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-2",
+						3
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-5",
+						1
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-2",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-43",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-24",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-2",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-29",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-23",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-3",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-45",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"midpoints": [
+						57.5,
+						202.8,
+						165.0,
+						202.8
+					],
+					"source": [
+						"obj-3",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-44",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-37",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-7",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-4",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-38",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"midpoints": [
+						229.5,
+						202.8,
+						315.5,
+						202.8
+					],
+					"source": [
+						"obj-5",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-47",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"midpoints": [
+						229.5,
+						202.8,
+						423.0,
+						202.8
+					],
+					"source": [
+						"obj-5",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-3",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-7",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-5",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-7",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-100",
+						0
+					],
+					"source": [
+						"obj-38",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-101",
+						0
+					],
+					"source": [
+						"obj-100",
+						2
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-37",
+						0
+					],
+					"source": [
+						"obj-101",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-102",
+						0
+					],
+					"source": [
+						"obj-100",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-37",
+						0
+					],
+					"source": [
+						"obj-102",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-103",
+						0
+					],
+					"source": [
+						"obj-100",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-37",
+						0
+					],
+					"source": [
+						"obj-103",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-104",
+						0
+					],
+					"source": [
+						"obj-23",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-105",
+						0
+					],
+					"source": [
+						"obj-104",
+						2
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-24",
+						0
+					],
+					"source": [
+						"obj-105",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-106",
+						0
+					],
+					"source": [
+						"obj-104",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-24",
+						0
+					],
+					"source": [
+						"obj-106",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-107",
+						0
+					],
+					"source": [
+						"obj-104",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-24",
+						0
+					],
+					"source": [
+						"obj-107",
+						0
+					]
+				}
+			}
+		]
+	},
+	"patching_rect": [
+		327.0,
+		538.8,
+		375.0,
+		22.0
+	],
+	"saved_object_attributes": {
+		"description": "",
+		"digest": "",
+		"globalpatchername": "",
+		"style": "",
+		"tags": ""
+	},
+	"style": "",
+	"text": "p input/going"
+}
 			},
 			{
 				"box": {
@@ -5701,6 +5889,7 @@
 			}
 		],
 		"lines": [
+            {"patchline": {"destination": ["obj-68", 0], "source": ["obj-17", 0]}},
 			{
 				"patchline": {
 					"destination": [

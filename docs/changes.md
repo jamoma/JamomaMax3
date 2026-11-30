@@ -166,7 +166,6 @@ Corrections after the author went through the help patchers:
 - `<model>:initialized` can be followed by `j.receive` and `j.initialized` as before (0 while the model initialises, 1 when it is done). Models have no other attribute that can be followed this way.
 - `mapper`: the parts of its help patcher that show the audio model `degrade~` and the model `mouse` are replaced by comments; the same holds for `j.initialized.maxhelp`. The presets of `mapper` still name addresses of those models.
 - `j.map` answers its attributes when their names are sent without a value, as before (milestone 4 did not; `mapper` needs it for `function/parameters`).
-- The namespace browser (`j.namespacebrowser.view` and its window): the window's `j.model` is given the name `namespacebrowser`, which the old naming rule produced from the file name.
 - `j.route` behaves as the old object. An empty `searchstring` matches nothing (the old code read outside its text), positions left over from a longer earlier `searchpositions` are not searched any more, and there is no limit on the length of the search text.
 - Attribute queries: `j.map`, `j.route`, `j.remote`, `j.remote_array`, `j.send`, `j.receive`, `j.model`, `j.view`, `j.node`, `j.in`, `j.out`, `j.cue`, `j.namespace` and `j.unit` answer `<name> <value>` on the dump outlet to an attribute name sent without a value, and to `get<name>`, as the old objects did (before milestone 5 most did not). The data objects and data arrays answered the bare name before and answer `get<name>` since milestone 5 too. In `j.ui` and `j.textslider` a colour name without a value restores the automatic colour.
 - A `bang` to `j.remote` goes to the node, which outputs its value to every object on it (before milestone 5 it was lost).
@@ -177,6 +176,62 @@ Corrections after the author went through the help patchers:
 - The left outlet of `j.model` reports the changes of returns, and of generic parameters and returns, again, as the old object did (since milestone 4 it reported only the other parameters, so a model such as `mouse` sent nothing out).
 - The model `osc_receive` listens on UDP port 12000 by default (before: 11111, on which some network equipment broadcasts packets that are not OSC, filling the Max console with errors). A patcher that sends to 11111 has to send to 12000, or set the `port` parameter of the model to 11111.
 - The left outlet of `j.view` reports again, as `<name> <value>`, the changes seen by the named remotes of the view (`j.remote <address> <name>`, relative addresses only) and by the parameters and returns in the view patcher. Not as before: two remotes with the same name are both reported under that name (the old namespace numbered the second one), views inside a view do not pass their reports on, and the elements of `j.remote_array` are not reported. Messages sent into the view are still repeated out of the outlet.
+
+## The menus of `j.ui` (milestone 7)
+
+- **Open Model Help Patch** and **Open Model Internal** open their window again: `j.model` answers `model:help/open` and `model:internal/open`, as
+  the old object did. The help patcher opens without the reference sidebar. A model without a help patcher gives one line in the console.
+- **Open Model Reference Page** opens a page made from the running model, in the web browser (no longer the Max reference page): parameters,
+  messages and returns as in the old `<class>.model.html` pages, in the colours of jamoma.org. Each row shows name, description, type, range and
+  unit, and opens to show the other attributes; the instances of an array share a row; generic items come last. New: `model:reference/write [file]` writes it without
+  opening it. The dump outlet of `j.model` answers these messages with the file, or `missing`.
+- `j.ui` still sends the three messages out of its outlet; a `j.view` they reach now ignores them.
+- **Edit Current State** opens the text window again (messages `state:edit` and `state:edit/apply` of `j.model` are new). It holds one
+  `<address> <value>` line for each parameter, addresses relative to the model. Closing it sends only the lines that were edited; the old object
+  recalled the whole text. A double click on the panel no longer opens it.
+- **The inspector** (a choice in the address menu, or `model:reference/open <address>` to `j.model`) is written new: a window around the new
+  object `j.inspector`, with the name of the old `j.reference_interface.maxpat`. It shows the attributes and follows the node, lists the possible
+  values of `type`, `clipmode`, `dataspace`, `unit`, `ramp/drive` and `ramp/function`, and changes nothing (the old window could edit them). A node
+  that is gone is shown as `(gone)`. It opens locked in presentation, a second request for an address brings its window forward, and the windows
+  belong to the `j.model` and close with it.
+- **Unsaved presets** show (new): a dot on the menu circle of `j.ui`, and `presets/unsaved 0|1` from the dump outlet of `j.model` (and in the
+  `dump` of `j.ui`). Presets are unsaved while they differ from the file last read or written; a change with `preset:edit` counts, a recall does
+  not. Nothing is asked when a patch is closed.
+- **An altered preset** shows (new): once a value has left the current preset, its line in the menu has a dot in place of the tick
+  (`menu:list` adds `altered`). Lines of a preset with a unit are not compared.
+- `preset:recall <name or position>` is a message of `j.model` again, beside `preset`.
+- An address ending in `:inc` or `:dec` steps a parameter again.
+- `j.parameter_array`, `j.message_array` and `j.return_array` take `array/insert <n>` and `array/remove <n>` (new): an instance is put in or taken
+  out at that number, and the later ones move with their values and attributes.
+- `equalizer~.model` has the messages `band/insert <n>` and `band/remove <n>` (new). **Add Band** of the large view puts a band, with the default
+  settings, after the one shown and shows it; **Remove Band** removes the one shown. The old buttons added and removed the last band.
+- The panels of the model views (`input~`, `output~`, the large `equalizer~` and `mapper` views) follow the Max theme (`live_surface_bg`), so that
+  their text and dials can be read in light themes; the old views had fixed or Max's default dark panels.
+- The small `mapper` view opens the large one with the panel button of `j.ui`, as other views do. The old view had a second button of its own
+  with `pcontrol`, and an empty subpatcher that gave `j.ui` its button; the first button lay on the active button. The large view still binds to
+  its model only once its window is used.
+- **Open Preset Interface** is gone from the menu code. The old object made the item but never showed it, and the window is not built.
+- **Both menus of `j.ui`** begin with the class of the model, in grey (new in the menu of the model and its presets). Choosing the line closes
+  the menu and does nothing else.
+- **Numbers** that become text (reference page, inspector, state editor, presets files) are written out: `100.0` and `16000.0`, no longer
+  `1e+02` and `1.6e+04`. Only very large and very small numbers have an exponent.
+- **The mapper views fetch the range** of an input or output as soon as it is chosen, as **Get** does (new; the old views left 0 and 1 until
+  **Get** was pressed). A preset or a message that sets `input` or `output` leaves the minimum and maximum alone.
+- **Input and output of the `mapper` can be cleared:** the new **⨯** beside each address field sets `input` or `output` to `none`, and `none`
+  now releases both. The old model dropped it on the way to the output, which went on addressing the old parameter. Minimum and maximum stay.
+- **The namespace browser is a menu** (new). The button of `j.namespacebrowser.view` opens a native menu (`j.namespace_menu`) with submenus that
+  follow the addresses, where the old object opened a window with a search field. A `mapper` input is offered parameters and returns, an output
+  parameters and messages. There is no search; an address can still be typed in the field.
+- **The large `mapper` view** has a number for each threshold (new; they could only be set by message). Its pad shows the curve and the red
+  position lines again, on a light ground in every theme.
+- **The output up threshold of the `mapper`** now takes effect: the old model had no connection from it to `j.map`, so it stayed at 1 and
+  returned to 1 when the output was chosen again.
+- **Threshold actions of the `mapper` are sent only when their threshold is crossed.** The old model also sent an action when it was typed or
+  set, for example by a preset.
+- **A lit bypass button of `j.ui`** is amber with a black letter; the old dark blue could hardly be told from a dark header. A lit mute button
+  is a stronger red with a white letter in every theme. The active
+  button and the **+** button keep their ring while lit, as the other buttons of the header do.
+- `limiter~`: the description of `limiter/active` speaks of the limiter, no longer of the saturation effect.
 
 ## Audio (milestone 6)
 

@@ -176,3 +176,21 @@ TEST_CASE("two parameters bound through sender and receiver settle")
     REQUIRE(a.data.value() == Value{f(0.5)});
     REQUIRE(b.data.value() == Value{f(0.5)});
 }
+
+/** The addresses `:inc` and `:dec` step a parameter, with or without a number of steps (the buttons of a view send a bang). */
+TEST_CASE("inc and dec addresses step a parameter")
+{
+    Namespace ns;
+    Param p(ns, "/m/bands");
+    p.data.set_type(DataType::Integer);
+    p.data.command(Value{Atom(std::int64_t{5})});
+    Sender s(ns);
+    s.set_address(Address::parse("/m/bands:inc"));
+    REQUIRE(s.send(Value{}));
+    CHECK(p.data.value().at(0).as_int() == 6);
+    REQUIRE(s.send(Value{Atom(std::int64_t{3})}));
+    CHECK(p.data.value().at(0).as_int() == 9);
+    s.set_address(Address::parse("/m/bands:dec"));
+    REQUIRE(s.send(Value{}));
+    CHECK(p.data.value().at(0).as_int() == 8);
+}

@@ -8,14 +8,16 @@
  * The panel shows the address of the model it is bound to (the model of its patcher, or the one a j.view in it is bound to), or
  * `waiting for a model:address`. The header is laid out as in the old object (ui_header.hpp): at the far left a circle with a downward triangle opens
  * the menu of the model and its presets; a click on the address next to it opens the menu of the model's class (the models of the same class, which a
- * view can be turned to) and of what is below the model (user-defined and generic parameters, messages and returns); a choice there is sent out of the
- * outlet as `model:reference/open <address>`. Initialize Model State, the preset file items (Load / Save Presets File, Edit Presets File, sent to the j.model of the model), Create New Preset (asks for the name; a taken name is numbered, an empty one
+ * view can be turned to) and of what is below the model (user-defined and generic parameters, messages and returns); a choice there opens the inspector
+ * (through the j.model) and is sent out of the outlet as `model:reference/open <address>`. Initialize Model State, the preset file items (Load / Save Presets File, Edit Presets File, sent to the j.model of the model), Create New Preset (asks for the name; a taken name is numbered, an empty one
  * becomes `preset <n>`; `preset:name <name>` does the same from a patch), Update and Delete Current Preset and the preset names (recall) act on the
- * model directly; the reference, help and internal items are sent out of the outlet as messages (`model:reference/open`, `model:help/open`,
- * `model:internal/open`) for a patch to act on. Edit Current State and Open Preset Interface are
- * not built and are grey. `menu:list presets|model` answers every line of a menu as `menu:item <text> <enabled>` and `menu:choose presets|model <text>`
- * chooses one. The text is drawn, not edited (Min has no text field). The message `dump` answers `model:address <address>` or `model:waiting`, then
- * `preset:count <n>`, `presets <name>...` and `preset:current <name>`, on the outlet; this is what the own test reads.
+ * model directly; the reference, help and internal items are sent to the j.model, which opens the window, and out of the outlet as messages
+ * (`model:reference/open`, `model:help/open`, `model:internal/open`) for a patch. Edit Current State opens the state editor of the j.model. Both
+ * menus begin with a grey line, the class of the model, which only closes the menu. `menu:list presets|model` answers every line of a menu as
+ * `menu:item <text> <enabled>` (with `altered` after it for the current preset once its values were changed; the menu shows a dot there in place of
+ * the tick) and `menu:choose presets|model <text>` chooses one. The text is drawn, not edited (Min has no text field). The message `dump` answers
+ * `model:address <address>` or `model:waiting`, then
+ * `preset:count <n>`, `presets/unsaved <0|1>` (a dot on the menu circle shows it too), `presets <name>...` and `preset:current <name>`, on the outlet; this is what the own test reads.
  *
  * If the outlet feeds an inlet of a subpatcher (a second panel of the view), a round button with a plus sign is shown in the header; a click on it,
  * or the message `panel`, sends `bang` out of the outlet, gives the subpatcher the address of the model as its title and opens it. `dump` then
@@ -276,10 +278,11 @@ public:
             return {};
         }
         for (const Line& line : menu_lines(menu_named(args[0]))) {
-            c74::max::t_atom a[2];
+            c74::max::t_atom a[3];
             c74::max::atom_setsym(&a[0], c74::max::gensym(line.text.empty() ? "-" : line.text.c_str()));
             c74::max::atom_setlong(&a[1], line.action ? 1 : 0);
-            c74::max::outlet_anything(out.max_outlet(), c74::max::gensym("menu:item"), 2, a);
+            c74::max::atom_setsym(&a[2], c74::max::gensym("altered"));
+            c74::max::outlet_anything(out.max_outlet(), c74::max::gensym("menu:item"), line.altered ? 3 : 2, a);
         }
         return {};
     }};
@@ -348,6 +351,7 @@ private:
         return {};
     }};
     bool watching_ = false;   /**< Whether window_watch_ runs (it starts when the panel is first drawn with a second panel). */
+    std::shared_ptr<void> presets_watch_; /**< Redraws the mark when the presets of the model change. */
     bool shown_open_ = false; /**< Whether the button was last drawn as open. */
 
     static constexpr double kWindowWatchMs = 250.0; /**< How often the window of the second panel is looked at. */
@@ -440,6 +444,11 @@ private:
                 }
             }
         }
+        // the model may be another object at the same address: watch its presets afresh
+        presets_watch_.reset();
+        if (jamoma::Model* m = model()) {
+            presets_watch_ = m->presets().observe([this] { jamoma_max::defer_call(maxobj(), alive_.weak(), [this] { redraw(); }); });
+        }
         redraw();
     }
 
@@ -525,7 +534,7 @@ private:
             c74::max::jgraphics_arc(g, x, y, 1.5, 0.0, JGRAPHICS_2PI);
             c74::max::jgraphics_fill(g);
         };
-        const auto button = [&](jamoma::HeaderPart part, bool on, const jamoma::Rgba& lit, const char* letter, double offset) {
+        const auto button = [&](jamoma::HeaderPart part, bool on, const jamoma::Rgba& lit, const jamoma::Rgba& on_lit, const char* letter, double offset) {
             const double x = jamoma::control_x(w, shown, part);
             c74::max::jgraphics_set_line_width(g, 1.5);
             colour(g, on ? lit : colours.panel);
@@ -534,6 +543,7 @@ private:
             colour(g, colours.text);
             c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
             c74::max::jgraphics_stroke(g);
+            colour(g, on ? on_lit : colours.text);
             c74::max::jgraphics_select_font_face(g, "Arial", c74::max::JGRAPHICS_FONT_SLANT_NORMAL, c74::max::JGRAPHICS_FONT_WEIGHT_BOLD);
             c74::max::jgraphics_set_font_size(g, 9.0);
             c74::max::jgraphics_move_to(g, x - offset, y + 3.0);
@@ -547,10 +557,12 @@ private:
             dial(jamoma::HeaderPart::Mix, std::clamp(control_value("mix"), 0.0, 100.0) / 100.0, {0.1, 0.1, 0.5, 1.0}, {0.45, 0.45, 1.0, 1.0});
         }
         if (shown.mute) {
-            button(jamoma::HeaderPart::Mute, control_value("mute") != 0.0, {0.6, 0.2, 0.2, 1.0}, "m", 3.8);
+            // a strong red with a white letter: the old dark red was faint on a dark header, and its letter dark in a light theme
+            button(jamoma::HeaderPart::Mute, control_value("mute") != 0.0, {0.85, 0.2, 0.18, 1.0}, {1.0, 1.0, 1.0, 1.0}, "m", 3.8);
         }
         if (shown.bypass) {
-            button(jamoma::HeaderPart::Bypass, control_value("bypass") != 0.0, {0.2, 0.3, 0.6, 1.0}, "b", 2.6);
+            // amber with a black letter: the old dark blue could hardly be told from a dark header
+            button(jamoma::HeaderPart::Bypass, control_value("bypass") != 0.0, {0.95, 0.65, 0.1, 1.0}, {0.0, 0.0, 0.0, 1.0}, "b", 2.6);
         }
     }
 
@@ -738,16 +750,21 @@ private:
                 c74::max::jgraphics_line_to(g, 9.5, kHeader / 2.0 + 4.0);
                 c74::max::jgraphics_close_path(g);
                 c74::max::jgraphics_fill(g);
+                if (jamoma::Model* now = model(); now != nullptr && now->presets().unsaved()) { // a dot: the presets are not in the file
+                    colour(g, {1.0, 0.6, 0.15, 1.0});
+                    c74::max::jgraphics_arc(g, jamoma::kUnsavedMarkX, jamoma::kUnsavedMarkY, jamoma::kUnsavedMarkRadius, 0.0, JGRAPHICS_2PI);
+                    c74::max::jgraphics_fill(g);
+                }
             }
             {
-                // a round button with a letter or sign, as those of the audio controls: filled with the highlight while on, a ring while off
+                // a round button with a letter or sign, as those of the audio controls: a ring, filled with the highlight while on
                 const auto round_button = [&](double x, bool on, const auto& sign) {
                     const double y = kHeader / 2.0;
                     c74::max::jgraphics_set_line_width(g, 1.5);
                     colour(g, on ? colours.highlight : colours.header);
                     c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
                     c74::max::jgraphics_fill(g);
-                    colour(g, on ? colours.highlight : colours.text);
+                    colour(g, colours.text); // the ring of every button of the header, on or off
                     c74::max::jgraphics_arc(g, x, y, kActiveRadius, 0.0, JGRAPHICS_2PI);
                     c74::max::jgraphics_stroke(g);
                     colour(g, on ? colours.header : colours.text); // the header colour can be seen on the highlight
@@ -817,7 +834,23 @@ private:
         std::string text;             /**< What it says; empty for a separator. */
         std::function<void()> action; /**< What choosing it does; empty for a heading, a separator or an item that is grey. */
         bool ticked = false;          /**< Whether it has a tick. */
+        bool altered = false;         /**< The current preset, whose values have been changed since: a dot in place of the tick. */
+        bool heading = false;         /**< The line with the model's class at the top: grey, and choosing it only closes the menu. */
     };
+
+    /** @return The line at the top of both menus: the class of a model. @param m The model. */
+    static Line class_line(const jamoma::Model* m)
+    {
+        std::optional<std::string> name;
+        for (const auto& entry : jamoma::Registry::instance().contexts().all()) {
+            if (entry.second == m) {
+                name = jamoma_max::patcher_class(entry.first);
+            }
+        }
+        Line line{"Model class: " + (name ? *name : std::string("?")), {}};
+        line.heading = true;
+        return line;
+    }
 
     /** @return The menu of a name (`model`, else the one of the presets). @param name The name. */
     static Menu menu_named(const atom& name) { return std::string(static_cast<symbol>(name).c_str()) == "model" ? Menu::Model : Menu::Presets; }
@@ -832,14 +865,23 @@ private:
         if (m == nullptr) {
             return {};
         }
-        const auto to_model = [this](const char* selector) { return [this, selector] { send_symbol(selector, model_); }; };
+        const auto to_model = [this](const char* selector) { // to the j.model, which opens the window, and out of the outlet for a patch
+            return [this, selector] {
+                const std::weak_ptr<int> alive = alive_.weak();
+                send_symbol(selector, model_);
+                if (!alive.expired()) {
+                    call_model(selector);
+                }
+            };
+        };
         const auto in_model = [this](const char* selector) { return [this, selector] { call_model(selector); }; }; // as the old object: no cord needed
         const auto current = m->presets().current();
         std::vector<Line> lines = {
+            class_line(m),
             {"Open Model Reference Page", to_model("model:reference/open")},
             {"Open Model Help Patch", to_model("model:help/open")},
             {"Open Model Internal", to_model("model:internal/open")},
-            {"Edit Current State", {}},
+            {"Edit Current State", in_model("state:edit")},
             {"Initialize Model State", [this] { if (jamoma::Model* now = model()) { now->init(); } }},
             {"", {}},
             {"Load Presets File", in_model("preset:read")},
@@ -849,12 +891,11 @@ private:
             {"Create New Preset", [this] { ask_for_preset(); }},
             {"Update Current Preset", {}},
             {"Delete Current Preset", {}},
-            {"Open Preset Interface", {}},
         };
         if (current) {
             const std::string number = std::to_string(*current + 1);
-            lines[11].action = [this, number] { if (jamoma::Model* now = model()) { now->presets().update(number); } };
-            lines[12].action = [this, number] { if (jamoma::Model* now = model()) { now->presets().remove(number); } };
+            lines[12].action = [this, number] { if (jamoma::Model* now = model()) { now->presets().update(number); } };
+            lines[13].action = [this, number] { if (jamoma::Model* now = model()) { now->presets().remove(number); } };
         }
         const std::vector<std::string> names = m->presets().names();
         if (!names.empty()) {
@@ -862,17 +903,19 @@ private:
         }
         for (std::size_t i = 0; i < names.size(); ++i) {
             const std::string number = std::to_string(i + 1);
-            lines.push_back({names[i], [this, number] { if (jamoma::Model* now = model()) { now->presets().recall(number); } }, current && *current == i});
+            const bool is_current = current && *current == i;
+            const bool left = is_current && m->presets().altered();
+            lines.push_back({names[i], [this, number] { if (jamoma::Model* now = model()) { now->presets().recall(number); } }, is_current && !left, left});
         }
         return lines;
     }
 
     /**
-     * Sends a message without arguments to the j.model object of the model (which asks for a file, or opens its editor).
+     * Sends a message to the j.model object of the model (which asks for a file, or opens a window).
      * Nothing may be done after the call that needs this object: a file dialog runs its own event loop.
-     * @param selector The message.
+     * @param selector The message. @param argument Its argument (empty: none).
      */
-    void call_model(const char* selector)
+    void call_model(const char* selector, const std::string& argument = {})
     {
         jamoma::Model* m = model();
         if (m == nullptr) {
@@ -886,7 +929,9 @@ private:
             for (c74::max::t_object* box = c74::max::jpatcher_get_firstobject(patcher); box != nullptr; box = c74::max::jbox_get_nextobject(box)) {
                 c74::max::t_object* object = c74::max::jbox_get_object(box);
                 if (object != nullptr && c74::max::object_classname(object) == c74::max::gensym("j.model")) {
-                    c74::max::object_method_typed(object, c74::max::gensym(selector), 0, nullptr, nullptr);
+                    c74::max::t_atom a;
+                    c74::max::atom_setsym(&a, c74::max::gensym(argument.c_str()));
+                    c74::max::object_method_typed(object, c74::max::gensym(selector), argument.empty() ? 0 : 1, argument.empty() ? nullptr : &a, nullptr);
                     return;
                 }
             }
@@ -919,7 +964,7 @@ private:
                 own_class = jamoma_max::patcher_class(entry.first);
             }
         }
-        std::vector<Line> lines{{"Model class: " + (own_class ? *own_class : std::string("?")), {}}};
+        std::vector<Line> lines{class_line(m)};
         const void* view = own_view();
         for (const auto& entry : all) {
             if (own_class && jamoma_max::patcher_class(entry.first) == own_class) {
@@ -939,7 +984,14 @@ private:
             lines.push_back({"", {}});
             lines.push_back({heading, {}});
             for (const std::string& name : *names) {
-                lines.push_back({name, [this, name] { send_symbol("model:reference/open", model_ + "/" + name); }});
+                lines.push_back({name, [this, name] { // the inspector of the j.model, and the message out of the outlet for a patch
+                    const std::string address = model_ + "/" + name;
+                    const std::weak_ptr<int> alive = alive_.weak();
+                    send_symbol("model:reference/open", address);
+                    if (!alive.expired()) {
+                        call_model("model:reference/open", address);
+                    }
+                }});
             }
         }
         return lines;
@@ -968,12 +1020,13 @@ private:
             return;
         }
         c74::max::t_jpopupmenu* menu = c74::max::jpopupmenu_create();
+        c74::max::t_jrgba grey{0.5, 0.5, 0.5, 1.0}; // for the heading: grey text on a line that can be chosen, so that a click closes the menu
         for (std::size_t i = 0; i < shown.size(); ++i) {
             if (shown[i].text.empty()) {
                 c74::max::jpopupmenu_addseparator(menu);
             } else {
-                c74::max::jpopupmenu_additem(menu, static_cast<int>(i + 1), shown[i].text.c_str(), nullptr, shown[i].ticked ? 1 : 0,
-                                             shown[i].action ? 0 : 1, nullptr);
+                c74::max::jpopupmenu_additem(menu, static_cast<int>(i + 1), (shown[i].altered ? "\xe2\x97\x8f " + shown[i].text : shown[i].text).c_str(),
+                                             shown[i].heading ? &grey : nullptr, shown[i].ticked ? 1 : 0, shown[i].action || shown[i].heading ? 0 : 1, nullptr);
             }
         }
         const std::weak_ptr<int> alive = alive_.weak(); // the menu runs its own event loop: this object may be deleted meanwhile
@@ -1034,6 +1087,11 @@ private:
         c74::max::t_atom count;
         c74::max::atom_setlong(&count, m == nullptr ? 0 : static_cast<c74::max::t_atom_long>(m->presets().names().size()));
         c74::max::outlet_anything(out.max_outlet(), c74::max::gensym("preset:count"), 1, &count);
+        if (m != nullptr) {
+            c74::max::t_atom unsaved;
+            c74::max::atom_setlong(&unsaved, m->presets().unsaved() ? 1 : 0);
+            c74::max::outlet_anything(out.max_outlet(), c74::max::gensym("presets/unsaved"), 1, &unsaved);
+        }
         if (m == nullptr || m->presets().names().empty()) {
             return;
         }

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="j.namespace_menu" module="" category="Jamoma">
+	<digest>A menu of the namespace, to choose an address from</digest>
+	<description>Opens a native menu at the mouse to choose an address from: for an input among parameters and returns, for an output among parameters and messages.</description>
+	<metadatalist>
+		<metadata name="author">Jamoma</metadata>
+		<metadata name="tag">Jamoma</metadata>
+	</metadatalist>
+	<inletlist>
+		<inlet id="0" type="anything">
+			<digest>bang, set, menu:list, menu:choose</digest>
+		</inlet>
+	</inletlist>
+	<outletlist>
+		<outlet id="0" type="symbol">
+			<digest>The chosen address</digest>
+		</outlet>
+		<outlet id="1" type="anything">
+			<digest>Dump outlet</digest>
+		</outlet>
+	</outletlist>
+	<objarglist>
+		<objarg name="use" type="symbol" optional="1">
+			<digest>input or output</digest>
+			<description>What the address is for. Anything else lists parameters, messages and returns.</description>
+		</objarg>
+	</objarglist>
+	<methodlist>
+		<method name="bang">
+			<arglist />
+			<digest>Open the menu</digest>
+			<description>Opens the menu at the mouse, with the nodes of the namespace in submenus that follow their addresses. A node that can be chosen and has nodes below it comes first in its own submenu. Names are in alphabetical order, instances in numerical order, and the address given by set is ticked. The chosen address leaves the left outlet; closing the menu in any other way sends nothing. Without an argument the menu lists parameters, messages and returns.</description>
+		</method>
+		<method name="set">
+			<arglist>
+				<arg name="address" type="symbol" optional="1" />
+			</arglist>
+			<digest>Tick an address</digest>
+			<description>The item of this address has the tick when the menu opens.</description>
+		</method>
+		<method name="menu:list">
+			<arglist />
+			<digest>Report the items</digest>
+			<description>Every item leaves the dump outlet as menu:item, its address and 1 if it is ticked.</description>
+		</method>
+		<method name="menu:choose">
+			<arglist>
+				<arg name="address" type="symbol" optional="0" />
+			</arglist>
+			<digest>Choose without the menu</digest>
+			<description>Does what choosing the item of this address does. Nothing happens if the menu has no such item.</description>
+		</method>
+	</methodlist>
+	<seealsolist>
+		<seealso name="j.namespace" />
+	</seealsolist>
+</c74object>

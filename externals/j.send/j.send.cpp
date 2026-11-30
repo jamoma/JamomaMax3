@@ -6,8 +6,8 @@
  * @brief j.send: forwards what it receives to the node (or nodes) at an address.
  *
  * The one outlet is the dump outlet: after binding it reports `address <absolute address>`. The address is written relative to the model of
- * the patcher or absolute, and is resolved once the patcher has loaded. Without an address a message whose selector is an absolute address
- * sets the target and sends the rest, as the old object did. The work is done by jamoma::Sender (core/include/jamoma/sender.hpp).
+ * the patcher or absolute, and is resolved once the patcher has loaded. Without an address every message whose selector is an absolute address
+ * is sent, without it, to that address, as the old object did; the object stays without an address. The work is done by jamoma::Sender (core/include/jamoma/sender.hpp).
  */
 
 #include <memory>
@@ -115,7 +115,7 @@ public:
 
     /**
      * Any other message: `address <symbol>` sets the target; a symbol (`symbol <name>`) is forwarded as a symbol; with no address
-     * of its own, a message whose selector is an absolute address sets the target and sends the rest; any other message is forwarded whole.
+     * of its own, a message whose selector is an absolute address is sent, without it, to that address; any other message is forwarded whole.
      */
     message<threadsafe::yes> m_anything{this, "anything", MIN_FUNCTION {
         const atoms copy = args;
@@ -145,9 +145,14 @@ private:
             text_ = std::string(static_cast<symbol>(message[1]).c_str());
             rebind();
         } else if (text_.empty() && !is_symbol && !selector.empty() && selector[0] == '/') {
-            text_ = selector; // dynamic address: the message names the target
-            rebind();
-            forward(jamoma_max::to_value(atoms(message.begin() + 1, message.end())));
+            if (ready_ && sender_) { // without an address of its own: this message names its target, the next one its own
+                sender_->set_address(jamoma_max::resolve_in_patcher(maxobj(), selector));
+                const std::weak_ptr<int> alive = alive_.weak(); // what the value sets off may delete this object
+                forward(jamoma_max::to_value(atoms(message.begin() + 1, message.end())));
+                if (!alive.expired()) {
+                    sender_->set_address({}); // a number or a list that follows has no target
+                }
+            }
         } else if (!text_.empty() || is_symbol) {
             forward(jamoma_max::to_value(message));
         }

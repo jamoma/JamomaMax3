@@ -14,6 +14,7 @@
 
 #include "jamoma/data.hpp"
 #include "jamoma/model.hpp"
+#include "jamoma/preset_files.hpp"
 #include "jamoma/priority.hpp"
 
 namespace jamoma {
@@ -113,7 +114,58 @@ std::vector<std::string> PresetManager::names() const
     return out;
 }
 
-std::vector<PresetEntry> PresetManager::store() const
+bool PresetManager::altered() const
+{
+    if (!current_ || *current_ >= presets_.size()) {
+        return false;
+    }
+    for (const PresetEntry& entry : presets_[*current_].entries) {
+        Node* node = ns_.lookup(model_.append(entry.address));
+        auto* data = node != nullptr ? dynamic_cast<Data*>(node->object()) : nullptr;
+        if (data == nullptr) {
+            continue;
+        }
+        Value wanted = entry.value;
+        const std::size_t n = wanted.size();
+        if (n >= 3 && wanted[n - 2].is_symbol() && wanted[n - 2].as_symbol() == "ramp") {
+            wanted.resize(n - 2);
+        }
+        const Value held = data->value();
+        if (wanted.size() == held.size() + 1 && wanted.back().is_symbol()) {
+            continue; // a unit: the value is not in the terms of the parameter
+        }
+        bool same = wanted.size() == held.size();
+        for (std::size_t i = 0; same && i < held.size(); ++i) {
+            if (wanted[i].is_symbol() || held[i].is_symbol()) {
+                same = wanted[i].to_string() == held[i].to_string();
+            } else {
+                const double a = wanted[i].as_double();
+                const double b = held[i].as_double();
+                same = a == b || std::fabs(a - b) <= 1e-9 * std::max(std::fabs(a), std::fabs(b));
+            }
+        }
+        if (!same) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool PresetManager::unsaved() const { return write_presets_text(presets_) != saved_text_; }
+
+void PresetManager::mark_saved()
+{
+    saved_text_ = write_presets_text(presets_);
+    changed();
+}
+
+void PresetManager::restore_saved_text(std::string text)
+{
+    saved_text_ = std::move(text);
+    changed();
+}
+
+std::vector<PresetEntry> PresetManager::state() const
 {
     std::vector<std::pair<std::string, Data*>> found;
     if (Node* node = ns_.lookup(model_)) {
@@ -150,7 +202,7 @@ bool PresetManager::new_preset(std::string_view name, std::optional<std::size_t>
     if (name.empty()) {
         return false;
     }
-    std::vector<PresetEntry> entries = store();
+    std::vector<PresetEntry> entries = state();
     for (std::size_t i = 0; i < presets_.size(); ++i) {
         if (presets_[i].name == name) {
             presets_[i].entries = std::move(entries);
@@ -175,7 +227,7 @@ bool PresetManager::update(std::string_view name_or_index)
     if (!index) {
         return false;
     }
-    presets_[*index].entries = store();
+    presets_[*index].entries = state();
     current_ = *index;
     changed();
     return true;
@@ -201,11 +253,19 @@ RecallReport PresetManager::recall(std::string_view name_or_index)
     report.found = true;
     current_ = *index;
     changed();
-    apply(std::vector<PresetEntry>(presets_[*index].entries), report); // a copy: a command may run observers that change the list
+    send_entries(std::vector<PresetEntry>(presets_[*index].entries), report); // a copy: a command may run observers that change the list
     return report;
 }
 
-void PresetManager::apply(const std::vector<PresetEntry>& entries, RecallReport& report)
+RecallReport PresetManager::apply(const std::vector<PresetEntry>& entries)
+{
+    RecallReport report;
+    report.found = true;
+    send_entries(entries, report);
+    return report;
+}
+
+void PresetManager::send_entries(const std::vector<PresetEntry>& entries, RecallReport& report)
 {
     for (const PresetEntry& entry : entries) {
         Node* node = ns_.lookup(model_.append(entry.address));
@@ -272,7 +332,7 @@ RecallReport PresetManager::interpolate(std::string_view a, std::string_view b, 
             out.push_back(e);
         }
     }
-    apply(out, report);
+    send_entries(out, report);
     return report;
 }
 
@@ -340,7 +400,7 @@ RecallReport PresetManager::mix(const std::vector<std::pair<std::string, double>
         }
         out.push_back({address, std::move(v)});
     }
-    apply(out, report);
+    send_entries(out, report);
     return report;
 }
 
@@ -491,6 +551,12 @@ bool PresetManager::set_description(std::string_view name, std::string text)
         }
     }
     return false;
+}
+
+void PresetManager::replace_all_saved(std::vector<Preset> presets)
+{
+    saved_text_ = write_presets_text(presets);
+    replace_all(std::move(presets));
 }
 
 void PresetManager::replace_all(std::vector<Preset> presets)

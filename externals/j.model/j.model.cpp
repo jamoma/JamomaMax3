@@ -15,6 +15,8 @@
 #include <array>
 #include <cstdio>
 #include <cstdlib>
+#include <cctype>
+#include <filesystem>
 #include <fstream>
 #include <map>
 #include <set>
@@ -30,6 +32,7 @@
 #include "jamoma/data.hpp"
 #include "jamoma/explorer.hpp"
 #include "jamoma/model.hpp"
+#include "jamoma/model_page.hpp"
 #include "jamoma/preset_files.hpp"
 #include "jamoma/receiver.hpp"
 #include "jamoma/registry.hpp"
@@ -38,6 +41,7 @@
 #include "max_context.hpp"
 #include "max_editor.hpp"
 #include "max_files.hpp"
+#include "max_inspector.hpp"
 #include "max_queries.hpp"
 
 using namespace c74::min;
@@ -58,7 +62,11 @@ class j_model : public c74::min::object<j_model> {
     std::shared_ptr<void> init_watch_;         /**< Recalls the default preset whenever the model has been initialised (a parent model may do it). */
     bool in_default_ = false;                  /**< True while the default preset is recalled (it must not start itself again). */
     std::string last_file_;                    /**< The presets file used last. */
+    jamoma_max::InspectorWindows inspectors_;  /**< The inspector windows opened by this object. */
     jamoma_max::TextEditor editor_;            /**< The editor window of `preset:edit`. */
+    std::shared_ptr<void> unsaved_watch_;      /**< Hears of changes of the presets. */
+    bool unsaved_ = false;                     /**< Whether the presets were last reported as unsaved. */
+    std::optional<std::string> state_opened_; /**< The text the open state editor was opened with. */
     bool placing_ = false;                     /**< True while place() runs. */
     std::string prefix_;                       /**< The address of the parent model the model sits below (empty: at the root). */
     jamoma_max::Alive alive_;                  /**< Lets deferred calls see that the object is gone. */
@@ -171,6 +179,98 @@ public:
         return {};
     }};
 
+    /**
+     * `model:reference/open`: writes the page of the model (its parameters, messages and returns with their attributes) to a temporary file and
+     * opens it in the web browser; the dump outlet answers with the file. `model:reference/open <address>` opens the inspector of a parameter,
+     * message or return instead (an address relative to the model or absolute); the dump outlet answers `opened`, `front` (its window is open
+     * already) or `missing`.
+     */
+    message<> reference_open{this, "model:reference/open", MIN_FUNCTION {
+        if (args.empty()) {
+            const std::string path = write_page("model:reference/open", {});
+            if (!path.empty()) {
+                answer_open("model:reference/open", path);
+                browse(path); // last: opening runs other code
+            }
+            return {};
+        }
+        const std::vector<std::string> w = words(args);
+        if (!model_ || w[0].empty()) {
+            return {};
+        }
+        const std::string address = w[0][0] == '/' ? w[0] : model_->address().str() + "/" + w[0];
+        const std::weak_ptr<int> alive = alive_.weak(); // opening a window runs other code
+        const jamoma_max::InspectorWindows::Result result = inspectors_.open(address);
+        if (alive.expired()) {
+            return {};
+        }
+        using Result = jamoma_max::InspectorWindows::Result;
+        if (result == Result::Missing) {
+            c74::max::object_error(maxobj(), "model:reference/open: j.reference_interface.maxpat cannot be loaded");
+        }
+        answer_open("model:reference/open", result == Result::Opened ? "opened" : result == Result::Front ? "front" : "missing");
+        return {};
+    }};
+
+    /** `model:reference/write [<file>]`: writes the page of the model without opening it (to the temporary file if none is named). */
+    message<> reference_write{this, "model:reference/write", MIN_FUNCTION {
+        const std::vector<std::string> w = words(args);
+        const std::string path = write_page("model:reference/write", w.empty() ? std::string() : w[0]);
+        if (!path.empty()) {
+            answer_open("model:reference/write", path);
+        }
+        return {};
+    }};
+
+    /** `model:help/open`: opens the help patcher of `<class>.model`; the dump outlet answers with the file name, or `missing`. */
+    message<> help_open{this, "model:help/open", MIN_FUNCTION {
+        open_help();
+        return {};
+    }};
+
+    /** `model:internal/open`: shows the window of the model's patcher; the dump outlet answers with the model's name. */
+    message<> internal_open{this, "model:internal/open", MIN_FUNCTION {
+        if (patcher_ == nullptr) {
+            return {};
+        }
+        c74::max::object_method(static_cast<c74::max::t_object*>(const_cast<void*>(static_cast<const void*>(patcher_))), c74::max::gensym("vis"));
+        answer_open("model:internal/open", name_);
+        return {};
+    }};
+
+    /** `presets/unsaved`: answers on the dump outlet whether the presets differ from the file last read or written (1) or not (0). */
+    message<> presets_unsaved{this, "presets/unsaved", MIN_FUNCTION {
+        answer_unsaved(model_ && model_->presets().unsaved());
+        return {};
+    }};
+
+    /**
+     * `state:edit`: opens a text editor window with the present values of the parameters, one `<address> <value>` line each; closing it sends the
+     * edited lines to their parameters, unless the text is as it was. The model has one editor window, for this or for preset:edit: while one is
+     * open it is brought to the front.
+     */
+    message<> state_edit{this, "state:edit", MIN_FUNCTION {
+        if (!model_) {
+            return {};
+        }
+        const std::string text = jamoma::write_state_text(model_->presets().state());
+        const std::optional<std::string> cls = jamoma_max::patcher_class(patcher_);
+        if (editor_.open(maxobj(), (cls ? *cls : name_) + " state editor", text,
+                         [this, text](const std::string& edited) {
+                             state_opened_.reset();
+                             apply_state_text(edited, "state:edit", text);
+                         })) {
+            state_opened_ = text;
+        }
+        return {};
+    }};
+
+    /** `state:edit/apply <text>`: what closing the state editor does, for a patch or a test (the text as in preset:edit/apply). */
+    message<> state_edit_apply{this, "state:edit/apply", MIN_FUNCTION {
+        apply_state_text(text_of_words(args), "state:edit/apply", state_opened_); // the editor, if open, keeps what it was opened with
+        return {};
+    }};
+
     /** `preset:new [<position>] <name>`: stores the present state of the parameters as a preset (an existing name is stored again in place). */
     message<> preset_new{this, "preset:new", MIN_FUNCTION {
         std::vector<std::string> w = words(args);
@@ -196,12 +296,25 @@ public:
         return {};
     }};
 
-    /** `preset <name or position>`: recalls a preset. */
-    message<> preset_recall{this, "preset", MIN_FUNCTION {
+    /** `preset <name or position>`: recalls a preset. (Max's `send` and `receive` take the word for their own and cannot carry this message.) */
+    message<> preset_short{this, "preset", MIN_FUNCTION {
+        recall_preset(args);
+        return {};
+    }};
+
+    /** `preset:recall <name or position>`: the same, by the name the old object gave it. */
+    message<> preset_recall{this, "preset:recall", MIN_FUNCTION {
+        recall_preset(args);
+        return {};
+    }};
+
+    /** Recalls a preset and reports what could not be done. @param args The name or the position. */
+    void recall_preset(const atoms& args)
+    {
         const std::vector<std::string> w = words(args);
         if (w.empty() || !model_) {
             c74::max::object_error(maxobj(), "preset needs a name or a position");
-            return {};
+            return;
         }
         const jamoma::RecallReport report = model_->presets().recall(w[0]);
         if (!report.found) {
@@ -210,8 +323,8 @@ public:
             c74::max::object_warn(maxobj(), "preset %s: %d entries skipped because their parameter does not exist (first: %s)", w[0].c_str(),
                                   static_cast<int>(report.skipped.size()), report.skipped[0].str().c_str());
         }
-        return {};
-    }};
+        return;
+    }
 
     /** `preset:delete <name or position>`. */
     message<> preset_delete{this, "preset:delete", MIN_FUNCTION {
@@ -347,14 +460,7 @@ public:
      * characters `\n` stand for a line break.
      */
     message<> preset_edit_apply{this, "preset:edit/apply", MIN_FUNCTION {
-        std::string text;
-        for (const std::string& w : words(args)) {
-            text += (text.empty() ? "" : " ") + w;
-        }
-        for (std::size_t at = text.find("\\n"); at != std::string::npos; at = text.find("\\n", at + 1)) {
-            text.replace(at, 2, "\n");
-        }
-        apply_presets_text(text, "preset:edit/apply");
+        apply_presets_text(text_of_words(args), "preset:edit/apply");
         return {};
     }};
 
@@ -459,10 +565,155 @@ private:
         return out;
     }
 
+    /** @return The words joined with spaces, the two characters `\n` made a line break. @param a The atoms of the words. */
+    static std::string text_of_words(const atoms& a)
+    {
+        std::string text;
+        for (const std::string& w : words(a)) {
+            text += (text.empty() ? "" : " ") + w;
+        }
+        for (std::size_t at = text.find("\\n"); at != std::string::npos; at = text.find("\\n", at + 1)) {
+            text.replace(at, 2, "\n");
+        }
+        return text;
+    }
+
+    /**
+     * Sends the lines of a state text to their parameters; a text that says what the state editor was opened with sends nothing.
+     * Problems and missing parameters are reported in the console.
+     * @param text The text. @param label What to call the source in console messages. @param opened The text the editor was opened with, if it was.
+     */
+    void apply_state_text(const std::string& text, const std::string& label, const std::optional<std::string>& opened)
+    {
+        if (!model_ || (opened && jamoma::same_state_text(*opened, text))) {
+            return;
+        }
+        const jamoma::StateRead read = jamoma::read_state_text(text);
+        for (const std::string& problem : read.problems) {
+            c74::max::object_warn(maxobj(), "%s: %s", label.c_str(), problem.c_str());
+        }
+        const std::weak_ptr<int> alive = alive_.weak(); // a command may lead to this object being deleted
+        c74::max::t_object* const self = maxobj();
+        // after an editor, only what was edited is sent: a value changed elsewhere meanwhile stays
+        const jamoma::RecallReport report =
+            model_->presets().apply(opened ? jamoma::changed_state_entries(*opened, read.entries) : read.entries);
+        if (alive.expired()) {
+            return;
+        }
+        for (const jamoma::Address& address : report.skipped) {
+            c74::max::object_warn(self, "%s: there is no parameter %s", label.c_str(), address.str().c_str());
+        }
+    }
+
     /** @return True if the text is a whole number. @param text The text. */
     static bool is_number(const std::string& text)
     {
         return !text.empty() && text.find_first_not_of("0123456789") == std::string::npos;
+    }
+
+    /** Sends `<message> <what>` out of the dump outlet. @param message The message answered. @param what The file or name, or `missing`. */
+    void answer_open(const char* message, const std::string& what)
+    {
+        c74::max::t_atom a;
+        c74::max::atom_setsym(&a, c74::max::gensym(what.c_str()));
+        c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym(message), 1, &a);
+    }
+
+    /** Opens the help patcher of the model's class if its file is in the Max search path, else says in the console that there is none. */
+    void open_help()
+    {
+        const std::string stem = class_or_name();
+        char file[c74::max::MAX_FILENAME_CHARS];
+        std::snprintf(file, sizeof file, "%s.model.maxhelp", stem.c_str());
+        const std::string name = file;
+        short volume = 0;
+        c74::max::t_fourcc type = 0;
+        if (c74::max::locatefile_extended(file, &volume, &type, nullptr, 0) != 0) {
+            c74::max::object_error(maxobj(), "model:help/open: %s.model has no help patcher", stem.c_str());
+            answer_open("model:help/open", "missing");
+            return;
+        }
+        answer_open("model:help/open", name);
+        // Loaded as a double click would (classname_openhelp adds the reference sidebar), which alone gives no window: show it. Last: it runs other code.
+        if (void* loaded = c74::max::fileload(file, volume)) {
+            c74::max::object_method(static_cast<c74::max::t_object*>(loaded), c74::max::gensym("vis"));
+        }
+    }
+
+    /** @return The class of the model (without `.model`), or its name if its patcher has none. */
+    std::string class_or_name() const
+    {
+        const std::optional<std::string> cls = jamoma_max::patcher_class(patcher_);
+        return cls ? *cls : patcher_name();
+    }
+
+    /**
+     * Writes the page of the model to a file. @param label What to call the source in console messages. @param file The file the user named;
+     * empty for `<class>.model.html` in a folder `Jamoma` of the temporary files. @return The native path of the file, or empty if it failed.
+     */
+    std::string write_page(const std::string& label, const std::string& file)
+    {
+        if (!model_) {
+            return {};
+        }
+        const std::string cls = class_or_name();
+        std::string path;
+        if (file.empty()) {
+            std::error_code error;
+            const std::filesystem::path folder = std::filesystem::temp_directory_path(error) / "Jamoma";
+            std::filesystem::create_directories(folder, error);
+            path = (folder / (cls + ".model.html")).string();
+        } else {
+            path = jamoma_max::target_file(patcher_, file);
+        }
+        std::ofstream out(path, std::ios::binary | std::ios::trunc);
+        out << jamoma::model_page_html(jamoma::Registry::instance().names(), model_->address(), cls, model_->description());
+        out.close();
+        if (path.empty() || !out) {
+            c74::max::object_error(maxobj(), "%s: cannot write %s", label.c_str(), path.c_str());
+            return {};
+        }
+        return path;
+    }
+
+    /** Opens a file in the web browser. @param path Its native path. */
+    static void browse(const std::string& path)
+    {
+        std::string url = path.empty() || path[0] != '/' ? "file:///" : "file://";
+        for (const char c : path) {
+            const auto byte = static_cast<unsigned char>(c);
+            if (std::isalnum(byte) != 0 || std::string("/-_.~:").find(c) != std::string::npos) {
+                url += c;
+            } else if (c == '\\') {
+                url += '/';
+            } else {
+                char code[4];
+                std::snprintf(code, sizeof code, "%%%02X", byte);
+                url += code;
+            }
+        }
+        c74::max::t_atom a;
+        c74::max::atom_setsym(&a, c74::max::gensym(url.c_str()));
+        c74::max::t_object* const max = c74::max::gensym("max")->s_thing;
+        c74::max::object_method_typed(max, c74::max::gensym("launchbrowser"), 1, &a, nullptr);
+    }
+
+    /** Sends `presets/unsaved <0|1>` out of the dump outlet. @param unsaved The state. */
+    void answer_unsaved(bool unsaved)
+    {
+        c74::max::t_atom a;
+        c74::max::atom_setlong(&a, unsaved ? 1 : 0);
+        c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("presets/unsaved"), 1, &a);
+    }
+
+    /** Reports whether the presets are unsaved when that changes. */
+    void follow_unsaved()
+    {
+        if (!model_ || model_->presets().unsaved() == unsaved_) {
+            return;
+        }
+        unsaved_ = !unsaved_;
+        answer_unsaved(unsaved_);
     }
 
     /** @return The 1-based position of the current preset as text, or empty. */
@@ -488,7 +739,7 @@ private:
         }
         std::stringstream text;
         text << in.rdbuf();
-        if (apply_presets_text(text.str(), "preset:read " + path)) {
+        if (apply_presets_text(text.str(), "preset:read " + path, true)) {
             last_file_ = path;
             presets = symbol(path);
         }
@@ -496,9 +747,10 @@ private:
 
     /**
      * Replaces the presets by those of a text; on any problem nothing changes and the console says why.
-     * @param text The text of a presets file. @param label What to call the source in console messages. @return True if presets were read.
+     * @param text The text of a presets file. @param label What to call the source in console messages.
+     * @param saved Whether the presets come from a file, so that they are not unsaved. @return True if presets were read.
      */
-    bool apply_presets_text(const std::string& text, const std::string& label)
+    bool apply_presets_text(const std::string& text, const std::string& label, bool saved = false)
     {
         jamoma::ReadResult result = jamoma::read_presets_text(text);
         for (const std::string& problem : result.problems) {
@@ -508,7 +760,11 @@ private:
             c74::max::object_error(maxobj(), "%s: no presets in the text; nothing changed", label.c_str());
             return false;
         }
-        model_->presets().replace_all(std::move(result.presets));
+        if (saved) {
+            model_->presets().replace_all_saved(std::move(result.presets));
+        } else {
+            model_->presets().replace_all(std::move(result.presets));
+        }
         return true;
     }
 
@@ -525,6 +781,12 @@ private:
             return;
         }
         out << jamoma::write_presets_text(model_->presets().presets());
+        out.close();
+        if (!out) {
+            c74::max::object_error(maxobj(), "preset:write: cannot write %s", path.c_str());
+            return;
+        }
+        model_->presets().mark_saved();
         last_file_ = path;
         presets = symbol(path);
     }
@@ -629,9 +891,12 @@ private:
         std::string description = model_ ? model_->description() : std::string(static_cast<symbol>(this->description.get()).c_str());
         int priority_value = model_ ? model_->priority() : static_cast<int>(this->priority.get());
         std::vector<jamoma::Preset> kept;
+        std::string saved; // what counts as saved moves with the presets
         const auto levels = audio_ ? audio_->levels() : jamoma::audio::AudioAmenities::Levels{}; // the audio settings move with the model
         if (model_) {
             kept = model_->presets().presets();
+            saved = model_->presets().saved_text();
+            unsaved_watch_.reset();
         }
         if (model_) {
             active_sub_ = jamoma::Subscription();
@@ -648,6 +913,8 @@ private:
         if (!kept.empty()) {
             model_->presets().replace_all(std::move(kept));
         }
+        model_->presets().restore_saved_text(std::move(saved));
+        unsaved_watch_ = model_->presets().observe([this] { follow_unsaved(); });
         make_amenities(levels);
         jamoma::Registry::instance().contexts().add(patcher_, model_.get());
         placing_ = false;

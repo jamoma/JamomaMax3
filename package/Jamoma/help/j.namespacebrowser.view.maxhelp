@@ -137,7 +137,7 @@
 										62.0
 									],
 									"style": "",
-									"text": "clicking the leftmost widget willl bring a browser window"
+									"text": "clicking the leftmost button opens a menu of the namespace"
 								}
 							},
 							{
@@ -204,7 +204,7 @@
 										62.0
 									],
 									"style": "",
-									"text": "/jamomabrowser/origin"
+									"text": "/my_string_parameter"
 								}
 							},
 							{
@@ -407,13 +407,6 @@
 				"bootpath": "~/@Jamoma/Jamoma/Implementations/Max/Jamoma/patchers/components/data/namespacebrowser",
 				"patcherrelativepath": "../patchers/components/data/namespacebrowser",
 				"type": "JSON",
-				"implicit": 1
-			},
-			{
-				"name": "j.get_onscreen_position.js",
-				"bootpath": "~/@Jamoma/Jamoma/Implementations/Max/Jamoma/javascript",
-				"patcherrelativepath": "../javascript",
-				"type": "TEXT",
 				"implicit": 1
 			},
 			{

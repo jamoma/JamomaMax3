@@ -221,6 +221,13 @@ struct DataArray::Impl {
             item->data.set_clock(item->clock.get());
         }
         configure(item->data);
+        attach(self, item, index);
+        return item;
+    }
+
+    /** Points the output of an instance at the array, under a number. @param self This state. @param item The instance. @param index Its number. */
+    static void attach(const std::shared_ptr<Impl>& self, const std::shared_ptr<Instance>& item, std::size_t index)
+    {
         item->data.set_output([weak = std::weak_ptr<Impl>(self), of = std::weak_ptr<Instance>(item), index](const Value& v) {
             const auto state = weak.lock();
             const auto from = of.lock();
@@ -238,7 +245,37 @@ struct DataArray::Impl {
             }
             state->emit(index, v);
         });
-        return item;
+    }
+
+    /**
+     * Registers instances again under new numbers (their addresses must be free).
+     * @param self This state. @param moved The instances, in order. @param first The number of the first.
+     */
+    void renumber(const std::shared_ptr<Impl>& self, const Instances& moved, std::size_t first)
+    {
+        for (std::size_t i = 0; i < moved.size(); ++i) {
+            if (moved[i]->alive) {
+                attach(self, moved[i], first + i);
+                subscribe(*moved[i], first + i);
+            }
+        }
+    }
+
+    /** Tells what follows the outputs about instances that have new numbers: each its value, or in Array format the list once. @param moved The instances. @param first The number of the first. */
+    void announce(const Instances& moved, std::size_t first)
+    {
+        {
+            std::lock_guard<std::mutex> lock(mutex);
+            if (format == ArrayFormat::Array) {
+                return; // emit_after_change() does it
+            }
+        }
+        for (std::size_t i = 0; i < moved.size(); ++i) {
+            const Value value = moved[i]->data.value();
+            if (moved[i]->alive && service != Service::Message && !value.empty()) {
+                emit(first + i, value);
+            }
+        }
     }
 
     /**
@@ -400,6 +437,72 @@ bool DataArray::resize(std::size_t size, bool init_new)
     if (changed) {
         self->emit_after_change();
     }
+    return true;
+}
+
+bool DataArray::remove(std::size_t index)
+{
+    const std::shared_ptr<Impl> self = impl_; // the output may destroy the array
+    std::shared_ptr<Instance> gone;
+    Instances moved;
+    {
+        std::lock_guard<std::mutex> lock(self->mutex);
+        if (!self->name || index < 1 || index > self->items.size()) {
+            return false;
+        }
+        gone = self->items[index - 1];
+        self->items.erase(self->items.begin() + static_cast<std::ptrdiff_t>(index - 1));
+        moved.assign(self->items.begin() + static_cast<std::ptrdiff_t>(index - 1), self->items.end());
+        self->name->size = self->items.size();
+        self->selection.resized(self->items.size());
+        if (self->watched > self->items.size()) {
+            self->watched = 1;
+        }
+    }
+    self->purge();
+    ++self->restructuring;
+    for (const auto& item : moved) {
+        item->subscription = Subscription(); // free the addresses before any of them is taken again
+    }
+    self->retire(gone);
+    self->renumber(self, moved, index);
+    --self->restructuring;
+    self->announce(moved, index);
+    self->emit_after_change();
+    return true;
+}
+
+bool DataArray::insert(std::size_t index, bool init_new)
+{
+    const std::shared_ptr<Impl> self = impl_;
+    Instances moved;
+    {
+        std::lock_guard<std::mutex> lock(self->mutex);
+        if (!self->name || index < 1 || index > self->items.size() + 1 || self->items.size() >= kMaxArraySize) {
+            return false;
+        }
+        moved.assign(self->items.begin() + static_cast<std::ptrdiff_t>(index - 1), self->items.end());
+    }
+    self->purge();
+    ++self->restructuring;
+    for (const auto& item : moved) {
+        item->subscription = Subscription();
+    }
+    const std::shared_ptr<Instance> made = self->make(self, index);
+    {
+        std::lock_guard<std::mutex> lock(self->mutex);
+        self->items.insert(self->items.begin() + static_cast<std::ptrdiff_t>(index - 1), made);
+        self->name->size = self->items.size();
+        self->selection.resized(self->items.size());
+    }
+    self->subscribe(*made, index);
+    self->renumber(self, moved, index + 1);
+    if (init_new && self->service != Service::Message && made->alive) {
+        made->data.init();
+    }
+    --self->restructuring;
+    self->announce(moved, index + 1);
+    self->emit_after_change();
     return true;
 }
 

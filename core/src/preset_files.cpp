@@ -73,6 +73,9 @@ Atom to_atom(const std::string& word)
 {
     const char* begin = word.c_str();
     char* end = nullptr;
+    if (word == "inf" || word == "+inf" || word == "-inf" || word == "nan") { // as numbers that are not finite are written
+        return Atom(std::strtod(begin, nullptr));
+    }
     bool digit = false;
     for (char c : word) {
         digit = digit || (c >= '0' && c <= '9');
@@ -144,6 +147,92 @@ Value atoms_from(const std::vector<std::string>& words, const std::vector<bool>&
 }
 
 } // namespace
+
+std::string write_state_text(const std::vector<PresetEntry>& entries)
+{
+    std::string out;
+    for (const PresetEntry& e : entries) {
+        out += e.address.str() + " " + value_text(e.value) + "\n";
+    }
+    return out;
+}
+
+StateRead read_state_text(std::string_view text)
+{
+    StateRead result;
+    std::size_t line_number = 0;
+    std::size_t pos = 0;
+    while (pos < text.size()) {
+        std::size_t end = text.find('\n', pos);
+        if (end == std::string_view::npos) {
+            end = text.size();
+        }
+        const std::string_view line = trim(text.substr(pos, end - pos));
+        pos = end + 1;
+        ++line_number;
+        if (line.empty() || line.front() == '#') {
+            continue;
+        }
+        const std::string where = "line " + std::to_string(line_number) + ": ";
+        std::vector<bool> quoted;
+        const std::vector<std::string> words = split_words(line, quoted);
+        if (words[0] == "-") {
+            result.problems.push_back(where + "presets and flags do not belong in a state");
+        } else if (words[0] == "WAIT") {
+            result.problems.push_back(where + "WAIT is not supported");
+        } else if (words.size() < 2) {
+            result.problems.push_back(where + "a command without a value: " + words[0]);
+        } else {
+            result.entries.push_back({Address::parse(words[0]), atoms_from(words, quoted, 1)});
+        }
+    }
+    return result;
+}
+
+std::vector<PresetEntry> changed_state_entries(std::string_view opened, const std::vector<PresetEntry>& edited)
+{
+    const std::vector<PresetEntry> before = read_state_text(opened).entries;
+    std::vector<PresetEntry> changed;
+    for (const PresetEntry& entry : edited) {
+        bool unchanged = false;
+        for (const PresetEntry& old : before) {
+            if (old.address.str() == entry.address.str()) {
+                unchanged = value_text(old.value) == value_text(entry.value); // as written, so that "not a number" equals itself
+                break;
+            }
+        }
+        if (!unchanged) {
+            changed.push_back(entry);
+        }
+    }
+    return changed;
+}
+
+bool same_state_text(std::string_view a, std::string_view b)
+{
+    const auto plain = [](std::string_view text) {
+        std::string out;
+        std::size_t pos = 0;
+        while (pos < text.size()) {
+            std::size_t end = text.find('\n', pos);
+            if (end == std::string_view::npos) {
+                end = text.size();
+            }
+            std::string_view line = text.substr(pos, end - pos);
+            while (!line.empty() && is_blank(line.back())) {
+                line.remove_suffix(1);
+            }
+            out += line;
+            out += '\n';
+            pos = end + 1;
+        }
+        while (!out.empty() && out.back() == '\n') {
+            out.pop_back();
+        }
+        return out;
+    };
+    return plain(a) == plain(b);
+}
 
 ReadResult read_presets_text(std::string_view text)
 {

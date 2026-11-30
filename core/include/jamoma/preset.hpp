@@ -97,6 +97,27 @@ public:
      * @param weighted Pairs of a preset (name or 1-based position) and a factor (negative counts as 0). @return What happened; nothing is sent if a preset is unknown or the factors sum to 0.
      */
     RecallReport mix(const std::vector<std::pair<std::string, double>>& weighted);
+    /** @return The present state: what a new preset would store, the parameters in recall order. */
+    std::vector<PresetEntry> state() const;
+    /**
+     * @brief Sends entries that belong to no preset to their nodes, in order, as commands; no preset changes, and the current one stays.
+     * @param entries The entries. @return What happened (`found` is true).
+     */
+    RecallReport apply(const std::vector<PresetEntry>& entries);
+    /** @return True if the presets differ from those last marked as saved (a new manager starts saved, with none). */
+    bool unsaved() const;
+    /** @brief Takes the present presets as the saved ones (after a file was read or written) and tells the observers. */
+    void mark_saved();
+    /** @return The saved presets in the text form (to move them to another manager). */
+    const std::string& saved_text() const noexcept { return saved_text_; }
+    /** @brief Sets what counts as saved, for a model that is made again. @param text A saved_text(). */
+    void restore_saved_text(std::string text);
+    /**
+     * @brief Tells whether the values have left the current preset: some parameter it names holds something else than it says. A line with a ramp
+     * is compared with the value the ramp ends at; lines with a unit and lines for parameters that do not exist are not compared.
+     * @return False if there is no current preset.
+     */
+    bool altered() const;
     /** @brief Removes a preset. @param name_or_index Its name or 1-based position. @return False if there is none. */
     bool remove(std::string_view name_or_index);
     /** @brief Renames a preset. @param from Its name or 1-based position. @param to The new name (not taken). @return False if not possible. */
@@ -133,14 +154,14 @@ public:
     bool set_description(std::string_view name, std::string text);
     /** @brief Replaces the whole list (what a file reader does); there is no current preset afterwards. @param presets The new list. */
     void replace_all(std::vector<Preset> presets);
+    /** @brief Like replace_all() for presets that are saved already (read from a file): observers never see them as unsaved. @param presets The new list. */
+    void replace_all_saved(std::vector<Preset> presets);
 
 private:
     /** @return The 0-based index a name or 1-based position text refers to. @param key The text. */
     std::optional<std::size_t> find(std::string_view key) const;
-    /** @return The parameters below the model now, as entries in order of priority, name, instance. */
-    std::vector<PresetEntry> store() const;
     /** Sends entries to their nodes as commands. @param entries The entries. @param report Where to count and list what was skipped. */
-    void apply(const std::vector<PresetEntry>& entries, RecallReport& report);
+    void send_entries(const std::vector<PresetEntry>& entries, RecallReport& report);
 
     /** Tells the observers. */
     void changed();
@@ -151,6 +172,7 @@ private:
     Address model_;                  /**< The model. */
     std::vector<Preset> presets_;    /**< The presets. */
     std::optional<std::size_t> current_; /**< The current preset. */
+    std::string saved_text_;         /**< The saved presets in the text form. */
 };
 
 } // namespace jamoma
