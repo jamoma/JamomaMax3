@@ -45,6 +45,14 @@
 		"subpatcher_template": "",
 		"title": "mapper",
 		"boxes": [
+            {"box": {"id": "obj-314", "maxclass": "textbutton", "text": "\u2a2f", "fontsize": 14.0, "annotation": "Set to none", "hint": "Set to none", "numinlets": 1, "numoutlets": 3, "outlettype": ["", "", "int"], "parameter_enable": 0, "patching_rect": [1101.300049, 248.2, 19.0, 19.0], "presentation": 1, "presentation_rect": [419.333344, 51.0, 19.0, 19.0]}},
+            {"box": {"id": "obj-315", "maxclass": "newobj", "text": "t b b", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [1101.300049, 274.2, 40.0, 22.0]}},
+            {"box": {"id": "obj-316", "maxclass": "message", "text": "set none", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [1146.300049, 300.2, 60.0, 22.0]}},
+            {"box": {"id": "obj-317", "maxclass": "message", "text": "none", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [1101.300049, 300.2, 40.0, 22.0]}},
+            {"box": {"id": "obj-310", "maxclass": "textbutton", "text": "\u2a2f", "fontsize": 14.0, "annotation": "Set to none", "hint": "Set to none", "numinlets": 1, "numoutlets": 3, "outlettype": ["", "", "int"], "parameter_enable": 0, "patching_rect": [528.666626, 248.2, 19.0, 19.0], "presentation": 1, "presentation_rect": [419.333344, 27.0, 19.0, 19.0]}},
+            {"box": {"id": "obj-311", "maxclass": "newobj", "text": "t b b", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [528.666626, 274.2, 40.0, 22.0]}},
+            {"box": {"id": "obj-312", "maxclass": "message", "text": "set none", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [573.666626, 300.2, 60.0, 22.0]}},
+            {"box": {"id": "obj-313", "maxclass": "message", "text": "none", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [528.666626, 300.2, 40.0, 22.0]}},
             {"box": {"id": "obj-303", "maxclass": "newobj", "text": "t l l", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [448.666626, 248.2, 40.0, 22.0]}},
             {"box": {"id": "obj-304", "maxclass": "newobj", "text": "route none", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [448.666626, 274.2, 70.0, 22.0]}},
             {"box": {"id": "obj-305", "maxclass": "newobj", "text": "t b l", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [448.666626, 300.2, 40.0, 22.0]}},
@@ -10338,7 +10346,7 @@
 					"presentation_rect": [
 						80.333344,
 						50.0,
-						358.0,
+						338.0,
 						26.0
 					],
 					"viewvisibility": 1
@@ -10376,7 +10384,7 @@
 					"presentation_rect": [
 						80.333344,
 						26.0,
-						358.0,
+						338.0,
 						26.0
 					],
 					"viewvisibility": 1
@@ -14898,6 +14906,16 @@
 			}
 		],
 		"lines": [
+            {"patchline": {"destination": ["obj-315", 0], "source": ["obj-314", 0]}},
+            {"patchline": {"destination": ["obj-316", 0], "source": ["obj-315", 1]}},
+            {"patchline": {"destination": ["obj-90", 0], "source": ["obj-316", 0]}},
+            {"patchline": {"destination": ["obj-317", 0], "source": ["obj-315", 0]}},
+            {"patchline": {"destination": ["obj-300", 0], "source": ["obj-317", 0]}},
+            {"patchline": {"destination": ["obj-311", 0], "source": ["obj-310", 0]}},
+            {"patchline": {"destination": ["obj-312", 0], "source": ["obj-311", 1]}},
+            {"patchline": {"destination": ["obj-91", 0], "source": ["obj-312", 0]}},
+            {"patchline": {"destination": ["obj-313", 0], "source": ["obj-311", 0]}},
+            {"patchline": {"destination": ["obj-303", 0], "source": ["obj-313", 0]}},
             {"patchline": {"destination": ["obj-303", 0], "source": ["obj-91", 0]}},
             {"patchline": {"destination": ["obj-169", 0], "source": ["obj-303", 1]}},
             {"patchline": {"destination": ["obj-304", 0], "source": ["obj-303", 0]}},

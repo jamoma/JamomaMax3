@@ -13,6 +13,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **The reference page** keeps a readable width in a large window, and does not break names and types in a narrow one.
 - **Numbers** are written out (`100.0`, not `1e+02`) wherever they become text, except very large and very small ones.
 - **The mapper views** set the minimum and maximum from the range of what is chosen as input or output.
+- **The `mapper` views** have a button that clears the input or the output; setting `output` to `none` now releases it.
 - **The namespace browser** follows the colours of the Max theme and labels its search field.
 - **Fixed:** in the `mapper`, choosing the output from the namespace browser no longer sets the input too.
 - **An inspector** (`j.inspector`) shows the attributes of a parameter, message or return, with the possible values.

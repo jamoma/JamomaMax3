@@ -221,6 +221,8 @@ Corrections after the author went through the help patchers:
 - **The mapper views fetch the range** of an input or output as soon as it is chosen, as **Get** does (new; the old views left 0 and 1 until
   **Get** was pressed). A preset or a message that sets `input` or `output` leaves the minimum and maximum alone.
 - **The namespace browser** takes the colours of the Max theme, and its top field is labelled **Search:**.
+- **Input and output of the `mapper` can be cleared:** the new **⨯** beside each browser button sets `input` or `output` to `none`, and `none`
+  now releases both. The old model dropped it on the way to the output, which went on addressing the old parameter. Minimum and maximum stay.
 - `limiter~`: the description of `limiter/active` speaks of the limiter, no longer of the saturation effect.
 
 ## Audio (milestone 6)
