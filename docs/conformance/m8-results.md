@@ -1,8 +1,9 @@
 # Milestone 8 results
 
 **Headline:** cue scripts work again. The `cue_script` model runs the old script format, now through the object `j.cue_script`, and all cues of
-the old demo script run in a Max test. Every local test passes (run of 1 December 2026, below). The author has not yet tried it, and nothing of
-the milestone has been on the build server.
+the old demo script run in a Max test. A full local run passed apart from a documentation check, repaired since (run of 1 December 2026,
+below). The author then found that saving a patch crashed Max; that is repaired too (below). The build passes on macOS and Windows. The author
+has not yet reported on their own cue scripts.
 
 ## Full run of 1 December 2026
 
@@ -39,6 +40,11 @@ In the model test, each save step now first puts other content in the file, so t
 
 Run after the repair, same machine: the 598 unit tests, Doxygen, the reference pages, the tool tests of `tools/package` and the package
 references pass; the 6 Max tests of `cue_script` pass; its 4 patchers load without errors. The rest of the full run was not repeated.
+
+## Build server
+
+1 December 2026, commit `ddca3a6` of branch `milestone-8`: build, unit tests, Python tool tests and the Doxygen check **pass on macOS and
+Windows** (run 46588979733). The server now also runs the tool tests of `tools/package`.
 
 ## The Max tests of cue scripts
 
@@ -95,7 +101,7 @@ A fresh Opus reviewer read the code, the scripts and the documents. No critical 
 - A cue named by a number (`CUE 01`) was not found by `cue 01`.
 - A script with carriage-return line ends was read as empty, without a message.
 - **Edit with** set to `none` tried to open an application of that name.
-- An include order that could break the Windows build (not verified: no build there yet).
+- An include order that could break the Windows build.
 
 Left, minor:
 
@@ -108,5 +114,5 @@ Left, minor:
 
 ## Not covered
 
-- Windows: not built on the server, and not tried with Max.
+- Windows with Max.
 - `cue_manager`, the older `j.cue` text format, a command that stops a cue, and a graphical cue tool (all in `docs/later.md`).
