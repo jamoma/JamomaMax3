@@ -1,9 +1,8 @@
 # Milestone 8 results
 
 **Headline:** cue scripts work again. The `cue_script` model runs the old script format, now through the object `j.cue_script`, and all cues of
-the old demo script run in a Max test. A full local run passed apart from a documentation check, repaired since (run of 1 December 2026,
-below). The author then found that saving a patch crashed Max; that is repaired too (below). The build passes on macOS and Windows. The author
-has not yet reported on their own cue scripts.
+the old demo script run in a Max test. The author has tried the checks below on 1 December 2026 and reported no problem. **The final full run
+is still to be made:** the last one was made early that day, before the changes that followed it.
 
 ## Full run of 1 December 2026
 
@@ -41,10 +40,38 @@ In the model test, each save step now first puts other content in the file, so t
 Run after the repair, same machine: the 598 unit tests, Doxygen, the reference pages, the tool tests of `tools/package` and the package
 references pass; the 6 Max tests of `cue_script` pass; its 4 patchers load without errors. The rest of the full run was not repeated.
 
+## Changes after the author began testing
+
+All on 1 December 2026. Each row says what ran for that change, on macOS 27.2 arm64, Max 9.
+
+| Change | What ran | Result |
+|---|---|---|
+| An editor bundle and package "Jamoma" for TextMate and Sublime Text; the demo script is `cue_script.demo.cuescript.txt` | Tool tests of `tools/package`, package references; the demo Max test and the 4 load checks after the rename; tried in both editors | pass |
+| An attribute is written `name:attribute`; the slash after the colon is deprecated and reported. A model takes `<name>:<attribute>` at its inlet (it did not) | 602 unit tests, Doxygen, tool tests; 47 Max tests of cue scripts, `j.model`, `j.send`, `j.receive` and `j.remote`; 5 patchers loaded | pass |
+| The five older message names of the model are removed; `get_state` leaves an empty line after each model | 602 unit tests, Doxygen, tool tests; the 6 Max tests of `cue_script`; 2 patchers loaded | pass |
+| The message at start names the commit | Unit tests, Doxygen, tool tests; the message seen in the Max console | pass |
+| The `qmetro` help patcher no longer changes the unit of `time` | Tool tests, package references; the help patcher loaded | pass |
+| Comments of the demo script; `scripts/install-editors.sh` | Tool tests (70 in `tools/package`); the author ran the script | pass |
+
+## Tried by the author
+
+1 December 2026, all reported as working:
+
+- Their own cue scripts, in the patches that used them. To be repeated as more models are ported: many patches use models not yet there.
+- **Edit with**; saving twice in quick succession from the editor.
+- **View** while a cue waits, closed with and without a change; **Get State** while View is open keeps the edits, and ends each model's lines
+  with an empty line.
+- **Save Script As**; the tick of the cue menu; no patch needed one of the removed message names.
+- The console warning for the slash form; the commit id in the message at start.
+- The install script; snippets, cue and preset lists in Sublime Text and TextMate, and the preset syntax in TextMate.
+
+Not tried, as the author does not do it in performance: a cue with a line that deletes the model.
+
 ## Build server
 
-1 December 2026, commit `ddca3a6` of branch `milestone-8`: build, unit tests, Python tool tests and the Doxygen check **pass on macOS and
-Windows** (run 46588979733). The server now also runs the tool tests of `tools/package`.
+Build, unit tests, Python tool tests and the Doxygen check on macOS and Windows, 1 December 2026. The server now also runs the tool tests of
+`tools/package`. The latest finished run when this was written passed on both: commit `9f2b8f2` (run 46703485769). The runs for the commits
+after it were still going.
 
 ## The Max tests of cue scripts
 
@@ -53,22 +80,9 @@ Windows** (run 46588979733). The server now also runs the tool tests of `tools/p
 | `cue_script_demo_constructs` | Each kind of line in the demo script against the real objects, checked before the object was built |
 | `cue_script_run` | Order, waits, ramps, a cue that starts another, unknown names and addresses |
 | `cue_script_files` | Reading, saving, the file watcher |
-| `cue_script_model` | The model's messages, the older names, the cue menu, saving to a bare file name |
+| `cue_script_model` | The model's messages (and that the older names do nothing), the cue menu, saving to a bare file name |
 | `cue_script_demo` | All seven cues of the demo script, with the output muted and a copy of the script that keeps it silent |
 | `cue_script_save` | Saving a patcher that holds every external (added after the full run) |
-
-## For the author to try
-
-No test can do these.
-
-1. **Your own cue scripts**, in the patches that used them. This is the real test of the milestone.
-2. **Edit with**, using TextEdit and then your own editor.
-3. Save from that editor: the script should be taken up, also a second time soon after the first.
-4. **View** while a cue is waiting: edit and close the window (the edit takes effect and ends the cue), and close it without changes (the cue
-   goes on).
-5. **Get State** while the View window is open: the edits in View must survive.
-6. The cue menu ticks the cue that was run last.
-7. A cue with a line that deletes the model, if any of your patches does such a thing.
 
 ## Differences from the old model
 
@@ -89,13 +103,16 @@ Not discussed beforehand; any can be changed.
 
 - Saving to a file name without a folder had never worked in `j.cue`, `j.model` or `j.cue_script`; it now saves beside the top-level patcher.
 - A `j.model` in the same patcher as `cue_script.module` makes the module's model its child, so addresses change.
-- **Older, not changed:** setting a unit or dataspace does not convert the stored value. The old library did not convert it either.
+- Saving a patch that held `j.cue_script` crashed Max (above).
+- A model did not take `<name>:<attribute>` at its inlet: it sent the words to the parameter as a value.
+- **Older, not changed:** setting a unit or dataspace does not convert the stored value, and the patch below receives numbers in the new unit.
+  The old library did not convert it either. One unit for each parameter is the author's design.
 
 ## Final review
 
 A fresh Opus reviewer read the code, the scripts and the documents. No critical fault. Fixed:
 
-- **Get State** closed the View window and lost its edits (no automated test: see the author's list).
+- **Get State** closed the View window and lost its edits (no automated test: checked by the author).
 - `script/save` with a bare file name failed.
 - A cue named by a number (`CUE 01`) was not found by `cue 01`.
 - A script with carriage-return line ends was read as empty, without a message.
@@ -114,4 +131,8 @@ Left, minor:
 ## Not covered
 
 - Windows with Max.
+- Setting the parameters of a ramp function (`powerValue`, `width` and the like) from a cue script or `j.send`: the old library appears to have
+  allowed it, so an old script that does would not run fully (`docs/later.md`; found by reading the code, not tried).
+- Max crashed once while closing a patcher (1 December 2026, on its timer thread, with no Jamoma code on any thread). 25 automated runs with the
+  cue script help patcher did not reproduce it; the cause is unknown.
 - `cue_manager`, the older `j.cue` text format, a command that stops a cue, and a graphical cue tool (all in `docs/later.md`).
