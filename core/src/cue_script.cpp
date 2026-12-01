@@ -130,6 +130,7 @@ std::string write_models_state(const Namespace& ns)
                 out += " " + text::written_word(atom);
             out += "\n";
         }
+        out += "\n"; // an empty line between one model and the next
     }
     return out;
 }

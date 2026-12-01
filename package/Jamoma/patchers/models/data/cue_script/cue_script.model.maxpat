@@ -334,76 +334,6 @@
                     "patching_rect": [ 691.0, 434.0, 76.0, 22.0 ],
                     "text": "prepend cue"
                 }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "id": "obj-150",
-                    "linecount": 4,
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
-                    "patching_rect": [ 406.0, 335.0, 138.0, 62.0 ],
-                    "text": "j.message loadScript @type string @description \"Older name of script/read.\""
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "id": "obj-151",
-                    "linecount": 5,
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
-                    "patching_rect": [ 577.0, 335.0, 112.0, 76.0 ],
-                    "text": "j.message view @type none @description \"Older name of script/view.\""
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "id": "obj-152",
-                    "linecount": 5,
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
-                    "patching_rect": [ 855.0, 335.0, 119.0, 76.0 ],
-                    "text": "j.message editWith @type string @description \"Older name of script/edit_with.\""
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "id": "obj-153",
-                    "linecount": 4,
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
-                    "patching_rect": [ 1008.0, 335.0, 131.0, 62.0 ],
-                    "text": "j.message saveScript @type string @description \"Older name of script/save.\""
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "id": "obj-154",
-                    "linecount": 4,
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
-                    "patching_rect": [ 1264.0, 335.0, 135.0, 62.0 ],
-                    "text": "j.message getState @type none @description \"Older name of get_state.\""
-                }
             }
         ],
         "lines": [
@@ -549,36 +479,6 @@
                 "patchline": {
                     "destination": [ "obj-100", 0 ],
                     "source": [ "obj-142", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-110", 0 ],
-                    "source": [ "obj-150", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-140", 0 ],
-                    "source": [ "obj-151", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-112", 0 ],
-                    "source": [ "obj-152", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-111", 0 ],
-                    "source": [ "obj-153", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-141", 0 ],
-                    "source": [ "obj-154", 0 ]
                 }
             },
             {

@@ -513,7 +513,8 @@ TEST_CASE("cue_script_the_present_values_of_every_model_models_in_order_of_prior
     Held go(ns, "/b/go", jamoma::DataType::Integer, {Atom(1)}, jamoma::Service::Message);
     Held meter(ns, "/b/meter", jamoma::DataType::Integer, {Atom(1)}, jamoma::Service::Return);
     Held empty(ns, "/b/none", jamoma::DataType::None, {});
-    REQUIRE(jamoma::write_models_state(ns) == "# Module b\n/b/y 5\n# Module a\n/a/level 3\n/a/sub/x 4\n");
+    // an empty line ends the lines of each model
+    REQUIRE(jamoma::write_models_state(ns) == "# Module b\n/b/y 5\n\n# Module a\n/a/level 3\n/a/sub/x 4\n\n");
 }
 
 /** Present values read back as they were. */

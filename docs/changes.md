@@ -292,7 +292,9 @@ The `cue_script` model and view are the old patchers; the script handling inside
 - `script/save` with a name without a folder writes beside the top-level patch, not beside the model.
 - A file saved without changes leaves a running cue alone. A file that has no cue leaves the script in use as it is.
 - The window of `script/view` takes an edited text into use when it is closed; the file changes only with `script/save`.
-- The message names of the older version (`loadScript`, `view`, `editWith`, `saveScript`, `getState`) work beside the present ones.
+- The message names of the older version (`loadScript`, `view`, `editWith`, `saveScript`, `getState`) are gone: use `script/read`,
+  `script/view`, `script/edit_with`, `script/save` and `get_state`.
+- The text of `get_state` has an empty line after the lines of each model.
 - The help patcher has no tab for the TextMate bundle (it showed a web page) and no `cue_conventions` box (development notes).
 - The demo script is `cue_script.demo.cuescript.txt` (was `cue_script.demoscript.txt`), so that the editor packages give it their syntax.
 - The demo script has the present parameter names: `/filter_help/type` (was `filtertype`), `/filter_help/gain` (was `filtergain`),

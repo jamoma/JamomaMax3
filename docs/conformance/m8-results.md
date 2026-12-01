@@ -80,8 +80,7 @@ Not discussed beforehand; any can be changed.
 
 - A file is looked at once more 1.1 s after it is watched, because Max's file watcher missed a save made within a second of a read.
 - If the file changes but its content does not, a script edited in the View window stays in use.
-- The older message names (`loadScript`, `view`, `editWith`, `saveScript`, `getState`) are `j.message` objects, so they show in a namespace
-  browser beside the present names.
+- The older message names (`loadScript` and the like) were kept at first; the author had them removed on 1 December 2026.
 - `j.cue` now writes quotes around a text that would otherwise read back as a number.
 - Left as they are: `1A`-style hexadecimal numbers, backslashes inside quotes (an escape, as in Max), `,` and `;` kept inside words, **Edit
   with** given the path of a program instead of an application's name, and the order of cues sent from the scheduler thread and the main thread.
