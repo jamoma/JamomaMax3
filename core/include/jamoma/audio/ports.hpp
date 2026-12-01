@@ -26,6 +26,9 @@
 
 namespace jamoma::audio {
 
+/** The most signals sent to one input (j.send~) that are added; more are ignored. */
+inline constexpr std::size_t kMaxInputSources = 64;
+
 /** What an input lets others read. It lives as long as anybody holds it. */
 struct InputFeed {
     /** @param channels The channel count. */
@@ -57,9 +60,21 @@ public:
     /** Audio thread. @param in One array for each channel. @param out The same; may be the arrays of `in`. @param frames The block length. */
     void process(const double* const* in, double* const* out, std::size_t frames) noexcept;
 
+    /**
+     * Main thread: another signal that enters this input (a j.send~), added to the cord signal one block late, before mute and bypass. At most
+     * kMaxInputSources are taken in; more are ignored. @param source The sender's signal; the same one is added once.
+     */
+    void add_source(std::shared_ptr<SharedSignal> source);
+    /** Main thread: stops adding a signal. @param source The signal passed to add_source(); unknown: nothing. */
+    void remove_source(const SharedSignal* source);
+    /** @return True once after each prepare() if a source had another block size or rate (and so added silence). */
+    bool take_mismatch() noexcept;
+
 private:
+    struct Extra;                              /**< The added sources, defined in the source file. */
     const std::size_t channels_;               /**< The channel count. */
     const std::shared_ptr<InputFeed> feed_;    /**< What others read. */
+    std::unique_ptr<Extra> extra_;             /**< The added sources. */
     std::atomic<bool> mute_{false};            /**< Muted. */
     Ramped gate_{1.0};                         /**< 1 open, 0 while muted or bypassed. */
     std::vector<double> block_;                /**< The block that entered, all channels. */

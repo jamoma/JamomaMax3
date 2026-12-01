@@ -42,6 +42,7 @@ add_library(jamoma_core SHARED
     src/audio/ports.cpp
     src/audio/amenities.cpp
     src/audio/receive.cpp
+    src/audio/send.cpp
     src/audio/dc_blocker.cpp
     src/audio/switches.cpp
     src/audio/panorama.cpp
@@ -108,6 +109,7 @@ add_executable(jamoma_core_tests
     tests/audio_ports_test.cpp
     tests/audio_amenities_test.cpp
     tests/audio_receive_test.cpp
+    tests/audio_send_test.cpp
     tests/audio_effects_test.cpp
     tests/running_stats_test.cpp
     tests/audio_limiter_test.cpp)

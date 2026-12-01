@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <mutex>
 
 namespace jamoma::audio {
 
@@ -44,8 +45,37 @@ void shape(std::vector<double>& storage, std::vector<double*>& pointers, std::si
 
 } // namespace
 
+/** One signal that is sent to an input. */
+struct SentSource {
+    std::shared_ptr<SharedSignal> signal;   /**< The sender's ring. */
+    Follow follow;                          /**< Audio thread: the reader's memory of it. */
+    std::uint64_t prepared = 0;             /**< Audio thread: the chain the memory belongs to. */
+};
+
+/** What the audio thread adds. */
+struct SentList {
+    std::vector<std::shared_ptr<SentSource>> sources;   /**< The sources. */
+};
+
+/** The signals sent to an input. */
+struct AudioInput::Extra {
+    std::mutex mutex;                                   /**< Guards `sources` (main thread). */
+    std::vector<std::shared_ptr<SentSource>> sources;   /**< All that were added. */
+    Handoff<SentList> handoff;                          /**< To the audio thread. */
+    SignalReader reader;                                /**< Reads the rings, one block late. */
+    std::atomic<std::uint64_t> chain{1};                /**< Counts prepare(), so that the memories start anew. */
+
+    /** Hands the sources to the audio thread; the mutex is locked. */
+    void publish()
+    {
+        auto list = std::make_shared<SentList>();
+        list->sources = sources;
+        handoff.publish(std::move(list));
+    }
+};
+
 AudioInput::AudioInput(std::size_t channels)
-    : Data(Service::Return), channels_(std::max<std::size_t>(channels, 1)), feed_(std::make_shared<InputFeed>(channels_))
+    : Data(Service::Return), channels_(std::max<std::size_t>(channels, 1)), feed_(std::make_shared<InputFeed>(channels_)), extra_(std::make_unique<Extra>())
 {
     const auto apply = [this](bool mute, bool bypass) {
         mute_.store(mute);
@@ -68,6 +98,38 @@ AudioInput::AudioInput(std::size_t channels)
 
 AudioInput::~AudioInput() = default;
 
+void AudioInput::add_source(std::shared_ptr<SharedSignal> source)
+{
+    if (!source) {
+        return;
+    }
+    std::lock_guard<std::mutex> lock(extra_->mutex);
+    if (extra_->sources.size() >= kMaxInputSources) {
+        return;
+    }
+    for (const auto& s : extra_->sources) {
+        if (s->signal == source) {
+            return;
+        }
+    }
+    auto entry = std::make_shared<SentSource>();
+    entry->signal = std::move(source);
+    extra_->sources.push_back(std::move(entry));
+    extra_->publish();
+}
+
+void AudioInput::remove_source(const SharedSignal* source)
+{
+    std::lock_guard<std::mutex> lock(extra_->mutex);
+    const auto it = std::find_if(extra_->sources.begin(), extra_->sources.end(), [&](const auto& s) { return s->signal.get() == source; });
+    if (it != extra_->sources.end()) {
+        extra_->sources.erase(it);
+        extra_->publish();
+    }
+}
+
+bool AudioInput::take_mismatch() noexcept { return extra_->reader.take_mismatch(); }
+
 void AudioInput::set_mute(bool on) { set_attribute("mute", Value{Atom(on ? 1 : 0)}); }
 
 void AudioInput::set_bypass(bool on) { set_attribute("bypass", Value{Atom(on ? 1 : 0)}); }
@@ -80,6 +142,8 @@ void AudioInput::prepare(std::size_t frames, double sample_rate)
     gate_.prepare(sample_rate);
     feed_->raw->restart(frames, sample_rate);
     feed_->dry->restart(frames, sample_rate);
+    extra_->reader.restart(sample_rate);
+    extra_->chain.fetch_add(1);
 }
 
 void AudioInput::process(const double* const* in, double* const* out, std::size_t frames) noexcept
@@ -90,10 +154,22 @@ void AudioInput::process(const double* const* in, double* const* out, std::size_
         }
         return;
     }
-    // The signal that enters is formed in a buffer of its own before it is shared: signals sent to the input (j.send~) can be added here later.
+    // The signal that enters is formed in a buffer of its own before it is shared: the cord signal, then the signals sent to the input (j.send~).
     for (std::size_t c = 0; c < channels_; ++c) {
         std::copy_n(in[c], frames, pointers_[c]);
     }
+    if (const SentList* list = extra_->handoff.acquire()) {
+        const std::uint64_t chain = extra_->chain.load();
+        for (const std::shared_ptr<SentSource>& source : list->sources) {
+            if (source->prepared != chain) {
+                source->prepared = chain;
+                source->follow = Follow{};
+            }
+            extra_->reader.add(*source->signal, source->follow, pointers_.data(), channels_, frames);
+        }
+    }
+    extra_->handoff.release();
+    extra_->reader.advance(frames);
     feed_->raw->write(pointers_.data(), frames);
     gate_.fill(gains_.data(), frames);
     for (std::size_t c = 0; c < channels_; ++c) {
