@@ -43,3 +43,12 @@ The menu that replaced the browser window has no search. If large patches make t
 - **`j.cue` and the old text files:** the old `j.cue` wrote cues as `- cue <name>`; the new object reads and writes `CUE <name>`, so old
   `j.cue` files are not read.
 - **Stopping a cue** is only possible by starting another.
+
+## The `vst~` model (noted 1 December 2026)
+
+Left out of milestone 9 at the author's wish: it may be more complex than the other audio models. The old model (`stereo/plugins/vst`) hosts a plug-in
+through Max's `vst~`, with the parameters `vst/program` and `vst/plug`, the messages `vst/open`, `vst/title`, `vst/read`, `vst/write/bank`,
+`vst/write/program`, `program`, `note`, `pitchbend`, `monoAftertouch` and `polyAftertouch`, the returns `vst/parameters`, `vst/programs` and
+`vst/available_plugins`, one JavaScript file and the patcher `j.vst_bind_to_parameter`, which binds a plug-in's parameter to a model parameter. What can
+be tested depends on a plug-in being installed on the machine.
+
