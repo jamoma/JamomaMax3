@@ -235,7 +235,8 @@ using Sends = std::vector<std::string>;
 
 } // namespace
 
-TEST_CASE("cue script: a cue starts at CUE and takes the first word as its name")
+/** A cue starts at CUE and takes the first word as its name. */
+TEST_CASE("cue_script_a_cue_starts_at_cue_and_takes_the_first_word_as_its_name", "[cue_script]")
 {
     const CueScript s = read_cue_script("CUE sweep # (fold)\n /f/x 3000 ramp 3000\n WAIT 6000 # c\n# (end)\nCUE two words\n");
     REQUIRE(s.names() == std::vector<std::string>{"sweep", "two"});
@@ -253,13 +254,15 @@ TEST_CASE("cue script: a cue starts at CUE and takes the first word as its name"
     REQUIRE(s.find("three") == nullptr);
 }
 
-TEST_CASE("cue script: comments are cut anywhere but inside quotes")
+/** Comments are cut anywhere but inside quotes. */
+TEST_CASE("cue_script_comments_are_cut_anywhere_but_inside_quotes", "[cue_script]")
 {
     REQUIRE(steps_of("/a 1#x")[0].value == Value{Atom(1)});
     REQUIRE(steps_of("/a \"b # c\" # d")[0].value == Value{Atom("b # c")});
 }
 
-TEST_CASE("cue script: numbers keep their kind")
+/** Numbers keep their kind. */
+TEST_CASE("cue_script_numbers_keep_their_kind", "[cue_script]")
 {
     const Value v = steps_of("/a 0. 1 -2.5 x \"3\"")[0].value;
     REQUIRE(v.size() == 5);
@@ -271,7 +274,8 @@ TEST_CASE("cue script: numbers keep their kind")
     REQUIRE(v[4].as_symbol() == "3");
 }
 
-TEST_CASE("cue script: an address alone sends no value, and attribute addresses pass through")
+/** An address alone sends no value, and attribute addresses pass through. */
+TEST_CASE("cue_script_an_address_alone_sends_no_value_and_attribute_addresses_pass_through", "[cue_script]")
 {
     const auto steps = steps_of("/m/preset/clear\n/o/audio/gain:/ramp/function easeInOutSine");
     REQUIRE(steps.size() == 2);
@@ -280,7 +284,8 @@ TEST_CASE("cue script: an address alone sends no value, and attribute addresses 
     REQUIRE(steps[1].value == Value{Atom("easeInOutSine")});
 }
 
-TEST_CASE("cue script: faulty lines are reported and skipped")
+/** Faulty lines are reported and skipped. */
+TEST_CASE("cue_script_faulty_lines_are_reported_and_skipped", "[cue_script]")
 {
     const CueScript s = read_cue_script("/before 1\n"     // 1: ignored without a word
                                         "CUE\n"           // 2: no name
@@ -305,7 +310,8 @@ TEST_CASE("cue script: faulty lines are reported and skipped")
         REQUIRE(s.problems[i].rfind("line " + std::to_string(lines[i]) + ": ", 0) == 0);
 }
 
-TEST_CASE("cue script: files from other systems are read")
+/** Files from other systems are read. */
+TEST_CASE("cue_script_files_from_other_systems_are_read", "[cue_script]")
 {
     const CueScript s = read_cue_script("\xEF\xBB\xBF" "CUE forspill-\xC3\xA6\xC3\xB8\xC3\xA5\r\n\t/a\t1\r\nWAIT 10\r\n");
     REQUIRE(s.problems.empty());
@@ -314,7 +320,8 @@ TEST_CASE("cue script: files from other systems are read")
     REQUIRE(s.cues[0].steps[0].value == Value{Atom(1)});
 }
 
-TEST_CASE("cue script: the old demo script is read")
+/** The old demo script is read. */
+TEST_CASE("cue_script_the_old_demo_script_is_read", "[cue_script]")
 {
     const CueScript s = read_cue_script(kDemo);
     REQUIRE(s.problems.empty());
@@ -326,7 +333,8 @@ TEST_CASE("cue script: the old demo script is read")
     REQUIRE(s.find("initialisation")->steps.size() > 20);
 }
 
-TEST_CASE("cue script player: lines go out up to a wait, after the current event")
+/** Lines go out up to a wait, after the current event. */
+TEST_CASE("cue_script_player_lines_go_out_up_to_a_wait_after_the_current_event", "[cue_script]")
 {
     Rig r("CUE a\n/x 1\n/y 2\nWAIT 6000\n/z 3\n");
     REQUIRE(r.player->cue("a"));
@@ -346,7 +354,8 @@ TEST_CASE("cue script player: lines go out up to a wait, after the current event
     REQUIRE_FALSE(r.player->running());
 }
 
-TEST_CASE("cue script player: a new cue ends the one that waits")
+/** A new cue ends the one that waits. */
+TEST_CASE("cue_script_player_a_new_cue_ends_the_one_that_waits", "[cue_script]")
 {
     Rig r("CUE a\n/a 1\nWAIT 100\n/a 2\nCUE b\n/b 1\n");
     r.player->cue("a");
@@ -359,7 +368,8 @@ TEST_CASE("cue script player: a new cue ends the one that waits")
     REQUIRE(r.take() == Sends{"/a 1", "/b 1"});
 }
 
-TEST_CASE("cue script player: a line that starts a cue ends its own")
+/** A line that starts a cue ends its own. */
+TEST_CASE("cue_script_player_a_line_that_starts_a_cue_ends_its_own", "[cue_script]")
 {
     Rig r("CUE a\n/go 1\n/a 2\nCUE b\n/b 1\n");
     r.on_send = [&](const std::string& a) {
@@ -373,7 +383,8 @@ TEST_CASE("cue script player: a line that starts a cue ends its own")
     REQUIRE(r.take() == Sends{"/b 1"});
 }
 
-TEST_CASE("cue script player: a cue that calls itself sends once each time round")
+/** A cue that calls itself sends once each time round. */
+TEST_CASE("cue_script_player_a_cue_that_calls_itself_sends_once_each_time_round", "[cue_script]")
 {
     Rig r("CUE a\n/again\n/never\n");
     r.on_send = [&](const std::string&) { r.player->cue("a"); };
@@ -384,7 +395,8 @@ TEST_CASE("cue script player: a cue that calls itself sends once each time round
     }
 }
 
-TEST_CASE("cue script player: a line may read another script, stop the player or destroy it")
+/** A line may read another script, stop the player or destroy it. */
+TEST_CASE("cue_script_player_a_line_may_read_another_script_stop_the_player_or_destroy_it", "[cue_script]")
 {
     for (int what = 0; what < 3; ++what) {
         Rig r("CUE a\n/x 1\n/y 2\nWAIT 10\n/z 3\n");
@@ -405,7 +417,8 @@ TEST_CASE("cue script player: a line may read another script, stop the player or
     }
 }
 
-TEST_CASE("cue script player: nothing put off runs after the player is gone")
+/** Nothing put off runs after the player is gone. */
+TEST_CASE("cue_script_player_nothing_put_off_runs_after_the_player_is_gone", "[cue_script]")
 {
     Rig r("CUE a\n/x 1\nWAIT 10\n/y 2\n");
     r.player->cue("a");
@@ -421,7 +434,8 @@ TEST_CASE("cue script player: nothing put off runs after the player is gone")
     REQUIRE(s.take() == Sends{"/x 1"});
 }
 
-TEST_CASE("cue script player: a new script ends the cue, an unknown name does not")
+/** A new script ends the cue, an unknown name does not. */
+TEST_CASE("cue_script_player_a_new_script_ends_the_cue_an_unknown_name_does_not", "[cue_script]")
 {
     Rig r("CUE a\n/x 1\nWAIT 10\n/y 2\n");
     r.player->cue("a");
@@ -441,7 +455,8 @@ TEST_CASE("cue script player: a new script ends the cue, an unknown name does no
     REQUIRE(r.player->script().names() == Sends{"a"});
 }
 
-TEST_CASE("cue script player: view freeze and highlight are skipped, what nothing answers is reported once a run")
+/** View freeze and highlight are skipped, what nothing answers is reported once a run. */
+TEST_CASE("cue_script_player_view_freeze_and_highlight_are_skipped_what_nothing_answers_is_reported_once_a_run", "[cue_script]")
 {
     Rig r("CUE a\n/m/view/freeze 0\n/m/view/highlight green\n/none 1\n/none 2\nWAIT 1\n/none 3\n/other/none 4\n");
     for (int run = 1; run <= 2; ++run) {
@@ -474,7 +489,8 @@ struct Held {
 
 } // namespace
 
-TEST_CASE("cue script: the present values of every model, models in order of priority")
+/** The present values of every model, models in order of priority. */
+TEST_CASE("cue_script_the_present_values_of_every_model_models_in_order_of_priority", "[cue_script]")
 {
     jamoma::Namespace ns;
     jamoma::Model b(ns, jamoma::Address::parse("/b"));
@@ -490,7 +506,8 @@ TEST_CASE("cue script: the present values of every model, models in order of pri
     REQUIRE(jamoma::write_models_state(ns) == "# Module b\n/b/y 5\n# Module a\n/a/level 3\n/a/sub/x 4\n");
 }
 
-TEST_CASE("cue script: present values read back as they were")
+/** Present values read back as they were. */
+TEST_CASE("cue_script_present_values_read_back_as_they_were", "[cue_script]")
 {
     jamoma::Namespace ns;
     jamoma::Model m(ns, jamoma::Address::parse("/m"));
@@ -504,7 +521,8 @@ TEST_CASE("cue script: present values read back as they were")
     REQUIRE(script.cues[0].steps[0].value.size() == words.size());
 }
 
-TEST_CASE("cue script: the command of the external editor")
+/** The command of the external editor. */
+TEST_CASE("cue_script_the_command_of_the_external_editor", "[cue_script]")
 {
     using jamoma::EditorSystem;
     using jamoma::editor_command;
@@ -519,7 +537,8 @@ TEST_CASE("cue script: the command of the external editor")
     REQUIRE(editor_command(EditorSystem::Windows, "C:/e.exe", file) == Sends{"C:/e.exe", file});
 }
 
-TEST_CASE("cue script: a cue named by a number is found however the number is written")
+/** A cue named by a number is found however the number is written. */
+TEST_CASE("cue_script_a_cue_named_by_a_number_is_found_however_the_number_is_written", "[cue_script]")
 {
     const CueScript s = read_cue_script("CUE 01\n/a 1\nCUE 1.50\n/b 1\nCUE 3.0\nCUE x1\nCUE 1\n");
     REQUIRE(s.names() == std::vector<std::string>{"01", "1.50", "3.0", "x1"});
@@ -532,7 +551,8 @@ TEST_CASE("cue script: a cue named by a number is found however the number is wr
     REQUIRE(s.find("2") == nullptr);
 }
 
-TEST_CASE("cue script: lines may end with a carriage return alone")
+/** Lines may end with a carriage return alone. */
+TEST_CASE("cue_script_lines_may_end_with_a_carriage_return_alone", "[cue_script]")
 {
     const CueScript s = read_cue_script("CUE a\r/a/b 1\rWAIT 5\r\rCUE b\r/a/b 2\r");
     REQUIRE(s.problems.empty());

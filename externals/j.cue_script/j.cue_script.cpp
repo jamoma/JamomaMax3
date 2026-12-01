@@ -22,6 +22,7 @@
 #if !defined(_WIN32)
 #include <spawn.h>
 #include <sys/wait.h>
+/** The environment of this process, handed on to the external editor. */
 extern char** environ;
 #endif
 
