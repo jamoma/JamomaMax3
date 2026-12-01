@@ -15,6 +15,7 @@
 
 #include <string>
 
+#include "jamoma_commit.hpp"
 #include "jamoma/address.hpp"
 #include "jamoma/registry.hpp"
 #include "jamoma/version.hpp"
@@ -32,8 +33,10 @@ public:
     c74::min::message<> maxclass_setup{this, "maxclass_setup", MIN_FUNCTION {
         if (jamoma::Registry::instance().try_attach_loader(jamoma::kAbiVersion)) {
             jamoma::set_deprecation_report([](const std::string& text) { c74::max::object_warn(nullptr, "Jamoma: %s", text.c_str()); });
-            c74::max::post("Jamoma %d.%d.%d (abi %d) loaded", jamoma::version().major,
-                jamoma::version().minor, jamoma::version().patch, jamoma::abi_version());
+            const std::string commit = JAMOMA_COMMIT; // empty in a build without git
+            const std::string built_from = commit.empty() ? std::string() : " (" + commit + ")";
+            c74::max::post("Jamoma %d.%d.%d%s (abi %d) loaded", jamoma::version().major, jamoma::version().minor,
+                jamoma::version().patch, built_from.c_str(), jamoma::abi_version());
         } else {
             c74::max::error("Jamoma: core ABI mismatch (loader built for abi %d, library is abi %d)",
                 jamoma::kAbiVersion, jamoma::abi_version());

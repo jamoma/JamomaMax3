@@ -15,6 +15,8 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **Editors:** the package has the TextMate bundle "Jamoma" (the old "OSC for Jamoma", revised for this version) and the same for Sublime Text, in
   `misc/editors`: syntax colouring, snippets and a list of the cues. A script named `*.cuescript.txt`, or with `# OSC for Jamoma` as its first
   line, gets the syntax by itself. Preset files (`*.presets.txt`) have a syntax of their own, with a list of the presets.
+- **The message at start** names the commit Jamoma was built from, as in `Jamoma 0.7.0 (1a2b3c4d5e6) (abi 1) loaded`; a `+` after it means
+  that files had changed since that commit.
 - **The model menu of `j.ui`** opens a reference page made from the running model, the help patcher and the patcher of the model; `j.model` takes `model:reference/open`, `model:reference/write`, `model:help/open` and `model:internal/open`.
 - **`array/insert` and `array/remove`** for the array objects; **Add Band** and **Remove Band** of the equalizer act at the band shown.
 - **An altered preset** is marked in the menu of `j.ui`.
