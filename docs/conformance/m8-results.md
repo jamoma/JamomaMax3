@@ -24,6 +24,22 @@ Doxygen then passed; the Max tests and load checks were not repeated.
 Console errors in the Max tests are those the tests provoke on purpose (new here: `j.cue_script` told to save or edit without a script, and to
 read a file that does not exist), and "Node for Max process manager quit" at each quit.
 
+## Saving a patch crashed Max (found by the author, 1 December 2026)
+
+Saving `cue_script.model.maxpat` crashed Max once and froze it once. Max calls a method named `save` on every object of a patcher it saves, and
+`j.cue_script` had a message of that name: it read what Max passed as a number of arguments and allocated memory without end. No test of the
+full run above had saved a patcher holding the object.
+
+Repaired: the object's message is `write`, as in `j.cue` (the model still takes `script/save`). New tests:
+
+- `tools/package/test_message_names.py` fails if an external gives a message the name of such a method.
+- `cue_script_save`: Max saves a patcher that holds every external of the package.
+
+In the model test, each save step now first puts other content in the file, so that a file left by an earlier run cannot pass.
+
+Run after the repair, same machine: the 598 unit tests, Doxygen, the reference pages, the tool tests of `tools/package` and the package
+references pass; the 6 Max tests of `cue_script` pass; its 4 patchers load without errors. The rest of the full run was not repeated.
+
 ## The Max tests of cue scripts
 
 | Test | Covers |
@@ -33,6 +49,7 @@ read a file that does not exist), and "Node for Max process manager quit" at eac
 | `cue_script_files` | Reading, saving, the file watcher |
 | `cue_script_model` | The model's messages, the older names, the cue menu, saving to a bare file name |
 | `cue_script_demo` | All seven cues of the demo script, with the output muted and a copy of the script that keeps it silent |
+| `cue_script_save` | Saving a patcher that holds every external (added after the full run) |
 
 ## For the author to try
 

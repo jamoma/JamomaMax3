@@ -396,8 +396,8 @@
       "rect": [
        34.0,
        96.0,
-       1156.4,
-       530.0
+       1162.2,
+       850.0
       ],
       "boxes": [
        {
@@ -426,7 +426,7 @@
          "outlettype": [],
          "patching_rect": [
           30.0,
-          470.0,
+          790.0,
           30.0,
           30.0
          ]
@@ -494,7 +494,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          367.8,
+          373.6,
           190.0,
           97.4,
           22.0
@@ -512,7 +512,7 @@
           ""
          ],
          "patching_rect": [
-          367.8,
+          373.6,
           150.0,
           532.4,
           22.0
@@ -548,10 +548,10 @@
          "patching_rect": [
           150.0,
           150.0,
-          201.8,
+          207.6,
           22.0
          ],
-         "text": "save /tmp/jamoma_m8_model_1.txt"
+         "text": "write /tmp/jamoma_m8_model_1.txt"
         }
        },
        {
@@ -600,7 +600,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          367.8,
+          373.6,
           350.0,
           97.4,
           22.0
@@ -618,7 +618,7 @@
           ""
          ],
          "patching_rect": [
-          367.8,
+          373.6,
           310.0,
           758.6,
           22.0
@@ -654,10 +654,10 @@
          "patching_rect": [
           150.0,
           310.0,
-          201.8,
+          207.6,
           22.0
          ],
-         "text": "save /tmp/jamoma_m8_model_2.txt"
+         "text": "write /tmp/jamoma_m8_model_2.txt"
         }
        },
        {
@@ -672,6 +672,218 @@
          "patching_rect": [
           30.0,
           390.0,
+          68.4,
+          22.0
+         ],
+         "text": "deferlow"
+        }
+       },
+       {
+        "box": {
+         "id": "t3",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 3,
+         "outlettype": [
+          "",
+          "",
+          ""
+         ],
+         "patching_rect": [
+          30.0,
+          430.0,
+          62.6,
+          22.0
+         ],
+         "text": "t b b b"
+        }
+       },
+       {
+        "box": {
+         "id": "s3_0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          391.0,
+          510.0,
+          97.4,
+          22.0
+         ],
+         "text": "s zzcm_writer"
+        }
+       },
+       {
+        "box": {
+         "id": "m3_0",
+         "maxclass": "message",
+         "numinlets": 2,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          391.0,
+          470.0,
+          294.6,
+          22.0
+         ],
+         "text": "script/apply \"CUE stale \\\\n /zzcm/frequency 1.\""
+        }
+       },
+       {
+        "box": {
+         "id": "s3_1",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          150.0,
+          510.0,
+          97.4,
+          22.0
+         ],
+         "text": "s zzcm_writer"
+        }
+       },
+       {
+        "box": {
+         "id": "m3_1",
+         "maxclass": "message",
+         "numinlets": 2,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          150.0,
+          470.0,
+          225.0,
+          22.0
+         ],
+         "text": "write /tmp/jamoma_m8_model_copy.txt"
+        }
+       },
+       {
+        "box": {
+         "id": "w3",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          30.0,
+          550.0,
+          68.4,
+          22.0
+         ],
+         "text": "deferlow"
+        }
+       },
+       {
+        "box": {
+         "id": "t4",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 3,
+         "outlettype": [
+          "",
+          "",
+          ""
+         ],
+         "patching_rect": [
+          30.0,
+          590.0,
+          62.6,
+          22.0
+         ],
+         "text": "t b b b"
+        }
+       },
+       {
+        "box": {
+         "id": "s4_0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          356.2,
+          670.0,
+          97.4,
+          22.0
+         ],
+         "text": "s zzcm_writer"
+        }
+       },
+       {
+        "box": {
+         "id": "m4_0",
+         "maxclass": "message",
+         "numinlets": 2,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          356.2,
+          630.0,
+          294.6,
+          22.0
+         ],
+         "text": "script/apply \"CUE stale \\\\n /zzcm/frequency 1.\""
+        }
+       },
+       {
+        "box": {
+         "id": "s4_1",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          150.0,
+          670.0,
+          97.4,
+          22.0
+         ],
+         "text": "s zzcm_writer"
+        }
+       },
+       {
+        "box": {
+         "id": "m4_1",
+         "maxclass": "message",
+         "numinlets": 2,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          150.0,
+          630.0,
+          190.2,
+          22.0
+         ],
+         "text": "write jamoma_m8_bare_name.txt"
+        }
+       },
+       {
+        "box": {
+         "id": "w4",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          30.0,
+          710.0,
           68.4,
           22.0
          ],
@@ -840,6 +1052,150 @@
         "patchline": {
          "source": [
           "w2",
+          0
+         ],
+         "destination": [
+          "t3",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "t3",
+          2
+         ],
+         "destination": [
+          "m3_0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "m3_0",
+          0
+         ],
+         "destination": [
+          "s3_0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "t3",
+          1
+         ],
+         "destination": [
+          "m3_1",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "m3_1",
+          0
+         ],
+         "destination": [
+          "s3_1",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "t3",
+          0
+         ],
+         "destination": [
+          "w3",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "w3",
+          0
+         ],
+         "destination": [
+          "t4",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "t4",
+          2
+         ],
+         "destination": [
+          "m4_0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "m4_0",
+          0
+         ],
+         "destination": [
+          "s4_0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "t4",
+          1
+         ],
+         "destination": [
+          "m4_1",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "m4_1",
+          0
+         ],
+         "destination": [
+          "s4_1",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "t4",
+          0
+         ],
+         "destination": [
+          "w4",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "w4",
           0
          ],
          "destination": [

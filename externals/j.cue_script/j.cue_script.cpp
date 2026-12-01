@@ -163,10 +163,13 @@ public:
         return {};
     }};
 
-    /** `save [<file>]`: writes the script to a file (without one: to the file in use, else a dialog asks) and watches that file. */
-    message<> m_save{this, "save", MIN_FUNCTION {
+    /**
+     * `write [<file>]`: writes the script to a file (without one: to the file in use, else a dialog asks) and watches that file.
+     * Not named `save`: Max calls a method of that name, with a pointer, when it saves the patcher.
+     */
+    message<> m_write{this, "write", MIN_FUNCTION {
         const std::string name = args.empty() ? std::string() : word_of(args[0]);
-        on_main([this, name] { save(name); });
+        on_main([this, name] { write(name); });
         return {};
     }};
 
@@ -334,10 +337,10 @@ private:
     }
 
     /** Writes the script to a file. @param name The file as named (empty: the one in use, else ask). */
-    void save(const std::string& name)
+    void write(const std::string& name)
     {
         if (text_.empty()) {
-            c74::max::object_error(maxobj(), "save: there is no script");
+            c74::max::object_error(maxobj(), "write: there is no script");
             send("error", {});
             return;
         }
@@ -359,7 +362,7 @@ private:
             out.open(path, std::ios::binary | std::ios::trunc);
         }
         if (!out || !(out << text_) || !out.flush()) {
-            c74::max::object_error(maxobj(), "save: cannot write the file (save the patcher first, or give a full path)");
+            c74::max::object_error(maxobj(), "write: cannot write the file (save the patcher first, or give a full path)");
             send("error", {});
             return;
         }

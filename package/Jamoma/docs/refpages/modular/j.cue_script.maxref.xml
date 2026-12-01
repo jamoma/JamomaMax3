@@ -41,7 +41,7 @@
 			<digest>Take a text into use</digest>
 			<description>Takes the words as the script, as if read from a file; the two characters backslash and n stand for a line break.</description>
 		</method>
-		<method name="save">
+		<method name="write">
 			<arglist>
 				<arg name="file" type="symbol" optional="1" />
 			</arglist>
@@ -51,7 +51,7 @@
 		<method name="view">
 			<arglist />
 			<digest>Show the script</digest>
-			<description>Opens the script in a text window. Closing it takes an edited text into use; the file changes only with save.</description>
+			<description>Opens the script in a text window. Closing it takes an edited text into use; the file changes only with write.</description>
 		</method>
 		<method name="edit_with">
 			<arglist>

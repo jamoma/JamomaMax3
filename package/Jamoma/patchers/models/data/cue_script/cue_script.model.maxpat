@@ -412,7 +412,7 @@
 				"box": {
 					"id": "obj-121",
 					"maxclass": "message",
-					"text": "save",
+					"text": "write",
 					"numinlets": 2,
 					"numoutlets": 1,
 					"outlettype": [
@@ -432,7 +432,7 @@
 				"box": {
 					"id": "obj-131",
 					"maxclass": "newobj",
-					"text": "prepend save",
+					"text": "prepend write",
 					"numinlets": 1,
 					"numoutlets": 1,
 					"outlettype": [
