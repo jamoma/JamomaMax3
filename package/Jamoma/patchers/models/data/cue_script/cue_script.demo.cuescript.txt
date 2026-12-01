@@ -106,10 +106,11 @@ CUE dataspaceDemo	# (fold)
 		
 	WAIT 4000
 	
-	# Change the ramp function from the default linear function to a cosince function
+	# Change the ramp function from the default linear function to a sine easing function
 	/output_help/audio/gain:ramp/function easeInOutSine
-	# Options for regular functions: cosine, exponential, linear, logarithm, lowpass, power, smoothPolynomial, tanh, 
-	# Options for window functions: bartlett, blackman, blackmanHarris, expodec, gauss, hamming, hanning, kaiser, nuttall, rectangular, trapezoid, tukey, welch
+	# Ramp functions: linear, exponential, logarithm, power, tanh, lowpass, smoothPolynomial, freehand,
+	# and easeIn, easeOut or easeInOut followed by one of Back, Bounce, Circular, Cubic, Elastic,
+	# Exponential, Quadratic, Quartic, Quintic or Sine (as in easeInOutSine)
 		
 	# Now ramp using linear unit
 	/output_help/audio/gain 1.0 linear ramp 2000
@@ -123,8 +124,8 @@ CUE fade_out	# (fold)
 ##############################
 
 	# If you've been utilising the WAIT command, it is a good idea to make
-	# sure that the next event sets all parameters to expected final state of
-	# previous cue. This prevents errouneous state in the case that the next cue
+	# sure that the next event sets all parameters to the expected final state of
+	# previous cue. This prevents erroneous state in the case that the next cue
 	# is triggered before the previous one had finished executing.
     /filter_help/frequency 800 ramp 200
 
