@@ -190,7 +190,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 78.0, 126.0, 1166.0, 747.0 ],
+                        "rect": [ 0.0, 26.0, 1166.0, 747.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -408,7 +408,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 1166.0, 747.0 ],
+                        "rect": [ 78.0, 126.0, 1166.0, 747.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -741,7 +741,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 261.5, 256.0, 168.0, 24.0 ],
+                                    "patching_rect": [ 271.0, 256.0, 168.0, 24.0 ],
                                     "text": "(1) Load the cue script"
                                 }
                             }
