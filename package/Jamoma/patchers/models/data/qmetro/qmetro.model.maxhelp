@@ -42,70 +42,6 @@
                 "box": {
                     "fontname": "Arial",
                     "fontsize": 10.0,
-                    "id": "obj-39",
-                    "linecount": 2,
-                    "maxclass": "comment",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "patching_rect": [ 452.0, 266.0, 275.0, 29.0 ],
-                    "text": "really it is just setting the active unit, and then sending the value"
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 10.0,
-                    "id": "obj-38",
-                    "maxclass": "message",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 487.0, 231.0, 215.0, 20.0 ],
-                    "text": "time:unit millisecond"
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 10.0,
-                    "id": "obj-35",
-                    "maxclass": "message",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 487.0, 206.0, 194.0, 20.0 ],
-                    "text": "time:unit second"
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 10.0,
-                    "id": "obj-32",
-                    "maxclass": "comment",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "patching_rect": [ 452.0, 186.0, 275.0, 18.0 ],
-                    "text": "doing this is shorthand for sending the following"
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 10.0,
-                    "id": "obj-29",
-                    "linecount": 2,
-                    "maxclass": "comment",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "patching_rect": [ 447.0, 421.0, 275.0, 29.0 ],
-                    "text": "currently: native units are always going to both the ui and to the algorithm -- will this always be so?"
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 10.0,
                     "format": 6,
                     "id": "obj-33",
                     "maxclass": "flonum",
@@ -412,20 +348,6 @@
                 "patchline": {
                     "destination": [ "obj-13", 0 ],
                     "source": [ "obj-33", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-18", 0 ],
-                    "midpoints": [ 496.5, 228.0, 207.0, 228.0, 207.0, 171.0, 56.5, 171.0 ],
-                    "source": [ "obj-35", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-18", 0 ],
-                    "midpoints": [ 496.5, 255.0, 474.0, 255.0, 474.0, 255.0, 207.0, 255.0, 207.0, 171.0, 56.5, 171.0 ],
-                    "source": [ "obj-38", 0 ]
                 }
             },
             {

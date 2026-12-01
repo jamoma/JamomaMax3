@@ -328,3 +328,8 @@ An attribute is written `address:attribute`, as in `/model/gain:ramp/function`. 
 number when the script is read. To replace it, search the patch (opened as text) or the script for `:/`. Directories keep theirs
 (`app:/output`).
 
+## The `qmetro` help patcher
+
+The two messages that change the unit of `time`, and the comments about them, are removed: after them the metronome received the number in the
+new unit. Values with a unit (`time 4 s`) work as before.
+
