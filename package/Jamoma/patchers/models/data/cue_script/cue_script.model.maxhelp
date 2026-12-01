@@ -190,9 +190,33 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 1166.0, 747.0 ],
+                        "rect": [ 78.0, 126.0, 1166.0, 747.0 ],
                         "showontab": 1,
                         "boxes": [
+                            {
+                                "box": {
+                                    "id": "obj-5",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 196.5, 313.0, 135.0, 22.0 ],
+                                    "text": "prepend script/edit_with"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
+                                    "id": "obj-4",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 292.0, 261.5, 109.0, 22.0 ],
+                                    "text": "\"Sublime Text.app\""
+                                }
+                            },
                             {
                                 "box": {
                                     "border": 0,
@@ -217,7 +241,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 196.5, 445.0, 133.0, 22.0 ],
+                                    "patching_rect": [ 196.5, 484.0, 133.0, 22.0 ],
                                     "text": "j.send /cue_script_help"
                                 }
                             },
@@ -230,7 +254,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 196.5, 301.0, 133.0, 22.0 ],
+                                    "patching_rect": [ 196.5, 352.0, 133.0, 22.0 ],
                                     "text": "j.send /cue_script_help"
                                 }
                             },
@@ -244,8 +268,8 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 387.0, 252.0, 158.0, 37.0 ],
-                                    "text": "You can start an exernal editor (e.g., Textmate)"
+                                    "patching_rect": [ 426.0, 254.0, 205.0, 37.0 ],
+                                    "text": "You can start an exernal editor (e.g., Textmate or Sublime Text)"
                                 }
                             },
                             {
@@ -257,7 +281,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 196.5, 408.0, 93.0, 22.0 ],
+                                    "patching_rect": [ 196.5, 447.0, 93.0, 22.0 ],
                                     "text": "script/edit_with"
                                 }
                             },
@@ -271,8 +295,8 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 387.0, 398.5, 199.0, 37.0 ],
-                                    "text": "Editing use TextEdit (Mac) and Notepad (Win) by default"
+                                    "patching_rect": [ 332.0, 439.0, 284.0, 37.0 ],
+                                    "text": "Editing using the default test editor (typically TextEdit in macOS) and Notepad  on Windows)"
                                 }
                             },
                             {
@@ -284,8 +308,8 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 196.5, 261.5, 172.0, 22.0 ],
-                                    "text": "script/edit_with TextMate.app"
+                                    "patching_rect": [ 196.5, 261.5, 81.0, 22.0 ],
+                                    "text": "TextMate.app"
                                 }
                             },
                             {
@@ -305,7 +329,19 @@
                         "lines": [
                             {
                                 "patchline": {
+                                    "destination": [ "obj-5", 0 ],
+                                    "source": [ "obj-4", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
                                     "destination": [ "obj-1", 0 ],
+                                    "source": [ "obj-5", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-5", 0 ],
                                     "source": [ "obj-7", 0 ]
                                 }
                             },
@@ -372,7 +408,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 78.0, 126.0, 1166.0, 747.0 ],
+                        "rect": [ 0.0, 26.0, 1166.0, 747.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -437,7 +473,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 46.0, 257.0, 203.0, 22.0 ],
+                                    "patching_rect": [ 46.0, 257.0, 223.0, 22.0 ],
                                     "text": "script/read cue_script.demoscript.txt"
                                 }
                             },
