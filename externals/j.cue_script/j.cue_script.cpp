@@ -19,16 +19,16 @@
 #include <string>
 #include <vector>
 
-#if defined(_WIN32)
-#include <windows.h>
-#include <shellapi.h>
-#else
+#if !defined(_WIN32)
 #include <spawn.h>
 #include <sys/wait.h>
 extern char** environ;
 #endif
 
 #include "c74_min.h"
+#if defined(_WIN32)
+#include <shellapi.h> // after Min, which brings in windows.h the way the Max SDK wants it
+#endif
 
 #include "jamoma/cue_script.hpp"
 #include "jamoma/registry.hpp"
@@ -41,6 +41,24 @@ extern char** environ;
 
 using namespace c74::min;
 
+namespace {
+
+/**
+ * A Max object that owns the window of `get_state`. Max tells the owner of a text window that it was closed, without saying which window:
+ * with an owner of its own the state window does not disturb the script window.
+ */
+struct StateOwner {
+    c74::max::t_object header;          /**< The Max object. */
+    jamoma_max::TextEditor* editor;     /**< The window this object owns. */
+};
+
+c74::max::t_class* state_owner_class = nullptr; /**< The class of the owners, made in ext_main. */
+
+/** The Max method `edclose` of an owner. @param self The owner. @param text The text. @param size Its size. */
+void state_owner_edclose(StateOwner* self, char** text, long size) { self->editor->closed(text, size); }
+
+} // namespace
+
 /** The j.cue_script external. */
 class j_cue_script : public c74::min::object<j_cue_script> {
     // The clock is declared before the player, which uses it up to its end.
@@ -52,8 +70,9 @@ class j_cue_script : public c74::min::object<j_cue_script> {
     std::string disk_;                                      /**< What that file held when it was last read or written. */
     std::unique_ptr<jamoma_max::MaxClock> second_look_;     /**< Looks at the file once more after it has been watched afresh. */
     c74::max::t_object* watcher_ = nullptr;                 /**< Watches that file, or null. */
-    jamoma_max::TextEditor editor_;                         /**< The window of `view` or `get_state`. */
-    bool viewing_ = false;                                  /**< Whether the window shows the script. */
+    jamoma_max::TextEditor editor_;                         /**< The window of `view`. */
+    jamoma_max::TextEditor state_editor_;                   /**< The window of `get_state`. */
+    StateOwner* state_owner_ = nullptr;                     /**< Its owner, made when first needed. */
     jamoma_max::Alive alive_;                               /**< Lets deferred calls see that the object is gone. */
 
 public:
@@ -83,8 +102,15 @@ public:
         player_ = std::make_unique<jamoma::CueScriptPlayer>(*clock_, std::move(host));
     }
 
-    /** Stops watching the file. */
-    ~j_cue_script() override { unwatch(); }
+    /** Stops watching the file and closes the state window. */
+    ~j_cue_script() override
+    {
+        unwatch();
+        state_editor_.close();
+        if (state_owner_ != nullptr) {
+            c74::max::object_free(state_owner_);
+        }
+    }
 
     /** @return The text window (the Max method edclose reaches it). */
     jamoma_max::TextEditor& editor() { return editor_; }
@@ -161,11 +187,7 @@ public:
 
     /** `get_state`: opens a text window with the present values of every model's parameters, in the form of cue lines. */
     message<> m_state{this, "get_state", MIN_FUNCTION {
-        on_main([this] {
-            editor_.close();
-            viewing_ = false;
-            editor_.open(maxobj(), "state", jamoma::write_models_state(jamoma::Registry::instance().names()), {});
-        });
+        on_main([this] { show_state(); });
         return {};
     }};
 
@@ -319,7 +341,12 @@ private:
             return;
         }
         const std::weak_ptr<int> alive = alive_.weak(); // as in read
-        std::string path = name.empty() ? file_ : jamoma_max::target_file(jamoma_max::patcher_of(maxobj()), name);
+        // a bare name goes beside the patch the user made, not beside the model that holds this object
+        const void* top = jamoma_max::patcher_of(maxobj());
+        while (top != nullptr && jamoma_max::parent_patcher(top) != nullptr) {
+            top = jamoma_max::parent_patcher(top);
+        }
+        std::string path = name.empty() ? file_ : jamoma_max::target_file(top, name);
         if (name.empty() && path.empty()) {
             path = jamoma_max::ask_for_file(true, "cues.txt");
             if (alive.expired() || path.empty()) {
@@ -341,16 +368,25 @@ private:
         watch();
     }
 
+    /** Opens a window with the present values, replacing the one of an earlier call. */
+    void show_state()
+    {
+        if (state_owner_ == nullptr) {
+            state_owner_ = static_cast<StateOwner*>(c74::max::object_alloc(state_owner_class));
+            if (state_owner_ == nullptr) {
+                return;
+            }
+            state_owner_->editor = &state_editor_;
+        }
+        state_editor_.close();
+        state_editor_.open(&state_owner_->header, "state", jamoma::write_models_state(jamoma::Registry::instance().names()), {});
+    }
+
     /** Opens the window on the script, or brings it to the front. */
     void view()
     {
-        if (!viewing_) {
-            editor_.close();
-        }
-        viewing_ = true;
         const std::string opened = text_;
         editor_.open(maxobj(), "cue script", opened, [this, opened](const std::string& text) {
-            viewing_ = false;
             if (comparable(text) != comparable(opened)) { // not edited: what the file brought meanwhile stays
                 take_if_changed(text);
             }
@@ -420,6 +456,9 @@ static void filechanged_thunk(c74::max::t_object* self, char*, short)
 void ext_main(void* r)
 {
     c74::min::wrap_as_max_external<j_cue_script>("j_cue_script", __FILE__, r);
+    state_owner_class = c74::max::class_new("j.cue_script.window", nullptr, nullptr, sizeof(StateOwner), nullptr, 0);
+    c74::max::class_addmethod(state_owner_class, reinterpret_cast<c74::max::method>(&state_owner_edclose), "edclose", c74::max::A_CANT, 0);
+    c74::max::class_register(c74::max::gensym("nobox"), state_owner_class);
     jamoma_max::add_edclose_method<j_cue_script>("j.cue_script");
     if (c74::max::t_class* c = c74::max::class_findbyname(c74::max::gensym("box"), c74::max::gensym("j.cue_script"))) {
         c74::max::class_addmethod(c, reinterpret_cast<c74::max::method>(&filechanged_thunk), "filechanged", c74::max::A_CANT, 0);

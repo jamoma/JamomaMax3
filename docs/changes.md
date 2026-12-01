@@ -283,11 +283,13 @@ Corrections after the author went through the help patchers:
 The `cue_script` model and view are the old patchers; the script handling inside the model is now the object `j.cue_script`. Differences:
 
 - A name that the script does not have is reported, and a running cue goes on (the old patch stopped it).
+- A cue named by a number is found however the number is written (`cue 1` finds `CUE 01`).
 - Lines that are not understood, a second cue with a name already used, and a `WAIT` without a time are reported with their line numbers when the
   script is read (the old patch said nothing). An address that nothing answers to is reported once in each run of a cue; lines to `view/freeze`
   and `view/highlight`, which are not built, are skipped without a word.
 - `#` inside double quotes is text, not the start of a comment.
 - A line with an address alone sends the message without a value.
+- `script/save` with a name without a folder writes beside the top-level patch, not beside the model.
 - A file saved without changes leaves a running cue alone. A file that has no cue leaves the script in use as it is.
 - The window of `script/view` takes an edited text into use when it is closed; the file changes only with `script/save`.
 - The message names of the older version (`loadScript`, `view`, `editWith`, `saveScript`, `getState`) work beside the present ones.

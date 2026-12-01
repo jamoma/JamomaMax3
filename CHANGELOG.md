@@ -8,6 +8,8 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 - **Cue scripts:** the `cue_script` model runs hand-written cues with waits, ramps, units and ramp functions again, reloads the script when its
   file is saved, and offers the present values as cue lines (`get_state`). It is driven by the new object `j.cue_script`.
+- **Fixed:** `j.cue` `write`, `j.model` `preset:write` and the like with a file name without a folder could not write; they now write beside
+  the patcher.
 - **Addresses** may write an attribute as `x:/ramp/function`, as cue scripts do.
 - **The model menu of `j.ui`** opens a reference page made from the running model, the help patcher and the patcher of the model; `j.model` takes `model:reference/open`, `model:reference/write`, `model:help/open` and `model:internal/open`.
 - **`array/insert` and `array/remove`** for the array objects; **Add Band** and **Remove Band** of the equalizer act at the band shown.

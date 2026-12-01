@@ -62,7 +62,7 @@ inline std::string target_file(const void* patcher, const std::string& name)
     if (slash == std::string::npos) {
         return {};
     }
-    return folder.substr(0, slash + 1) + name;
+    return native_path(folder.substr(0, slash + 1) + name); // Max names the volume (`Macintosh HD:/...`)
 }
 
 /** Asks for a file with the system dialog. @param saving True for a save dialog. @param suggested The name offered when saving. @return The native path, or empty if cancelled. */

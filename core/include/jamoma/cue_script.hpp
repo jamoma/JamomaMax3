@@ -49,7 +49,7 @@ struct ScriptCue {
 struct JAMOMA_API CueScript {
     std::vector<ScriptCue> cues;       /**< The cues, in file order. */
     std::vector<std::string> problems; /**< `line <n>: ...` for everything that was skipped, in file order. */
-    /** @param name A cue name. @return The cue, or null. */
+    /** @param name A cue name (a name that reads as a number also matches the same number written otherwise). @return The cue, or null. */
     const ScriptCue* find(std::string_view name) const;
     /** @return The names of the cues, in file order. */
     std::vector<std::string> names() const;
@@ -73,7 +73,7 @@ enum class EditorSystem {
 
 /**
  * @brief The program and arguments that open a file in an external editor (no shell is involved).
- * @param system The system. @param application The editor's name or path; empty, `textedit` or `notepad` for the system's own. @param file The file.
+ * @param system The system. @param application The editor's name or path; empty, `none`, `textedit` or `notepad` for the system's own. @param file The file.
  * @return The program first, then its arguments.
  */
 JAMOMA_API std::vector<std::string> editor_command(EditorSystem system, std::string_view application, std::string_view file);

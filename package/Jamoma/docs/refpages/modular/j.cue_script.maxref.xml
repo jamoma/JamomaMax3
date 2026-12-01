@@ -46,7 +46,7 @@
 				<arg name="file" type="symbol" optional="1" />
 			</arglist>
 			<digest>Write the script</digest>
-			<description>Writes the script to a file and watches it. Without a file it writes to the file in use, and asks for one if there is none.</description>
+			<description>Writes the script to a file and watches it. Without a file it writes to the file in use, and asks for one if there is none. A name without a folder is saved beside the top-level patcher.</description>
 		</method>
 		<method name="view">
 			<arglist />

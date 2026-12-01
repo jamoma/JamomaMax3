@@ -510,9 +510,33 @@ TEST_CASE("cue script: the command of the external editor")
     using jamoma::editor_command;
     const std::string file = "/tmp/my \"cues\".txt";
     REQUIRE(editor_command(EditorSystem::Mac, "", file) == Sends{"/usr/bin/open", "-a", "TextEdit", file});
+    REQUIRE(editor_command(EditorSystem::Mac, "none", file) == Sends{"/usr/bin/open", "-a", "TextEdit", file}); // as the old patch
+    REQUIRE(editor_command(EditorSystem::Windows, "none", file) == Sends{"notepad.exe", file});
     REQUIRE(editor_command(EditorSystem::Mac, "textedit", file) == Sends{"/usr/bin/open", "-a", "TextEdit", file});
     REQUIRE(editor_command(EditorSystem::Mac, "TextMate.app", file) == Sends{"/usr/bin/open", "-a", "TextMate.app", file});
     REQUIRE(editor_command(EditorSystem::Windows, "", file) == Sends{"notepad.exe", file});
     REQUIRE(editor_command(EditorSystem::Windows, "notepad", file) == Sends{"notepad.exe", file});
     REQUIRE(editor_command(EditorSystem::Windows, "C:/e.exe", file) == Sends{"C:/e.exe", file});
+}
+
+TEST_CASE("cue script: a cue named by a number is found however the number is written")
+{
+    const CueScript s = read_cue_script("CUE 01\n/a 1\nCUE 1.50\n/b 1\nCUE 3.0\nCUE x1\nCUE 1\n");
+    REQUIRE(s.names() == std::vector<std::string>{"01", "1.50", "3.0", "x1"});
+    REQUIRE(s.problems.size() == 1); // `1` is `01` again
+    REQUIRE(s.find("1") == &s.cues[0]);   // a Max message `cue 01` arrives as the integer 1
+    REQUIRE(s.find("1.5") == &s.cues[1]); // and `cue 1.50` as 1.5
+    REQUIRE(s.find("3") == &s.cues[2]);
+    REQUIRE(s.find("3.0") == &s.cues[2]);
+    REQUIRE(s.find("x01") == nullptr);
+    REQUIRE(s.find("2") == nullptr);
+}
+
+TEST_CASE("cue script: lines may end with a carriage return alone")
+{
+    const CueScript s = read_cue_script("CUE a\r/a/b 1\rWAIT 5\r\rCUE b\r/a/b 2\r");
+    REQUIRE(s.problems.empty());
+    REQUIRE(s.names() == std::vector<std::string>{"a", "b"});
+    REQUIRE(s.cues[0].steps.size() == 2);
+    REQUIRE(s.cues[1].steps.at(0).line == 6);
 }

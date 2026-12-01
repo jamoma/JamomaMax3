@@ -26,6 +26,15 @@ const ScriptCue* CueScript::find(std::string_view name) const
         if (cue.name == name)
             return &cue;
     }
+    // Max sends `cue 01` as the integer 1: names that read as numbers are the same if the numbers are
+    const Atom wanted = text::atom_of({std::string(name), false});
+    if (wanted.is_number()) {
+        for (const ScriptCue& cue : cues) {
+            const Atom had = text::atom_of({cue.name, false});
+            if (had.is_number() && had.as_double() == wanted.as_double())
+                return &cue;
+        }
+    }
     return nullptr;
 }
 
@@ -46,11 +55,11 @@ CueScript read_cue_script(std::string_view text)
     bool in_cue = false; // false before the first cue and below a `CUE` line that was refused
     int number = 0;
     for (std::size_t start = 0; start < text.size();) {
-        std::size_t end = text.find('\n', start);
+        std::size_t end = text.find_first_of("\r\n", start);
         if (end == std::string_view::npos)
             end = text.size();
         const std::string line(text.substr(start, end - start));
-        start = end + 1;
+        start = end + (text.substr(end, 2) == "\r\n" ? 2 : 1);
         ++number;
         const std::vector<jamoma::text::Word> words = jamoma::text::words_of(line, jamoma::text::Comment::Anywhere);
         if (words.empty())
@@ -128,11 +137,11 @@ std::vector<std::string> editor_command(EditorSystem system, std::string_view ap
     std::string lower = app;
     std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
     if (system == EditorSystem::Windows) {
-        if (app.empty() || lower == "notepad" || lower == "textedit")
+        if (app.empty() || lower == "none" || lower == "notepad" || lower == "textedit")
             app = "notepad.exe";
         return {app, std::string(file)};
     }
-    if (app.empty() || lower == "textedit" || lower == "notepad")
+    if (app.empty() || lower == "none" || lower == "textedit" || lower == "notepad")
         app = "TextEdit";
     return {"/usr/bin/open", "-a", app, std::string(file)};
 }
