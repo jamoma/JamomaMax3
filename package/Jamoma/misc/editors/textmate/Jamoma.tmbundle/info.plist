@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>description</key>
+	<string>Syntax colouring, snippets and lists for Jamoma cue scripts and preset files.</string>
+	<key>name</key>
+	<string>Jamoma</string>
+	<key>ordering</key>
+	<array>
+		<string>939233E6-74EC-47D5-80AC-1743C3B10106</string>
+		<string>1A46061A-7D91-4FD9-9BB6-742E9D2387FF</string>
+		<string>667937FA-6589-43D5-9D92-A217278B37FA</string>
+		<string>C741B4CC-476D-556F-8AEB-ECD402C18C60</string>
+		<string>4AA5E6F5-CFD0-561A-B3A4-056D3AF81F94</string>
+		<string>C0AAB5CC-AAAD-4AEE-A6DB-E4DDAA68B9F0</string>
+		<string>31EF6692-BE85-4D2C-8309-274867883F14</string>
+		<string>F52A4139-FF8A-4448-9D72-59DD3DBEE4A5</string>
+		<string>A56D9787-D901-4D20-A0D2-F572C1A8AED8</string>
+		<string>216A0611-365F-439B-8E8C-CA07AF9CE77D</string>
+		<string>87541802-D67C-41FA-AE30-213BE3B9F4D0</string>
+		<string>9AB57DB6-C89E-4D90-880D-4B81787AD19D</string>
+		<string>5FA7C79A-DC32-44A3-A869-C6EE6A884D7D</string>
+		<string>431F5E5C-735A-544F-BDDD-71C19916BAF8</string>
+		<string>8CB76E67-8247-467B-89FB-DADCF6A707E7</string>
+		<string>94EC7DEC-B506-5D64-9AAF-AEAFEFD5A001</string>
+		<string>937CB152-6CD4-4C96-885D-848C93B58BB3</string>
+		<string>9378CEA9-58A3-456B-B092-3BF7D89EE85F</string>
+		<string>20B81220-BF72-42AA-AB06-7EE7FC5D1D61</string>
+		<string>C9E9B373-CD43-431F-BA47-36901FA211B6</string>
+		<string>985427CD-E131-524C-BA0B-9E6CBC5745FD</string>
+		<string>FC2AA154-3F04-50CB-990A-57C24B2A4C5C</string>
+	</array>
+	<key>uuid</key>
+	<string>7CCF55B4-73C4-43B9-B988-98BCD809FEFB</string>
+</dict>
+</plist>

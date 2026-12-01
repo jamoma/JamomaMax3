@@ -294,5 +294,27 @@ The `cue_script` model and view are the old patchers; the script handling inside
 - The window of `script/view` takes an edited text into use when it is closed; the file changes only with `script/save`.
 - The message names of the older version (`loadScript`, `view`, `editWith`, `saveScript`, `getState`) work beside the present ones.
 - The help patcher has no tab for the TextMate bundle (it showed a web page) and no `cue_conventions` box (development notes).
+- The demo script is `cue_script.demo.cuescript.txt` (was `cue_script.demoscript.txt`), so that the editor packages give it their syntax.
 - The demo script has the present parameter names: `/filter_help/type` (was `filtertype`), `/filter_help/gain` (was `filtergain`),
   `/output_help/record/file/type` (was `record/filetype`); the line for `/input_help/balance`, which no model has, is gone.
+
+## The editor bundle "OSC for Jamoma"
+
+From JamomaDoc (2014), now in `package/Jamoma/misc/editors`, with a Sublime Text package made from it. Differences from the old bundle:
+
+- Snippets write the present names: `/default` and `/stepsize` (were `/value/default`, `/value/stepsize`), `/range` (was `/range/bounds`),
+  `/repetitions/filter` (was `/repetitions/allow`, which meant the opposite), the drives `max`, `system` and `none` (were `scheduler`, `async`,
+  `queue`; with a name that is not a drive nothing ramps) and the present ramp functions (no `cosine` and no window functions).
+- Removed, as nothing here takes them: `granularity`, `mix:weight`, `name`, `view:freeze`, and `KEYCUE`, `/CONFIG`, `/AUTOFOLLOW` and
+  `global` of `cue_manager`. A `KEYCUE` line is not understood, and the lines below it belong to the cue above.
+- Removed for now: the snippets for the parameters of ramp functions (`base`, `coefficient`, `offset`, `powerValue`, `symmetry`, `width`); see
+  `docs/later.md`.
+- Removed: **Show CUE List** (it needs Ruby 1.8; the editor's symbol list shows the cues) and its **Help** page.
+- New snippets: `wait`, `ramp`, `ease` and `unit`. Snippets work in cue scripts only.
+- Colouring: `CUE`, `WAIT` and `ramp` only as words of their own, whole addresses, attributes, numbers, and `#` inside quotes as text.
+- File names have no colon, so the repository can be checked out on Windows.
+- New: a script named `*.cuescript.txt` or `*.cuescript`, or whose first line is `# OSC for Jamoma`, gets the syntax without being asked.
+- New: a second syntax, **Presets**, for `*.presets.txt`, with a list of the presets.
+- The bundle is named **Jamoma** (was "OSC for Jamoma") and its syntaxes **Cue script** and **Presets**; TextMate, with one list of languages,
+  shows them as "Jamoma: Cue script" and "Jamoma: Presets".
+

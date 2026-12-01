@@ -1,0 +1,7 @@
+<snippet>
+	<content><![CDATA[/dataspace ${1:gain}
+# One of: none, gain, time, position, temperature, color, angle, distance, speed, orientation]]></content>
+	<tabTrigger>data</tabTrigger>
+	<scope>source.osc-jamoma</scope>
+	<description>Dataspace</description>
+</snippet>

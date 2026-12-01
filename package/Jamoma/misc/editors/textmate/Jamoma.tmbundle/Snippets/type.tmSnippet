@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>content</key>
+	<string>/type ${1:decimal}
+# One of: none, generic, boolean, integer, decimal, array, string</string>
+	<key>name</key>
+	<string>Data type</string>
+	<key>scope</key>
+	<string>source.osc-jamoma</string>
+	<key>tabTrigger</key>
+	<string>type</string>
+	<key>uuid</key>
+	<string>20B81220-BF72-42AA-AB06-7EE7FC5D1D61</string>
+</dict>
+</plist>

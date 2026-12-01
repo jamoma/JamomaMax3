@@ -1,0 +1,6 @@
+<snippet>
+	<content><![CDATA[WAIT ${1:1000}]]></content>
+	<tabTrigger>wait</tabTrigger>
+	<scope>source.osc-jamoma</scope>
+	<description>Wait, in milliseconds</description>
+</snippet>

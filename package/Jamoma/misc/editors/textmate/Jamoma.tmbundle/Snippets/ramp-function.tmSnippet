@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>content</key>
+	<string>/ramp/function ${1:linear}
+# One of: none, linear, exponential, logarithm, power, tanh, lowpass, smoothPolynomial, freehand
+# Also: easeInBack, easeOutBack, easeInOutBack, easeInBounce, easeOutBounce, easeInOutBounce
+# Also: easeInCircular, easeOutCircular, easeInOutCircular, easeInCubic, easeOutCubic, easeInOutCubic
+# Also: easeInElastic, easeOutElastic, easeInOutElastic, easeInExponential, easeOutExponential, easeInOutExponential
+# Also: easeInQuadratic, easeOutQuadratic, easeInOutQuadratic, easeInQuartic, easeOutQuartic, easeInOutQuartic
+# Also: easeInQuintic, easeOutQuintic, easeInOutQuintic, easeInSine, easeOutSine, easeInOutSine</string>
+	<key>name</key>
+	<string>Ramp function</string>
+	<key>scope</key>
+	<string>source.osc-jamoma</string>
+	<key>tabTrigger</key>
+	<string>func</string>
+	<key>uuid</key>
+	<string>5FA7C79A-DC32-44A3-A869-C6EE6A884D7D</string>
+</dict>
+</plist>

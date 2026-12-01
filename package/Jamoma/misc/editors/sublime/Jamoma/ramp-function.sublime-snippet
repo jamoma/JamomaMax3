@@ -1,0 +1,12 @@
+<snippet>
+	<content><![CDATA[/ramp/function ${1:linear}
+# One of: none, linear, exponential, logarithm, power, tanh, lowpass, smoothPolynomial, freehand
+# Also: easeInBack, easeOutBack, easeInOutBack, easeInBounce, easeOutBounce, easeInOutBounce
+# Also: easeInCircular, easeOutCircular, easeInOutCircular, easeInCubic, easeOutCubic, easeInOutCubic
+# Also: easeInElastic, easeOutElastic, easeInOutElastic, easeInExponential, easeOutExponential, easeInOutExponential
+# Also: easeInQuadratic, easeOutQuadratic, easeInOutQuadratic, easeInQuartic, easeOutQuartic, easeInOutQuartic
+# Also: easeInQuintic, easeOutQuintic, easeInOutQuintic, easeInSine, easeOutSine, easeInOutSine]]></content>
+	<tabTrigger>func</tabTrigger>
+	<scope>source.osc-jamoma</scope>
+	<description>Ramp function</description>
+</snippet>

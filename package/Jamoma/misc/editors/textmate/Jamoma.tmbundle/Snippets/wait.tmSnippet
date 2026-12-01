@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>content</key>
+	<string>WAIT ${1:1000}</string>
+	<key>name</key>
+	<string>Wait, in milliseconds</string>
+	<key>scope</key>
+	<string>source.osc-jamoma</string>
+	<key>tabTrigger</key>
+	<string>wait</string>
+	<key>uuid</key>
+	<string>C741B4CC-476D-556F-8AEB-ECD402C18C60</string>
+</dict>
+</plist>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>content</key>
+	<string>/range ${1:0} ${2:1}</string>
+	<key>name</key>
+	<string>Range: low and high</string>
+	<key>scope</key>
+	<string>source.osc-jamoma</string>
+	<key>tabTrigger</key>
+	<string>bounds</string>
+	<key>uuid</key>
+	<string>A56D9787-D901-4D20-A0D2-F572C1A8AED8</string>
+</dict>
+</plist>

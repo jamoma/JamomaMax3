@@ -1,0 +1,6 @@
+<snippet>
+	<content><![CDATA[/ramp/function easeInOut${1:Sine}		# Back, Bounce, Circular, Cubic, Elastic, Exponential, Quadratic, Quartic, Quintic, Sine]]></content>
+	<tabTrigger>ease</tabTrigger>
+	<scope>source.osc-jamoma</scope>
+	<description>Easing ramp function</description>
+</snippet>

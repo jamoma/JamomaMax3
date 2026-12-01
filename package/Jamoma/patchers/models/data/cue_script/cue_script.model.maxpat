@@ -31,7 +31,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 81.0, 445.0, 203.0, 22.0 ],
-                    "text": "script/read cue_script.demoscript.txt"
+                    "text": "script/read cue_script.demo.cuescript.txt"
                 }
             },
             {

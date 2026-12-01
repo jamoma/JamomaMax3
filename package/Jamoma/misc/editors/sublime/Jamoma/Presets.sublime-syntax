@@ -1,0 +1,32 @@
+%YAML 1.2
+---
+# Jamoma preset files. The patterns are those of the TextMate bundle; a test keeps them the same.
+name: Presets
+scope: source.jamoma-presets
+file_extensions:
+  - presets.txt
+contexts:
+  main:
+    - match: '^\s*#.*$'
+      scope: comment.line.number-sign.jamoma-presets
+    - match: '^\s*(-)\s+(preset)(?!\S)\s*("(?:\\.|[^"\\])*"|[^\s"]+)?'
+      captures:
+        1: punctuation.definition.flag.jamoma-presets
+        2: keyword.control.preset.jamoma-presets
+        3: entity.name.function.preset.jamoma-presets
+    - match: '^\s*(-)\s+([^\s"]+)'
+      captures:
+        1: punctuation.definition.flag.jamoma-presets
+        2: keyword.other.flag.jamoma-presets
+    - match: '^\s*(WAIT)(?!\S)'
+      captures:
+        1: invalid.illegal.wait.jamoma-presets
+    - match: '^\s*([^\s#":-][^\s:"]*)'
+      captures:
+        1: variable.other.address.jamoma-presets
+    - match: '"(?:\\.|[^"\\])*"'
+      scope: string.quoted.double.jamoma-presets
+    - match: ':[^\s"]+'
+      scope: entity.other.attribute-name.jamoma-presets
+    - match: '(?<!\S)-?(?:\d+(?:\.\d*)?|\.\d+)(?!\S)'
+      scope: constant.numeric.jamoma-presets

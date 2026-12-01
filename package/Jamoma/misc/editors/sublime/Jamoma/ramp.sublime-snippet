@@ -1,0 +1,6 @@
+<snippet>
+	<content><![CDATA[ramp ${1:1000}]]></content>
+	<tabTrigger>ramp</tabTrigger>
+	<scope>source.osc-jamoma</scope>
+	<description>Ramp to the value over a time in milliseconds</description>
+</snippet>

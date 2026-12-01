@@ -1,0 +1,6 @@
+<snippet>
+	<content><![CDATA[/repetitions/filter ${1:1}		# 1 = a repeated value is dropped, 0 = every value passes]]></content>
+	<tabTrigger>repeat</tabTrigger>
+	<scope>source.osc-jamoma</scope>
+	<description>Filter repeated values</description>
+</snippet>

@@ -1,0 +1,30 @@
+%YAML 1.2
+---
+# Jamoma cue scripts. The patterns are those of the TextMate bundle; a test keeps them the same.
+name: Cue script
+scope: source.osc-jamoma
+file_extensions:
+  - cuescript.txt
+  - cuescript
+first_line_match: '^#+\s*OSC for Jamoma\b'
+contexts:
+  main:
+    - match: '"(?:\\.|[^"\\])*"'
+      scope: string.quoted.double.osc-jamoma
+    - match: '#.*$'
+      scope: comment.line.number-sign.osc-jamoma
+    - match: '^\s*(CUE)\s+("(?:\\.|[^"\\])*"|[^\s#"]+)'
+      captures:
+        1: keyword.control.cue.osc-jamoma
+        2: entity.name.function.cue.osc-jamoma
+    - match: '^\s*(WAIT)(?!\S)'
+      captures:
+        1: keyword.control.wait.osc-jamoma
+    - match: '(?<!\S)/[^\s:#"]+'
+      scope: variable.other.address.osc-jamoma
+    - match: ':[^\s#"]+'
+      scope: entity.other.attribute-name.osc-jamoma
+    - match: '(?<=\s)ramp(?!\S)'
+      scope: keyword.operator.ramp.osc-jamoma
+    - match: '(?<!\S)-?(?:\d+(?:\.\d*)?|\.\d+)(?![^\s#])'
+      scope: constant.numeric.osc-jamoma

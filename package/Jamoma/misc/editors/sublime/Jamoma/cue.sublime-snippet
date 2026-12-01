@@ -1,0 +1,15 @@
+<snippet>
+	<content><![CDATA[###########################################################################
+CUE $0
+###########################################################################
+
+# (fold)
+
+
+
+# (end)
+]]></content>
+	<tabTrigger>cue</tabTrigger>
+	<scope>source.osc-jamoma</scope>
+	<description>New cue</description>
+</snippet>
