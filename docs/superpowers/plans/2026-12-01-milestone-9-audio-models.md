@@ -19,7 +19,7 @@ The constraints of the milestone 6 plan hold (clean-room C++; Max 9; macOS arm64
 - Audio thread: no allocation, no locks, no logging, no namespace calls; settings through atomics, source lists through `jamoma::audio::Handoff`, shared audio memory never freed while read.
 - Every core signal type carries a channel count; nothing assumes 1 or 2. `j.in~` and `j.out~` keep one channel.
 - Attributes are addressed `name:attribute` (milestone 8); the deprecated slash form appears in no imported patcher, script or test (the package test `test_editor_packages.py` checks the package). Imported patchers go through `tools/package/clean_patcher.py` once, at import; `package_references` stays green. A patcher the author has saved is never run through it again or overwritten.
-- No existing behaviour changes except what `j.in~` gains in Task 3; the 606 unit tests and all Max tests stay green after every task (quick mode between tasks, one test per launch at the end).
+- No existing behaviour changes except what `j.in~` gains in Task 2; the 606 unit tests and all Max tests stay green after every task (quick mode between tasks, one test per launch at the end).
 - Max tests follow `tests/integration/README.md`, built with `tools/maxtest/make_test.py`: `Modular/<external or model>/<name>_<behaviour>.maxtest.maxpat`, assertions `Jamoma/Modular/<folder>/<behaviour>/<case>`; generators live in `build/gen` (git-ignored).
 - Every deliberate difference goes in `docs/changes.md`, every new feature in `CHANGELOG.md` (Unreleased), in the same commit. Check the old source before writing each object; where it disagrees with the spec the source wins, and a difference that matters is asked about.
 - After adding files: `cmake --preset macos`. Build: `cmake --build --preset macos`. Unit tests: `ctest --test-dir build/macos -C Debug -j8`.
@@ -28,9 +28,9 @@ The constraints of the milestone 6 plan hold (clean-room C++; Max 9; macOS arm64
 
 1. **`j.send~` with feedback and with either processing order** (sender before and after the receiving `j.in~`; a cord loop through two models; a sender that appears, moves or goes while audio runs; 64 senders to one input; a sender inside `pfft~` or `poly~`): always one block late, never a stale or endlessly repeated block, silence and one console warning for a different block size or sample rate, no crash. Tasks 2, 3.
 2. **`j.in~` for every existing model:** with no sender nothing changes, bit for bit; mute and bypass still silence what a sender adds. Tasks 2, 3.
-3. **Non-finite and extreme values** (a `position` of NaN or 5 for `j.xfade~`, a NaN signal into either new object, an empty or relative address for `j.send~`, a channel count of 0 or 100): clamped or ignored, NaN never stays in a state. Tasks 2, 11.
-4. **`hipnoscope` with its eight blobs:** presets recalled while the puck moves, blobs of width near 0, a preset from before the arrays existed (`preset_converter`), the interpolation return always finite and summing as the old one did. Task 5.
-5. **A model without one half, or whose presets name a parameter that is missing** (`scope~` monitoring a model that is deleted; `amogwai~` whose inner models are not there): the right parameters appear and go, presets load without error. Tasks 4–15.
+3. **Non-finite and extreme values** (a `position` of NaN or 5 for `j.xfade~`, a NaN signal into either new object, an empty or relative address for `j.send~`, a channel count of 0 or 100): clamped or ignored, NaN never stays in a state. Tasks 2, 9.
+4. **`hipnoscope` with its eight blobs:** presets recalled while the puck moves, blobs of width near 0, a preset from before the arrays existed (`preset_converter`), the interpolation return always finite and summing as the old one did. Task 14.
+5. **A model without one half, or whose presets name a parameter that is missing** (`scope~` monitoring a model that is deleted; `amogwai~` whose inner models are not there): the right parameters appear and go, presets load without error. Tasks 4–16.
 
 ---
 
@@ -122,30 +122,7 @@ public:
 
 ---
 
-### Task 5: `hipnoscope`
-
-**Files:** Create `package/Jamoma/patchers/models/data/hipnoscope/…` (imported: model, view, presets, `j.hipno8circles.js`, `j.hipnopuck.js`, `hipnoscope.one_blob_gen_view.maxpat`, `preset_converter.maxpat`, help); tests `Modular/hipnoscope/`.
-
-**Interfaces:** Consumes `j.parameter_array`, `j.return`, `j.ui`. Produces the model `hipnoscope`: `puck_position` (array), `blob.[8]/center.x|center.y|width.x|width.y`, the return `interpolation`.
-
-- [ ] **Step 1: Max tests** (failing): loads without errors, also its view patcher (Jitter, `jsui`); namespace (the eight blobs' four arrays each, the puck, the return); the puck at a blob centre gives that blob the full weight; the interpolation values are finite for every preset of the file and add up as the old model's did (checked against the old source); recalling presets in sequence while the puck moves gives no error; `preset_converter` loads.
-- [ ] **Step 2:** Import; the view must draw in Max 9: if a Jitter object or a `jsui` call is missing, ask the author before replacing it.
-- [ ] **Step 3:** Run `--dir hipnoscope`; all pass. **Commit.** **Ask the author to open the view and look at it** (the part no test can judge).
-
----
-
-### Task 6: `amogwai~`
-
-**Files:** Create `package/Jamoma/patchers/models/audio/hipno/amogwai/…` (imported); tests `Modular/amogwai~/`.
-
-**Interfaces:** Consumes Task 5 and the models `spectral_shift~`, `limiter~`. Produces `amogwai~` with `preset_offset`.
-
-- [ ] **Step 1: Max tests** (failing): loads; namespace (the four inner models, `hipnoscope`, `preset_offset`); the 48 presets recall and move the inner models' parameters; a signal passes and is shifted (`spectral_shift~` as in its own test); `preset_offset` shifts which preset a puck position selects.
-- [ ] **Step 2:** Import; run `--dir amogwai~`; **commit.** Tell the author it is ready for listening.
-
----
-
-### Task 7: `echo~` and `multidelay~`
+### Task 5: `echo~` and `multidelay~`
 
 **Files:** the two model folders (recipe of Task 4); tests per model.
 
@@ -154,7 +131,7 @@ public:
 
 ---
 
-### Task 8: `noisegate~`, `hilbert_modulator~`, `tremolo~`
+### Task 6: `noisegate~`, `hilbert_modulator~`, `tremolo~`
 
 **Files:** the three model folders; tests per model.
 
@@ -163,7 +140,7 @@ public:
 
 ---
 
-### Task 9: `sine~`, `10harmonics~`, `risset_glissando~`
+### Task 7: `sine~`, `10harmonics~`, `risset_glissando~`
 
 **Files:** the three model folders; tests per model.
 
@@ -172,7 +149,7 @@ public:
 
 ---
 
-### Task 10: `panning~`
+### Task 8: `panning~`
 
 **Files:** the model folder (with its two view files `balance~.view.maxpat` and `panning~.view.maxpat`); tests.
 
@@ -181,7 +158,7 @@ public:
 
 ---
 
-### Task 11: `j.xfade~` (core)
+### Task 9: `j.xfade~` (core)
 
 **Files:** Create `core/include/jamoma/audio/crossfade.hpp`, `core/src/audio/crossfade.cpp`, `core/tests/audio_crossfade_test.cpp`; modify `core/CMakeLists.txt`.
 
@@ -207,11 +184,11 @@ Formulas of the old class: equal power `b·sin(p·π/2) + a·cos(p·π/2)`, squa
 
 ---
 
-### Task 12: `j.xfade~` and `crossfade~`
+### Task 10: `j.xfade~` and `crossfade~`
 
 **Files:** Create `externals/j.xfade~/…`, help patcher, reference page, the model folder `stereo/imaging/crossfade/…`; tests `Modular/j.xfade~/`, `Modular/crossfade~/`.
 
-**Interfaces:** Consumes Task 11. Two signal inlets, a control inlet (signal or float), one outlet per channel, the argument and attributes of the inventory.
+**Interfaces:** Consumes Task 9. Two signal inlets, a control inlet (signal or float), one outlet per channel, the argument and attributes of the inventory.
 
 - [ ] **Step 1: Max tests** (failing, quiet): the object at positions 0 and 1 outputs each input; at 0.5 the equal-power mix; the float and the signal control; `shape` and `mode`; four channels; the model `crossfade~`: loads, namespace (`mode`, `shape`, `position`), `position` reaches the object, `line~` smooths a change, presets.
 - [ ] **Step 2:** Implement the external through the shared audio-object helper; import `crossfade~`; migrate help and reference page.
@@ -219,18 +196,18 @@ Formulas of the old class: equal power `b·sin(p·π/2) + a·cos(p·π/2)`, squa
 
 ---
 
-### Task 13: `spectral_gate~` and `brita~`
+### Task 11: `spectral_gate~`
 
-**Files:** Create `stereo/spectral/spectral_gate/…` (with `j.spectral_gate~.lib.maxpat`) and `hipno/brita/…`; tests `Modular/spectral_gate~/`, `Modular/brita~/`.
+**Files:** Create `stereo/spectral/spectral_gate/…` (with `j.spectral_gate~.lib.maxpat`); tests `Modular/spectral_gate~/`.
 
-**Interfaces:** Consumes Tasks 5, 12 and the models `limiter~`, `spectral_gate~`. Produces both models.
+**Interfaces:** Consumes Task 10 and the model `limiter~`. Produces the model `spectral_gate~`, the one `brita~` (Task 16) holds.
 
-- [ ] **Step 1: Max tests** (failing): `spectral_gate~`: loads (four `j.xfade~` inside `pfft~`); namespace (`threshold`, `response/attack`, `response/decay`, `invert`); a tone above the threshold passes, one below is gated, `invert` swaps them (measured on the spectrum); no added delay beyond `pfft~`'s own; presets. `brita~`: loads; namespace as `amogwai~` with `spectral_gate~`; its 36 presets recall.
-- [ ] **Step 2:** Import, run, **commit** per model. Tell the author `brita~` is ready for listening.
+- [ ] **Step 1: Max tests** (failing): `spectral_gate~`: loads (four `j.xfade~` inside `pfft~`); namespace (`threshold`, `response/attack`, `response/decay`, `invert`); a tone above the threshold passes, one below is gated, `invert` swaps them (measured on the spectrum); no added delay beyond `pfft~`'s own; presets. 
+- [ ] **Step 2:** Import, run, **commit.**
 
 ---
 
-### Task 14: `soundfile~`
+### Task 12: `soundfile~`
 
 **Files:** the model folder; tests `Modular/soundfile~/`.
 
@@ -240,7 +217,7 @@ Formulas of the old class: equal power `b·sin(p·π/2) + a·cos(p·π/2)`, squa
 
 ---
 
-### Task 15: `scope~`
+### Task 13: `scope~`
 
 **Files:** the model folder (with `scope~.view.html` left out); tests.
 
@@ -249,7 +226,41 @@ Formulas of the old class: equal power `b·sin(p·π/2) + a·cos(p·π/2)`, squa
 
 ---
 
-### Task 16: Help patchers, reference pages, placeholders
+### Task 14: `hipnoscope`
+
+**Files:** Create `package/Jamoma/patchers/models/data/hipnoscope/…` (imported: model, view, presets, `j.hipno8circles.js`, `j.hipnopuck.js`, `hipnoscope.one_blob_gen_view.maxpat`, `preset_converter.maxpat`, help); tests `Modular/hipnoscope/`.
+
+**Interfaces:** Consumes `j.parameter_array`, `j.return`, `j.ui`. Produces the model `hipnoscope`: `puck_position` (array), `blob.[8]/center.x|center.y|width.x|width.y`, the return `interpolation`.
+
+- [ ] **Step 1: Max tests** (failing): loads without errors, also its view patcher (Jitter, `jsui`); namespace (the eight blobs' four arrays each, the puck, the return); the puck at a blob centre gives that blob the full weight; the interpolation values are finite for every preset of the file and add up as the old model's did (checked against the old source); recalling presets in sequence while the puck moves gives no error; its 48 presets (named layouts of the blobs) all recall; `preset_converter` loads.
+- [ ] **Step 2:** Import; the view must draw in Max 9: if a Jitter object or a `jsui` call is missing, ask the author before replacing it.
+- [ ] **Step 3:** Run `--dir hipnoscope`; all pass. **Commit.** **Ask the author to open the view and look at it** (the part no test can judge).
+
+---
+
+### Task 15: `amogwai~`
+
+**Files:** Create `package/Jamoma/patchers/models/audio/hipno/amogwai/…` (imported); tests `Modular/amogwai~/`.
+
+**Interfaces:** Consumes Task 14 and the models `spectral_shift~` and `limiter~`. Produces `amogwai~` with `preset_offset`; it holds `hipnoscope` and `spectral_shift~` (named `dsp`, 102 presets) and sends the interpolation weights as `dsp/preset:mix` (pairs of preset number, offset by `preset_offset` × 8 + 2, and weight; `j.model`'s `preset:mix` exists).
+
+- [ ] **Step 1: Max tests** (failing): loads; namespace (`hipnoscope`, `dsp` with its `limiter`, `preset_offset`); its 12 presets recall (`preset_offset`, the `hipnoscope` preset by name, the puck); moving the puck changes the `dsp` parameters to the weighted mix of the presets `preset_offset` selects (a value worked out from the old rule); a signal passes and is shifted as `spectral_shift~` shifts it; `preset_offset` moves which presets are mixed.
+- [ ] **Step 2:** Import; run `--dir amogwai~`; **commit.** Tell the author it is ready for listening and looking at.
+
+---
+
+### Task 16: `brita~`
+
+**Files:** Create `package/Jamoma/patchers/models/audio/hipno/brita/…` (imported); tests `Modular/brita~/`.
+
+**Interfaces:** Consumes Task 14 (`hipnoscope`) and Task 11 (`spectral_gate~`). Produces `brita~` with `preset_offset`; it holds `hipnoscope` and `spectral_gate~` (named `dsp`) and sends the interpolation weights as `dsp/preset:mix`.
+
+- [ ] **Step 1: Max tests** (failing): loads; namespace (`hipnoscope`, `dsp` with its `limiter`, `preset_offset`); its 9 presets recall (`preset_offset`, the `hipnoscope` preset by name, the puck); moving the puck changes the `dsp` parameters to the weighted mix of the presets that `preset_offset` selects (a value worked out from the old rule); a signal passes the gate as `spectral_gate~` does.
+- [ ] **Step 2:** Import, run `--dir brita~`; **commit.** Tell the author it is ready for listening and looking at.
+
+---
+
+### Task 17: Help patchers, reference pages, placeholders
 
 **Files:** help patchers and reference pages of `j.send~` and `j.xfade~` (Tasks 3 and 12 made them; here the overview), every model's help patcher, the imported help patchers that still show a comment where one of these models was, `conformance/implemented.txt`, `docs/later.md` (the node-structure externals; `vst~` is there already).
 
@@ -259,7 +270,7 @@ Formulas of the old class: equal power `b·sin(p·π/2) + a·cos(p·π/2)`, squa
 
 ---
 
-### Task 17: Verification and results
+### Task 18: Verification and results
 
 **Files:** `docs/conformance/m9-results.md`, `docs/changes.md`, `CHANGELOG.md`, `README.md` (milestone row).
 

@@ -10,7 +10,7 @@ Milestone 6 brought the models that the imported help patchers use, and the audi
 `stereo` folders, 17 are still missing. This milestone revives them all but `vst~` **(author)**, so that other users get the audio effects, sources and
 meters they knew, and the author's older patches that use them can run again.
 
-**The hipno models are the ones the author most wants back (author).**
+**The hipno models are the ones the author most wants back (author)**, and the most complex, so they come last.
 
 **Success:** each of the 16 models loads in Max 9, shows its module and view, recalls its presets and behaves as the old one did, with a quiet test
 for each.
@@ -28,7 +28,7 @@ for each.
 | `stereo/sources` | `sine~`, `10harmonics~`, `risset_glissando~`, `soundfile~` | |
 | `stereo/metering` | `scope~` | |
 | `stereo/spectral` | `spectral_gate~` | `j.xfade~` (four, inside `pfft~`), `limiter~` model |
-| `hipno` | `amogwai~`, `brita~` | the data model `hipnoscope` (below), `spectral_shift~`, `spectral_gate~`, `limiter~` models |
+| `hipno` | `amogwai~`, `brita~` | the data model `hipnoscope` (below); the models `spectral_shift~` (`amogwai~`) and `spectral_gate~` (`brita~`, so `j.xfade~`), each with its `limiter~` |
 
 2. **Two new externals**, each in the core with unit tests and a thin Min wrapper: `j.xfade~`, a crossfade of two signals by a position (5.1), and
    **`j.send~`**, which sends an audio signal to a model's `j.in~` by address (5.2) **(author)**.
@@ -113,11 +113,15 @@ records in the inventory what it does, its parameters and messages. What is know
 - **`hipnoscope`** (data model) is a two-dimensional pad: a `puck_position` and eight blobs, each a `j.parameter_array` entry with centre and width in x and
   y, and a return `interpolation` that tells how much of each blob the puck is in. Its view draws the blobs with Jitter (`jit.pix`, `jit.matrix`, `jit.lcd`,
   `jit.pack`/`jit.unpack`) and three `jsui` objects (`j.hipno8circles.js`, `j.hipnopuck.js`, which use `mgraphics`); a second patcher makes the one-blob view and
-  `preset_converter` converts old presets. **What the author sees is the view**, so it is tried by the author in Max; the tests check the model (the arrays,
+  `preset_converter` converts old presets. The model has 48 presets, named layouts of the blobs (`colour_wheel_2`, `twist_lock_1`, `mitosis_vertical`). **What the author sees is the view**, so it is tried by the author in Max; the tests check the model (the arrays,
   the interpolation values, presets) and that every patcher loads. The builder asks if anything the view needs is missing in Max 9.
-- **`amogwai~` and `brita~`** (hipno) show `hipnoscope` beside `spectral_shift~` and `limiter~` (`amogwai~`) or `spectral_gate~` and `limiter~` (`brita~`),
-  and have one parameter each (`preset_offset`, an integer). They are patchers around other models: the presets (48 and 36) set the hipnoscope and
-  the models' parameters together. `amogwai~` needs nothing new; `brita~` needs `spectral_gate~`, so `j.xfade~`.
+- **`amogwai~` and `brita~`** (hipno) are small patchers around two models, read from their model patchers: `hipnoscope` (named `hipnoscope`) and a
+  spectral model named `dsp`: `spectral_shift~` in `amogwai~`, `spectral_gate~` in `brita~`, each with its `limiter~` inside and its own view. The
+  interpolation weights that `hipnoscope` returns are turned into pairs of a preset number and a weight, offset by `preset_offset` (an integer, times 8, plus
+  2), and sent as `dsp/preset:mix` to the spectral model: moving the puck mixes presets of that model. They have 12 and 9 presets of their own, each
+  setting `preset_offset`, a `hipnoscope` preset by name and the puck position. **So they depend on `spectral_shift~` (done), on `spectral_gate~` and
+  with it `j.xfade~`, on `limiter~` (done), on `hipnoscope` and on `preset:mix` of `j.model` (exists).** The presets of the spectral model (102 for
+  `spectral_shift~`) must be there and in the old order.
 - Not every model has both `j.in~` and `j.out~`; the model controls of milestone 6 (5.3 there) are made for what exists. `panning~` has a view file
   named `balance~.view.maxpat` beside its own; the builder finds out which is used and asks if one is missing.
 - A part of a model or help patcher that needs something outside this milestone is replaced by a comment, listed in `docs/changes.md`.
@@ -133,7 +137,7 @@ Max 9 has changed.
 | Question | Considered | Chosen and why |
 |---|---|---|
 | Scope | **All models but `vst~` together, with `j.send~`;** the node-structure externals first (author's alternative); models in two milestones | All models but `vst~` **(author, with the builder's reading of the old files)**: nearly all of them need no new external, so the work is import, tests and `j.xfade~`. `j.send~` is added at the author's wish; no model uses it. The other node externals wait |
-| Order inside the milestone | Simple first, hipno last; **hipno early (the author's wish);** by folder | `j.send~` first (it changes `j.in~`, which every model uses, so the existing tests must stay green early). Then one simple model (`delay~`) to set the routine, then **`hipnoscope` and `amogwai~`** (nothing new is needed), then the other simple models, `crossfade~`/`j.xfade~`, `spectral_gate~` and **`brita~`**, `soundfile~`, `scope~`. The author sees the hipno models early and can react to them |
+| Order inside the milestone | Hipno early; **hipno last (the author)**; by folder | `j.send~` first (it changes `j.in~`, which every model uses, so the existing tests must stay green early). Then one simple model (`delay~`) to set the routine, the other simple models, `crossfade~`/`j.xfade~`, `spectral_gate~`, `soundfile~`, `scope~`, and last `hipnoscope`, `amogwai~` and `brita~`, the most complex. Each of them rests on models made before |
 | Tests | One Max test per model; **one test per model plus checks in groups** | A load-and-behave test per model; where several models share a pattern, a shared generator in `build/gen` (git-ignored, as before) |
 
 ## 7. Differences from the old models
@@ -159,4 +163,4 @@ controls ramped over 10 ms; gain is linear in `j.out~`) apply to these models to
 
 1. `j.xfade~` and `j.send~` are the new externals; the builder is trusted on the reading of the old files.
 2. `vst~` waits (section 3).
-3. **The hipno models are the most wanted.** They are done early (section 6) and are not to be dropped.
+3. **The hipno models are the most wanted.** They are not to be dropped; at the author's suggestion they come last, as the most complex (section 6).
