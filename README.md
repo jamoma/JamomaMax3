@@ -10,7 +10,7 @@ Licence: BSD 3-clause (see `LICENSE`).
   `j.return` and their arrays), with ranges, dataspaces, ramps and priorities; `j.send`, `j.receive`, `j.view`, `j.remote`; `j.namespace_menu` to choose an address from a menu.
 - **The panel** (`j.ui`): the menus of the model, presets, the current state as text, an inspector for parameters, messages and returns, and the
   audio controls.
-- **Presets and cues**, in the old file formats, and `j.map`, `j.namespace`, `j.cue`.
+- **Presets and cues**: presets in the old file format, hand-written cue scripts (the `cue_script` model), and `j.map`, `j.namespace`, `j.cue`.
 - **Audio in models** (`j.in~`, `j.out~`, `j.receive~`) and a set of stereo audio models.
 
 What differs from the old Jamoma is listed in [`docs/changes.md`](docs/changes.md), new features in [`CHANGELOG.md`](CHANGELOG.md), ideas not yet

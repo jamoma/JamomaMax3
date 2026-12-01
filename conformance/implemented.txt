@@ -75,3 +75,6 @@ equalizer~.view.large
 filter~.model
 filter~.view
 filter~.module
+cue_script.model
+cue_script.view
+cue_script.module

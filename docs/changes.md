@@ -277,3 +277,20 @@ Corrections after the author went through the help patchers:
   repository either, is removed from four model help patchers; `j.send~` is a comment (not built yet).
 - The view of `balance~` lay in the folder of another model (`imaging/panning`) in the old repository; it is now beside its model and in the help patcher.
 - `filter~` (model, view, module, presets and help patcher) is the old one, imported with default colours and Arial, with a reference page for its help header.
+
+## Cue scripts (milestone 8)
+
+The `cue_script` model and view are the old patchers; the script handling inside the model is now the object `j.cue_script`. Differences:
+
+- A name that the script does not have is reported, and a running cue goes on (the old patch stopped it).
+- Lines that are not understood, a second cue with a name already used, and a `WAIT` without a time are reported with their line numbers when the
+  script is read (the old patch said nothing). An address that nothing answers to is reported once in each run of a cue; lines to `view/freeze`
+  and `view/highlight`, which are not built, are skipped without a word.
+- `#` inside double quotes is text, not the start of a comment.
+- A line with an address alone sends the message without a value.
+- A file saved without changes leaves a running cue alone. A file that has no cue leaves the script in use as it is.
+- The window of `script/view` takes an edited text into use when it is closed; the file changes only with `script/save`.
+- The message names of the older version (`loadScript`, `view`, `editWith`, `saveScript`, `getState`) work beside the present ones.
+- The help patcher has no tab for the TextMate bundle (it showed a web page) and no `cue_conventions` box (development notes).
+- The demo script has the present parameter names: `/filter_help/type` (was `filtertype`), `/filter_help/gain` (was `filtergain`),
+  `/output_help/record/file/type` (was `record/filetype`); the line for `/input_help/balance`, which no model has, is gone.

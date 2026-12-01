@@ -33,3 +33,13 @@ name (`Data::set_dataspace`). Setting a unit converts the stored value in neithe
 ## The namespace menu (noted 30 November 2026)
 
 The menu that replaced the browser window has no search. If large patches make that a burden, a search could be added beside the menu. Not decided.
+
+## Cues (noted 1 December 2026)
+
+- **A graphical cue tool** (the author's idea): writing cues by hand is laborious and error prone when a patch changes, because every cue has to
+  follow. A tool that works mostly through its interface, perhaps close to how QLab works, could be built on `jamoma::CueScript` and its player.
+  Nothing is designed.
+- **`cue_manager`** is not imported yet; it needs `j.namespace_selector` and `j.datetime`.
+- **`j.cue` and the old text files:** the old `j.cue` wrote cues as `- cue <name>`; the new object reads and writes `CUE <name>`, so old
+  `j.cue` files are not read.
+- **Stopping a cue** is only possible by starting another.
