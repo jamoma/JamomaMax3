@@ -168,18 +168,16 @@ enum class FadeShape { EqualPower, SquareRoot, Linear };
 enum class FadeMode { Lookup, Calculate };
 class JAMOMA_API Crossfade {
 public:
-    explicit Crossfade(std::size_t channels);
-    void set_position(double position) noexcept;           // 0..1, clipped; NaN ignored
+    explicit Crossfade(std::size_t channels);                // 1..32
+    void set_position(double position) noexcept;             // 0..1, clipped; NaN ignored
     void set_shape(FadeShape) noexcept;  void set_mode(FadeMode) noexcept;
-    void set_mute(bool, double ms = kSwitchMs) noexcept;  void set_bypass(bool, double ms = kSwitchMs) noexcept;
-    void prepare(std::size_t frames, double sample_rate);
-    // a: first signal, b: second, control: per-sample position or null to use the set position; out may be a or b
-    void process(const double* const* a, const double* const* b, const double* control, double* const* out, std::size_t frames) noexcept;
+    // a: first signal, b: second (one array per channel); out may be a or b. One position for the whole block.
+    void process(const double* const* a, const double* const* b, double* const* out, std::size_t frames) noexcept;
 };
 ```
-Formulas of the old class: equal power `b·sin(p·π/2) + a·cos(p·π/2)`, square root `b·√p + a·√(1-p)`, linear `b·p + a·(1-p)`; lookup mode takes index `int(p·511)` of the old 512-point tables.
+Formulas of the old class, with the panorama's tables: equal power `b·sin(p·π/2) + a·cos(p·π/2)`; lookup `b·T[511-i] + a·T[i]`, `i = int(p·511)`, `T` the equal-power table (or the square-root one); square root `b·√p + a·√(1-p)`; linear `b·p + a·(1-p)`. No `mute`, `bypass` or ramps (inventory M9-3).
 
-- [ ] **Step 1: Failing tests:** each shape and mode at positions 0, 0.25, 0.5, 1 against numbers worked out from the formulas; lookup within the table step of calculate; 1, 2, 4 and 32 channels; a control signal against per-sample worked numbers; position NaN ignored, 5 clipped to 1, -1 to 0; mute and bypass ramps of 10 ms; the result is finite for finite input; cost small enough for four instances inside `pfft~` (a timing test with a generous bound).
+- [ ] **Step 1: Failing tests:** each shape and mode at positions 0, 0.25, 0.5, 1 against numbers worked out from the formulas; lookup within the table step of calculate; 1, 2, 4 and 32 channels; position NaN ignored, 5 clipped to 1, -1 to 0; the result is finite for finite input; cost small enough for four instances inside `pfft~` (a timing test with a generous bound).
 - [ ] **Step 2:** Implement (tables built once, fresh code); **commit.**
 
 ---
@@ -188,9 +186,9 @@ Formulas of the old class: equal power `b·sin(p·π/2) + a·cos(p·π/2)`, squa
 
 **Files:** Create `externals/j.xfade~/…`, help patcher, reference page, the model folder `stereo/imaging/crossfade/…`; tests `Modular/j.xfade~/`, `Modular/crossfade~/`.
 
-**Interfaces:** Consumes Task 9. Two signal inlets, a control inlet (signal or float), one outlet per channel, the argument and attributes of the inventory.
+**Interfaces:** Consumes Task 9. 2N signal inlets and a position inlet (a float, or the first sample of a signal for each block), N outlets and the dump outlet, N from the argument (1 without), `shape`, `mode` and `position` as in the inventory (M9-1 to M9-4).
 
-- [ ] **Step 1: Max tests** (failing, quiet): the object at positions 0 and 1 outputs each input; at 0.5 the equal-power mix; the float and the signal control; `shape` and `mode`; four channels; the model `crossfade~`: loads, namespace (`mode`, `shape`, `position`), `position` reaches the object, `line~` smooths a change, presets.
+- [ ] **Step 1: Max tests** (failing, quiet): the object at positions 0 and 1 outputs each input; at 0.5 the equal-power mix; the float and the first sample of the signal control; `shape` and `mode`; four channels; the model `crossfade~`: loads, namespace (`mode`, `shape`, `position`), `position` reaches the object, `line~` smooths a change, presets.
 - [ ] **Step 2:** Implement the external through the shared audio-object helper; import `crossfade~`; migrate help and reference page.
 - [ ] **Step 3:** Run both folders; **commit.**
 

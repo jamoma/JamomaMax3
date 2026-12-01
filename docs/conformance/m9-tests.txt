@@ -1,0 +1,3 @@
+# Old tests (JamomaMax/JamomaIntegrationTests) that name objects of milestone 9. Both load many objects that are not built; they are not run as a baseline (ruling M9-7).
+patchers/tests/Modular/modular.externalsLoading.maxtest.maxpat
+patchers/tests/DSP/dsp.externals.loading.maxtest.maxpat

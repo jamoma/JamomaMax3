@@ -69,14 +69,13 @@ and the author is told before Max is launched.
 
 ### 5.1 `j.xfade~`
 
-Read from `source/j.xfade~/j.xfade~.cpp` and the core class it wraps. The builder lists in the inventory every attribute and message, including those the
-wrapper added. Expected, to be confirmed against the source:
+Read from `source/j.xfade~/j.xfade~.cpp` and `Crossfade.cpp` (inventory, `docs/inventory/audio.md`):
 
-- Two signal inputs, a control input (a signal or a float) and one signal output, for each of `numChannels` channels (argument; 2 without, the old limit 32).
-- Attributes `position` (0 to 1), `shape` (`equalPower`, `squareRoot`, `linear`) and `mode` (`lookup`, `calculate`), with the old curves and tables.
-- `mute` and `bypass` as for the other effect objects of milestone 6, ramped over 10 ms.
-- Core class with unit tests against numbers worked out from the old formulas; it must be cheap enough to sit four times inside `pfft~` in
-  `spectral_gate~`.
+- N channels (argument, **1 without one**, at most 32); inlets: A for each channel, B for each channel, and the position (a float or a signal); an outlet
+  for each channel and the dump outlet.
+- Attributes `shape` (`EqualPower`, `Linear`, `SquareRoot`), `mode` (`LookupTable`, `Calculate`) and `position` (0 to 1, default 0.5), with the old curves and tables.
+- **The position is one value for each block** (the first sample of a connected signal), no smoothing. No `mute` or `bypass`.
+- Core class with unit tests against numbers worked out from the old formulas; it must be cheap enough to sit four times inside `pfft~` in `spectral_gate~`.
 
 ### 5.2 `j.send~`
 
