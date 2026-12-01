@@ -10,6 +10,13 @@ languages, as **Jamoma: Cue script** and **Jamoma: Presets**.
 
 ## Install
 
+**On macOS, with the repository:** `scripts/install-editors.sh` installs both, and run again it updates them. It leaves out an editor that is
+not there, and does not overwrite a copy that was changed or that it did not install itself unless given `--force`. A copy you installed by
+hand and that differs from the repository counts as such: use `--force` the first time. If a change does not show, quit the editor and open it
+again.
+
+**By hand:**
+
 **TextMate:** double-click `textmate/Jamoma.tmbundle`. If you have a bundle "OSC for Jamoma" from earlier, delete it first (**Bundles > Edit Bundles**).
 
 **Sublime Text:** choose **Browse Packages** in the application's settings menu and copy the folder `sublime/Jamoma` there (and remove a folder `OSC for Jamoma` from earlier).
