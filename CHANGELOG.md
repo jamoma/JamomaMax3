@@ -43,6 +43,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **Audio models:** `input~`, `output~`, `degrade~`, `saturation~`, `limiter~`, `equalizer~`, `spectral_shift~`, `record~`, `balance~` (without its module) and `filter~`, with help patchers.
 - **Audio controls in `j.ui`:** gain and mix dials and mute and bypass buttons, and the messages `gain`, `mix`, `mute` and `bypass`. A double click on a dial gives its default value.
 - **`j.receive~`** receives audio by address, for example the meters of a view.
+- **`j.send~`** sends audio to an address without a patch cord: to a `j.in~` (added to what enters, one block late) or to a value object (the mean of each block).
 - **Audio in models:** `j.in~` and `j.out~`, with mute, bypass, wet/dry mix and gain that change without clicks, and the model parameters `audio/mute`, `audio/bypass`, `audio/mix` and `audio/gain`.
 - **The remaining dataspaces:** `color`, `angle`, `distance`, `speed`, `orientation` and `none`, and the `speed` unit of `time`. All dataspaces of the old library are now built.
 - **`j.namespace` filters** (`filter/set`, `filter/remove`, `filter/info`, `@filter/list`).

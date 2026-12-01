@@ -57,6 +57,7 @@ OBJECT_SOURCES = {
     "j.in~": ["j.in~/j.in~.cpp"],
     "j.out~": ["j.out~/j.out~.cpp"],
     "j.receive~": ["j.receive~/j.receive~.cpp"],
+    "j.send~": ["j.send~/j.send~.cpp"],
     "j.dcblock~": ["j.dcblock~/j.dcblock~.cpp"],
     "j.stereo_balance~": ["j.stereo_balance~/j.stereo_balance~.cpp"],
     "j.overdrive~": ["j.overdrive~/j.overdrive~.cpp"],

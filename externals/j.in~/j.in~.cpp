@@ -31,6 +31,13 @@ class j_in_tilde : public c74::min::object<j_in_tilde>, public c74::min::vector_
     std::string prefix_;                    /**< The model address the node is below. */
     jamoma_max::Alive alive_;               /**< Lets deferred calls see that the object is gone. */
     jamoma_max::ContextWatch watch_;        /**< Follows the model coming and going. */
+    c74::max::t_qelem* warning_ = nullptr;  /**< Tells the user, from the main thread, of a sender that cannot be added. */
+
+    /** Posts the warning. @param self The object. */
+    static void warn(j_in_tilde* self)
+    {
+        c74::max::object_warn(self->maxobj(), "a j.send~ has another vector size or sample rate (poly~ or pfft~?): it is silent here");
+    }
 
 public:
     /** The reference pages are written by hand (docs/refpages); Min must not generate stubs next to them. */
@@ -55,6 +62,9 @@ public:
     {
         watch_.stop();
         subscription_ = jamoma::Subscription();
+        if (warning_ != nullptr) {
+            c74::max::qelem_free(warning_);
+        }
     }
 
     inlet<> input{this, "(signal) input of the model"};                      /**< The inlet. */
@@ -78,6 +88,7 @@ public:
     /** After construction: the object goes early into the signal chain. */
     message<> setup{this, "setup", MIN_FUNCTION {
         jamoma_max::put_first(maxobj());
+        warning_ = static_cast<c74::max::t_qelem*>(c74::max::qelem_new(this, reinterpret_cast<c74::max::method>(&j_in_tilde::warn)));
         return {};
     }};
 
@@ -93,6 +104,9 @@ public:
         const double* from = in.samples(0);
         double* to = out.samples(0);
         port_.process(&from, &to, static_cast<std::size_t>(in.frame_count()));
+        if (port_.take_mismatch() && warning_ != nullptr) {
+            c74::max::qelem_set(warning_);
+        }
     }
 
 private:

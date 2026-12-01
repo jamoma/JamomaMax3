@@ -255,6 +255,7 @@ Corrections after the author went through the help patchers:
   The button with the plus sign (and the message `panel`) now also closes the second panel; it is lit while the panel's window is open, however that was
   opened or closed (looked at four times a second), and `dump` answers `panel/open`. The active button carries the letter `a`.
   A double click on the gain or mix dial gives the default value of the parameter (0 dB, 100 percent); this is new.
+- `j.send~`: the signal is added to a `j.in~` **one block late**, whichever object Max runs first (the old object was 0 or 1 block late). The target can be a `j.in~` or a value object (it gets the mean of each block, set every 2 ms at control rate); a `j.out~` is not a target (the old page said it could, the old code did not). A sender with another vector size or sample rate (`poly~`, `pfft~`) is silent, and the `j.in~` warns once each time audio starts. At most 64 senders add to one input.
 - `j.receive~`: a source with another vector size or sample rate (one side in `poly~` or `pfft~`) is silent, with one warning each time audio starts. At most
   64 sources are added up. An address that names an attribute (`audio/out.L:gain`) gives its value as a constant signal.
 - The audio models are the old patchers, imported with default colours and Arial (without their `.html` pages).

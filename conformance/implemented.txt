@@ -78,3 +78,4 @@ filter~.module
 cue_script.model
 cue_script.view
 cue_script.module
+j.send~

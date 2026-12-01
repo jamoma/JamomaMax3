@@ -1590,7 +1590,12 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [ 10.0, 10.0, 115.0, 58.0 ]
+									"patching_rect": [
+										10.0,
+										10.0,
+										115.0,
+										58.0
+									]
 								}
 							}
 						],
@@ -2752,7 +2757,12 @@
 										""
 									],
 									"parameter_enable": 0,
-									"patching_rect": [ 10.0, 10.0, 115.0, 58.0 ]
+									"patching_rect": [
+										10.0,
+										10.0,
+										115.0,
+										58.0
+									]
 								}
 							}
 						],
@@ -3740,17 +3750,25 @@
 							},
 							{
 								"box": {
+									"fontface": 0,
+									"fontname": "Arial",
+									"fontsize": 12.0,
 									"id": "obj-40",
-									"maxclass": "comment",
-									"text": "[j.send~: not in this version yet]",
+									"linecount": 3,
+									"maxclass": "newobj",
 									"numinlets": 1,
-									"numoutlets": 0,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
 									"patching_rect": [
 										1196.5,
 										412.333374,
-										220.0,
-										20.0
-									]
+										176.0,
+										49.0
+									],
+									"style": "",
+									"text": "j.send~ /jin/myModel~/audio/in.right_channel"
 								}
 							},
 							{
@@ -4523,17 +4541,25 @@
 							},
 							{
 								"box": {
+									"fontface": 0,
+									"fontname": "Arial",
+									"fontsize": 12.0,
 									"id": "obj-22",
-									"maxclass": "comment",
-									"text": "[j.send~: not in this version yet]",
+									"linecount": 3,
+									"maxclass": "newobj",
 									"numinlets": 1,
-									"numoutlets": 0,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
 									"patching_rect": [
 										1196.5,
 										156.0,
-										220.0,
-										20.0
-									]
+										176.0,
+										49.0
+									],
+									"style": "",
+									"text": "j.send~ /jin/myModel~/audio/in.left_channel"
 								}
 							},
 							{
@@ -4795,6 +4821,34 @@
 									"source": [
 										"obj-6",
 										1
+									]
+								}
+							},
+							{
+								"patchline": {
+									"destination": [
+										"obj-40",
+										0
+									],
+									"disabled": 0,
+									"hidden": 0,
+									"source": [
+										"obj-18",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"destination": [
+										"obj-22",
+										0
+									],
+									"disabled": 0,
+									"hidden": 0,
+									"source": [
+										"obj-23",
+										0
 									]
 								}
 							}
