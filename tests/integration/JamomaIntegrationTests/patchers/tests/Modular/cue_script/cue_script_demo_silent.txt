@@ -107,7 +107,7 @@ CUE dataspaceDemo	# (fold)
 	WAIT 4000
 	
 	# Change the ramp function from the default linear function to a cosince function
-	/output_help/audio/gain:/ramp/function easeInOutSine
+	/output_help/audio/gain:ramp/function easeInOutSine
 	# Options for regular functions: cosine, exponential, linear, logarithm, lowpass, power, smoothPolynomial, tanh, 
 	# Options for window functions: bartlett, blackman, blackmanHarris, expodec, gauss, hamming, hanning, kaiser, nuttall, rectangular, trapezoid, tukey, welch
 		

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>content</key>
-	<string>/ramp/function ${1:linear}
+	<string>ramp/function ${1:linear}
 # One of: none, linear, exponential, logarithm, power, tanh, lowpass, smoothPolynomial, freehand
 # Also: easeInBack, easeOutBack, easeInOutBack, easeInBounce, easeOutBounce, easeInOutBounce
 # Also: easeInCircular, easeOutCircular, easeInOutCircular, easeInCubic, easeOutCubic, easeInOutCubic

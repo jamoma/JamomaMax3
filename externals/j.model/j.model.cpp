@@ -36,6 +36,7 @@
 #include "jamoma/preset_files.hpp"
 #include "jamoma/receiver.hpp"
 #include "jamoma/registry.hpp"
+#include "jamoma/sender.hpp"
 #include "max_atoms.hpp"
 #include "max_clock.hpp"
 #include "max_context.hpp"
@@ -466,7 +467,7 @@ public:
 
     /**
      * `<name> <value...>`: sends the value to the parameter or message of that name below the model (the name is relative to the model, as in
-     * the output). A name that is no parameter or message, and a return, is ignored. The messages above are tried first.
+     * the output); `<name>:<attribute> <value...>` sets that attribute of it. A name that is no parameter or message, and a return, is ignored. The messages above are tried first.
      */
     message<> anything{this, "anything", MIN_FUNCTION {
         if (!model_ || args.empty()) {
@@ -481,10 +482,17 @@ public:
         }
         const std::string name = static_cast<symbol>(message[0]).c_str();
         const atoms rest(message.begin() + 1, message.end());
-        jamoma::Node* node = jamoma::Registry::instance().names().lookup(model_->address().append(jamoma::Address::parse(name)));
+        const jamoma::Address address = model_->address().append(jamoma::Address::parse(name));
+        jamoma::Node* node = jamoma::Registry::instance().names().lookup(address);
         auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
         if (data != nullptr && data->service() != jamoma::Service::Return) {
-            data->command(jamoma_max::to_value(rest));
+            if (address.attribute().empty()) {
+                data->command(jamoma_max::to_value(rest));
+            } else { // `<name>:<attribute> <value...>`, as j.send takes it
+                jamoma::Sender sender(jamoma::Registry::instance().names());
+                sender.set_address(address);
+                sender.send(jamoma_max::to_value(rest));
+            }
         }
         return {};
     }};

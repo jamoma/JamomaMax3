@@ -1,5 +1,5 @@
 <snippet>
-	<content><![CDATA[/type ${1:decimal}
+	<content><![CDATA[type ${1:decimal}
 # One of: none, generic, boolean, integer, decimal, array, string]]></content>
 	<tabTrigger>type</tabTrigger>
 	<scope>source.osc-jamoma</scope>

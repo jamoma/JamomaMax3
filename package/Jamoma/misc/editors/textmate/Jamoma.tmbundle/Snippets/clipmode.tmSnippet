@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>content</key>
-	<string>/clipmode ${1:both}
+	<string>clipmode ${1:both}
 # One of: none, low, high, both, wrap, fold</string>
 	<key>name</key>
 	<string>Clip mode</string>

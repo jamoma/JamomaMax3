@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>content</key>
-	<string>/repetitions/filter ${1:1}		# 1 = a repeated value is dropped, 0 = every value passes</string>
+	<string>repetitions/filter ${1:1}		# 1 = a repeated value is dropped, 0 = every value passes</string>
 	<key>name</key>
 	<string>Filter repeated values</string>
 	<key>scope</key>

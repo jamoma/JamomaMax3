@@ -91,7 +91,10 @@ CueScript read_cue_script(std::string_view text)
             step.kind = ScriptStep::Kind::Wait;
             step.wait_ms = time.as_double();
         } else if (!words[0].quoted && !first.empty() && first[0] == '/') {
-            step.address = Address::parse(first);
+            const std::string preferred = Address::preferred_spelling(first);
+            if (!preferred.empty()) // said here, with the line, which the one who reads the script can find
+                script.problems.push_back(where + "deprecated: " + first + " - write " + preferred);
+            step.address = Address::parse(first, Address::Spelling::NotReported);
             for (std::size_t i = 1; i < words.size(); ++i)
                 step.value.push_back(jamoma::text::atom_of(words[i]));
         } else {

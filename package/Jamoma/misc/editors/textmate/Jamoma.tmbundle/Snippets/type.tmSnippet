@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>content</key>
-	<string>/type ${1:decimal}
+	<string>type ${1:decimal}
 # One of: none, generic, boolean, integer, decimal, array, string</string>
 	<key>name</key>
 	<string>Data type</string>

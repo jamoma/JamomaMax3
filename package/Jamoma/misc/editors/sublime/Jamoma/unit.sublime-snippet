@@ -1,5 +1,5 @@
 <snippet>
-	<content><![CDATA[/unit $0]]></content>
+	<content><![CDATA[unit $0]]></content>
 	<tabTrigger>unit</tabTrigger>
 	<scope>source.osc-jamoma</scope>
 	<description>Unit of the values</description>

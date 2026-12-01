@@ -1,5 +1,5 @@
 <snippet>
-	<content><![CDATA[/range ${1:0} ${2:1}]]></content>
+	<content><![CDATA[range ${1:0} ${2:1}]]></content>
 	<tabTrigger>bounds</tabTrigger>
 	<scope>source.osc-jamoma</scope>
 	<description>Range: low and high</description>

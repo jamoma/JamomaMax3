@@ -45,20 +45,20 @@ file, a `*.presets.txt` file or a script marked only by its first line gets that
 | `end` | `# (end)` |
 | `wait` | `WAIT 1000` |
 | `ramp` | `ramp 1000` |
-| `value` | `/value` |
-| `default` | `/default` |
-| `step` | `/stepsize` |
-| `bounds` | `/range 0 1` |
-| `clip` | `/clipmode`, with the modes |
-| `repeat` | `/repetitions/filter` |
-| `drive` | `/ramp/drive`, with the drives |
-| `func` | `/ramp/function`, with the functions |
-| `ease` | `/ramp/function easeInOutSine` |
-| `data` | `/dataspace`, with the dataspaces |
-| `unit` | `/unit` |
-| `doc` | `/description` |
-| `pri` | `/priority` |
-| `type` | `/type`, with the types |
+| `value` | `value` |
+| `default` | `default` |
+| `step` | `stepsize` |
+| `bounds` | `range 0 1` |
+| `clip` | `clipmode`, with the modes |
+| `repeat` | `repetitions/filter` |
+| `drive` | `ramp/drive`, with the drives |
+| `func` | `ramp/function`, with the functions |
+| `ease` | `ramp/function easeInOutSine` |
+| `data` | `dataspace`, with the dataspaces |
+| `unit` | `unit` |
+| `doc` | `description` |
+| `pri` | `priority` |
+| `type` | `type`, with the types |
 
 ## Origin
 

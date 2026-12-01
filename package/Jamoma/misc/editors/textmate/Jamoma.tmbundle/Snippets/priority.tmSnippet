@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>content</key>
-	<string>/priority ${1:1}		# 1 comes first; 0 = no priority, which comes last</string>
+	<string>priority ${1:1}		# 1 comes first; 0 = no priority, which comes last</string>
 	<key>name</key>
 	<string>Priority</string>
 	<key>scope</key>

@@ -302,8 +302,9 @@ The `cue_script` model and view are the old patchers; the script handling inside
 
 From JamomaDoc (2014), now in `package/Jamoma/misc/editors`, with a Sublime Text package made from it. Differences from the old bundle:
 
-- Snippets write the present names: `/default` and `/stepsize` (were `/value/default`, `/value/stepsize`), `/range` (was `/range/bounds`),
-  `/repetitions/filter` (was `/repetitions/allow`, which meant the opposite), the drives `max`, `system` and `none` (were `scheduler`, `async`,
+- Snippets write the present names, to be typed after `address:` and so without a slash: `default` and `stepsize` (were `/value/default`,
+  `/value/stepsize`), `range` (was `/range/bounds`),
+  `repetitions/filter` (was `/repetitions/allow`, which meant the opposite), the drives `max`, `system` and `none` (were `scheduler`, `async`,
   `queue`; with a name that is not a drive nothing ramps) and the present ramp functions (no `cosine` and no window functions).
 - Removed, as nothing here takes them: `granularity`, `mix:weight`, `name`, `view:freeze`, and `KEYCUE`, `/CONFIG`, `/AUTOFOLLOW` and
   `global` of `cue_manager`. A `KEYCUE` line is not understood, and the lines below it belong to the cue above.
@@ -317,4 +318,11 @@ From JamomaDoc (2014), now in `package/Jamoma/misc/editors`, with a Sublime Text
 - New: a second syntax, **Presets**, for `*.presets.txt`, with a list of the presets.
 - The bundle is named **Jamoma** (was "OSC for Jamoma") and its syntaxes **Cue script** and **Presets**; TextMate, with one list of languages,
   shows them as "Jamoma: Cue script" and "Jamoma: Presets".
+
+## Addresses of attributes
+
+An attribute is written `address:attribute`, as in `/model/gain:ramp/function`. A slash after the colon (`/model/gain:/ramp/function`,
+`time:/unit`) is deprecated: it is read as the same and reported in the Max console, once for each spelling, and for a cue script with the line
+number when the script is read. To replace it, search the patch (opened as text) or the script for `:/`. Directories keep theirs
+(`app:/output`).
 

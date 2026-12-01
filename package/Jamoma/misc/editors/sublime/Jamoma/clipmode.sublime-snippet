@@ -1,5 +1,5 @@
 <snippet>
-	<content><![CDATA[/clipmode ${1:both}
+	<content><![CDATA[clipmode ${1:both}
 # One of: none, low, high, both, wrap, fold]]></content>
 	<tabTrigger>clip</tabTrigger>
 	<scope>source.osc-jamoma</scope>

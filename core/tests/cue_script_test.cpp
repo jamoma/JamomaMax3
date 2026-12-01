@@ -324,13 +324,23 @@ TEST_CASE("cue_script_files_from_other_systems_are_read", "[cue_script]")
 TEST_CASE("cue_script_the_old_demo_script_is_read", "[cue_script]")
 {
     const CueScript s = read_cue_script(kDemo);
-    REQUIRE(s.problems.empty());
+    REQUIRE(s.problems.size() == 1); // it writes an attribute the deprecated way, and still runs
+    REQUIRE(s.problems[0].find("deprecated") != std::string::npos);
     REQUIRE(s.names() == std::vector<std::string>{"initialisation", "audio_on", "fade_in", "sweep", "dataspaceDemo", "fade_out", "audio_off"});
     const auto& sweep = s.find("sweep")->steps;
     REQUIRE(sweep.size() == 3);
     REQUIRE(sweep[1].kind == ScriptStep::Kind::Wait);
     REQUIRE(sweep[1].wait_ms == 6000.0);
     REQUIRE(s.find("initialisation")->steps.size() > 20);
+}
+
+/** A script that writes an attribute with a slash after the colon is told where, and runs as before. */
+TEST_CASE("cue_script_a_deprecated_spelling_is_reported_with_its_line", "[cue_script]")
+{
+    const CueScript s = read_cue_script("CUE a\n/o/gain:/ramp/function easeInSine\n/o/gain:ramp/function linear\n");
+    REQUIRE(s.problems == std::vector<std::string>{"line 2: deprecated: /o/gain:/ramp/function - write /o/gain:ramp/function"});
+    REQUIRE(s.cues[0].steps.size() == 2);
+    REQUIRE(s.cues[0].steps[0].address.str() == "/o/gain:ramp/function");
 }
 
 /** Lines go out up to a wait, after the current event. */

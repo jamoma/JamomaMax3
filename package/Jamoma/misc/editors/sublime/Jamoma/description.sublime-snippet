@@ -1,5 +1,5 @@
 <snippet>
-	<content><![CDATA[/description "$1"]]></content>
+	<content><![CDATA[description "$1"]]></content>
 	<tabTrigger>doc</tabTrigger>
 	<scope>source.osc-jamoma</scope>
 	<description>Description</description>

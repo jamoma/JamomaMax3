@@ -1,5 +1,5 @@
 <snippet>
-	<content><![CDATA[/ramp/function ${1:linear}
+	<content><![CDATA[ramp/function ${1:linear}
 # One of: none, linear, exponential, logarithm, power, tanh, lowpass, smoothPolynomial, freehand
 # Also: easeInBack, easeOutBack, easeInOutBack, easeInBounce, easeOutBounce, easeInOutBounce
 # Also: easeInCircular, easeOutCircular, easeInOutCircular, easeInCubic, easeOutCubic, easeInOutCubic

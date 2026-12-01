@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>content</key>
-	<string>/ramp/function easeInOut${1:Sine}		# Back, Bounce, Circular, Cubic, Elastic, Exponential, Quadratic, Quartic, Quintic, Sine</string>
+	<string>ramp/function easeInOut${1:Sine}		# Back, Bounce, Circular, Cubic, Elastic, Exponential, Quadratic, Quartic, Quintic, Sine</string>
 	<key>name</key>
 	<string>Easing ramp function</string>
 	<key>scope</key>

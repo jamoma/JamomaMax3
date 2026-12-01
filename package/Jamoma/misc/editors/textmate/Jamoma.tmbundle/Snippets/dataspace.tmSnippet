@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>content</key>
-	<string>/dataspace ${1:gain}
+	<string>dataspace ${1:gain}
 # One of: none, gain, time, position, temperature, color, angle, distance, speed, orientation</string>
 	<key>name</key>
 	<string>Dataspace</string>

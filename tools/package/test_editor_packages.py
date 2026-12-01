@@ -113,15 +113,25 @@ class SnippetTests(unittest.TestCase):
             self.assertEqual(entry.get("scope"), SCOPE, entry["tabTrigger"])
 
     def test_every_attribute_a_snippet_names_exists(self):
+        """Snippets of attributes are typed after `address:`, so they write the name alone (no slash)."""
         known = attribute_names()
         self.assertIn("ramp/function", known)
+        words = ("cue", "end", "wait", "ramp")  # snippets that write something else than an attribute
         named = {}
         for trigger, entry in textmate_snippets().items():
-            for line in plain(entry["content"]).splitlines():
-                if line.startswith("/"):
-                    named[trigger] = line.split()[0][1:]
+            if trigger not in words:
+                named[trigger] = plain(entry["content"]).splitlines()[0].split()[0]
         self.assertTrue(named)
         self.assertEqual({k: v for k, v in named.items() if v not in known}, {})
+
+    def test_nothing_in_the_package_writes_an_attribute_the_deprecated_way(self):
+        old = re.compile(r"[A-Za-z0-9_~.*\]}]:/(?:%s)(?![A-Za-z])" % "|".join(map(re.escape, attribute_names())))
+        found = []
+        for path in sorted((ROOT / "package/Jamoma").rglob("*")):
+            if path.suffix in (".maxpat", ".maxhelp", ".txt", ".md", ".xml", ".js", ".sublime-snippet", ".tmSnippet"):
+                text = path.read_text(encoding="utf-8", errors="replace")
+                found += [f"{path.name}: {line.strip()[:80]}" for line in text.splitlines() if old.search(line)]
+        self.assertEqual(found, [])
 
     def test_the_choices_a_snippet_lists_are_the_librarys(self):
         snippets = textmate_snippets()
@@ -193,8 +203,8 @@ class SyntaxTests(unittest.TestCase):
         self.assertEqual(tokens("/a/gain~.1 0.5 linear ramp 2000"), [
             ("/a/gain~.1", "variable.other.address.osc-jamoma"), ("0.5", "constant.numeric.osc-jamoma"),
             ("ramp", "keyword.operator.ramp.osc-jamoma"), ("2000", "constant.numeric.osc-jamoma")])
-        self.assertEqual(tokens("/a/gain:/ramp/function easeInOutSine"), [
-            ("/a/gain", "variable.other.address.osc-jamoma"), (":/ramp/function", "entity.other.attribute-name.osc-jamoma")])
+        self.assertEqual(tokens("/a/gain:ramp/function easeInOutSine"), [
+            ("/a/gain", "variable.other.address.osc-jamoma"), (":ramp/function", "entity.other.attribute-name.osc-jamoma")])
 
     def test_words_inside_other_words_are_left_alone(self):
         self.assertEqual(tokens("/global/ramp/CUE/WAIT cramped"), [("/global/ramp/CUE/WAIT", "variable.other.address.osc-jamoma")])

@@ -61,7 +61,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 487.0, 231.0, 215.0, 20.0 ],
-                    "text": "time:/unit millisecond"
+                    "text": "time:unit millisecond"
                 }
             },
             {
@@ -74,7 +74,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 487.0, 206.0, 194.0, 20.0 ],
-                    "text": "time:/unit second"
+                    "text": "time:unit second"
                 }
             },
             {

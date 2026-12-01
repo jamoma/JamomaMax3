@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>content</key>
-	<string>/range ${1:0} ${2:1}</string>
+	<string>range ${1:0} ${2:1}</string>
 	<key>name</key>
 	<string>Range: low and high</string>
 	<key>scope</key>

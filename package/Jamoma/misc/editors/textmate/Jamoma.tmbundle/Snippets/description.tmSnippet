@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>content</key>
-	<string>/description "$1"</string>
+	<string>description "$1"</string>
 	<key>name</key>
 	<string>Description</string>
 	<key>scope</key>

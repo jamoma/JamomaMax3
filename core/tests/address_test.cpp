@@ -9,6 +9,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <string>
+#include <vector>
 
 #include "jamoma/address.hpp"
 
@@ -35,6 +36,49 @@ TEST_CASE("a slash after the colon is not part of the attribute's name")
     const Address d = Address::parse("app:/output/gain:/ramp/function");
     REQUIRE(d.directory() == "app");
     REQUIRE(d.attribute() == "ramp/function");
+}
+
+/** A relative address may be written the old way too: `time:/unit` is the attribute `unit` of `time`, not a directory. */
+TEST_CASE("a relative address with a slash after the colon names an attribute")
+{
+    for (const char* text : {"time:/unit", "line:/ramp/function"}) {
+        const Address a = Address::parse(text);
+        CHECK(a.directory() == "");
+        CHECK_FALSE(a.absolute());
+        REQUIRE(a.path().size() == 1);
+        CHECK_FALSE(a.attribute().empty());
+    }
+    CHECK(Address::parse("time:/unit").str() == "time:unit");
+    CHECK(Address::parse("app:/output/gain").directory() == "app"); // a directory stays a directory
+    CHECK(Address::parse("app:/value/x").directory() == "app");
+}
+
+/** The preferred spelling of an address that uses the old one. */
+TEST_CASE("the slash after the colon of an attribute is a deprecated spelling")
+{
+    CHECK(Address::preferred_spelling("/o/gain:/ramp/function") == "/o/gain:ramp/function");
+    CHECK(Address::preferred_spelling("time:/unit") == "time:unit");
+    CHECK(Address::preferred_spelling("app:/o/gain:/ramp/function") == "app:/o/gain:ramp/function");
+    for (const char* fine : {"/o/gain:ramp/function", "time:unit", "app:/output/gain", "app:/value/x", "/o/gain", ""})
+        CHECK(Address::preferred_spelling(fine) == "");
+}
+
+/** Reading a deprecated spelling is reported, once for each spelling. */
+TEST_CASE("a deprecated spelling is reported once")
+{
+    std::vector<std::string> notes;
+    jamoma::set_deprecation_report([&notes](const std::string& text) { notes.push_back(text); });
+    Address::parse("/o/gain:ramp/function");
+    CHECK(notes.empty());
+    Address::parse("/o/gain:/ramp/function");
+    Address::parse("/o/gain:/ramp/function");
+    Address::parse("time:/unit");
+    Address::parse("/quiet:/unit", Address::Spelling::NotReported);
+    jamoma::set_deprecation_report({});
+    Address::parse("/after:/unit");
+    REQUIRE(notes.size() == 2);
+    CHECK(notes[0] == "deprecated: /o/gain:/ramp/function - write /o/gain:ramp/function");
+    CHECK(notes[1] == "deprecated: time:/unit - write time:unit");
 }
 
 /** The full grammar: directory:/parent/name.instance:attribute. */

@@ -1,5 +1,5 @@
 <snippet>
-	<content><![CDATA[/priority ${1:1}		# 1 comes first; 0 = no priority, which comes last]]></content>
+	<content><![CDATA[priority ${1:1}		# 1 comes first; 0 = no priority, which comes last]]></content>
 	<tabTrigger>pri</tabTrigger>
 	<scope>source.osc-jamoma</scope>
 	<description>Priority</description>

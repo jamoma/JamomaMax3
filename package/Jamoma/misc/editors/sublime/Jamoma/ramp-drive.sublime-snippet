@@ -1,5 +1,5 @@
 <snippet>
-	<content><![CDATA[/ramp/drive ${1:max}
+	<content><![CDATA[ramp/drive ${1:max}
 # One of: none, max, system]]></content>
 	<tabTrigger>drive</tabTrigger>
 	<scope>source.osc-jamoma</scope>

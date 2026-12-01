@@ -1,5 +1,5 @@
 <snippet>
-	<content><![CDATA[/default $0]]></content>
+	<content><![CDATA[default $0]]></content>
 	<tabTrigger>default</tabTrigger>
 	<scope>source.osc-jamoma</scope>
 	<description>Default value</description>
