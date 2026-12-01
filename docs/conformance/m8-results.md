@@ -52,6 +52,7 @@ All on 1 December 2026. Each row says what ran for that change, on macOS 27.2 ar
 | The message at start names the commit | Unit tests, Doxygen, tool tests; the message seen in the Max console | pass |
 | The `qmetro` help patcher no longer changes the unit of `time` | Tool tests, package references; the help patcher loaded | pass |
 | Comments of the demo script; `scripts/install-editors.sh` | Tool tests (70 in `tools/package`); the author ran the script | pass |
+| The settings of ramp functions are attributes, so cue scripts set them; their editor snippets | 606 unit tests, also under both sanitizers, Doxygen, tool tests; the 6 earlier Max tests of `cue_script` and the new one | pass |
 
 ## Tried by the author
 
@@ -70,8 +71,7 @@ Not tried, as the author does not do it in performance: a cue with a line that d
 ## Build server
 
 Build, unit tests, Python tool tests and the Doxygen check on macOS and Windows, 1 December 2026. The server now also runs the tool tests of
-`tools/package`. The latest finished run when this was written passed on both: commit `9f2b8f2` (run 46703485769). The runs for the commits
-after it were still going.
+`tools/package`. The latest finished run when this was written passed on both: commit `f64874d` (run 46711973824).
 
 ## The Max tests of cue scripts
 
@@ -83,6 +83,7 @@ after it were still going.
 | `cue_script_model` | The model's messages (and that the older names do nothing), the cue menu, saving to a bare file name |
 | `cue_script_demo` | All seven cues of the demo script, with the output muted and a copy of the script that keeps it silent |
 | `cue_script_save` | Saving a patcher that holds every external (added after the full run) |
+| `cue_script_ramp_settings` | A script that sets a ramp function and its settings; the ramp has that shape (added after the full run) |
 
 ## Differences from the old model
 
@@ -131,8 +132,6 @@ Left, minor:
 ## Not covered
 
 - Windows with Max.
-- Setting the parameters of a ramp function (`powerValue`, `width` and the like) from a cue script or `j.send`: the old library appears to have
-  allowed it, so an old script that does would not run fully (`docs/later.md`; found by reading the code, not tried).
 - Max crashed once while closing a patcher (1 December 2026, on its timer thread, with no Jamoma code on any thread). 25 automated runs with the
   cue script help patcher did not reproduce it; the cause is unknown.
 - `cue_manager`, the older `j.cue` text format, a command that stops a cue, and a graphical cue tool (all in `docs/later.md`).

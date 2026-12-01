@@ -1,0 +1,6 @@
+<snippet>
+	<content><![CDATA[coefficient ${1:0.1}		# setting of the lowpass function]]></content>
+	<tabTrigger>coeff</tabTrigger>
+	<scope>source.osc-jamoma</scope>
+	<description>Coefficient: lowpass</description>
+</snippet>

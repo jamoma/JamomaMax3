@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>content</key>
+	<string>symmetry ${1:point}		# setting of the power function
+# One of: none, point, axis</string>
+	<key>name</key>
+	<string>Symmetry: power</string>
+	<key>scope</key>
+	<string>source.osc-jamoma</string>
+	<key>tabTrigger</key>
+	<string>sym</string>
+	<key>uuid</key>
+	<string>EDA37D1D-8E25-456B-962D-39AC2116B4B5</string>
+</dict>
+</plist>

@@ -51,6 +51,12 @@ def choices(attribute):
     return set(quoted(block))
 
 
+def ramp_settings():
+    """The names of the settings of the ramp functions (parameter_names in core/src/function_library.cpp)."""
+    lists = re.findall(r"parameter_names\(\) const override \{ return \{(.*?)\}; \}", source("core/src/function_library.cpp"))
+    return {name for one in lists for name in quoted(one)}
+
+
 def textmate_snippets():
     out = {}
     for path in sorted((TEXTMATE / "Snippets").glob("*.tmSnippet")):
@@ -114,7 +120,7 @@ class SnippetTests(unittest.TestCase):
 
     def test_every_attribute_a_snippet_names_exists(self):
         """Snippets of attributes are typed after `address:`, so they write the name alone (no slash)."""
-        known = attribute_names()
+        known = attribute_names() | ramp_settings()
         self.assertIn("ramp/function", known)
         words = ("cue", "end", "wait", "ramp")  # snippets that write something else than an attribute
         named = {}
@@ -132,6 +138,12 @@ class SnippetTests(unittest.TestCase):
                 text = path.read_text(encoding="utf-8", errors="replace")
                 found += [f"{path.name}: {line.strip()[:80]}" for line in text.splitlines() if old.search(line)]
         self.assertEqual(found, [])
+
+    def test_there_is_a_snippet_for_every_setting_of_a_ramp_function(self):
+        written = {plain(entry["content"]).split()[0] for entry in textmate_snippets().values()}
+        # curveList, the points of the freehand function, is written by hand as it always was
+        self.assertEqual(ramp_settings() - written, {"curveList"})
+        self.assertEqual(sorted(listed(textmate_snippets()["sym"]["content"])), ["axis", "none", "point"])
 
     def test_the_choices_a_snippet_lists_are_the_librarys(self):
         snippets = textmate_snippets()

@@ -194,3 +194,18 @@ TEST_CASE("inc and dec addresses step a parameter")
     REQUIRE(s.send(Value{}));
     CHECK(p.data.value().at(0).as_int() == 8);
 }
+
+/** A send to `parameter:powerValue` sets that setting of the ramp function, as a cue script does. */
+TEST_CASE("a setting of the ramp function is reached by address")
+{
+    Namespace ns;
+    Param p(ns, "/m/p");
+    Sender s(ns);
+    s.set_address(Address::parse("/m/p:powerValue"));
+    CHECK_FALSE(s.send(Value{f(3.0)})); // no function chosen: nothing answers
+    Sender function(ns);
+    function.set_address(Address::parse("/m/p:ramp/function"));
+    REQUIRE(function.send(Value{Atom("power")}));
+    REQUIRE(s.send(Value{f(3.0)}));
+    CHECK(p.data.function_parameter("powerValue")[0].as_double() == 3.0);
+}

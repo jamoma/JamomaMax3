@@ -1122,3 +1122,50 @@ TEST_CASE("a parameter of the ramp function can be changed")
     REQUIRE(x.data.value().at(0).as_double() < wide - 1.0); // a narrower step starts more slowly
     REQUIRE_FALSE(x.data.set_function_parameter("nonsense", {f(1.0)}));
 }
+
+/** The settings of the ramp function in use are attributes of the object, under their own names. */
+TEST_CASE("the settings of the ramp function are attributes")
+{
+    Data d;
+    d.set_type(DataType::Decimal);
+    CHECK_FALSE(d.has_attribute("powerValue"));
+    CHECK_FALSE(d.set_attribute("powerValue", Value{f(3.0)}));
+    REQUIRE(d.set_attribute("ramp/function", Value{Atom("power")}));
+    REQUIRE(d.has_attribute("powerValue"));
+    REQUIRE(d.set_attribute("powerValue", Value{f(3.0)}));
+    REQUIRE(*d.get_attribute("powerValue") == d.function_parameter("powerValue"));
+    REQUIRE((*d.get_attribute("powerValue"))[0].as_double() == 3.0);
+    REQUIRE(d.set_attribute("symmetry", Value{Atom("axis")}));
+    CHECK(*d.get_attribute("symmetry") == Value{Atom("axis")});
+    CHECK_FALSE(d.set_attribute("symmetry", Value{Atom("sideways")})); // refused by the function
+    CHECK(*d.get_attribute("symmetry") == Value{Atom("axis")});
+    // a setting of another function is not there
+    CHECK_FALSE(d.has_attribute("width"));
+    CHECK_FALSE(d.get_attribute("width").has_value());
+    REQUIRE(d.set_attribute("ramp/function", Value{Atom("tanh")}));
+    CHECK_FALSE(d.has_attribute("powerValue"));
+    CHECK(d.set_attribute("width", Value{f(5.0)}));
+    // the table of attributes that every object has does not grow
+    const auto& names = Data::attribute_names();
+    CHECK(std::find(names.begin(), names.end(), "width") == names.end());
+}
+
+/** One who watches a setting hears it when the function is chosen and when it is set, also if watching began before. */
+TEST_CASE("a setting of the ramp function can be watched")
+{
+    Data d;
+    d.set_type(DataType::Decimal);
+    std::vector<Value> heard;
+    const auto watch = d.observe("powerValue", [&heard](const Value& v) { heard.push_back(v); });
+    REQUIRE(watch);
+    CHECK_FALSE(d.observe("nonesuch", [](const Value&) {}));
+    d.set_attribute("ramp/function", Value{Atom("power")});
+    REQUIRE(heard.size() == 1);
+    d.set_attribute("powerValue", Value{f(2.0)});
+    REQUIRE(heard.size() == 2);
+    d.set_function_parameter("powerValue", Value{f(4.0)}); // as the message to the object itself
+    REQUIRE(heard.size() == 3);
+    CHECK(heard.back()[0].as_double() == 4.0);
+    d.set_function_parameter("powerValue", Value{Atom("much")}); // refused: nothing to hear
+    CHECK(heard.size() == 3);
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>content</key>
+	<string>width ${1:6}		# setting of the tanh function: width of the curve</string>
+	<key>name</key>
+	<string>Width: tanh</string>
+	<key>scope</key>
+	<string>source.osc-jamoma</string>
+	<key>tabTrigger</key>
+	<string>width</string>
+	<key>uuid</key>
+	<string>86129FE2-712E-410B-950A-16A797A1A183</string>
+</dict>
+</plist>

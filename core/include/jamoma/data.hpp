@@ -183,7 +183,15 @@ public:
 
     /** @return The names of the attributes, in the order the Max objects list them (the table behind get_attribute and set_attribute). */
     static const std::vector<std::string>& attribute_names();
-    /** @brief Tells whether a name is an attribute. @param name The attribute name. @return True if it is in attribute_names(). */
+    /**
+     * @brief Tells whether a name is an attribute.
+     *
+     * Beside the attributes of every data object (attribute_names()) and those a subclass added, the settings of the ramp function in use
+     * are attributes under their own names (`powerValue`, `width`): they can be read, set and watched like the others, and may be watched
+     * before their function is chosen.
+     * @param name The attribute name.
+     * @return True if the object has it now.
+     */
     bool has_attribute(std::string_view name) const;
     /**
      * @brief Reads an attribute by name, in the form the old objects answered a query.

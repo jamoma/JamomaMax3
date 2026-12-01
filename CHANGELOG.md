@@ -10,6 +10,9 @@ New features and notable changes for each release of JamomaMax3. Everything that
   file is saved, and offers the present values as cue lines (`get_state`). It is driven by the new object `j.cue_script`.
 - **Fixed:** `j.cue` `write`, `j.model` `preset:write` and the like with a file name without a folder could not write; they now write beside
   the patcher.
+- **Settings of ramp functions** are attributes of a parameter while its function is chosen (`powerValue`, `symmetry`, `base`, `offset`,
+  `width`, `coefficient`, `curveList`): cue scripts, `j.send` and a model's inlet set them (`/model/x:powerValue 3`), `j.receive` and
+  `j.remote` follow them.
 - **Fixed:** a model takes `<name>:<attribute> <value>` at its inlet (as `time:unit second`); it sent the words to the parameter as a value.
 - **Deprecated:** a slash after the colon of an attribute, as in `x:/ramp/function` of older scripts and patches. Write `x:ramp/function`.
   The old spelling still works; the Max console says once where it was met (in a cue script, with the line number).

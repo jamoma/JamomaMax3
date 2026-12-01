@@ -1,0 +1,6 @@
+<snippet>
+	<content><![CDATA[powerValue ${1:2}		# setting of the power function]]></content>
+	<tabTrigger>powerVal</tabTrigger>
+	<scope>source.osc-jamoma</scope>
+	<description>Power value: power</description>
+</snippet>

@@ -61,6 +61,10 @@ file, a `*.presets.txt` file or a script marked only by its first line gets that
 | `drive` | `ramp/drive`, with the drives |
 | `func` | `ramp/function`, with the functions |
 | `ease` | `ramp/function easeInOutSine` |
+| `base` | `base`, a setting of `exponential` and `logarithm` |
+| `coeff` | `coefficient`, of `lowpass` |
+| `offset`, `width` | `offset`, `width`, of `tanh` |
+| `powerVal`, `sym` | `powerValue`, `symmetry`, of `power` |
 | `data` | `dataspace`, with the dataspaces |
 | `unit` | `unit` |
 | `doc` | `description` |

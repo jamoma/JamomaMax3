@@ -681,8 +681,14 @@ bool Data::set_function_parameter(std::string_view name, const Value& value)
     if (!curve) {
         return false;
     }
-    std::lock_guard<std::mutex> lock(curve->mutex);
-    return curve->function->set(name, value);
+    {
+        std::lock_guard<std::mutex> lock(curve->mutex);
+        if (!curve->function->set(name, value)) {
+            return false;
+        }
+    }
+    changed(name); // without a lock held: those who watch may call back
+    return true;
 }
 
 std::string Data::ramp_function() const
@@ -726,10 +732,28 @@ const std::vector<std::string>& Data::attribute_names()
 bool Data::has_attribute(std::string_view name) const
 {
     const auto& names = attribute_names();
-    return std::find(names.begin(), names.end(), name) != names.end() || impl_->find_added(name) != nullptr;
+    return std::find(names.begin(), names.end(), name) != names.end() || impl_->find_added(name) != nullptr
+        || has_function_parameter(name);
 }
 
 namespace {
+
+/** @param name A name. @return True if some ramp function of the library has a setting of that name. */
+bool is_ramp_setting(std::string_view name)
+{
+    static const std::vector<std::string> settings = [] {
+        std::vector<std::string> all;
+        for (const std::string& function : function_names()) {
+            if (const std::unique_ptr<Function> made = Function::create(function)) {
+                for (std::string& setting : made->parameter_names()) {
+                    all.push_back(std::move(setting));
+                }
+            }
+        }
+        return all;
+    }();
+    return std::find(settings.begin(), settings.end(), name) != settings.end();
+}
 
 /** @param a An atom. @return Its text: the symbol itself, or the text form of a number. */
 std::string text_of(const Atom& a) { return a.is_symbol() ? a.as_symbol() : a.to_string(); }
@@ -778,6 +802,9 @@ std::optional<Value> Data::get_attribute(std::string_view name) const
     if (name == "service") {
         return Value{Atom(std::string(service() == Service::Parameter ? "parameter" : service() == Service::Message ? "message" : "return"))};
     }
+    if (has_function_parameter(name)) { // a setting of the ramp function in use
+        return function_parameter(name);
+    }
     return std::nullopt;
 }
 
@@ -792,6 +819,9 @@ bool Data::set_attribute(std::string_view name, const Value& v)
         }
         changed(name);
         return true;
+    }
+    if (has_function_parameter(name)) {
+        return set_function_parameter(name, v); // notifies the observers of the setting itself
     }
     if (name == "type") set_type(data_type_from_name(first_text(v)));
     else if (name == "range") set_range(v);
@@ -821,6 +851,11 @@ bool Data::set_attribute(std::string_view name, const Value& v)
         return true;
     } else return false; // ramp/status, service, ramp/function/parameters: read only
     impl_->notify(name, *get_attribute(name));
+    if (name == "ramp/function") { // the settings of the new function are new attributes
+        for (const std::string& setting : function_parameter_names()) {
+            changed(setting);
+        }
+    }
     return true;
 }
 
@@ -838,8 +873,8 @@ void Data::changed(std::string_view name)
 
 std::shared_ptr<void> Data::observe(std::string_view attribute, std::function<void(const Value&)> callback)
 {
-    if (!has_attribute(attribute)) {
-        return nullptr;
+    if (!has_attribute(attribute) && !is_ramp_setting(attribute)) {
+        return nullptr; // a setting of a ramp function may be watched before its function is chosen
     }
     unsigned id;
     {

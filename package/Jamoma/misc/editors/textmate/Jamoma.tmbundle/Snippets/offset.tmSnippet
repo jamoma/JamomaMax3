@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>content</key>
+	<string>offset ${1:0.5}		# setting of the tanh function: offset of the point of symmetry</string>
+	<key>name</key>
+	<string>Offset: tanh</string>
+	<key>scope</key>
+	<string>source.osc-jamoma</string>
+	<key>tabTrigger</key>
+	<string>offset</string>
+	<key>uuid</key>
+	<string>15409563-1875-4DEA-92E8-B546EEF8BA9B</string>
+</dict>
+</plist>

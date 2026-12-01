@@ -310,8 +310,8 @@ From JamomaDoc (2014), now in `package/Jamoma/misc/editors`, with a Sublime Text
   `queue`; with a name that is not a drive nothing ramps) and the present ramp functions (no `cosine` and no window functions).
 - Removed, as nothing here takes them: `granularity`, `mix:weight`, `name`, `view:freeze`, and `KEYCUE`, `/CONFIG`, `/AUTOFOLLOW` and
   `global` of `cue_manager`. A `KEYCUE` line is not understood, and the lines below it belong to the cue above.
-- Removed for now: the snippets for the parameters of ramp functions (`base`, `coefficient`, `offset`, `powerValue`, `symmetry`, `width`); see
-  `docs/later.md`.
+- The snippets for the settings of ramp functions (`base`, `coefficient`, `offset`, `powerValue`, `symmetry`, `width`) write the setting
+  alone, to be typed after `address:`.
 - Removed: **Show CUE List** (it needs Ruby 1.8; the editor's symbol list shows the cues) and its **Help** page.
 - New snippets: `wait`, `ramp`, `ease` and `unit`. Snippets work in cue scripts only.
 - Colouring: `CUE`, `WAIT` and `ramp` only as words of their own, whole addresses, attributes, numbers, and `#` inside quotes as text.
@@ -332,4 +332,11 @@ number when the script is read. To replace it, search the patch (opened as text)
 
 The two messages that change the unit of `time`, and the comments about them, are removed: after them the metronome received the number in the
 new unit. Values with a unit (`time 4 s`) work as before.
+
+## Settings of ramp functions
+
+As in the old library, the settings of the ramp function in use are attributes of the parameter under their own names
+(`/model/x:powerValue 3`). Choose the function first: a setting the function does not have is reported like an address that nothing answers
+to, and so is a value the function refuses. Choosing a function again starts from its default settings. `power` raises to the power
+2^`powerValue`, as the old function did (`powerValue 3` is the eighth power).
 

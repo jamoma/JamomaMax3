@@ -43,6 +43,3 @@ The menu that replaced the browser window has no search. If large patches make t
 - **`j.cue` and the old text files:** the old `j.cue` wrote cues as `- cue <name>`; the new object reads and writes `CUE <name>`, so old
   `j.cue` files are not read.
 - **Stopping a cue** is only possible by starting another.
-- **Parameters of ramp functions** (`powerValue`, `base`, `width` and the like): the old library made them attributes of the parameter, so a
-  cue script could set them. Here only a message to the parameter object itself sets them; `j.send` and cue scripts do not reach them (found by
-  reading the code, 1 December 2026; not tried). The editor snippets for them are left out until they do.

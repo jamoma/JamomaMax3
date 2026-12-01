@@ -1,0 +1,7 @@
+<snippet>
+	<content><![CDATA[symmetry ${1:point}		# setting of the power function
+# One of: none, point, axis]]></content>
+	<tabTrigger>sym</tabTrigger>
+	<scope>source.osc-jamoma</scope>
+	<description>Symmetry: power</description>
+</snippet>

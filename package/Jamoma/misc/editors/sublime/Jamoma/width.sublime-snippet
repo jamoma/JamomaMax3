@@ -1,0 +1,6 @@
+<snippet>
+	<content><![CDATA[width ${1:6}		# setting of the tanh function: width of the curve]]></content>
+	<tabTrigger>width</tabTrigger>
+	<scope>source.osc-jamoma</scope>
+	<description>Width: tanh</description>
+</snippet>

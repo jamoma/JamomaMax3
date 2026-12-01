@@ -342,3 +342,16 @@ TEST_CASE("receiver_model_initialized_survives_model_removal", "[receiver]")
     w.receiver->set_address(Address::parse("/m:description")); // models have no other attribute to follow
     CHECK_FALSE(w.receiver->bang());
 }
+
+/** A receiver of a setting of a ramp function, there before the function is chosen, reports it from then on. */
+TEST_CASE("a receiver follows a setting of the ramp function")
+{
+    World w;
+    Data& a = w.add("/m/a");
+    w.receiver->set_address(Address::parse("/m/a:powerValue"));
+    CHECK(w.values.empty());
+    a.set_attribute("ramp/function", Value{Atom("power")});
+    a.set_attribute("powerValue", Value{f(3.0)});
+    REQUIRE(w.values.size() == 2);
+    CHECK(w.values.back()[0].as_double() == 3.0);
+}
