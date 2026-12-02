@@ -52,3 +52,13 @@ through Max's `vst~`, with the parameters `vst/program` and `vst/plug`, the mess
 `vst/available_plugins`, one JavaScript file and the patcher `j.vst_bind_to_parameter`, which binds a plug-in's parameter to a model parameter. What can
 be tested depends on a plug-in being installed on the machine.
 
+
+## The other externals of the audio node structure (noted 2 December 2026)
+
+Not part of milestone 9 (the builder's call, as the models do not need them): `j.array~`, `j.function~`, `j.ramp~`, `j.unit~` and `j~`. `j.send~` and `j.xfade~` are built.
+
+## Preset lines that recall the preset of a model below (noted 2 December 2026)
+
+A preset can now contain a line `<model>/preset <name or position>` that recalls a preset of a model below (`amogwai~` and `brita~` use it for their `hipnoscope`).
+A preset that is stored again by `preset:new` or `preset:update` holds the values of the parameters only, so such a line is lost then: the 21 hipno presets are
+safe as long as they are only recalled and read from their files. Whether storing should keep the line (or store the preset of the model below that is current) is open.
