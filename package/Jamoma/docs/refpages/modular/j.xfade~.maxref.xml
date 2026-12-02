@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="j.xfade~" module="" category="Jamoma">
+	<digest>
+		Crossfade two signals
+	</digest>
+	<description>
+		Mixes two signals of one or more channels: position 0 is all of the first signal, position 1 all of the second. The position is the same for every channel and for the whole signal vector.
+	</description>
+	<metadatalist>
+		<metadata name="author">
+			Jamoma
+		</metadata>
+		<metadata name="tag">
+			Jamoma
+		</metadata>
+		<metadata name="tag">
+			Audio
+		</metadata>
+	</metadatalist>
+	<inletlist>
+		<inlet id="0" type="signal">
+			<digest>First signal (A), channel 1</digest>
+			<description>Channel 1 of the first signal. With more channels, the first N inlets are the channels of the first signal.</description>
+		</inlet>
+		<inlet id="1" type="signal">
+			<digest>Second signal (B), channel 1</digest>
+			<description>Channel 1 of the second signal. With more channels, the inlets N + 1 to 2N are the channels of the second signal.</description>
+		</inlet>
+		<inlet id="2" type="float/signal">
+			<digest>Crossfade position</digest>
+			<description>The position, 0 to 1, as a float or a signal. The last inlet. A signal sets the position of the whole signal vector with its first sample.</description>
+		</inlet>
+	</inletlist>
+	<outletlist>
+		<outlet id="0" type="signal">
+			<digest>Mix of A and B, channel 1</digest>
+			<description>The mix of the two signals, one outlet for each channel.</description>
+		</outlet>
+		<outlet id="1" type="anything">
+			<digest>Dump outlet</digest>
+			<description>Answers to attribute queries.</description>
+		</outlet>
+	</outletlist>
+	<objarglist>
+		<objarg id="0" name="channels" type="int" optional="1">
+			<digest>
+				Number of channels
+			</digest>
+			<description>
+				The number of channels of each signal, 1 to 32. One without an argument. The object has 2N + 1 inlets and N signal outlets.
+			</description>
+		</objarg>
+	</objarglist>
+	<methodlist>
+		<method name="float">
+			<arglist />
+			<digest>Set the position</digest>
+			<description>A float at the position inlet (the last one) sets the position. At another inlet it is ignored.</description>
+		</method>
+		<method name="int">
+			<arglist />
+			<digest>Set the position</digest>
+			<description>An integer at the position inlet is a position too (0 or 1).</description>
+		</method>
+	</methodlist>
+	<attributelist>
+		<attribute name="position" get="1" set="1" type="float" size="1">
+			<digest>
+				Crossfade position
+			</digest>
+			<description>
+				0 is all of the first signal, 1 all of the second; values outside are clipped. The default is 0.5. While a signal is connected to the position inlet, its first sample of each signal vector is the position.
+			</description>
+		</attribute>
+		<attribute name="shape" get="1" set="1" type="symbol" size="1">
+			<digest>
+				Crossfade law
+			</digest>
+			<description>
+				<m>EqualPower</m> (0, the default) keeps the power constant: b sin(p pi/2) + a cos(p pi/2). <m>Linear</m> (1) is b p + a (1 - p). <m>SquareRoot</m> (2) is b sqrt(p) + a sqrt(1 - p). A name or its number sets it.
+			</description>
+		</attribute>
+		<attribute name="mode" get="1" set="1" type="symbol" size="1">
+			<digest>
+				Calculation mode
+			</digest>
+			<description>
+				<m>LookupTable</m> (0, the default) reads the gains from a table of 512 points, which is fast; <m>Calculate</m> (1) computes them exactly. The linear law is the same in both. A name or its number sets it.
+			</description>
+		</attribute>
+	</attributelist>
+	<examplelist>
+		<example caption="" img="" />
+	</examplelist>
+	<seealsolist>
+		<seealso name="j.stereo_balance~"></seealso>
+		<seealso name="crossfade~.model"></seealso>
+	</seealsolist>
+</c74object>
