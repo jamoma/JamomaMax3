@@ -16,9 +16,11 @@
 #include "jamoma/audio/crossfade.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include "max_audio_object.hpp"
 #include "max_queries.hpp"
 
+#include <atomic>
 #include <memory>
 #include <string>
 #include <vector>
@@ -34,7 +36,7 @@ namespace {
 
 /**
  * The index an enumerated attribute is set to: a number is the index, a name is looked up (case as written).
- * @param value What was sent. @param names The names in index order. @return The index, or 0 for a name that is not there.
+ * @param value What was sent. @param names The names in index order. @return The index, or -1 for a name that is not there.
  */
 int enum_index(const c74::min::atom& value, const std::vector<std::string>& names)
 {
@@ -45,9 +47,13 @@ int enum_index(const c74::min::atom& value, const std::vector<std::string>& name
                 return static_cast<int>(i);
             }
         }
-        return 0;
+        return -1;
     }
-    return std::clamp(static_cast<int>(value), 0, static_cast<int>(names.size()) - 1);
+    const double number = static_cast<double>(value);
+    if (!std::isfinite(number)) {
+        return -1;
+    }
+    return std::clamp(static_cast<int>(number), 0, static_cast<int>(names.size()) - 1);
 }
 
 } // namespace
@@ -60,6 +66,8 @@ class j_xfade_tilde : public c74::min::object<j_xfade_tilde>, public c74::min::v
     std::vector<const double*> first_;                       /**< The arrays of the first signal in a block. */
     std::vector<const double*> second_;                      /**< The arrays of the second. */
     std::size_t channels_{1};                                /**< N. */
+    std::atomic<int> shape_index_{0};                        /**< The shape, as an index (what a setter returns when a name is not known). */
+    std::atomic<int> mode_index_{0};                         /**< The mode, as an index. */
 
 public:
     /** The reference pages are written by hand (docs/refpages); Min must not generate stubs next to them. */
@@ -84,22 +92,38 @@ public:
 
     /** The law: EqualPower (0), Linear (1) or SquareRoot (2). */
     attribute<xfade_shape, threadsafe::yes> shape{this, "shape", xfade_shape::equal_power, c74::min::enum_map{"EqualPower", "Linear", "SquareRoot"}, style::enum_symbol, setter{MIN_FUNCTION {
+        static constexpr jamoma::audio::FadeShape order[] = {jamoma::audio::FadeShape::EqualPower, jamoma::audio::FadeShape::Linear, jamoma::audio::FadeShape::SquareRoot};
+        const int index = enum_index(args[0], {"EqualPower", "Linear", "SquareRoot"});
+        if (index < 0) { // a name that is not one: the shape stays as it was
+            c74::max::object_error(maxobj(), "shape: unknown name (EqualPower, Linear or SquareRoot, or 0 to 2)");
+            return {shape_index_.load()};
+        }
+        shape_index_.store(index);
         if (fade_) {
-            static constexpr jamoma::audio::FadeShape order[] = {jamoma::audio::FadeShape::EqualPower, jamoma::audio::FadeShape::Linear, jamoma::audio::FadeShape::SquareRoot};
-            fade_->set_shape(order[enum_index(args[0], {"EqualPower", "Linear", "SquareRoot"})]);
+            fade_->set_shape(order[index]);
         }
         return args;
     }}};
     /** The accuracy: LookupTable (0, the 512 points of the old tables) or Calculate (1). */
     attribute<xfade_mode, threadsafe::yes> mode{this, "mode", xfade_mode::lookup_table, c74::min::enum_map{"LookupTable", "Calculate"}, style::enum_symbol, setter{MIN_FUNCTION {
+        const int index = enum_index(args[0], {"LookupTable", "Calculate"});
+        if (index < 0) { // a name that is not one: the mode stays as it was
+            c74::max::object_error(maxobj(), "mode: unknown name (LookupTable or Calculate, or 0 or 1)");
+            return {mode_index_.load()};
+        }
+        mode_index_.store(index);
         if (fade_) {
-            fade_->set_mode(enum_index(args[0], {"LookupTable", "Calculate"}) == 1 ? jamoma::audio::FadeMode::Calculate : jamoma::audio::FadeMode::Lookup);
+            fade_->set_mode(index == 1 ? jamoma::audio::FadeMode::Calculate : jamoma::audio::FadeMode::Lookup);
         }
         return args;
     }}};
     /** 0 (all of the first signal) to 1 (all of the second); a signal at the right inlet takes over. */
     attribute<number, threadsafe::yes> position{this, "position", 0.5, setter{MIN_FUNCTION {
-        const double v = std::clamp(static_cast<double>(args[0]), 0.0, 1.0);
+        const double requested = static_cast<double>(args[0]);
+        if (!std::isfinite(requested)) { // not a number: the position stays as it was
+            return {fade_ ? fade_->position() : 0.5};
+        }
+        const double v = std::clamp(requested, 0.0, 1.0);
         if (fade_) {
             fade_->set_position(v);
         }

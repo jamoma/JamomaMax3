@@ -75,7 +75,7 @@ struct AudioInput::Extra {
 };
 
 AudioInput::AudioInput(std::size_t channels)
-    : Data(Service::Return), channels_(std::max<std::size_t>(channels, 1)), feed_(std::make_shared<InputFeed>(channels_)), extra_(std::make_unique<Extra>())
+    : Data(Service::Return), channels_(std::max<std::size_t>(channels, 1)), feed_(std::make_shared<InputFeed>(channels_)), extra_(std::make_shared<Extra>())
 {
     const auto apply = [this](bool mute, bool bypass) {
         mute_.store(mute);
@@ -118,14 +118,25 @@ void AudioInput::add_source(std::shared_ptr<SharedSignal> source)
     extra_->publish();
 }
 
-void AudioInput::remove_source(const SharedSignal* source)
+void AudioInput::remove_from(Extra& extra, const SharedSignal* source)
 {
-    std::lock_guard<std::mutex> lock(extra_->mutex);
-    const auto it = std::find_if(extra_->sources.begin(), extra_->sources.end(), [&](const auto& s) { return s->signal.get() == source; });
-    if (it != extra_->sources.end()) {
-        extra_->sources.erase(it);
-        extra_->publish();
+    std::lock_guard<std::mutex> lock(extra.mutex);
+    const auto it = std::find_if(extra.sources.begin(), extra.sources.end(), [&](const auto& s) { return s->signal.get() == source; });
+    if (it != extra.sources.end()) {
+        extra.sources.erase(it);
+        extra.publish();
     }
+}
+
+void AudioInput::remove_source(const SharedSignal* source) { remove_from(*extra_, source); }
+
+std::function<void(const SharedSignal*)> AudioInput::source_remover()
+{
+    return [weak = std::weak_ptr<Extra>(extra_)](const SharedSignal* source) {
+        if (const auto extra = weak.lock()) {
+            remove_from(*extra, source);
+        }
+    };
 }
 
 bool AudioInput::take_mismatch() noexcept { return extra_->reader.take_mismatch(); }

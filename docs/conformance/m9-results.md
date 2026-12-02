@@ -7,12 +7,12 @@ author asked. **Nobody has listened to or looked at the models yet;** the check 
 
 ## Final full run of 2 December 2026
 
-macOS 27.2 arm64, Max 9, on the branch `milestone-9` (not yet pushed).
+macOS 27.2 arm64, Max 9, on the branch `milestone-9`, after the review of the whole branch and its fix pass (below).
 
 | What | Result |
 |---|---|
-| Every Max test, one test per Max launch | **292 of 292 pass** (270 at the end of milestone 8, 22 new: `j.send~` 4, `j.xfade~` 1, the 17 models 17) |
-| Core unit tests (ctest); also under AddressSanitizer + UndefinedBehaviorSanitizer and under ThreadSanitizer | all 627 pass in each, no reports (606 at milestone 8) |
+| Every Max test, one test per Max launch | **292 of 292 pass** (270 at the end of milestone 8, 22 new: `j.send~` 4, `j.xfade~` 1, the 17 models 17; 292 again after the fix pass) |
+| Core unit tests (ctest); also under AddressSanitizer + UndefinedBehaviorSanitizer and under ThreadSanitizer | all 628 pass in each, no reports (606 at milestone 8; 628 after the fix pass) |
 | Tool tests (`python3 -m unittest discover` in each folder of `tools`) | 192 pass |
 | Reference pages and package references | no differences |
 | Doxygen | no warnings |
@@ -21,6 +21,13 @@ macOS 27.2 arm64, Max 9, on the branch `milestone-9` (not yet pushed).
 
 Console lines in the Max tests: "needs a name as first argument, such as name.[4]" (3 times) at every launch of Max, as in milestone 8's run (263 of its 270 tests);
 it comes from Max's start, not from a test or from this milestone. The others are those the tests provoke on purpose.
+
+## Review of the whole branch and its fix pass
+
+A reviewer with fresh context read the whole branch. Fixed, each with a test that failed first: `j.send~` kept feeding a `j.in~` that had moved to another
+address (`audio_send_stops_feeding_an_input_that_moved_to_another_address`); `j.xfade~` took an unknown `shape`/`mode` name as the first value and a non-number
+`position` as 0 (now the value is kept, and an unknown name posts an error; the Max test has 60 assertions). Not changed: `preset:mix` to a model already runs on
+the main thread (`j.send` defers to it). Smaller points are noted in the ledger for later.
 
 ## What was built
 

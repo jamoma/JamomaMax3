@@ -21,6 +21,7 @@
 
 #include <atomic>
 #include <cstddef>
+#include <functional>
 #include <memory>
 #include <vector>
 
@@ -67,14 +68,21 @@ public:
     void add_source(std::shared_ptr<SharedSignal> source);
     /** Main thread: stops adding a signal. @param source The signal passed to add_source(); unknown: nothing. */
     void remove_source(const SharedSignal* source);
+    /**
+     * @return A function that does what remove_source() does but is safe to call after this object is gone (then it does nothing): a sender keeps one for each
+     * input it feeds, so that it can let go of an input that has moved to another address.
+     */
+    std::function<void(const SharedSignal*)> source_remover();
     /** @return True once after each prepare() if a source had another block size or rate (and so added silence). */
     bool take_mismatch() noexcept;
 
 private:
     struct Extra;                              /**< The added sources, defined in the source file. */
+    /** Takes a signal out of the sources. @param extra The sources. @param source The signal. */
+    static void remove_from(Extra& extra, const SharedSignal* source);
     const std::size_t channels_;               /**< The channel count. */
     const std::shared_ptr<InputFeed> feed_;    /**< What others read. */
-    std::unique_ptr<Extra> extra_;             /**< The added sources. */
+    std::shared_ptr<Extra> extra_;             /**< The added sources (shared, so that a remover can outlive this object). */
     std::atomic<bool> mute_{false};            /**< Muted. */
     Ramped gate_{1.0};                         /**< 1 open, 0 while muted or bypassed. */
     std::vector<double> block_;                /**< The block that entered, all channels. */

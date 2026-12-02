@@ -12,7 +12,9 @@
 #include "jamoma/audio/shared_signal.hpp"
 #include "jamoma/data.hpp"
 
+#include <algorithm>
 #include <atomic>
+#include <functional>
 #include <cmath>
 #include <map>
 #include <mutex>
@@ -29,7 +31,12 @@ struct AudioSend::Impl {
     const std::shared_ptr<SharedSignal> signal;         /**< What is sent. */
     mutable std::recursive_mutex mutex;                 /**< Guards `address`, `inputs` and `watch`. */
     jamoma::Address address;                            /**< As set. */
-    std::map<std::string, AudioInput*> inputs;          /**< The inputs that have the signal, by node address. */
+    /** An input that has the signal. */
+    struct Fed {
+        const void* identity;                                   /**< Which input (compared, never used as a pointer). */
+        std::function<void(const SharedSignal*)> remover;       /**< Takes the signal from it; harmless once the input is gone. */
+    };
+    std::map<std::string, Fed> inputs;                  /**< The inputs that have the signal, by node address. */
     std::shared_ptr<void> watch;                        /**< Observes the address. */
     std::size_t capacity = 0;                           /**< The block size prepared for. */
     std::atomic<double> mean{0.0};                      /**< The mean of the newest block. */
@@ -50,7 +57,7 @@ struct AudioSend::Impl {
         if (auto* input = dynamic_cast<AudioInput*>(object)) {
             if (to_signal()) {
                 input->add_source(signal);
-                inputs[node.str()] = input;
+                inputs[node.str()] = Fed{input, input->source_remover()};
             }
         }
     }
@@ -59,14 +66,24 @@ struct AudioSend::Impl {
     void remove(const jamoma::Address& node)
     {
         std::lock_guard<std::recursive_mutex> lock(mutex);
-        inputs.erase(node.str());   // the input is gone; nothing to take the signal from
+        const auto it = inputs.find(node.str());
+        if (it == inputs.end()) {
+            return;
+        }
+        const Fed gone = it->second;
+        inputs.erase(it);
+        // The input may live on (a j.in~ that joins another model, an alias that goes): it lets go of the signal unless another node still names it.
+        const bool named_again = std::any_of(inputs.begin(), inputs.end(), [&](const auto& entry) { return entry.second.identity == gone.identity; });
+        if (!named_again) {
+            gone.remover(signal.get());
+        }
     }
 
     /** Takes the signal from every input that has it; the mutex is locked. */
     void release_inputs()
     {
-        for (auto& [key, input] : inputs) {
-            input->remove_source(signal.get());
+        for (auto& [key, fed] : inputs) {
+            fed.remover(signal.get());
         }
         inputs.clear();
     }

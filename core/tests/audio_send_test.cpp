@@ -280,3 +280,42 @@ TEST_CASE("audio_send_changes_while_audio_runs", "[audio]")
     audio.join();
     CHECK_FALSE(wrong);
 }
+
+/** An input that is registered again at another address no longer gets the signal of a sender that addressed the first one (a `j.in~` whose model changes). */
+TEST_CASE("audio_send_stops_feeding_an_input_that_moved_to_another_address", "[audio]")
+{
+    Rig r;
+    r.send.set_address(Address::parse("/m/audio/in.L"));
+    CHECK(r.run(0.0, 5.0, true) == 0.0);
+    CHECK(r.run(0.0, 5.0, true) == 5.0);   // it arrives, one block late
+    r.subscription = jamoma::Subscription();   // the input leaves /m ...
+    r.subscription = r.ns.subscribe(Address::parse("/other/audio/in.L"), r.in);   // ... and joins another model
+    CHECK(r.run(0.0, 5.0, true) == 0.0);   // the sender addresses /m: nothing arrives any more
+    CHECK(r.run(0.0, 5.0, true) == 0.0);
+    // a sender that addresses the new place feeds it
+    AudioSend second(r.ns);
+    second.prepare(kBlock, kRate);
+    second.set_address(Address::parse("/other/audio/in.L"));
+    const std::vector<double> a(kBlock, 0.0), b(kBlock, 7.0);
+    const double* pa = a.data();
+    const double* pb = b.data();
+    double* po = r.out.data();
+    for (int k = 0; k < 3; ++k) {
+        second.process(&pb, kBlock);
+        r.in.process(&pa, &po, kBlock);
+    }
+    CHECK(r.out.back() == 7.0);
+    // and when /m has an input again the first sender feeds that one
+    AudioInput again;
+    again.prepare(kBlock, kRate);
+    auto sub = r.ns.subscribe(Address::parse("/m/audio/in.L"), again);
+    std::vector<double> out2(kBlock);
+    double* po2 = out2.data();
+    for (int k = 0; k < 3; ++k) {
+        const std::vector<double> five(kBlock, 5.0);
+        const double* p5 = five.data();
+        r.send.process(&p5, kBlock);
+        again.process(&pa, &po2, kBlock);
+    }
+    CHECK(out2.back() == 5.0);
+}
