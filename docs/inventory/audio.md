@@ -358,3 +358,21 @@ concerns this milestone.
 Questions for the author: none so far.
 
 - `panning~` (milestone 9): the module of `panning~` loads `panning~.view.maxpat`; the second file in the old folder, `balance~.view.maxpat`, is the view of `balance~` and is not used by `panning~`. The model has one signal inlet and the outlets L and R; presets: `default` (FastMode, position 0, EqualPower).
+
+### `soundfile~` and the `sfplay~` of Max 9 (Task 12, 2 December 2026)
+
+The model has one `sfplay~ 2 403200 1` (two channels, a buffer of 403200 bytes, one outlet for the position) and sets it by messages made from its parameters. Max 9's `sfplay~`
+has an attribute for each of the time-stretching and pitch parameters (checked in its reference page), so **no feature is missing**:
+
+| Parameter of the model | What the old patch does | In Max 9's `sfplay~` |
+|---|---|---|
+| `file/path` (string, priority 2) | `none` closes the file (`fclose`), any other name is opened (`open <name>`, found through Max's search path) | the messages `fclose` and `open`; `fclose` with no file open now posts "no open file" |
+| `file/play` (boolean) | 1 plays, 0 stops; set back to 0 by the model when the file ends (and loop is off) | an int in the left inlet; the right outlet gives a bang at the end |
+| `file/loop` (boolean) | `loop $1` | the attribute `loop` and the message `loop` |
+| `speed` | `speed $1` | the attribute `speed` |
+| `timestretch`, `mode`, `quality` | the attributes of the same names | `timestretch`, `mode` (basic, ...), `quality` |
+| `formant`, `formantcorrection` | the attributes of the same names | `formant` (0.5 to 2), `formantcorrection` |
+| `pitchshift`, `pitchcorrection`, `basictuning`, `slurtime` | the attributes of the same names | `pitchshift`, `pitchcorrection`, `basictuning`, `slurtime` |
+| `originallength`, `originaltempo`, `followglobaltempo` | the attributes of the same names (the model converts bars.beats.units to ticks) | `originallength`, `originaltempo`, `followglobaltempo` |
+| message `file/direct` (generic) | passes any message to the `sfplay~` | `pause`, `resume`, `seek`, `loopone`, ... |
+| returns `file/time/relative`, `file/time/absolute` | a `snapshot~ 65` of the position outlet of the `sfplay~`, with the length from `sfinfo~` | the position outlet (milliseconds) |
