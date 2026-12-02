@@ -341,3 +341,7 @@ As in the old library, the settings of the ramp function in use are attributes o
 to, and so is a value the function refuses. Choosing a function again starts from its default settings. `power` raises to the power
 2^`powerValue`, as the old function did (`powerValue 3` is the eighth power).
 
+
+## Audio models (milestone 9)
+
+- `delay~`: the message `delay` (both channels) was connected from the second outlet of `j.message`, which was its value output in the old object; in the new `j.message` the value is the first outlet and the second is the dump outlet, so the connection is moved to the first. Nothing else is changed.
