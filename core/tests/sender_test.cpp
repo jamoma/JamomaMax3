@@ -209,3 +209,33 @@ TEST_CASE("a setting of the ramp function is reached by address")
     REQUIRE(s.send(Value{f(3.0)}));
     CHECK(p.data.function_parameter("powerValue")[0].as_double() == 3.0);
 }
+
+/** A model address with the attribute `preset:mix` sends the weighted mix of its presets, as the message of the model does (`amogwai~` sends its weights this way). */
+TEST_CASE("a model's preset:mix is reached through its address")
+{
+    Namespace ns;
+    Model m(ns, Address::parse("/m"));
+    Param a(ns, "/m/a");
+    m.presets().new_preset("lo");
+    a.data.command(Value{f(10.0)});
+    m.presets().new_preset("hi");
+    Sender s(ns);
+    s.set_address(Address::parse("/m:preset:mix"));
+    REQUIRE(s.send(Value{Atom("lo"), f(3.0), Atom("hi"), f(1.0)}));
+    REQUIRE(a.data.value() == Value{f(2.5)});
+    // presets by their position (from 1), as `amogwai~` names them, and a list that is not pairs or names no preset reaches nothing
+    REQUIRE(s.send(Value{Atom(std::int64_t(1)), f(1.0), Atom(std::int64_t(2)), f(1.0)}));
+    REQUIRE(a.data.value() == Value{f(5.0)});
+    REQUIRE_FALSE(s.send(Value{Atom("lo"), f(1.0), Atom("hi")}));
+    REQUIRE_FALSE(s.send(Value{Atom("missing"), f(1.0)}));
+    REQUIRE_FALSE(s.send(Value{}));
+    // the form of the old objects, `<model>/preset:mix`, is the same message
+    a.data.command(Value{f(0.0)});
+    Sender old(ns);
+    old.set_address(Address::parse("/m/preset:mix"));
+    REQUIRE(old.send(Value{Atom("lo"), f(3.0), Atom("hi"), f(1.0)}));
+    REQUIRE(a.data.value() == Value{f(2.5)});
+    Sender nothing(ns);
+    nothing.set_address(Address::parse("/n/preset:mix")); // there is no model /n
+    REQUIRE_FALSE(nothing.send(Value{Atom("lo"), f(1.0)}));
+}

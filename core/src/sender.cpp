@@ -9,6 +9,8 @@
 #include "jamoma/sender.hpp"
 
 #include <string>
+#include <utility>
+#include <vector>
 
 #include "jamoma/model.hpp"
 
@@ -30,9 +32,15 @@ bool Sender::send(const Value& value)
         ~Release() { flag.store(false); }
     } release{sending_};
 
-    const std::string attribute = address_.attribute().empty() ? "value" : address_.attribute();
+    std::string attribute = address_.attribute().empty() ? "value" : address_.attribute();
+    std::vector<Node*> nodes = ns_.find(address_);
+    // As in the old objects, the presets of a model are written as a node of it: `/model/preset:mix` is the message `preset:mix` of `/model`.
+    if (nodes.empty() && !address_.attribute().empty() && !address_.path().empty() && address_.path().back().name == "preset") {
+        nodes = ns_.find(address_.with_attribute("").parent());
+        attribute = "preset:" + address_.attribute();
+    }
     bool reached = false;
-    for (Node* node : ns_.find(address_)) {
+    for (Node* node : nodes) {
         Object* object = node->object();
         if (auto* data = dynamic_cast<Data*>(object)) {
             if (attribute == "value") {
@@ -48,7 +56,29 @@ bool Sender::send(const Value& value)
                 reached = true;
             }
         } else if (auto* model = dynamic_cast<Model*>(object)) {
-            if (attribute == "value" && !value.empty() && value[0].is_symbol()) {
+            if (attribute == "preset:mix") {
+                // `preset:mix <preset> <factor> ...`: as the message of the model; a preset is a name or a position (from 1)
+                std::vector<std::pair<std::string, double>> weighted;
+                bool pairs = !value.empty() && value.size() % 2 == 0;
+                for (std::size_t i = 0; pairs && i + 1 < value.size(); i += 2) {
+                    const Atom& key = value[i];
+                    if (key.is_symbol()) {
+                        weighted.emplace_back(key.as_symbol(), 0.0);
+                    } else if (key.is_number()) {
+                        weighted.emplace_back(std::to_string(static_cast<long long>(key.as_double())), 0.0);
+                    } else {
+                        pairs = false;
+                    }
+                    if (!value[i + 1].is_number()) {
+                        pairs = false;
+                    } else if (pairs) {
+                        weighted.back().second = value[i + 1].as_double();
+                    }
+                }
+                if (pairs && model->presets().mix(weighted).found) {
+                    reached = true;
+                }
+            } else if (attribute == "value" && !value.empty() && value[0].is_symbol()) {
                 Node* member = ns_.lookup(model->address().append(Address::parse(value[0].as_symbol())));
                 if (member != nullptr) {
                     if (auto* target = dynamic_cast<Data*>(member->object())) {

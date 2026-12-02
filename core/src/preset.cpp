@@ -271,12 +271,36 @@ void PresetManager::send_entries(const std::vector<PresetEntry>& entries, Recall
         Node* node = ns_.lookup(model_.append(entry.address));
         auto* data = node != nullptr ? dynamic_cast<Data*>(node->object()) : nullptr;
         if (data == nullptr) {
-            report.skipped.push_back(entry.address);
+            if (recall_below(entry)) { // `<model>/preset <name or position>`: a preset of a model below, as the old presets could name one
+                ++report.applied;
+            } else {
+                report.skipped.push_back(entry.address);
+            }
             continue;
         }
         data->command(entry.value);
         ++report.applied;
     }
+}
+
+bool PresetManager::recall_below(const PresetEntry& entry)
+{
+    const Address target = model_.append(entry.address);
+    if (target.path().empty() || target.path().back().name != "preset" || entry.value.size() != 1) {
+        return false;
+    }
+    const Address owner_address = target.parent();
+    if (owner_address == model_) {
+        return false; // a preset naming one of its own model's presets would call itself
+    }
+    Node* owner = ns_.lookup(owner_address);
+    auto* below = owner != nullptr ? dynamic_cast<Model*>(owner->object()) : nullptr;
+    if (below == nullptr) {
+        return false;
+    }
+    const Atom& key = entry.value[0];
+    const std::string text = key.is_symbol() ? key.as_symbol() : std::to_string(static_cast<long long>(key.as_double()));
+    return below->presets().recall(text).found;
 }
 
 namespace {
