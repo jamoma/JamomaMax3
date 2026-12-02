@@ -73,3 +73,5 @@ package that Max uses:
 | 5 | Arrays and the models that need them | [m5](docs/conformance/m5-results.md) |
 | 6 | Audio | [m6](docs/conformance/m6-results.md) |
 | 7 | The menus of the panel, inspector, state editor, unsaved presets, namespace menu, mapper view | [m7](docs/conformance/m7-results.md) |
+| 8 | Cue scripts: the `cue_script` model and `j.cue_script` | [m8](docs/conformance/m8-results.md) |
+| 9 | `j.send~`, `j.xfade~` and the remaining audio models (not `vst~`) | [m9](docs/conformance/m9-results.md) |
