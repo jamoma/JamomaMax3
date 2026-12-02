@@ -33,3 +33,8 @@ recognised, and a name that is not found counts as 0 (`EqualPower`).
 `j.stereo_balance~` are (`equalPower`, `squareRoot`, `linear`, `lookup`, `calculate`)? Or should either spelling be accepted (match without regard to case)?
 The models are not affected: `crossfade~` sends the numbers 0 and 1, and its parameters have their own names (`EqualPowerFade`, `LinearPowerFade`, `FastMode`).
 Where it is written: `externals/j.xfade~/j.xfade~.cpp` (`enum_index` and the two `enum_map`s), the reference page of `j.xfade~` and its Max test.
+
+## Look at the `hipnoscope` view
+
+**To do.** Open `package/Jamoma/patchers/models/data/hipnoscope/hipnoscope.view.maxpat` as it is used (`hipnoscope.view hipnoscope 250` in a patcher; the help patcher shows it) and look at it: the eight blobs, the puck and the pictures, in Max 9. It loads without a message, and the
+numbers of the model are tested for every preset, but no test can judge the drawing (`jsui` with `mgraphics`, Jitter) (Task 14, 2 December 2026).
