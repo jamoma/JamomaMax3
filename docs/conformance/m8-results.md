@@ -1,27 +1,28 @@
 # Milestone 8 results
 
 **Headline:** cue scripts work again. The `cue_script` model runs the old script format, now through the object `j.cue_script`, and all cues of
-the old demo script run in a Max test. The author has tried the checks below on 1 December 2026 and reported no problem. **The final full run
-is still to be made:** the last one was made early that day, before the changes that followed it.
+the old demo script run in a Max test. The author tried the checks below on 1 December 2026 and reported no problem.
 
-## Full run of 1 December 2026
+## Final full run of 2 December 2026
 
-macOS 27.2 arm64, Max 9, on commit `15d3489`.
+macOS 27.2 arm64, Max 9, on commit `35df21e`.
 
 | What | Result |
 |---|---|
-| Every Max test, one test per Max launch | **267 of 267 pass** |
-| Core unit tests, with the tool checks; also under AddressSanitizer + UndefinedBehaviorSanitizer and under ThreadSanitizer | all 598 pass in each |
-| Tool tests (`python3 -m unittest discover` in each folder of `tools`) | 150 pass |
+| Every Max test, one test per Max launch | **270 of 270 pass** (269 in the first pass; see below) |
+| Core unit tests (ctest, one process per case); also under AddressSanitizer + UndefinedBehaviorSanitizer and under ThreadSanitizer | all 606 pass in each |
+| Tool tests (`python3 -m unittest discover` in each folder of `tools`) | 192 pass |
 | Reference pages and package references | no differences |
 | Help, model, module and view patchers, the inspector and the namespace components (`j.namespace.maxhelp` left out) | 113 opened, no missing object or load error |
-| Doxygen | **failed**: 20 test cases and one declaration in `j.cue_script` had no comment |
+| Doxygen | passes, no warnings |
 
-**The Doxygen fault was repaired afterwards:** comments were added, and the new test cases were renamed to the style of the other tests (a comma
-in a name made Doxygen read it as two parameters). Only comments and test names changed. Build, the 598 unit tests under all three builds and
-Doxygen then passed; the Max tests and load checks were not repeated.
+**One test failed in the first pass:** `j_model_open` ("the help patcher has a window"). The screen was locked, so Max had no front patcher and the
+test's script found no window. After the screen was unlocked, that test alone passed (9 assertions). The cause is the test environment, not
+Jamoma; the Max tests need an unlocked screen.
 
-Console errors in the Max tests are those the tests provoke on purpose (new here: `j.cue_script` told to save or edit without a script, and to
+An earlier run (1 December 2026, commit `15d3489`) had 267 of 267 Max tests and a Doxygen fault, repaired afterwards; the run above replaces it.
+
+Console errors in the Max tests are those the tests provoke on purpose (for example `j.cue_script` told to save or edit without a script, and to
 read a file that does not exist), and "Node for Max process manager quit" at each quit.
 
 ## Saving a patch crashed Max (found by the author, 1 December 2026)
