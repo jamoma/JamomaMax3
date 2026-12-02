@@ -22,3 +22,14 @@ of the model, and whether the name `clear` is taken at the top of a model by som
 `docs/changes.md` under "Audio models (milestone 9)".
 
 **To decide.** Find the cause, or keep the model as imported and rename the message (a change from the old model).
+
+## Capital letters in the names of enumerated values (`j.xfade~` `shape`, `mode`)
+
+**Seen.** The attributes `shape` and `mode` of `j.xfade~` are set by name or by number: `EqualPower`, `Linear`, `SquareRoot` and `LookupTable`, `Calculate`
+(Task 10, 2 December 2026). The names start with a capital letter, as the values of the old attribute did, and the match is by case: `shape linear` is not
+recognised, and a name that is not found counts as 0 (`EqualPower`).
+
+**To decide.** Should the names be written without a capital (`linear`, `equalPower`, `squareRoot`, `lookupTable`, `calculate`), as the attribute values of
+`j.stereo_balance~` are (`equalPower`, `squareRoot`, `linear`, `lookup`, `calculate`)? Or should either spelling be accepted (match without regard to case)?
+The models are not affected: `crossfade~` sends the numbers 0 and 1, and its parameters have their own names (`EqualPowerFade`, `LinearPowerFade`, `FastMode`).
+Where it is written: `externals/j.xfade~/j.xfade~.cpp` (`enum_index` and the two `enum_map`s), the reference page of `j.xfade~` and its Max test.
