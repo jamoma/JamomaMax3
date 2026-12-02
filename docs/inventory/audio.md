@@ -356,3 +356,5 @@ concerns this milestone.
 - **M9-8:** the amounts of presets are 12 (`amogwai~`), 9 (`brita~`), 73 (`spectral_gate~`), 48 (`hipnoscope`); earlier notes of 48 and 36 for the two hipno models were wrong.
 
 Questions for the author: none so far.
+
+- `panning~` (milestone 9): the module of `panning~` loads `panning~.view.maxpat`; the second file in the old folder, `balance~.view.maxpat`, is the view of `balance~` and is not used by `panning~`. The model has one signal inlet and the outlets L and R; presets: `default` (FastMode, position 0, EqualPower).
