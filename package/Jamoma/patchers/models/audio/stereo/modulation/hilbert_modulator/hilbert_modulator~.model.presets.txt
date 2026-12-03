@@ -8,5 +8,107 @@ audio/gain 0.000000
 audio/mix 100.000000
 modulating_frequency 20.000000
 audio/mute 0
- 
 
+
+#################################
+- preset "Barber Pole Up"
+# Purpose: a slow, endlessly rising phaser-like movement: a shift of 0.3 Hz mixed with the dry sound.
+#################################
+
+lower_sideband/active 0
+audio/bypass 0
+audio/gain 0.000000
+audio/mix 50.000000
+modulating_frequency 0.300000
+audio/mute 0
+
+
+#################################
+- preset "Barber Pole Down"
+# Purpose: the same movement, endlessly falling.
+#################################
+
+lower_sideband/active 0
+audio/bypass 0
+audio/gain 0.000000
+audio/mix 50.000000
+modulating_frequency -0.300000
+audio/mute 0
+
+
+#################################
+- preset "Thickening"
+# Purpose: chorus-like beating against the dry sound.
+#################################
+
+lower_sideband/active 0
+audio/bypass 0
+audio/gain 0.000000
+audio/mix 50.000000
+modulating_frequency 4.000000
+audio/mute 0
+
+
+#################################
+- preset "Feedback Suppression"
+# Purpose: the classic small shift that lets a microphone and a loudspeaker run louder before howling.
+#################################
+
+lower_sideband/active 0
+audio/bypass 0
+audio/gain 0.000000
+audio/mix 100.000000
+modulating_frequency 5.000000
+audio/mute 0
+
+
+#################################
+- preset "Metallic Shift Up"
+# Purpose: shifts every partial up by 150 Hz, so that harmonics stop being harmonic.
+#################################
+
+lower_sideband/active 0
+audio/bypass 0
+audio/gain 0.000000
+audio/mix 100.000000
+modulating_frequency 150.000000
+audio/mute 0
+
+
+#################################
+- preset "Inharmonic Shift Down"
+# Purpose: darker and detuned: shifts down by 80 Hz, with content below 80 Hz folding back.
+#################################
+
+lower_sideband/active 0
+audio/bypass 0
+audio/gain 0.000000
+audio/mix 100.000000
+modulating_frequency -80.000000
+audio/mute 0
+
+
+#################################
+- preset "Pulsing Ring"
+# Purpose: tremolo-like pulsing at 6 Hz, twice the set frequency, by ring modulation with both sidebands.
+#################################
+
+lower_sideband/active 1
+audio/bypass 0
+audio/gain -3.000000
+audio/mix 100.000000
+modulating_frequency 3.000000
+audio/mute 0
+
+
+#################################
+- preset "Robot Voice"
+# Purpose: classic ring modulation for speech. 3 dB down, as both sidebands together are louder than one.
+#################################
+
+lower_sideband/active 1
+audio/bypass 0
+audio/gain -3.000000
+audio/mix 100.000000
+modulating_frequency 50.000000
+audio/mute 0
