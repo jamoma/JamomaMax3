@@ -35,7 +35,7 @@
                             "parameter_type": 2
                         }
                     },
-                    "text": "Cøear",
+                    "text": "Clear",
                     "varname": "live.text"
                 }
             },
