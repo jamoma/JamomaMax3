@@ -17,7 +17,7 @@ macOS 27.2 arm64, Max 9, on the branch `milestone-9`, after the review of the wh
 | Reference pages and package references | no differences |
 | Doxygen | no warnings |
 | Help, model, view and module patchers, 184 of them | 183 open with no message; `hipnoscope.view` opened on its own posts that it does not understand `#2`: it needs its two arguments (`hipnoscope.view <model> <size>`), which the Max test and the two hipno modules give it |
-| CI on GitHub (macOS and Windows) | **not run yet:** the branch is not pushed |
+| CI on GitHub (macOS and Windows) | **pass** on the fix commit `fda2b06` (run 46987163231, both jobs). The run before it (46971935981) failed only because GitHub gave the macOS job no runner |
 
 Console lines in the Max tests: "needs a name as first argument, such as name.[4]" (3 times) at every launch of Max, as in milestone 8's run (263 of its 270 tests);
 it comes from Max's start, not from a test or from this milestone. The others are those the tests provoke on purpose.
