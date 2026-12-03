@@ -78,7 +78,7 @@
                     "presentation_rect": [ 50.0, 27.5, 75.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
-                            "parameter_enum": [ "EqualPower", "Linear", "SquareRoot" ],
+                            "parameter_enum": [ "EqualPowerFade", "LinearPowerFade", "SquareRootFade" ],
                             "parameter_longname": "live.menu",
                             "parameter_mmax": 2,
                             "parameter_modmode": 0,

@@ -430,7 +430,7 @@
 						49.0
 					],
 					"style": "",
-					"text": "j.parameter shape @type string @description \"Choose the shape of the crossfade: linear or equal-power\"",
+					"text": "j.parameter shape @type string @description \"Choose the shape of the crossfade: EqualPowerFade, LinearPowerFade or SquareRootFade\"",
 					"varname": "shape[1]"
 				}
 			},
@@ -881,9 +881,10 @@
 									"fontsize": 12.0,
 									"id": "obj-5",
 									"maxclass": "newobj",
-									"numinlets": 3,
-									"numoutlets": 3,
+									"numinlets": 4,
+									"numoutlets": 4,
 									"outlettype": [
+										"bang",
 										"bang",
 										"bang",
 										""
@@ -895,7 +896,28 @@
 										20.0
 									],
 									"style": "",
-									"text": "sel EqualPowerFade LinearPowerFade"
+									"text": "sel EqualPowerFade LinearPowerFade SquareRootFade"
+								}
+							},
+							{
+								"box": {
+									"fontname": "Arial",
+									"fontsize": 12.0,
+									"id": "obj-12",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										"int"
+									],
+									"patching_rect": [
+										254.0,
+										123.0,
+										24.0,
+										20.0
+									],
+									"style": "",
+									"text": "t 2"
 								}
 							},
 							{
@@ -919,6 +941,34 @@
 							}
 						],
 						"lines": [
+							{
+								"patchline": {
+									"destination": [
+										"obj-12",
+										0
+									],
+									"disabled": 0,
+									"hidden": 0,
+									"source": [
+										"obj-5",
+										2
+									]
+								}
+							},
+							{
+								"patchline": {
+									"destination": [
+										"obj-9",
+										0
+									],
+									"disabled": 0,
+									"hidden": 0,
+									"source": [
+										"obj-12",
+										0
+									]
+								}
+							},
 							{
 								"patchline": {
 									"destination": [
