@@ -43,6 +43,7 @@
 #include "max_editor.hpp"
 #include "max_files.hpp"
 #include "max_inspector.hpp"
+#include "max_model_forward.hpp"
 #include "max_queries.hpp"
 
 using namespace c74::min;
@@ -470,29 +471,8 @@ public:
      * the output); `<name>:<attribute> <value...>` sets that attribute of it. A name that is no parameter or message, and a return, is ignored. The messages above are tried first.
      */
     message<> anything{this, "anything", MIN_FUNCTION {
-        if (!model_ || args.empty()) {
-            return {};
-        }
-        atoms message = args;
-        if (message.size() >= 2 && static_cast<symbol>(message[0]) == symbol("symbol")) {
-            message.erase(message.begin());
-        }
-        if (message[0].type() != message_type::symbol_argument) {
-            return {};
-        }
-        const std::string name = static_cast<symbol>(message[0]).c_str();
-        const atoms rest(message.begin() + 1, message.end());
-        const jamoma::Address address = model_->address().append(jamoma::Address::parse(name));
-        jamoma::Node* node = jamoma::Registry::instance().names().lookup(address);
-        auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
-        if (data != nullptr && data->service() != jamoma::Service::Return) {
-            if (address.attribute().empty()) {
-                data->command(jamoma_max::to_value(rest));
-            } else { // `<name>:<attribute> <value...>`, as j.send takes it
-                jamoma::Sender sender(jamoma::Registry::instance().names());
-                sender.set_address(address);
-                sender.send(jamoma_max::to_value(rest));
-            }
+        if (model_) {
+            jamoma_max::forward_to_model(*model_, args);
         }
         return {};
     }};
