@@ -839,7 +839,7 @@
 						137.0,
 						20.0
 					],
-					"text": "j.panorama~ 1"
+					"text": "j.stereo_balance~ 1"
 				}
 			},
 			{
@@ -1065,7 +1065,7 @@
 				"type": "iLaX"
 			},
 			{
-				"name": "j.panorama~.mxo",
+				"name": "j.stereo_balance~.mxo",
 				"type": "iLaX"
 			},
 			{
