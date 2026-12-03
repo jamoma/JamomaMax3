@@ -21,5 +21,203 @@ limiter/postamp 0.000000
 limiter/preamp 0.000000
 limiter/release 1000.000000
 limiter/threshold 0.000000
- 
 
+- preset "Slapback"
+# Purpose: one prominent short repeat as on 1950s vocals and guitar.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 35.0
+audio/mute 0
+delay/left 110
+delay/right 110
+feedback/gain -18.0
+feedback/mode stereo
+filter/type lowpass
+filter/frequency 5000.0
+filter/gain 0.0
+filter/octave_bandwidth 2.0
+limiter/active 1
+limiter/dcblocker/active 1
+limiter/lookahead 100
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 1000.0
+limiter/threshold 0.0
+
+- preset "Tape Echo"
+# Purpose: an echo in the manner of a tape machine. The lowpass sits in the feedback loop so each repeat gets darker.
+# The two sides differ by 10 ms for a little width.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 40.0
+audio/mute 0
+delay/left 330
+delay/right 340
+feedback/gain -6.0
+feedback/mode stereo
+filter/type lowpass
+filter/frequency 2500.0
+filter/gain 0.0
+filter/octave_bandwidth 2.0
+limiter/active 1
+limiter/dcblocker/active 1
+limiter/lookahead 100
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 1000.0
+limiter/threshold 0.0
+
+- preset "Ping-Pong"
+# Purpose: the repeats swap between left and right. Clearest with a source that is on one side.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 40.0
+audio/mute 0
+delay/left 375
+delay/right 375
+feedback/gain -6.0
+feedback/mode pingpong
+filter/type lowpass
+filter/frequency 8000.0
+filter/gain 0.0
+filter/octave_bandwidth 2.0
+limiter/active 1
+limiter/dcblocker/active 1
+limiter/lookahead 100
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 1000.0
+limiter/threshold 0.0
+
+- preset "Dotted Eighth"
+# Purpose: rhythmic echo at 120 BPM. A dotted eighth (375 ms) on the left against a quarter note (500 ms) on the right.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 40.0
+audio/mute 0
+delay/left 375
+delay/right 500
+feedback/gain -8.0
+feedback/mode stereo
+filter/type lowpass
+filter/frequency 6000.0
+filter/gain 0.0
+filter/octave_bandwidth 2.0
+limiter/active 1
+limiter/dcblocker/active 1
+limiter/lookahead 100
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 1000.0
+limiter/threshold 0.0
+
+- preset "Dub Echo"
+# Purpose: long tails in the manner of dub. The bandpass in the feedback loop narrows the sound with every repeat.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 45.0
+audio/mute 0
+delay/left 500
+delay/right 750
+feedback/gain -3.0
+feedback/mode pingpong
+filter/type bandpass
+filter/frequency 800.0
+filter/gain 0.0
+filter/octave_bandwidth 2.0
+limiter/active 1
+limiter/dcblocker/active 1
+limiter/lookahead 100
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 1000.0
+limiter/threshold 0.0
+
+- preset "Thinning Echo"
+# Purpose: the highpass in the feedback loop takes body from each repeat so the echoes stay out of the way of the dry sound.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 40.0
+audio/mute 0
+delay/left 400
+delay/right 600
+feedback/gain -6.0
+feedback/mode stereo
+filter/type highpass
+filter/frequency 600.0
+filter/gain 0.0
+filter/octave_bandwidth 2.0
+limiter/active 1
+limiter/dcblocker/active 1
+limiter/lookahead 100
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 1000.0
+limiter/threshold 0.0
+
+- preset "Small Space"
+# Purpose: a dense and coloured cluster of short repeats that suggests a small hard room. Not a true reverb.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 35.0
+audio/mute 0
+delay/left 37
+delay/right 53
+feedback/gain -4.0
+feedback/mode pingpong
+filter/type lowpass
+filter/frequency 4000.0
+filter/gain 0.0
+filter/octave_bandwidth 2.0
+limiter/active 1
+limiter/dcblocker/active 1
+limiter/lookahead 100
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 1000.0
+limiter/threshold 0.0
+
+- preset "Resonator"
+# Purpose: a feedback comb filter that rings at about 200 Hz (one period is 5 ms). Try it with clicks or percussion. It can get loud.
+# The lookahead of the limiter is 0 as it would lengthen the loop and lower the pitch.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 50.0
+audio/mute 0
+delay/left 5
+delay/right 5
+feedback/gain -1.0
+feedback/mode stereo
+filter/type lowpass
+filter/frequency 20000.0
+filter/gain 0.0
+filter/octave_bandwidth 2.0
+limiter/active 1
+limiter/dcblocker/active 1
+limiter/lookahead 0
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 1000.0
+limiter/threshold 0.0
+
+- preset "Long Loop"
+# Purpose: slowly decaying layers for improvisation. What is played comes back after 4 seconds on the other side.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 50.0
+audio/mute 0
+delay/left 4000
+delay/right 4000
+feedback/gain -2.0
+feedback/mode pingpong
+filter/type lowpass
+filter/frequency 8000.0
+filter/gain 0.0
+filter/octave_bandwidth 2.0
+limiter/active 1
+limiter/dcblocker/active 1
+limiter/lookahead 100
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 1000.0
+limiter/threshold 0.0
