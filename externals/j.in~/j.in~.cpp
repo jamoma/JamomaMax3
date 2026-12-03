@@ -138,10 +138,13 @@ private:
             jamoma::Address::parse(jamoma_max::port_address(prefix_, "in", instance_)), port_);
     }
 
-    /** Joins again if the model of the patcher is another one now. */
+    /**
+     * Joins again if the model of the patcher is another one now, or if the node got an instance number because the name was taken, which the
+     * ports of a sub-model do for a while when they land at this level before their own model exists: the name may be free now.
+     */
     void follow()
     {
-        if (model_prefix() != prefix_) {
+        if (model_prefix() != prefix_ || subscription_.created_instance()) {
             join_model();
         }
     }
