@@ -7,7 +7,7 @@
  *
  * `j.xfade~ [channels]` (1 without an argument, 1 to 32): the first N inlets are the channels of the first signal (A), the next N those of the second (B), and the
  * last one the position, a float or a signal (the first sample of each block is the position of the whole block). The N signal outlets carry the mix, and the
- * dump outlet is at the right. Attributes `shape` (EqualPower 0, Linear 1, SquareRoot 2), `mode` (LookupTable 0, Calculate 1) and `position` (0 to 1, 0.5).
+ * dump outlet is at the right. Attributes `shape` (equalPower 0, linear 1, squareRoot 2), `mode` (lookupTable 0, calculate 1) and `position` (0 to 1, 0.5).
  * There are no `mute`, `bypass` or smoothing of the position.
  */
 
@@ -90,12 +90,12 @@ public:
         ports_.create(this, 2 * channels_, channels_, "position");
     }
 
-    /** The law: EqualPower (0), Linear (1) or SquareRoot (2). */
-    attribute<xfade_shape, threadsafe::yes> shape{this, "shape", xfade_shape::equal_power, c74::min::enum_map{"EqualPower", "Linear", "SquareRoot"}, style::enum_symbol, setter{MIN_FUNCTION {
+    /** The law: equalPower (0), linear (1) or squareRoot (2). */
+    attribute<xfade_shape, threadsafe::yes> shape{this, "shape", xfade_shape::equal_power, c74::min::enum_map{"equalPower", "linear", "squareRoot"}, style::enum_symbol, setter{MIN_FUNCTION {
         static constexpr jamoma::audio::FadeShape order[] = {jamoma::audio::FadeShape::EqualPower, jamoma::audio::FadeShape::Linear, jamoma::audio::FadeShape::SquareRoot};
-        const int index = enum_index(args[0], {"EqualPower", "Linear", "SquareRoot"});
+        const int index = enum_index(args[0], {"equalPower", "linear", "squareRoot"});
         if (index < 0) { // a name that is not one: the shape stays as it was
-            c74::max::object_error(maxobj(), "shape: unknown name (EqualPower, Linear or SquareRoot, or 0 to 2)");
+            c74::max::object_error(maxobj(), "shape: unknown name (equalPower, linear or squareRoot, or 0 to 2)");
             return {shape_index_.load()};
         }
         shape_index_.store(index);
@@ -104,11 +104,11 @@ public:
         }
         return args;
     }}};
-    /** The accuracy: LookupTable (0, the 512 points of the old tables) or Calculate (1). */
-    attribute<xfade_mode, threadsafe::yes> mode{this, "mode", xfade_mode::lookup_table, c74::min::enum_map{"LookupTable", "Calculate"}, style::enum_symbol, setter{MIN_FUNCTION {
-        const int index = enum_index(args[0], {"LookupTable", "Calculate"});
+    /** The accuracy: lookupTable (0, the 512 points of the old tables) or calculate (1). */
+    attribute<xfade_mode, threadsafe::yes> mode{this, "mode", xfade_mode::lookup_table, c74::min::enum_map{"lookupTable", "calculate"}, style::enum_symbol, setter{MIN_FUNCTION {
+        const int index = enum_index(args[0], {"lookupTable", "calculate"});
         if (index < 0) { // a name that is not one: the mode stays as it was
-            c74::max::object_error(maxobj(), "mode: unknown name (LookupTable or Calculate, or 0 or 1)");
+            c74::max::object_error(maxobj(), "mode: unknown name (lookupTable or calculate, or 0 or 1)");
             return {mode_index_.load()};
         }
         mode_index_.store(index);

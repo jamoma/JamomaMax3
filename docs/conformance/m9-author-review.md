@@ -34,6 +34,8 @@ recognised, and a name that is not found counts as 0 (`EqualPower`).
 The models are not affected: `crossfade~` sends the numbers 0 and 1, and its parameters have their own names (`EqualPowerFade`, `LinearPowerFade`, `FastMode`).
 Where it is written: `externals/j.xfade~/j.xfade~.cpp` (`enum_index` and the two `enum_map`s), the reference page of `j.xfade~` and its Max test.
 
+**Decided** (3 December 2026): the names start with a small letter: `equalPower`, `linear`, `squareRoot`, `lookupTable`, `calculate`. Done in `j.xfade~`.
+
 ## Look at the `hipnoscope` view
 
 **To do.** Open `package/Jamoma/patchers/models/data/hipnoscope/hipnoscope.view.maxpat` as it is used (`hipnoscope.view hipnoscope 250` in a patcher; the help patcher shows it) and look at it: the eight blobs, the puck and the pictures, in Max 9. It loads without a message, and the

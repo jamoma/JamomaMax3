@@ -78,7 +78,7 @@
 				Crossfade law
 			</digest>
 			<description>
-				<m>EqualPower</m> (0, the default) keeps the power constant: b sin(p pi/2) + a cos(p pi/2). <m>Linear</m> (1) is b p + a (1 - p). <m>SquareRoot</m> (2) is b sqrt(p) + a sqrt(1 - p). A name or its number sets it.
+				<m>equalPower</m> (0, the default) keeps the power constant: b sin(p pi/2) + a cos(p pi/2). <m>linear</m> (1) is b p + a (1 - p). <m>squareRoot</m> (2) is b sqrt(p) + a sqrt(1 - p). A name or its number sets it.
 			</description>
 		</attribute>
 		<attribute name="mode" get="1" set="1" type="symbol" size="1">
@@ -86,7 +86,7 @@
 				Calculation mode
 			</digest>
 			<description>
-				<m>LookupTable</m> (0, the default) reads the gains from a table of 512 points, which is fast; <m>Calculate</m> (1) computes them exactly. The linear law is the same in both. A name or its number sets it.
+				<m>lookupTable</m> (0, the default) reads the gains from a table of 512 points, which is fast; <m>calculate</m> (1) computes them exactly. The linear law is the same in both. A name or its number sets it.
 			</description>
 		</attribute>
 	</attributelist>
