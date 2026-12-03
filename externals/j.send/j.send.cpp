@@ -67,9 +67,12 @@ public:
     jamoma_max::dump_outlet dump_out{this, "(anything) dump and the target address"}; /**< Outlet 0: the dump outlet. */
 
     /** The address to send to, relative to the model of the patcher or absolute. */
-    attribute<symbol> address{this, "address", "", setter{MIN_FUNCTION {
-        text_ = std::string(static_cast<symbol>(args[0]).c_str());
-        rebind();
+    attribute<symbol, threadsafe::yes> address{this, "address", "", setter{MIN_FUNCTION {
+        const std::string written = static_cast<symbol>(args[0]).c_str();
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this, written] { // in turn with the values (see run_on_main)
+            text_ = written;
+            rebind();
+        });
         return args;
     }}, getter{MIN_GETTER_FUNCTION {
         return atoms{symbol(text_)}; // also when it came as the argument
@@ -106,10 +109,12 @@ public:
     }};
 
     /** Answers the address on the dump outlet. */
-    message<> dump{this, "dump", MIN_FUNCTION {
-        c74::max::t_atom a;
-        c74::max::atom_setsym(&a, c74::max::gensym(text_.c_str()));
-        c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("address"), 1, &a);
+    message<threadsafe::yes> dump{this, "dump", MIN_FUNCTION {
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this] {
+            c74::max::t_atom a;
+            c74::max::atom_setsym(&a, c74::max::gensym(text_.c_str()));
+            c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("address"), 1, &a);
+        });
         return {};
     }};
 

@@ -329,6 +329,10 @@ An attribute is written `address:attribute`, as in `/model/gain:ramp/function`. 
 number when the script is read. To replace it, search the patch (opened as text) or the script for `:/`. Directories keep theirs
 (`app:/output`).
 
+## Messages from the scheduler (`j.send`, `j.remote`, `j.receive`)
+
+- Fixed: what these objects get from the scheduler thread (Overdrive on: `metro`, `delay`, MIDI) is handled in the order it arrives. Before, `address` (and `unit`, `active`, `freeze`) could take effect after the values that followed it, and of several addresses set in one event only the last counted, so values reached the previous or the last address. A `deferlow` in front, used to get around this, is not needed. All of it now takes effect later, on the main thread; this includes `bang`, `dump` and the other messages of `j.receive`.
+
 ## The `qmetro` help patcher
 
 The two messages that change the unit of `time`, and the comments about them, are removed: after them the metronome received the number in the

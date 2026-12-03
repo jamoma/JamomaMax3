@@ -74,19 +74,25 @@ public:
     jamoma_max::dump_outlet dump_out{this, "(anything) dump"};                      /**< Outlet 2: the dump outlet. */
 
     /** The address to listen to, relative to the model of the patcher or absolute. */
-    attribute<symbol> address{this, "address", "", setter{MIN_FUNCTION {
-        text_ = std::string(static_cast<symbol>(args[0]).c_str());
-        rebind();
+    attribute<symbol, threadsafe::yes> address{this, "address", "", setter{MIN_FUNCTION {
+        const std::string written = static_cast<symbol>(args[0]).c_str();
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this, written] { // in turn with the values (see run_on_main)
+            text_ = written;
+            rebind();
+        });
         return args;
     }}, getter{MIN_GETTER_FUNCTION {
         return atoms{symbol(text_)}; // also when it came as the argument
     }}};
 
     /** Whether new values are output (when off, only a bang outputs). */
-    attribute<int> active{this, "active", 1, style::onoff, setter{MIN_FUNCTION {
-        if (receiver_) {
-            receiver_->set_active(static_cast<int>(args[0]) != 0);
-        }
+    attribute<int, threadsafe::yes> active{this, "active", 1, style::onoff, setter{MIN_FUNCTION {
+        const bool on = static_cast<int>(args[0]) != 0;
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this, on] {
+            if (receiver_) {
+                receiver_->set_active(on);
+            }
+        });
         return args;
     }}};
 
@@ -97,29 +103,51 @@ public:
     }};
 
     /** Outputs the current value; an error goes to the dump outlet if there is none. */
-    message<> bang{this, "bang", MIN_FUNCTION {
-        if (wants_model()) {
-            report_model(true);
-            return {};
-        }
-        if (!receiver_ || !receiver_->bang()) {
-            c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("error"), 0, nullptr);
-        }
+    message<threadsafe::yes> bang{this, "bang", MIN_FUNCTION {
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this] { handle_bang(); });
         return {};
     }};
 
     /** Answers the attributes on the dump outlet. */
-    message<> dump{this, "dump", MIN_FUNCTION {
-        c74::max::t_atom a;
-        c74::max::atom_setsym(&a, c74::max::gensym(text_.c_str()));
-        c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("address"), 1, &a);
-        c74::max::atom_setlong(&a, receiver_ && receiver_->active() ? 1 : 0);
-        c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("active"), 1, &a);
+    message<threadsafe::yes> dump{this, "dump", MIN_FUNCTION {
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this] {
+            c74::max::t_atom a;
+            c74::max::atom_setsym(&a, c74::max::gensym(text_.c_str()));
+            c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("address"), 1, &a);
+            c74::max::atom_setlong(&a, receiver_ && receiver_->active() ? 1 : 0);
+            c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("active"), 1, &a);
+        });
         return {};
     }};
 
     /** Messages to set the address (`address <symbol>`, or just a symbol) and the attributes by name. */
-    message<> m_anything{this, "anything", MIN_FUNCTION {
+    message<threadsafe::yes> m_anything{this, "anything", MIN_FUNCTION {
+        const atoms copy = args;
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this, copy] { handle_message(copy); });
+        return {};
+    }};
+
+    /** Class setup: every attribute answers when its name is sent without a value, and to `get<name>`, as the old objects did. */
+    message<> maxclass_setup{this, "maxclass_setup", MIN_FUNCTION {
+        jamoma_max::answer_queries<j_receive>(args[0], {"address", "active"});
+        jamoma_max::answer_get_messages(args[0], {"address", "active"});
+        return {};
+    }};
+
+private:
+    /** Answers a bang (on the main thread): the value of the node, or the address of the model. */
+    void handle_bang()
+    {
+        if (wants_model()) {
+            report_model(true);
+        } else if (!receiver_ || !receiver_->bang()) {
+            c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("error"), 0, nullptr);
+        }
+    }
+
+    /** Handles a message other than bang (on the main thread). @param args The message with its selector first. */
+    void handle_message(const atoms& args)
+    {
         atoms message = args;
         if (message.size() >= 2 && static_cast<symbol>(message[0]) == symbol("symbol")) {
             message.erase(message.begin());
@@ -138,17 +166,8 @@ public:
             text_ = selector; // a bare symbol sets the address
             rebind();
         }
-        return {};
-    }};
+    }
 
-    /** Class setup: every attribute answers when its name is sent without a value, and to `get<name>`, as the old objects did. */
-    message<> maxclass_setup{this, "maxclass_setup", MIN_FUNCTION {
-        jamoma_max::answer_queries<j_receive>(args[0], {"address", "active"});
-        jamoma_max::answer_get_messages(args[0], {"address", "active"});
-        return {};
-    }};
-
-private:
     /** Binds (again) to the address as written, resolved against the model of the patcher. */
     void rebind()
     {
