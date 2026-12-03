@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 340.0, 168.0, 970.0, 534.0 ],
+        "rect": [ 340.0, 168.0, 982.0, 622.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
@@ -46,186 +46,90 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 340.0, 194.0, 970.0, 508.0 ],
+                        "rect": [ 340.0, 194.0, 982.0, 596.0 ],
                         "gridsize": [ 5.0, 5.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
                                 "box": {
-                                    "border": 0,
-                                    "filename": "helpdetails.js",
-                                    "id": "obj-1",
-                                    "ignoreclick": 1,
-                                    "jsarguments": [ "echo~.model" ],
-                                    "maxclass": "jsui",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "parameter_enable": 0,
-                                    "patching_rect": [ 10.0, 10.0, 320.0, 87.0 ]
-                                }
-                            },
-                            {
-                                "box": {
-                                    "bubble": 1,
-                                    "id": "obj-14",
-                                    "linecount": 3,
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 795.0, 404.0, 149.0, 51.0 ],
-                                    "text": "...or they can be instanciated separately:"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "bubble": 1,
-                                    "id": "obj-12",
-                                    "linecount": 3,
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 793.0, 296.0, 153.0, 51.0 ],
-                                    "text": "filter~.view and limiter~.view are available in the panel"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "annotation": "none",
-                                    "fontface": 0,
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-10",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 487.0, 433.0, 300.0, 22.0 ],
-                                    "text": "limiter~.view echo_help/limiter"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "bubble": 1,
-                                    "id": "obj-9",
-                                    "linecount": 2,
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 193.5, 261.5, 228.0, 37.0 ],
-                                    "text": "this model contains 2 sub-models : \nfilter~.model and limiter~.model"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "annotation": "none",
-                                    "args": [ "echo_help" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-7",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "echo~.view.maxpat",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 487.0, 269.0, 300.0, 105.0 ],
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "annotation": "Stereo echo module.",
-                                    "id": "obj-6",
-                                    "maxclass": "newobj",
-                                    "numinlets": 2,
-                                    "numoutlets": 3,
-                                    "outlettype": [ "signal", "signal", "" ],
-                                    "patching_rect": [ 26.0, 269.0, 155.0, 22.0 ],
-                                    "text": "echo~.model echo_help"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-11",
-                                    "lastchannelcount": 0,
-                                    "maxclass": "live.gain~",
-                                    "numinlets": 2,
-                                    "numoutlets": 5,
-                                    "orientation": 1,
-                                    "outlettype": [ "signal", "signal", "", "float", "list" ],
-                                    "parameter_enable": 1,
-                                    "patching_rect": [ 26.0, 374.0, 165.0, 47.0 ],
-                                    "saved_attribute_attributes": {
-                                        "valueof": {
-                                            "parameter_initial": [ 0.0 ],
-                                            "parameter_longname": "Gain",
-                                            "parameter_mmax": 6.0,
-                                            "parameter_mmin": -70.0,
-                                            "parameter_modmode": 0,
-                                            "parameter_shortname": "Gain",
-                                            "parameter_type": 0,
-                                            "parameter_unitstyle": 4
-                                        }
-                                    },
-                                    "varname": "live.gain~"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-5",
-                                    "local": 1,
-                                    "maxclass": "ezdac~",
-                                    "numinlets": 2,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 26.0, 443.0, 45.0, 45.0 ]
-                                }
-                            },
-                            {
-                                "box": {
-                                    "clipheight": 69.0,
+                                    "clipheight": 29.2,
                                     "data": {
                                         "clips": [
                                             {
                                                 "absolutepath": "duduk.aif",
                                                 "filename": "duduk.aif",
                                                 "filekind": "audiofile",
-                                                "id": "u190001918",
+                                                "id": "u655000960",
                                                 "loop": 1,
                                                 "content_state": {
-                                                    "timestretch": [ 0 ],
-                                                    "formantcorrection": [ 0 ],
-                                                    "speed": [ 1.0 ],
-                                                    "play": [ 0 ],
-                                                    "formant": [ 1.0 ],
-                                                    "originaltempo": [ 120.0 ],
-                                                    "mode": [ "basic" ],
-                                                    "pitchcorrection": [ 0 ],
-                                                    "slurtime": [ 0.0 ],
                                                     "followglobaltempo": [ 0 ],
+                                                    "timestretch": [ 0 ],
                                                     "pitchshift": [ 1.0 ],
-                                                    "originallength": [ 0.0, "ticks" ],
+                                                    "play": [ 0 ],
                                                     "quality": [ "basic" ],
+                                                    "formantcorrection": [ 0 ],
+                                                    "formant": [ 1.0 ],
+                                                    "originallength": [ 0.0, "ticks" ],
                                                     "originallengthms": [ 0.0 ],
+                                                    "slurtime": [ 0.0 ],
+                                                    "mode": [ "basic" ],
+                                                    "originaltempo": [ 120.0 ],
+                                                    "speed": [ 1.0 ],
                                                     "basictuning": [ 440 ],
+                                                    "pitchcorrection": [ 0 ],
                                                     "pitchshiftcent": [ 0 ]
+                                                }
+                                            },
+                                            {
+                                                "absolutepath": "cherokee.aif",
+                                                "filename": "cherokee.aif",
+                                                "filekind": "audiofile",
+                                                "id": "u448004191",
+                                                "loop": 1,
+                                                "content_state": {
+                                                    "loop": 1
+                                                }
+                                            },
+                                            {
+                                                "absolutepath": "drumLoop.aif",
+                                                "filename": "drumLoop.aif",
+                                                "filekind": "audiofile",
+                                                "id": "u764003841",
+                                                "loop": 1,
+                                                "content_state": {
+                                                    "loop": 1
+                                                }
+                                            },
+                                            {
+                                                "absolutepath": "brushes.aif",
+                                                "filename": "brushes.aif",
+                                                "filekind": "audiofile",
+                                                "id": "u618001613",
+                                                "loop": 1,
+                                                "content_state": {
+                                                    "loop": 1
+                                                }
+                                            },
+                                            {
+                                                "absolutepath": "sho0630.aif",
+                                                "filename": "sho0630.aif",
+                                                "filekind": "audiofile",
+                                                "id": "u846004322",
+                                                "loop": 1,
+                                                "content_state": {
+                                                    "loop": 1
                                                 }
                                             }
                                         ]
                                     },
-                                    "id": "obj-8",
+                                    "id": "obj-2",
                                     "maxclass": "playlist~",
                                     "mode": "basic",
                                     "numinlets": 1,
                                     "numoutlets": 5,
                                     "outlettype": [ "signal", "signal", "signal", "", "dictionary" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 26.0, 136.0, 563.0, 70.0 ],
+                                    "patching_rect": [ 27.0, 134.0, 314.0, 151.0 ],
                                     "quality": "basic",
                                     "saved_attribute_attributes": {
                                         "candicane2": {
@@ -254,6 +158,142 @@
                             },
                             {
                                 "box": {
+                                    "border": 0,
+                                    "filename": "helpdetails.js",
+                                    "id": "obj-1",
+                                    "ignoreclick": 1,
+                                    "jsarguments": [ "echo~.model" ],
+                                    "maxclass": "jsui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 10.0, 10.0, 320.0, 87.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "id": "obj-14",
+                                    "linecount": 3,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 796.0, 445.0, 149.0, 51.0 ],
+                                    "text": "...or they can be instanciated separately:"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "id": "obj-12",
+                                    "linecount": 3,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 794.0, 337.0, 153.0, 51.0 ],
+                                    "text": "filter~.view and limiter~.view are available in the panel"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "annotation": "none",
+                                    "fontface": 0,
+                                    "fontname": "Arial",
+                                    "fontsize": 12.0,
+                                    "id": "obj-10",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 488.0, 474.0, 300.0, 22.0 ],
+                                    "text": "limiter~.view echo_help/limiter"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "id": "obj-9",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 194.0, 302.0, 228.0, 37.0 ],
+                                    "text": "this model contains 2 sub-models : \nfilter~.model and limiter~.model"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "annotation": "none",
+                                    "args": [ "echo_help" ],
+                                    "bgmode": 0,
+                                    "border": 0,
+                                    "clickthrough": 0,
+                                    "enablehscroll": 0,
+                                    "enablevscroll": 0,
+                                    "id": "obj-7",
+                                    "lockeddragscroll": 0,
+                                    "lockedsize": 0,
+                                    "maxclass": "bpatcher",
+                                    "name": "echo~.view.maxpat",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "offset": [ 0.0, 0.0 ],
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 488.0, 310.0, 300.0, 105.0 ],
+                                    "viewvisibility": 1
+                                }
+                            },
+                            {
+                                "box": {
+                                    "annotation": "Stereo echo module.",
+                                    "id": "obj-6",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 3,
+                                    "outlettype": [ "signal", "signal", "" ],
+                                    "patching_rect": [ 27.0, 310.0, 155.0, 22.0 ],
+                                    "text": "echo~.model echo_help"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-11",
+                                    "lastchannelcount": 0,
+                                    "maxclass": "live.gain~",
+                                    "numinlets": 2,
+                                    "numoutlets": 5,
+                                    "orientation": 1,
+                                    "outlettype": [ "signal", "signal", "", "float", "list" ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 27.0, 415.0, 165.0, 47.0 ],
+                                    "saved_attribute_attributes": {
+                                        "valueof": {
+                                            "parameter_initial": [ 0.0 ],
+                                            "parameter_longname": "Gain",
+                                            "parameter_mmax": 6.0,
+                                            "parameter_mmin": -70.0,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "Gain",
+                                            "parameter_type": 0,
+                                            "parameter_unitstyle": 4
+                                        }
+                                    },
+                                    "varname": "live.gain~"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-5",
+                                    "local": 1,
+                                    "maxclass": "ezdac~",
+                                    "numinlets": 2,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 27.0, 484.0, 45.0, 45.0 ]
+                                }
+                            },
+                            {
+                                "box": {
                                     "annotation": "none",
                                     "fontface": 0,
                                     "fontname": "Arial",
@@ -263,7 +303,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 487.0, 400.0, 300.0, 22.0 ],
+                                    "patching_rect": [ 488.0, 441.0, 300.0, 22.0 ],
                                     "text": "filter~.view echo_help/filter"
                                 }
                             }
@@ -283,6 +323,18 @@
                             },
                             {
                                 "patchline": {
+                                    "destination": [ "obj-6", 1 ],
+                                    "source": [ "obj-2", 1 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-6", 0 ],
+                                    "source": [ "obj-2", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
                                     "destination": [ "obj-11", 1 ],
                                     "source": [ "obj-6", 1 ]
                                 }
@@ -291,18 +343,6 @@
                                 "patchline": {
                                     "destination": [ "obj-11", 0 ],
                                     "source": [ "obj-6", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-6", 1 ],
-                                    "source": [ "obj-8", 1 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-6", 0 ],
-                                    "source": [ "obj-8", 0 ]
                                 }
                             }
                         ]
@@ -330,7 +370,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 970.0, 508.0 ],
+                        "rect": [ 0.0, 26.0, 982.0, 596.0 ],
                         "showontab": 1,
                         "boxes": [],
                         "lines": []
