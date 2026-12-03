@@ -10,5 +10,92 @@ audio/mute 0
 lookahead 10
 release 300
 threshold -40.000000
- 
 
+- preset "Hiss Cleanup"
+# Purpose: removes steady low-level noise in the pauses and leaves the programme alone.
+attack 5.0
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+lookahead 10
+release 250.0
+threshold -60.0
+
+- preset "Voice"
+# Purpose: closes between the phrases of a spoken or sung voice.
+attack 3.0
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+lookahead 10
+release 200.0
+threshold -45.0
+
+- preset "Tight Drums"
+# Purpose: cuts bleed and ring between hits. The detector averages over 1000 samples, so the start of a hit may be shaved.
+attack 0.0
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+lookahead 10
+release 60.0
+threshold -30.0
+
+- preset "Hard Chop"
+# Purpose: abrupt switching used as an effect.
+attack 0.0
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+lookahead 0
+release 5.0
+threshold -24.0
+
+- preset "Peaks Only"
+# Purpose: only the loudest events get through.
+attack 1.0
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+lookahead 10
+release 30.0
+threshold -15.0
+
+- preset "Long Tail"
+# Purpose: a gentle closing for sustained sounds and reverberation tails.
+attack 10.0
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+lookahead 10
+release 1000.0
+threshold -50.0
+
+- preset "Slow Swell"
+# Purpose: fades in each new note, as a volume pedal does.
+attack 600.0
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+lookahead 0
+release 300.0
+threshold -40.0
+
+- preset "Soft Reduction"
+# Purpose: lowers the pauses by about 16 dB in place of muting them, by blending in some of the dry signal.
+# The lookahead is 0 to avoid comb filtering against the dry signal.
+attack 10.0
+audio/bypass 0
+audio/gain -1.0
+audio/mix 90.0
+audio/mute 0
+lookahead 0
+release 300.0
+threshold -45.0
