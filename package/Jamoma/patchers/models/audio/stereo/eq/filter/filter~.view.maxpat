@@ -1065,6 +1065,28 @@
 					],
 					"text": "/no_model_address"
 				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-gate-type",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"int",
+						"",
+						"int"
+					],
+					"patching_rect": [
+						107.0,
+						372.0,
+						45.0,
+						22.0
+					],
+					"text": "t 1 l 0"
+				}
 			}
 		],
 		"lines": [
@@ -1123,7 +1145,7 @@
 			{
 				"patchline": {
 					"destination": [
-						"obj-31",
+						"obj-gate-type",
 						0
 					],
 					"disabled": 0,
@@ -1700,6 +1722,42 @@
 					"hidden": 0,
 					"source": [
 						"obj-9",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-29",
+						0
+					],
+					"source": [
+						"obj-gate-type",
+						2
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-31",
+						0
+					],
+					"source": [
+						"obj-gate-type",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-29",
+						0
+					],
+					"source": [
+						"obj-gate-type",
 						0
 					]
 				}
