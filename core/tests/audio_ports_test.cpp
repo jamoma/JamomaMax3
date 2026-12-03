@@ -7,6 +7,7 @@
  */
 
 #include "jamoma/audio/ports.hpp"
+#include "jamoma/dataspace.hpp"
 
 #include "jamoma/address.hpp"
 #include "jamoma/namespace.hpp"
@@ -321,4 +322,17 @@ TEST_CASE("audio_ports_a_stopped_input_is_not_repeated", "[audio]")
     in.process(in_p, in_out, 64); // it runs again
     out.process(out_in, out_p, 64);
     CHECK(left[10] == 0.5);
+}
+
+/** Starting the audio chain sets the sample rate that the sample unit of the time dataspace converts with, from either port. */
+TEST_CASE("audio_ports_prepare_sets_the_sample_rate_of_the_sample_unit", "[audio]")
+{
+    jamoma::Dataspace::set_sample_rate(44100.0);
+    AudioInput input;
+    input.prepare(kBlock, 96000.0);
+    CHECK(jamoma::Dataspace::sample_rate() == 96000.0);
+    AudioOutput output;
+    output.prepare(kBlock, kRate);
+    CHECK(jamoma::Dataspace::sample_rate() == kRate);
+    jamoma::Dataspace::set_sample_rate(44100.0);
 }

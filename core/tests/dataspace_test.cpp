@@ -495,3 +495,18 @@ TEST_CASE("color conversions at the edges")
     colour({1.0}, "rgb", "rgb8", {255.0, 0.0, 0.0});
     colour({std::numeric_limits<double>::infinity(), 100.0, 100.0}, "hsv", "rgb", {1.0, 0.0, 0.0});
 }
+
+/** The sample unit follows the sample rate that was set, and ignores a rate that cannot be one. */
+TEST_CASE("the sample unit uses the current sample rate")
+{
+    jamoma::Dataspace::set_sample_rate(44100.0);
+    REQUIRE(jamoma::Dataspace::sample_rate() == 44100.0);
+    jamoma::Dataspace::set_sample_rate(48000.0);
+    REQUIRE(close(scalar("time", 1.0, "ms", "sample"), 48.0));
+    REQUIRE(close(scalar("time", 96000.0, "sample", "second"), 2.0));
+    jamoma::Dataspace::set_sample_rate(0.0);
+    jamoma::Dataspace::set_sample_rate(std::nan(""));
+    REQUIRE(jamoma::Dataspace::sample_rate() == 48000.0);
+    jamoma::Dataspace::set_sample_rate(44100.0);
+    REQUIRE(close(scalar("time", 1.0, "ms", "sample"), 44.1));
+}

@@ -8,6 +8,8 @@
 
 #include "jamoma/audio/ports.hpp"
 
+#include "jamoma/dataspace.hpp"
+
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -147,6 +149,7 @@ void AudioInput::set_bypass(bool on) { set_attribute("bypass", Value{Atom(on ? 1
 
 void AudioInput::prepare(std::size_t frames, double sample_rate)
 {
+    Dataspace::set_sample_rate(sample_rate);
     capacity_ = frames;
     shape(block_, pointers_, channels_, frames);
     gains_.assign(frames, 0.0);
@@ -251,6 +254,7 @@ void AudioOutput::link(std::shared_ptr<const InputFeed> input) { input_.publish(
 
 void AudioOutput::prepare(std::size_t frames, double sample_rate)
 {
+    Dataspace::set_sample_rate(sample_rate);
     seen_dry_ = seen_raw_ = ~0ull;
     equal_power();
     capacity_ = frames;

@@ -23,7 +23,7 @@ namespace jamoma {
  * @brief A set of units that can be converted into each other through a neutral unit.
  *
  * Ported from the old DataspaceLib. Gain: neutral unit linear; units linear, midigain, dB and db-raw. Time: neutral unit second;
- * units second, ms, sample (at 44100 Hz), bpm, Hz, midinote, cents, mel and bark. Position: neutral unit cart3D; units cart3D (xyz),
+ * units second, ms, sample (at the sample rate set with `set_sample_rate`, 44100 Hz until audio is started), bpm, Hz, midinote, cents, mel and bark. Position: neutral unit cart3D; units cart3D (xyz),
  * cart2D (xy), spherical (aed), polar (ad), openGL and cylindrical (daz). Color: neutral unit rgb (0 to 1);
  * units cmy and rgb8 (0 to 255), hsl and hsv (hue in degrees, the others 0 to 100). Temperature: neutral unit Kelvin; units Kelvin, Celsius and Fahrenheit. Angle: neutral unit radian; units radian and degree. Distance: neutral unit meters; units centimeters, inches and feet. Speed: neutral unit m/s; units
  * mi/h, km/h, kn and ft/s. Orientation: neutral unit quaternion (x y z w); units euler (yaw pitch roll) and axis (x y z angle), in degrees. None: nothing is converted. Units have aliases (dB and db, ms and millisecond, and so on).
@@ -39,6 +39,14 @@ public:
      * @return The dataspace, or null for an unknown name.
      */
     static const Dataspace* find(std::string_view name);
+
+    /**
+     * @brief Sets the sample rate that the sample unit of the time dataspace converts with. Audio ports call it when DSP starts. Safe from any thread.
+     * @param rate Samples per second; a value that is not finite or not above 0 is ignored.
+     */
+    static void set_sample_rate(double rate);
+    /** @return The sample rate of the sample unit (44100 until `set_sample_rate` is called). */
+    static double sample_rate();
 
     /** @return The names of the dataspaces that exist, in a fixed order (none, gain, time, position, temperature, color, angle, distance, speed, orientation). */
     static std::vector<std::string> names();
