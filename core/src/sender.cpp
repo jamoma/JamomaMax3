@@ -8,6 +8,7 @@
 
 #include "jamoma/sender.hpp"
 
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -77,6 +78,18 @@ bool Sender::send(const Value& value)
                 }
                 if (pairs && model->presets().mix(weighted).found) {
                     reached = true;
+                }
+            } else if (attribute == "preset:new") {
+                // `preset:new [<position>] <name>`: as the message of the model; the position is counted from 1
+                const bool placed = value.size() >= 2 && value[0].is_number();
+                const std::size_t at = placed ? 1 : 0;
+                if (value.size() > at && value[at].is_symbol()) {
+                    std::optional<std::size_t> position;
+                    if (placed) {
+                        const long long p = static_cast<long long>(value[0].as_double());
+                        position = p >= 1 ? static_cast<std::size_t>(p - 1) : 0;
+                    }
+                    reached = model->presets().new_preset(value[at].as_symbol(), position) || reached;
                 }
             } else if (attribute == "value" && !value.empty() && value[0].is_symbol()) {
                 Node* member = ns_.lookup(model->address().append(Address::parse(value[0].as_symbol())));

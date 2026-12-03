@@ -239,3 +239,27 @@ TEST_CASE("a model's preset:mix is reached through its address")
     nothing.set_address(Address::parse("/n/preset:mix")); // there is no model /n
     REQUIRE_FALSE(nothing.send(Value{Atom("lo"), f(1.0)}));
 }
+
+/** A model address with the attribute `preset:new` stores the present state as a preset, as the message of the model does (`preset_converter` makes its presets this way). */
+TEST_CASE("a model's preset:new is reached through its address")
+{
+    Namespace ns;
+    Model m(ns, Address::parse("/m"));
+    Param a(ns, "/m/a");
+    m.presets().new_preset("first");
+    a.data.command(Value{f(10.0)});
+    Sender s(ns);
+    s.set_address(Address::parse("/m:preset:new"));
+    REQUIRE(s.send(Value{Atom("ten")}));
+    a.data.command(Value{f(20.0)});
+    // with a position (from 1) in front of the name, and in the form of the old objects, `<model>/preset:new`
+    Sender old(ns);
+    old.set_address(Address::parse("/m/preset:new"));
+    REQUIRE(old.send(Value{Atom(std::int64_t(1)), Atom("twenty")}));
+    a.data.command(Value{f(0.0)});
+    REQUIRE(m.presets().recall("ten").found);
+    CHECK(a.data.value() == Value{f(10.0)});
+    REQUIRE(m.presets().recall("1").found);
+    CHECK(a.data.value() == Value{f(20.0)});
+    CHECK_FALSE(s.send(Value{})); // no name
+}

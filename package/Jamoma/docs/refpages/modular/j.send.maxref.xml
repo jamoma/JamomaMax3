@@ -129,7 +129,7 @@
 			<description>
 				This sets the address of the associated node that the object will bind to and forward values to. The address can be <em>absolute</em> and take the form of an OSC address, or <em>relative</em>, in which case the relative address is appended to the address of the <o>j.model</o> or <o>j.view</o> object in the model or view that this <o>j.send</o> object is part of.<br />
 				<br />
-				An address of a <o>j.model</o> followed by <m>preset:mix</m> (<m>/model:preset:mix</m>, or <m>/model/preset:mix</m> as the old objects wrote it) sends pairs of a preset (a name, or a position counted from 1) and a factor to the model, which sets its parameters to the weighted mix of those presets, as the message <m>preset:mix</m> of <o>j.model</o> does.
+				An address of a <o>j.model</o> followed by <m>preset:mix</m> (<m>/model:preset:mix</m>, or <m>/model/preset:mix</m> as the old objects wrote it) sends pairs of a preset (a name, or a position counted from 1) and a factor to the model, which sets its parameters to the weighted mix of those presets, as the message <m>preset:mix</m> of <o>j.model</o> does. In the same way <m>preset:new</m> (<m>/model:preset:new</m> or <m>/model/preset:new</m>) sends a name, optionally after a position counted from 1, and the model stores its present state as a preset of that name.
 			</description>
 		</attribute>
 	</attributelist>
