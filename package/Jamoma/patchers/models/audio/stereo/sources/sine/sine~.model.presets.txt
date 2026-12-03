@@ -6,5 +6,91 @@ audio/gain 0.000000
 audio/mute 0
 note 69.00000
 oscillator sine
- 
 
+
+#################################
+- preset "Concert A"
+# Purpose: a 440 Hz tuning reference.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+note 69.000000
+oscillator sine
+
+
+#################################
+- preset "Alignment 1 kHz"
+# Purpose: a line-up tone of 1 kHz peaking at -18 dBFS.
+#################################
+
+audio/gain 2.000000
+audio/mute 0
+note 83.213095
+oscillator sine
+
+
+#################################
+- preset "Low 100 Hz"
+# Purpose: checking subwoofers and the low end.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+note 43.349958
+oscillator sine
+
+
+#################################
+- preset "High 10 kHz"
+# Purpose: checking tweeters and the high end.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+note 123.076232
+oscillator sine
+
+
+#################################
+- preset "Middle C"
+# Purpose: a musical reference, about 262 Hz.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+note 60.000000
+oscillator sine
+
+
+#################################
+- preset "Saw Bass"
+# Purpose: a bright, buzzy bass tone of 55 Hz, good for trying filters.
+#################################
+
+audio/gain 3.000000
+audio/mute 0
+note 33.000000
+oscillator "sawtooth (anti-aliased)"
+
+
+#################################
+- preset "Soft Triangle"
+# Purpose: a mellow tone at 440 Hz.
+#################################
+
+audio/gain 6.000000
+audio/mute 0
+note 69.000000
+oscillator "triangle (anti-aliased)"
+
+
+#################################
+- preset "Square"
+# Purpose: a hollow tone at 220 Hz with strong odd harmonics.
+#################################
+
+audio/gain 3.000000
+audio/mute 0
+note 57.000000
+oscillator "rectangle (anti-aliased)"

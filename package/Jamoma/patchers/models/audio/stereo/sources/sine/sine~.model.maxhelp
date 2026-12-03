@@ -68,19 +68,6 @@
                             },
                             {
                                 "box": {
-                                    "dontreplace": 1,
-                                    "id": "obj-9",
-                                    "linecount": 2,
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 132.0, 276.0, 82.0, 38.0 ],
-                                    "text": "oscillator sine"
-                                }
-                            },
-                            {
-                                "box": {
                                     "id": "obj-5",
                                     "lastchannelcount": 0,
                                     "maxclass": "live.gain~",
@@ -192,12 +179,6 @@
                                 "patchline": {
                                     "destination": [ "obj-5", 0 ],
                                     "source": [ "obj-10", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-9", 1 ],
-                                    "source": [ "obj-10", 2 ]
                                 }
                             },
                             {
