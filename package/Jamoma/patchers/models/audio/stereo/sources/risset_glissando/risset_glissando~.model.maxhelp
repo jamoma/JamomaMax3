@@ -68,18 +68,6 @@
                             },
                             {
                                 "box": {
-                                    "dontreplace": 1,
-                                    "id": "obj-3",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 102.0, 185.5, 82.0, 23.0 ],
-                                    "text": "spacing 12."
-                                }
-                            },
-                            {
-                                "box": {
                                     "id": "obj-4",
                                     "lastchannelcount": 0,
                                     "maxclass": "live.gain~",
@@ -162,12 +150,6 @@
                                 "patchline": {
                                     "destination": [ "obj-5", 0 ],
                                     "source": [ "obj-4", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-3", 1 ],
-                                    "source": [ "obj-6", 2 ]
                                 }
                             },
                             {

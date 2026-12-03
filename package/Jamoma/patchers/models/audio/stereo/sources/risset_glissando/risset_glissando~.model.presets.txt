@@ -53,5 +53,186 @@ range 24.000000 96.000000
 rate -1.000000
 rolloff -12.000000
 spacing 4.000000
- 
 
+
+#################################
+- preset "Slow Rise"
+# Purpose: a climb so slow that it is barely noticed.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+oscillators 6
+range 24.000000 96.000000
+rate 0.250000
+rolloff -60.000000
+spacing 12.000000
+
+
+#################################
+- preset "Slow Fall"
+# Purpose: the same, sinking.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+oscillators 6
+range 24.000000 96.000000
+rate -0.250000
+rolloff -60.000000
+spacing 12.000000
+
+
+#################################
+- preset "Fast Climb"
+# Purpose: urgent, rising tension.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+oscillators 6
+range 24.000000 96.000000
+rate 6.000000
+rolloff -60.000000
+spacing 12.000000
+
+
+#################################
+- preset "Fast Dive"
+# Purpose: plunging.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+oscillators 6
+range 24.000000 96.000000
+rate -6.000000
+rolloff -60.000000
+spacing 12.000000
+
+
+#################################
+- preset "Frozen Octaves"
+# Purpose: a still, organ-like stack of octaves. Rate 0 holds wherever the glide was,
+# so the pitch depends on when the preset is recalled.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+oscillators 6
+range 24.000000 96.000000
+rate 0.000000
+rolloff -60.000000
+spacing 12.000000
+
+
+#################################
+- preset "Spiral of Fifths"
+# Purpose: an open, fifth-based colour.
+#################################
+
+audio/gain 2.000000
+audio/mute 0
+oscillators 10
+range 24.000000 94.000000
+rate -1.000000
+rolloff -60.000000
+spacing 7.000000
+
+
+#################################
+- preset "Tritone Spiral"
+# Purpose: an uneasy, suspenseful rise.
+#################################
+
+audio/gain 3.000000
+audio/mute 0
+oscillators 12
+range 24.000000 96.000000
+rate 1.000000
+rolloff -60.000000
+spacing 6.000000
+
+
+#################################
+- preset "Augmented"
+# Purpose: dreamlike stacked major thirds.
+#################################
+
+audio/gain 5.000000
+audio/mute 0
+oscillators 18
+range 24.000000 96.000000
+rate -1.000000
+rolloff -60.000000
+spacing 4.000000
+
+
+#################################
+- preset "Whole Tone Cloud"
+# Purpose: a dense, floating cloud.
+#################################
+
+audio/gain 8.000000
+audio/mute 0
+oscillators 36
+range 24.000000 96.000000
+rate 0.500000
+rolloff -60.000000
+spacing 2.000000
+
+
+#################################
+- preset "Semitone Smear"
+# Purpose: a thick, shimmering cluster.
+#################################
+
+audio/gain 9.000000
+audio/mute 0
+oscillators 48
+range 36.000000 84.000000
+rate -1.000000
+rolloff -60.000000
+spacing 1.000000
+
+
+#################################
+- preset "Deep Engine"
+# Purpose: a low, rumbling descent.
+#################################
+
+audio/gain 3.000000
+audio/mute 0
+oscillators 12
+range 12.000000 60.000000
+rate -2.000000
+rolloff -60.000000
+spacing 4.000000
+
+
+#################################
+- preset "High Shimmer"
+# Purpose: a bright, rising sparkle.
+#################################
+
+audio/gain 3.000000
+audio/mute 0
+oscillators 12
+range 60.000000 120.000000
+rate 3.000000
+rolloff -60.000000
+spacing 5.000000
+
+
+#################################
+- preset "Audible Seams"
+# Purpose: shows the trick: with so little rolloff you hear tones enter and leave.
+#################################
+
+audio/gain -4.500000
+audio/mute 0
+oscillators 6
+range 24.000000 96.000000
+rate 2.000000
+rolloff -6.000000
+spacing 12.000000
