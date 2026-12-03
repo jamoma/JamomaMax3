@@ -1368,10 +1368,10 @@
      "patching_rect": [
       6402.7,
       94.0,
-      248.2,
+      242.4,
       22.0
      ],
-     "text": "expr abs($f1 - round($f2 * 15 / 1000.))"
+     "text": "expr abs($f1 - round($f2 * 0 / 1000.))"
     }
    },
    {
@@ -1436,12 +1436,12 @@
       ""
      ],
      "patching_rect": [
-      6674.9,
+      6669.1,
       94.0,
-      242.4,
+      248.2,
       22.0
      ],
-     "text": "expr abs($f1 - round($f2 * 0 / 1000.))"
+     "text": "expr abs($f1 - round($f2 * 15 / 1000.))"
     }
    },
    {
@@ -1452,7 +1452,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      6674.9,
+      6669.1,
       158.0,
       114.8,
       22.0
@@ -1508,10 +1508,10 @@
      "patching_rect": [
       6941.3,
       94.0,
-      242.4,
+      248.2,
       22.0
      ],
-     "text": "expr abs($f1 - round($f2 * 0 / 1000.))"
+     "text": "expr abs($f1 - round($f2 * 15 / 1000.))"
     }
    },
    {
@@ -1576,12 +1576,12 @@
       ""
      ],
      "patching_rect": [
-      7207.7,
+      7213.5,
       94.0,
-      248.2,
+      242.4,
       22.0
      ],
-     "text": "expr abs($f1 - round($f2 * 15 / 1000.))"
+     "text": "expr abs($f1 - round($f2 * 0 / 1000.))"
     }
    },
    {
@@ -1592,7 +1592,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      7207.7,
+      7213.5,
       158.0,
       114.8,
       22.0

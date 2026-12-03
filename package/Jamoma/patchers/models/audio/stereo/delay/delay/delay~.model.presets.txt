@@ -11,21 +11,9 @@ delay/left 0
 delay/right 0
 
 - preset "Haas Effect Left"
-# Purpose: the Haas effect (precedence effect) with the left channel delayed.
-# A mono source in both channels fuses into one image that stays on the right (the earlier channel).
+# Purpose: the Haas effect (precedence effect) with the sound appearing to come from the left.
+# The right channel is delayed. A mono source in both channels fuses into one image that stays on the left (the earlier channel).
 # The 15 ms delay is inside the fusion range of about 5 to 30 ms. It adds width but no separate echo.
-audio/bypass 0
-audio/gain 0.0
-audio/mix 100.0
-audio/mute 0
-data/active 1
-delay/max_size 1000000
-delay/left 15 ms
-delay/right 0
-
-- preset "Haas Effect Right"
-# Purpose: the Haas effect (precedence effect) with the right channel delayed.
-# The image stays on the left (the earlier channel). Same 15 ms as Haas Effect Left.
 audio/bypass 0
 audio/gain 0.0
 audio/mix 100.0
@@ -34,6 +22,18 @@ data/active 1
 delay/max_size 1000000
 delay/left 0
 delay/right 15 ms
+
+- preset "Haas Effect Right"
+# Purpose: the Haas effect (precedence effect) with the sound appearing to come from the right.
+# The left channel is delayed. The image stays on the right (the earlier channel). Same 15 ms as Haas Effect Left.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+data/active 1
+delay/max_size 1000000
+delay/left 15 ms
+delay/right 0
 
 - preset "Interaural Time Difference"
 # Purpose: places a source to one side with delay alone. 0.6 ms is about the largest
@@ -50,7 +50,7 @@ delay/right 0.6 ms
 
 - preset "Echo Threshold"
 # Purpose: shows where the precedence effect ends. At 45 ms the delayed right channel
-# is no longer fused with the left one and is heard as a separate echo. Compare Haas Effect Right.
+# is no longer fused with the left one and is heard as a separate echo. Compare Haas Effect Left (the same channel with 15 ms).
 audio/bypass 0
 audio/gain 0.0
 audio/mix 100.0
