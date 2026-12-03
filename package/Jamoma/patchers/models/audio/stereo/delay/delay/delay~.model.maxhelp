@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 34.0, 96.0, 900.0, 615.0 ],
+        "rect": [ 34.0, 96.0, 892.0, 654.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
@@ -46,7 +46,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 34.0, 122.0, 900.0, 589.0 ],
+                        "rect": [ 34.0, 122.0, 892.0, 628.0 ],
                         "default_fontsize": 13.0,
                         "gridsize": [ 5.0, 5.0 ],
                         "showontab": 1,
@@ -63,7 +63,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 10.0, 9.0, 606.0, 60.0 ]
+                                    "patching_rect": [ 10.0, 9.0, 615.0, 88.0 ]
                                 }
                             },
                             {
@@ -75,8 +75,8 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 98.0, 341.0, 82.0, 38.0 ],
-                                    "text": "delay/right 512"
+                                    "patching_rect": [ 100.0, 360.0, 82.0, 38.0 ],
+                                    "text": "audio/mute 0"
                                 }
                             },
                             {
@@ -88,7 +88,7 @@
                                     "numoutlets": 5,
                                     "outlettype": [ "signal", "signal", "", "float", "list" ],
                                     "parameter_enable": 1,
-                                    "patching_rect": [ 25.0, 341.0, 48.0, 165.0 ],
+                                    "patching_rect": [ 27.0, 360.0, 48.0, 165.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
                                             "parameter_initial": [ -30 ],
@@ -112,7 +112,7 @@
                                     "maxclass": "ezdac~",
                                     "numinlets": 2,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 25.0, 521.0, 45.0, 45.0 ]
+                                    "patching_rect": [ 27.0, 540.0, 45.0, 45.0 ]
                                 }
                             },
                             {
@@ -133,7 +133,7 @@
                                     "numoutlets": 1,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 214.0, 302.0, 300.0, 70.0 ],
+                                    "patching_rect": [ 216.0, 321.0, 300.0, 70.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -145,7 +145,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 3,
                                     "outlettype": [ "signal", "signal", "" ],
-                                    "patching_rect": [ 25.0, 302.0, 155.0, 23.0 ],
+                                    "patching_rect": [ 27.0, 321.0, 155.0, 23.0 ],
                                     "text": "delay~.model delay_help"
                                 }
                             },
@@ -218,7 +218,7 @@
                                     "numoutlets": 5,
                                     "outlettype": [ "signal", "signal", "signal", "", "dictionary" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 25.0, 110.0, 314.0, 151.0 ],
+                                    "patching_rect": [ 27.0, 129.0, 314.0, 151.0 ],
                                     "quality": "basic",
                                     "saved_attribute_attributes": {
                                         "candicane2": {
@@ -255,7 +255,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 523.0, 302.0, 329.0, 78.0 ],
+                                    "patching_rect": [ 525.0, 321.0, 329.0, 78.0 ],
                                     "text": "When the same signal is fed to both channels, differences in delay illustrate the precedence effect:\n\nThe perceived direction of the source gravitates towards the source with the least delay."
                                 }
                             }
@@ -276,7 +276,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-5", 1 ],
-                                    "midpoints": [ 41.75, 513.0, 60.5, 513.0 ],
+                                    "midpoints": [ 43.75, 532.0, 62.5, 532.0 ],
                                     "source": [ "obj-3", 1 ]
                                 }
                             },
@@ -332,7 +332,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 900.0, 589.0 ],
+                        "rect": [ 0.0, 26.0, 892.0, 628.0 ],
                         "showontab": 1,
                         "boxes": [],
                         "lines": []
