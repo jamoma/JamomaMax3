@@ -14,5 +14,123 @@ postamp 6.000000
 preamp 6.000000
 release 300.000000
 threshold -6.000000
- 
 
+- preset "Safety Limiter"
+# Purpose: catches stray peaks only and otherwise leaves the sound alone. Peaks at -1 dBFS (sample peaks, not true peak).
+active 1
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+dcblocker/active 1
+lookahead 256
+mode exponential
+postamp 0.0
+preamp 0.0
+release 300.0
+threshold -1.0
+
+- preset "Transparent Master"
+# Purpose: a slight loudness lift for a finished mix. Peaks at -1 dBFS.
+active 1
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+dcblocker/active 1
+lookahead 256
+mode exponential
+postamp 3.0
+preamp 3.0
+release 400.0
+threshold -4.0
+
+- preset "Loud Master"
+# Purpose: clearly louder and denser. Peaks at -1 dBFS.
+active 1
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+dcblocker/active 1
+lookahead 256
+mode exponential
+postamp 9.0
+preamp 9.0
+release 150.0
+threshold -10.0
+
+- preset "Brickwall Crush"
+# Purpose: heavy limiting that flattens the dynamics. Peaks at -1 dBFS.
+active 1
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+dcblocker/active 1
+lookahead 128
+mode exponential
+postamp 17.0
+preamp 18.0
+release 50.0
+threshold -18.0
+
+- preset "Pumping"
+# Purpose: audible ducking with a slow return after each loud event. Peaks at -3 dBFS.
+active 1
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+dcblocker/active 1
+lookahead 100
+mode linear
+postamp 15.0
+preamp 12.0
+release 900.0
+threshold -18.0
+
+- preset "Drum Peak Catcher"
+# Purpose: quick recovery so the level is back between hits. Peaks at -2 dBFS.
+active 1
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+dcblocker/active 1
+lookahead 32
+mode exponential
+postamp 6.0
+preamp 0.0
+release 40.0
+threshold -8.0
+
+- preset "Speech Levelling"
+# Purpose: holds back the loud passages of a voice. The preamp lifts everything, room noise included. Peaks at -6 dBFS.
+active 1
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+dcblocker/active 1
+lookahead 256
+mode linear
+postamp 12.0
+preamp 12.0
+release 600.0
+threshold -18.0
+
+- preset "Clipper"
+# Purpose: instant recovery and the shortest lookahead, close to clipping. Peaks at -3 dBFS.
+active 1
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+dcblocker/active 1
+lookahead 1
+mode exponential
+postamp 9.0
+preamp 24.0
+release 0.0
+threshold -12.0
