@@ -135,20 +135,6 @@
             },
             {
                 "box": {
-                    "dontreplace": 1,
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "id": "obj-1",
-                    "maxclass": "message",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 116.0, 387.0, 100.0, 22.0 ],
-                    "text": "lfo/phase 0."
-                }
-            },
-            {
-                "box": {
                     "annotation": "none",
                     "args": [ "tremolo_help" ],
                     "bgmode": 0,
@@ -242,12 +228,6 @@
                 "patchline": {
                     "destination": [ "obj-8", 0 ],
                     "source": [ "obj-3", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-1", 1 ],
-                    "source": [ "obj-8", 2 ]
                 }
             },
             {

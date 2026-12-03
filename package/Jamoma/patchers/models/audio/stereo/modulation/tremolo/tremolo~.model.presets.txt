@@ -9,5 +9,116 @@ audio/gain 0.000000
 audio/mix 100.000000
 audio/mute 0
 lfo/phase 0.000000
- 
 
+
+#################################
+- preset "Gentle Tremolo"
+# Purpose: subtle movement on pads, keys or voice.
+#################################
+
+audio/bypass 0
+lfo/depth 30.000000
+lfo/frequency 4.000000
+audio/gain 0.000000
+audio/mix 100.000000
+audio/mute 0
+lfo/phase 0.000000
+
+
+#################################
+- preset "Vintage Amp"
+# Purpose: the pronounced pulsing of a guitar amplifier tremolo.
+#################################
+
+audio/bypass 0
+lfo/depth 65.000000
+lfo/frequency 6.000000
+audio/gain 0.000000
+audio/mix 100.000000
+audio/mute 0
+lfo/phase 0.000000
+
+
+#################################
+- preset "Slow Swell"
+# Purpose: the sound rises and falls every five seconds.
+#################################
+
+audio/bypass 0
+lfo/depth 80.000000
+lfo/frequency 0.200000
+audio/gain 0.000000
+audio/mix 100.000000
+audio/mute 0
+lfo/phase 0.000000
+
+
+#################################
+- preset "Chopper"
+# Purpose: cuts the sound right down on every cycle, for a stuttering effect.
+#################################
+
+audio/bypass 0
+lfo/depth 100.000000
+lfo/frequency 10.000000
+audio/gain 0.000000
+audio/mix 100.000000
+audio/mute 0
+lfo/phase 0.000000
+
+
+#################################
+- preset "Auto Pan"
+# Purpose: moves the sound between left and right: the channels are half a cycle apart.
+# A true pan only for material that is the same in both channels.
+#################################
+
+audio/bypass 0
+lfo/depth 100.000000
+lfo/frequency 0.500000
+audio/gain 0.000000
+audio/mix 100.000000
+audio/mute 0
+lfo/phase 0.500000
+
+
+#################################
+- preset "Stereo Tremolo"
+# Purpose: fast alternation between the channels, which widens the sound.
+#################################
+
+audio/bypass 0
+lfo/depth 60.000000
+lfo/frequency 5.000000
+audio/gain 0.000000
+audio/mix 100.000000
+audio/mute 0
+lfo/phase 0.500000
+
+
+#################################
+- preset "Rotating"
+# Purpose: the right channel is a quarter cycle apart from the left, giving a circling impression.
+#################################
+
+audio/bypass 0
+lfo/depth 70.000000
+lfo/frequency 1.500000
+audio/gain 0.000000
+audio/mix 100.000000
+audio/mute 0
+lfo/phase 0.250000
+
+
+#################################
+- preset "Audio-Rate Growl"
+# Purpose: too fast to hear as pulsing: a rough tone, like ring modulation.
+#################################
+
+audio/bypass 0
+lfo/depth 100.000000
+lfo/frequency 60.000000
+audio/gain 0.000000
+audio/mix 100.000000
+audio/mute 0
+lfo/phase 0.000000
