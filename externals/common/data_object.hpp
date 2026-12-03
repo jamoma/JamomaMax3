@@ -277,6 +277,11 @@ private:
         if (prefix != prefix_) {
             prefix_ = prefix;
             subscribe(name_);
+        } else if (subscription_.created_instance()) {
+            // The instance number was given because the plain name was taken for a while, typically by the objects of a sub-model that
+            // landed at this level before their own model existed (`j.message clear` in echo~, filter~ and limiter~). Take the plain name
+            // again now that it may be free, or the object stays `clear.2` for good and `clear` reaches nothing.
+            subscribe(name_);
         }
         if (model == nullptr && S == jamoma::Service::Parameter && !data_.initialized()) {
             // As the old object: a parameter that ends up at the root (no model to initialise it) initialises itself.
