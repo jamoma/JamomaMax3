@@ -17,3 +17,139 @@ limiter/postamp 0.000000
 limiter/preamp 0.000000
 limiter/release 300.00000
 limiter/threshold -1.000000
+
+- preset "Multi-Head Tape"
+# Purpose: evenly spaced taps like the playback heads of a tape echo.
+audio/gain -6.0
+audio/mix 40.0
+delay/max 10000
+delay/left 150 300 450 600 750
+delay/right 150 300 450 600 750
+feedback/gain -24.0
+feedback/mode stereo
+limiter/active 1
+limiter/lookahead 64
+limiter/mode exponential
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 300.0
+limiter/threshold -1.0
+
+- preset "Small Room"
+# Purpose: short uneven taps that suggest the early reflections of a small room. All taps are equally strong.
+audio/gain -6.0
+audio/mix 35.0
+delay/max 10000
+delay/left 7 13 19 29 37
+delay/right 11 17 23 31 41
+feedback/gain -70.0
+feedback/mode stereo
+limiter/active 1
+limiter/lookahead 64
+limiter/mode exponential
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 300.0
+limiter/threshold -1.0
+
+- preset "Large Hall"
+# Purpose: more widely spaced early reflections that suggest a larger space.
+audio/gain -6.0
+audio/mix 40.0
+delay/max 10000
+delay/left 23 41 59 73 97
+delay/right 29 43 61 79 101
+feedback/gain -70.0
+feedback/mode stereo
+limiter/active 1
+limiter/lookahead 64
+limiter/mode exponential
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 300.0
+limiter/threshold -1.0
+
+- preset "Alternating Taps"
+# Purpose: eighth notes at 120 BPM that alternate between the two sides.
+audio/gain -6.0
+audio/mix 40.0
+delay/max 10000
+delay/left 250 500 750 1000 1250
+delay/right 125 375 625 875 1125
+feedback/gain -30.0
+feedback/mode stereo
+limiter/active 1
+limiter/lookahead 64
+limiter/mode exponential
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 300.0
+limiter/threshold -1.0
+
+- preset "Slowing Down"
+# Purpose: the gaps between the repeats grow.
+audio/gain -6.0
+audio/mix 45.0
+delay/max 10000
+delay/left 205 461 781 1181 1681
+delay/right 205 461 781 1181 1681
+feedback/gain -70.0
+feedback/mode stereo
+limiter/active 1
+limiter/lookahead 64
+limiter/mode exponential
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 300.0
+limiter/threshold -1.0
+
+- preset "Speeding Up"
+# Purpose: the gaps between the repeats shrink like a bouncing ball.
+audio/gain -6.0
+audio/mix 45.0
+delay/max 10000
+delay/left 500 900 1220 1476 1681
+delay/right 500 900 1220 1476 1681
+feedback/gain -70.0
+feedback/mode stereo
+limiter/active 1
+limiter/lookahead 64
+limiter/mode exponential
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 300.0
+limiter/threshold -1.0
+
+- preset "Diffuse Cloud"
+# Purpose: uneven times that blur into a dense tail. Not a true reverb.
+audio/gain -6.0
+audio/mix 40.0
+delay/max 10000
+delay/left 113 197 281 379 463
+delay/right 131 211 307 397 487
+feedback/gain -18.0
+feedback/mode pingpong
+limiter/active 1
+limiter/lookahead 64
+limiter/mode exponential
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 300.0
+limiter/threshold -1.0
+
+- preset "Harmonic Comb"
+# Purpose: five evenly spaced short taps colour the sound with peaks 500 Hz apart.
+audio/gain -9.0
+audio/mix 50.0
+delay/max 10000
+delay/left 2 4 6 8 10
+delay/right 2 4 6 8 10
+feedback/gain -70.0
+feedback/mode stereo
+limiter/active 1
+limiter/lookahead 64
+limiter/mode exponential
+limiter/postamp 0.0
+limiter/preamp 0.0
+limiter/release 300.0
+limiter/threshold -1.0
