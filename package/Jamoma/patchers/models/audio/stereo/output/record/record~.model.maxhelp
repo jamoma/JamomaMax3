@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 282.0, 199.0, 812.0, 807.0 ],
+        "rect": [ 282.0, 199.0, 686.0, 688.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
@@ -46,95 +46,91 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 282.0, 225.0, 812.0, 781.0 ],
+                        "rect": [ 282.0, 225.0, 686.0, 662.0 ],
                         "default_fontsize": 13.0,
                         "gridsize": [ 5.0, 5.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
                                 "box": {
-                                    "annotation": "none",
-                                    "args": [ "record_help" ],
-                                    "bgmode": 0,
-                                    "border": 0,
-                                    "clickthrough": 0,
-                                    "enablehscroll": 0,
-                                    "enablevscroll": 0,
-                                    "id": "obj-8",
-                                    "lockeddragscroll": 0,
-                                    "lockedsize": 0,
-                                    "maxclass": "bpatcher",
-                                    "name": "record~.view.maxpat",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 289.0, 223.5, 300.0, 70.0 ],
-                                    "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "annotation": "Record stereo sound files.",
-                                    "id": "obj-9",
-                                    "maxclass": "newobj",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 85.0, 223.5, 183.0, 23.0 ],
-                                    "text": "record~.model record_help"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-15",
-                                    "local": 1,
-                                    "maxclass": "ezdac~",
-                                    "numinlets": 2,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 26.0, 223.5, 45.0, 45.0 ]
-                                }
-                            },
-                            {
-                                "box": {
-                                    "clipheight": 69.0,
+                                    "clipheight": 29.2,
                                     "data": {
                                         "clips": [
                                             {
                                                 "absolutepath": "duduk.aif",
                                                 "filename": "duduk.aif",
                                                 "filekind": "audiofile",
-                                                "id": "u500004343",
+                                                "id": "u655000960",
                                                 "loop": 1,
                                                 "content_state": {
-                                                    "originaltempo": [ 120.0 ],
-                                                    "play": [ 0 ],
-                                                    "pitchcorrection": [ 0 ],
-                                                    "quality": [ "basic" ],
-                                                    "originallength": [ 0.0, "ticks" ],
-                                                    "formantcorrection": [ 0 ],
-                                                    "pitchshift": [ 1.0 ],
                                                     "followglobaltempo": [ 0 ],
-                                                    "originallengthms": [ 0.0 ],
                                                     "timestretch": [ 0 ],
+                                                    "pitchshift": [ 1.0 ],
+                                                    "play": [ 0 ],
+                                                    "quality": [ "basic" ],
+                                                    "formantcorrection": [ 0 ],
+                                                    "formant": [ 1.0 ],
+                                                    "originallength": [ 0.0, "ticks" ],
+                                                    "originallengthms": [ 0.0 ],
                                                     "slurtime": [ 0.0 ],
                                                     "mode": [ "basic" ],
-                                                    "formant": [ 1.0 ],
-                                                    "basictuning": [ 440 ],
+                                                    "originaltempo": [ 120.0 ],
                                                     "speed": [ 1.0 ],
+                                                    "basictuning": [ 440 ],
+                                                    "pitchcorrection": [ 0 ],
                                                     "pitchshiftcent": [ 0 ]
+                                                }
+                                            },
+                                            {
+                                                "absolutepath": "cherokee.aif",
+                                                "filename": "cherokee.aif",
+                                                "filekind": "audiofile",
+                                                "id": "u448004191",
+                                                "loop": 1,
+                                                "content_state": {
+                                                    "loop": 1
+                                                }
+                                            },
+                                            {
+                                                "absolutepath": "drumLoop.aif",
+                                                "filename": "drumLoop.aif",
+                                                "filekind": "audiofile",
+                                                "id": "u764003841",
+                                                "loop": 1,
+                                                "content_state": {
+                                                    "loop": 1
+                                                }
+                                            },
+                                            {
+                                                "absolutepath": "brushes.aif",
+                                                "filename": "brushes.aif",
+                                                "filekind": "audiofile",
+                                                "id": "u618001613",
+                                                "loop": 1,
+                                                "content_state": {
+                                                    "loop": 1
+                                                }
+                                            },
+                                            {
+                                                "absolutepath": "sho0630.aif",
+                                                "filename": "sho0630.aif",
+                                                "filekind": "audiofile",
+                                                "id": "u846004322",
+                                                "loop": 1,
+                                                "content_state": {
+                                                    "loop": 1
                                                 }
                                             }
                                         ]
                                     },
-                                    "id": "obj-16",
+                                    "id": "obj-2",
                                     "maxclass": "playlist~",
                                     "mode": "basic",
                                     "numinlets": 1,
                                     "numoutlets": 5,
                                     "outlettype": [ "signal", "signal", "signal", "", "dictionary" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 26.0, 107.0, 563.0, 70.0 ],
+                                    "patching_rect": [ 31.0, 113.0, 314.0, 151.0 ],
                                     "quality": "basic",
                                     "saved_attribute_attributes": {
                                         "candicane2": {
@@ -163,6 +159,50 @@
                             },
                             {
                                 "box": {
+                                    "annotation": "none",
+                                    "args": [ "record_help" ],
+                                    "bgmode": 0,
+                                    "border": 0,
+                                    "clickthrough": 0,
+                                    "enablehscroll": 0,
+                                    "enablevscroll": 0,
+                                    "id": "obj-8",
+                                    "lockeddragscroll": 0,
+                                    "lockedsize": 0,
+                                    "maxclass": "bpatcher",
+                                    "name": "record~.view.maxpat",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "offset": [ 0.0, 0.0 ],
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 294.0, 332.0, 300.0, 70.0 ],
+                                    "viewvisibility": 1
+                                }
+                            },
+                            {
+                                "box": {
+                                    "annotation": "Record stereo sound files.",
+                                    "id": "obj-9",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 90.0, 332.0, 183.0, 23.0 ],
+                                    "text": "record~.model record_help"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-15",
+                                    "local": 1,
+                                    "maxclass": "ezdac~",
+                                    "numinlets": 2,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 31.0, 332.0, 45.0, 45.0 ]
+                                }
+                            },
+                            {
+                                "box": {
                                     "border": 0,
                                     "filename": "helpdetails.js",
                                     "id": "obj-1",
@@ -173,7 +213,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 10.0, 10.0, 700.0, 80.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 607.0, 78.0 ]
                                 }
                             },
                             {
@@ -184,7 +224,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 320.0, 432.5, 318.0, 20.0 ],
+                                    "patching_rect": [ 325.0, 541.0, 318.0, 20.0 ],
                                     "text": "Automatically assign file name to recorded sound file:"
                                 }
                             },
@@ -196,7 +236,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 320.0, 315.5, 156.0, 20.0 ],
+                                    "patching_rect": [ 325.0, 424.0, 156.0, 20.0 ],
                                     "text": "Record to a specified file:"
                                 }
                             },
@@ -210,7 +250,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 294.0, 503.5, 130.0, 22.0 ],
+                                    "patching_rect": [ 299.0, 612.0, 130.0, 22.0 ],
                                     "text": "j.send record_help"
                                 }
                             },
@@ -223,7 +263,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 320.0, 460.5, 85.0, 22.0 ],
+                                    "patching_rect": [ 325.0, 569.0, 85.0, 22.0 ],
                                     "text": "file/path auto"
                                 }
                             },
@@ -236,7 +276,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 320.0, 379.5, 149.0, 22.0 ],
+                                    "patching_rect": [ 325.0, 488.0, 149.0, 22.0 ],
                                     "text": "file/path mydrumloop.aif"
                                 }
                             },
@@ -249,7 +289,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 320.0, 345.5, 266.0, 22.0 ],
+                                    "patching_rect": [ 325.0, 454.0, 266.0, 22.0 ],
                                     "text": "file/path ~/Desktop/myJamomaRecording.aif"
                                 }
                             }
@@ -258,7 +298,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-5", 0 ],
-                                    "midpoints": [ 329.5, 409.5, 303.5, 409.5 ],
+                                    "midpoints": [ 334.5, 518.0, 308.5, 518.0 ],
                                     "source": [ "obj-11", 0 ]
                                 }
                             },
@@ -266,41 +306,41 @@
                                 "patchline": {
                                     "destination": [ "obj-15", 1 ],
                                     "order": 1,
-                                    "source": [ "obj-16", 1 ]
+                                    "source": [ "obj-2", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-15", 0 ],
                                     "order": 1,
-                                    "source": [ "obj-16", 0 ]
+                                    "source": [ "obj-2", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-9", 1 ],
                                     "order": 0,
-                                    "source": [ "obj-16", 1 ]
+                                    "source": [ "obj-2", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-9", 0 ],
                                     "order": 0,
-                                    "source": [ "obj-16", 0 ]
+                                    "source": [ "obj-2", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-5", 0 ],
-                                    "midpoints": [ 329.5, 489.5, 303.5, 489.5 ],
+                                    "midpoints": [ 334.5, 598.0, 308.5, 598.0 ],
                                     "source": [ "obj-3", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-5", 0 ],
-                                    "midpoints": [ 329.5, 374.5, 303.5, 374.5 ],
+                                    "midpoints": [ 334.5, 483.0, 308.5, 483.0 ],
                                     "source": [ "obj-7", 0 ]
                                 }
                             }
@@ -332,7 +372,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 812.0, 781.0 ],
+                        "rect": [ 0.0, 26.0, 686.0, 662.0 ],
                         "showontab": 1,
                         "boxes": [],
                         "lines": []
