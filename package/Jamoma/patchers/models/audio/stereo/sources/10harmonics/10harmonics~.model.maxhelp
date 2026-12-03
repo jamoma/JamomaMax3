@@ -68,19 +68,6 @@
                             },
                             {
                                 "box": {
-                                    "dontreplace": 1,
-                                    "id": "obj-9",
-                                    "linecount": 2,
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 110.0, 294.0, 82.0, 38.0 ],
-                                    "text": "harmonic.10/gain -54."
-                                }
-                            },
-                            {
-                                "box": {
                                     "id": "obj-3",
                                     "lastchannelcount": 0,
                                     "maxclass": "live.gain~",
@@ -224,12 +211,6 @@
                                 "patchline": {
                                     "destination": [ "obj-3", 0 ],
                                     "source": [ "obj-4", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-9", 1 ],
-                                    "source": [ "obj-4", 2 ]
                                 }
                             },
                             {
