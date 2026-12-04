@@ -56,12 +56,11 @@ All differences from the old objects are in `docs/changes.md` ("Audio (milestone
 1. **Listen to each model** with a sound of your own, and say if anything is wrong: `delay~`, `echo~`, `multidelay~`, `noisegate~`, `hilbert_modulator~`, `tremolo~`, `sine~`
    (the waveforms), `10harmonics~`, `risset_glissando~`, `panning~`, `crossfade~`, `spectral_gate~`.
 2. **`soundfile~` with a file of your own:** play, loop, speed, pause, and the position returns. (The test file is a second long; a very short loop leaves a gap at double speed.)
-3. **`hipnoscope` view, and the two hipno models:** open `hipnoscope.view.maxpat` as `hipnoscope.view hipnoscope 250`, move the puck, look at the blobs and the pictures; then
+3. **`hipnoscope` view, and the two hipno models:** the view looks good (the author, 4 December 2026). Still to check:
    `amogwai~` and `brita~` (their 12 and 9 presets) with a sound: does the mix of presets sound as it did?
 4. **`j.send~` between two models:** send the output of one model into the `j.in~` of another and see that the sound arrives (one block late).
 5. **`crossfade~`:** two stereo sources, the position from 1 to 2.
-6. **The open questions** in [m9-author-review.md](m9-author-review.md): the `hipnoscope` view. (The names of values are
-   decided: small first letter.)
+6. **The questions** in [m9-author-review.md](m9-author-review.md) are closed, apart from a better design of the `soundfile~` view, which is left for the future.
 
 ## Known gaps (also in `docs/changes.md` and `docs/later.md`)
 

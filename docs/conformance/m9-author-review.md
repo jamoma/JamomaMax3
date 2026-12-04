@@ -45,6 +45,8 @@ Where it is written: `externals/j.xfade~/j.xfade~.cpp` (`enum_index` and the two
 **To do.** Open `package/Jamoma/patchers/models/data/hipnoscope/hipnoscope.view.maxpat` as it is used (`hipnoscope.view hipnoscope 250` in a patcher; the help patcher shows it) and look at it: the eight blobs, the puck and the pictures, in Max 9. It loads without a message, and the
 numbers of the model are tested for every preset, but no test can judge the drawing (`jsui` with `mgraphics`, Jitter) (Task 14, 2 December 2026).
 
+**Done** (4 December 2026): the author finds that the view looks good.
+
 ## The `soundfile~` view is not very elegant
 
 **Seen.** After the slider over the waveform and the fonts and colours of the play and loop buttons were restored, the author finds the view not very elegant yet (3 December 2026).
