@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
+#
+# Line endings: text files are stored and checked out with LF on every platform, whatever core.autocrlf says, so patchers, scripts and test data are
+# the same on macOS and Windows. A file saved with CRLF on Windows is converted when it is added.
+* text=auto eol=lf
+
+# Binary files: never converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.wav binary
+*.aif binary
+*.aiff binary
+*.amxd binary
+*.dll binary
+*.dylib binary
+*.mxe64 binary
