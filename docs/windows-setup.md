@@ -1,0 +1,126 @@
+# Setting up a Windows computer for testing JamomaMax3
+
+Written 4 December 2026, from the build files and scripts of the repository. **None of the steps below has been tried on a Windows computer.** CI builds
+the package on Windows and runs the unit tests, the tool tests and the Doxygen check; the externals have never been loaded in Max on Windows.
+Correct this file as you go.
+
+All commands are for PowerShell.
+
+## 1. What the computer needs
+
+- Windows 10 or 11, x64
+- Max 9, authorized (check that the licence covers this computer)
+- Visual Studio with the workload "Desktop development with C++" (CI uses Visual Studio 2026)
+- CMake 3.25 or later; Visual Studio 2026 needs CMake 4.2 or later
+- Git
+- Python 3
+- Doxygen (only for the documentation check)
+
+## 2. Install the tools with winget
+
+winget is Microsoft's package manager and comes with Windows.
+
+```powershell
+winget install --id Git.Git -e
+winget install --id Python.Python.3.13 -e
+winget install --id Kitware.CMake -e
+winget install --id DimitriVanHeesch.Doxygen -e
+winget install --id Microsoft.VisualStudio.Community -e --override "--add Microsoft.VisualStudio.Workload.NativeDesktop --includeRecommended --passive"
+```
+
+If an ID is not found, search for it (`winget search visualstudio`). Then open a **new** PowerShell window and check:
+
+```powershell
+git --version
+python --version
+cmake --version
+doxygen --version
+```
+
+- A tool that is not found may need its folder added to `PATH`.
+- If `python` opens the Microsoft Store, switch off its "app execution alias" in Windows Settings.
+- `winget upgrade --all` updates everything winget knows, not only these tools.
+
+## 3. Get the source
+
+Some test files have very long paths: switch on long paths and clone into a short folder.
+
+```powershell
+git config --global core.longpaths true
+git clone --recurse-submodules https://github.com/jamoma/JamomaMax3.git C:\dev\JamomaMax3
+cd C:\dev\JamomaMax3
+```
+
+## 4. Build and run the unit tests
+
+```powershell
+cmake --preset windows
+cmake --build --preset windows
+ctest --preset windows
+python -m unittest discover -s tools/inventory
+python -m unittest discover -s tools/package
+python -m unittest discover -s tools/conformance
+cmake --build --preset windows --target docs
+```
+
+The build is a Debug build. It needs the debug runtime that comes with Visual Studio, so it is not a build to give to others.
+
+## 5. Smoke test in Max
+
+Do this **before** step 6: the script stops if a `Jamoma` link already exists. Max must have been started once (so that `Documents\Max 9\Packages`
+exists) and be closed.
+
+```powershell
+powershell -File scripts\max-smoke.ps1 -PatcherDir tests\smoke\quit_live_objects -Expected "live objects loaded"
+```
+
+The script has never been run; expect to fix it. It expects Max at `C:\Program Files\Cycling '74\Max 9\Max.exe`. If PowerShell refuses to run it
+because of the execution policy, allow it for that one run. `-OddPath` and `-NoLoader` give two more cases.
+
+## 6. Install the package in Max
+
+A junction needs no administrator rights. The first line also finds a Documents folder that is in OneDrive.
+
+```powershell
+$packages = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Max 9\Packages"
+New-Item -ItemType Junction -Path (Join-Path $packages "Jamoma") -Target C:\dev\JamomaMax3\package\Jamoma
+```
+
+Restart Max.
+
+## 7. First checks by hand
+
+- [ ] The Max window shows no errors at start.
+- [ ] Help patchers open without missing objects (`j.model`, `j.parameter`, `j.ui`, `j.send`, `j.receive`).
+- [ ] A model with a view works: `j.receive` and `j.send` reach its parameters.
+- [ ] `j.ui` is drawn correctly and its menus work.
+- [ ] Presets can be recalled, stored and written to file.
+- [ ] Some audio models make sound; `soundfile~` plays a file.
+- [ ] The `hipnoscope` view is drawn correctly.
+- [ ] Max quits without a crash.
+
+## 8. If objects do not see each other
+
+All externals must share one copy of `jamoma_core.dll`. The build copies it next to every external and **assumes that Windows loads it only once**.
+This is not verified. [decisions/0001-shared-state.md](decisions/0001-shared-state.md) says to try first with the DLL only in
+`package\Jamoma\support`, and to keep the copies only if that fails; it also names the fallbacks. A sign of split state: `j.receive` gets nothing
+from a model that is there.
+
+## 9. The Max tests (not working on Windows yet)
+
+- `tools/maxtest/run_maxtests.py` and `open_help.py` assume macOS: the paths of Max, how it is started and stopped, and symbolic links.
+- Cycling '74's [max-test](https://github.com/Cycling74/max-test) has to be built on the computer:
+
+  ```powershell
+  git clone --recurse-submodules https://github.com/Cycling74/max-test.git C:\dev\max-test
+  cmake -S C:\dev\max-test -B C:\dev\max-test\build -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+  cmake --build C:\dev\max-test\build --config Release
+  ```
+
+  Then link `C:\dev\max-test` and `C:\dev\JamomaMax3\tests\integration\JamomaIntegrationTests` into the Max Packages folder, as in step 6.
+- To find out: where Max writes its log (probably `%APPDATA%\Cycling '74\Max 9\Logs\Max.log`) and where max-test writes its results database.
+- Until the runner works, single test patchers can be opened by hand.
+
+## 10. Notes from the runs
+
+Write down here what failed and what was changed: Windows, Max, Visual Studio and CMake versions first.
