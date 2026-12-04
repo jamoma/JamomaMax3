@@ -1,0 +1,31 @@
+
+
+- preset "default"
+# "edit a comment"
+buffer/pixel 128
+buffer/samples 128
+range -0.000002
+
+- preset "Detail"
+# Purpose: a short time span for looking at individual waveform cycles (about 21 ms at 48 kHz).
+buffer/pixel 4
+buffer/samples 256
+range 0.0
+
+- preset "Overview"
+# Purpose: a long time span for following phrases or beats (about 2.7 s at 48 kHz).
+buffer/pixel 512
+buffer/samples 256
+range 0.0
+
+- preset "Quiet Signals"
+# Purpose: magnifies noise and tails: the display spans about plus and minus 0.06.
+buffer/pixel 128
+buffer/samples 128
+range 24.0
+
+- preset "Headroom"
+# Purpose: shows peaks above full scale: the display spans about plus and minus 4.
+buffer/pixel 128
+buffer/samples 128
+range -12.0

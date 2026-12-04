@@ -10,5 +10,91 @@ audio/mute 0
 depth 10.000000
 mode sinus
 preamp 0.000000
- 
 
+- preset "Gentle Warmth"
+# Purpose: light rounding of the peaks that thickens without sounding distorted.
+active 1
+audio/bypass 0
+audio/gain -4.0
+audio/mix 100.0
+audio/mute 0
+depth 20.0
+mode sinus
+preamp 3.0
+
+- preset "Tube Style"
+# Purpose: clearly audible soft overdrive. Only an approximation: the curve is symmetrical, so there are no even harmonics.
+active 1
+audio/bypass 0
+audio/gain -8.0
+audio/mix 100.0
+audio/mute 0
+depth 45.0
+mode sinus
+preamp 9.0
+
+- preset "Console Drive"
+# Purpose: mild thickening with the s-shaped curve, in the manner of driving a mixing desk.
+active 1
+audio/bypass 0
+audio/gain -3.0
+audio/mix 100.0
+audio/mute 0
+depth 5.0
+mode s-shaped
+preamp 3.0
+
+- preset "Distortion"
+# Purpose: dense and sustained distortion.
+active 1
+audio/bypass 0
+audio/gain -12.0
+audio/mix 100.0
+audio/mute 0
+depth 40.0
+mode s-shaped
+preamp 18.0
+
+- preset "Fuzz"
+# Purpose: close to a square wave. Quiet signals and noise are raised by about 50 dB.
+active 1
+audio/bypass 0
+audio/gain -18.0
+audio/mix 100.0
+audio/mute 0
+depth 99.0
+mode s-shaped
+preamp 30.0
+
+- preset "Hard Clip"
+# Purpose: linear up to full scale and flat above it, as digital clipping.
+active 1
+audio/bypass 0
+audio/gain -12.0
+audio/mix 100.0
+audio/mute 0
+depth 0.0
+mode s-shaped
+preamp 18.0
+
+- preset "Parallel Saturation"
+# Purpose: a driven copy blended under the dry sound to add density while keeping transients.
+active 1
+audio/bypass 0
+audio/gain -3.0
+audio/mix 25.0
+audio/mute 0
+depth 50.0
+mode s-shaped
+preamp 18.0
+
+- preset "Wavefolder"
+# Purpose: at high depth the sine curve folds loud peaks back towards zero, giving bright spectra that change with the level.
+active 1
+audio/bypass 0
+audio/gain -6.0
+audio/mix 100.0
+audio/mute 0
+depth 99.0
+mode sinus
+preamp 0.0

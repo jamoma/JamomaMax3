@@ -5,8 +5,8 @@
 audio/mute 0
 audio/gain 0.000000
 position 0.000000
-shape EqualPower
-mode FastMode
+shape equalPower
+mode fastMode
 
 
 #################################
@@ -17,8 +17,8 @@ mode FastMode
 audio/mute 0
 audio/gain 0.000000
 position -1.000000
-shape EqualPower
-mode FastMode
+shape equalPower
+mode fastMode
 
 
 #################################
@@ -29,5 +29,42 @@ mode FastMode
 audio/mute 0
 audio/gain 0.000000
 position 1.000000
-shape EqualPower
-mode FastMode
+shape equalPower
+mode fastMode
+
+
+#################################
+- preset "half left"
+# Purpose: leans the image to the left: left about -0.7 dB, right about -8.3 dB.
+#################################
+
+audio/mute 0
+audio/gain 0.0
+position -0.5
+shape equalPower
+mode fastMode
+
+
+#################################
+- preset "half right"
+# Purpose: leans the image to the right: right about -0.7 dB, left about -8.3 dB.
+#################################
+
+audio/mute 0
+audio/gain 0.0
+position 0.5
+shape equalPower
+mode fastMode
+
+
+#################################
+- preset "unity centre"
+# Purpose: passes the signal at its original level when centred, making up the 3 dB of the equal power law.
+# The 3 dB also apply when the position is moved, so a side can then clip.
+#################################
+
+audio/mute 0
+audio/gain 3.0103
+position 0.0
+shape equalPower
+mode fastMode

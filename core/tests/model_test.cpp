@@ -17,6 +17,7 @@
 
 #include "jamoma/data.hpp"
 #include "jamoma/model.hpp"
+#include "jamoma/sender.hpp"
 
 using jamoma::Address;
 using jamoma::Atom;
@@ -438,4 +439,19 @@ TEST_CASE("a relative alias sits beside the model and goes with it")
     REQUIRE(w.ns.lookup(Address::parse("/outer/second/p")) == nullptr);
     m.reset();
     REQUIRE(w.ns.lookup(Address::parse("/outer/third/p")) == nullptr);
+}
+
+/** A message of type none named `clear` under a model can be sent to (the echo~ model has one; the old objects answered it). */
+TEST_CASE("a message named clear under a model is reached by a sender")
+{
+    World w;
+    Model m(w.ns, Address::parse("/m"));
+    Data& message = w.add("/m/clear", 0, Service::Message);
+    message.set_type(DataType::None);
+    int outputs = 0;
+    message.set_output([&](const Value&) { ++outputs; });
+    jamoma::Sender sender(w.ns);
+    sender.set_address(Address::parse("/m/clear"));
+    CHECK(sender.send(Value{}));
+    CHECK(outputs == 1);
 }

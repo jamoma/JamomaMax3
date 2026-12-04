@@ -34,5 +34,102 @@
    type bandpass
    frequency 1000.000000
    octave_bandwidth 0.333333
- 
 
+- preset "Rumble Filter"
+# Purpose: removes handling noise and wind noise.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+gain 0.0
+type highpass
+frequency 80.0
+octave_bandwidth 1.9
+
+- preset "Behind a Wall"
+# Purpose: a muffled and distant sound.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+gain 0.0
+type lowpass
+frequency 400.0
+octave_bandwidth 1.9
+
+- preset "Telephone Band"
+# Purpose: a narrow voice band. A single second order filter, so the slopes are much gentler than on a real line.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+gain 0.0
+type bandpass
+frequency 1000.0
+octave_bandwidth 3.5
+
+- preset "Resonant Lowpass"
+# Purpose: a synthesizer-like peak at the cutoff. The filter gain offsets most of the peak but it can still get loud.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+gain -12.0
+type lowpass
+frequency 800.0
+octave_bandwidth 0.2
+
+- preset "Mains Hum Notch"
+# Purpose: removes a 50 Hz hum (the fundamental only). Set the frequency to 60 Hz where the mains is 60 Hz.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+gain 0.0
+type bandstop
+frequency 50.0
+octave_bandwidth 0.1
+
+- preset "Mud Cut"
+# Purpose: clears up the low mids.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+gain -4.0
+type peaknotch
+frequency 300.0
+octave_bandwidth 1.0
+
+- preset "Presence Boost"
+# Purpose: brings a voice or a solo instrument forward.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+gain 4.0
+type peaknotch
+frequency 3000.0
+octave_bandwidth 1.0
+
+- preset "Bass Lift"
+# Purpose: a fuller low end.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+gain 6.0
+type lowshelf
+frequency 120.0
+octave_bandwidth 1.9
+
+- preset "Air"
+# Purpose: a brighter top.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+gain 4.0
+type highshelf
+frequency 8000.0
+octave_bandwidth 1.9

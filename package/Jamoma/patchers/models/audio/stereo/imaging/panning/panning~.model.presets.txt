@@ -1,0 +1,37 @@
+
+
+- preset "default"
+# "edit a comment"
+mode fastMode
+position 0.000000
+shape equalPower
+
+- preset "left"
+# Purpose: the source hard left.
+mode fastMode
+position -1.0
+shape equalPower
+
+- preset "half left"
+# Purpose: halfway to the left: left about -0.7 dB, right about -8.3 dB.
+mode fastMode
+position -0.5
+shape equalPower
+
+- preset "centre"
+# Purpose: the source in the middle, both sides at -3 dB (equal power).
+mode fastMode
+position 0.0
+shape equalPower
+
+- preset "half right"
+# Purpose: halfway to the right: right about -0.7 dB, left about -8.3 dB.
+mode fastMode
+position 0.5
+shape equalPower
+
+- preset "right"
+# Purpose: the source hard right.
+mode fastMode
+position 1.0
+shape equalPower

@@ -22,4 +22,77 @@ audio/bypass 0
 audio/gain 0.000000
 audio/mix 100.000000
 audio/mute 0
-# 
+#
+
+- preset "Vintage Sampler"
+# Purpose: the grain of a 12 bit drum sampler running at about 26 kHz (ratio for a 48 kHz host).
+samplerate_ratio 0.5425
+bitdepth 12
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+
+- preset "8-Bit Computer"
+# Purpose: the sound of an early home computer, 8 bit at about 22 kHz (ratio for a 48 kHz host).
+samplerate_ratio 0.4638
+bitdepth 8
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+
+- preset "Telephone"
+# Purpose: 8 kHz and 8 bit as in digital telephony (ratio for a 48 kHz host).
+# There is no filtering or companding, so it aliases and is harsher than a real line.
+samplerate_ratio 0.1667
+bitdepth 8
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+
+- preset "Video Game"
+# Purpose: coarse steps at about 11 kHz as in old game sound (ratio for a 48 kHz host).
+samplerate_ratio 0.2297
+bitdepth 6
+audio/bypass 0
+audio/gain -3.0
+audio/mix 100.0
+audio/mute 0
+
+- preset "Bit Crush"
+# Purpose: quantisation noise alone, the sample rate is untouched. Quiet material may largely disappear.
+samplerate_ratio 1.0
+bitdepth 6
+audio/bypass 0
+audio/gain -3.0
+audio/mix 100.0
+audio/mute 0
+
+- preset "Aliasing"
+# Purpose: rate reduction alone, all 24 bits kept, for the metallic mirrored partials.
+samplerate_ratio 0.1
+bitdepth 24
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+
+- preset "Parallel Grit"
+# Purpose: a crushed copy blended under the dry sound to add edge without losing definition.
+samplerate_ratio 0.15
+bitdepth 6
+audio/bypass 0
+audio/gain 0.0
+audio/mix 30.0
+audio/mute 0
+
+- preset "Destroyed"
+# Purpose: extreme degradation where the source is barely recognisable. Level depends strongly on the input.
+samplerate_ratio 0.02
+bitdepth 3
+audio/bypass 0
+audio/gain -9.0
+audio/mix 100.0
+audio/mute 0

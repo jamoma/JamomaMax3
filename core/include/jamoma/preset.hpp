@@ -162,6 +162,8 @@ private:
     std::optional<std::size_t> find(std::string_view key) const;
     /** Sends entries to their nodes as commands. @param entries The entries. @param report Where to count and list what was skipped. */
     void send_entries(const std::vector<PresetEntry>& entries, RecallReport& report);
+    /** @param entry An entry that names no parameter. @return True if it is `<model>/preset <name or position>` of a model below this one and that preset was recalled. */
+    bool recall_below(const PresetEntry& entry);
 
     /** Tells the observers. */
     void changed();

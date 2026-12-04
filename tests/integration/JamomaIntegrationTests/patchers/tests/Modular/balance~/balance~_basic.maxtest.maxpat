@@ -6093,7 +6093,7 @@
           56.8,
           22.0
          ],
-         "text": "Linear"
+         "text": "linear"
         }
        },
        {
@@ -7383,7 +7383,7 @@
           80.0,
           22.0
          ],
-         "text": "SquareRoot"
+         "text": "squareRoot"
         }
        },
        {
@@ -8408,7 +8408,7 @@
           97.4,
           22.0
          ],
-         "text": "PrecisionMode"
+         "text": "precisionMode"
         }
        },
        {
@@ -9409,7 +9409,7 @@
           68.4,
           22.0
          ],
-         "text": "FastMode"
+         "text": "fastMode"
         }
        },
        {
@@ -10445,7 +10445,7 @@
           80.0,
           22.0
          ],
-         "text": "EqualPower"
+         "text": "equalPower"
         }
        },
        {

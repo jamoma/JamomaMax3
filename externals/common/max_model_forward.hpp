@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
+
+/**
+ * @file max_model_forward.hpp
+ * @brief Sends a message of the form `<name> <value...>` to the parameter or message of that name below a model.
+ *
+ * Used by j.model (its fallback for any message) and by j.in~ (a message in the signal inlet goes to the model, as in the old Jamoma).
+ */
+
+#pragma once
+
+#include "c74_min.h"
+
+#include "jamoma/data.hpp"
+#include "jamoma/model.hpp"
+#include "jamoma/registry.hpp"
+#include "jamoma/sender.hpp"
+#include "max_atoms.hpp"
+
+namespace jamoma_max {
+
+/**
+ * @brief Sends the value to the parameter or message `<name>` below the model (the name is relative to the model); `<name>:<attribute>` sets that attribute of it.
+ *
+ * A name that is no parameter or message, and a return, is ignored. A leading `symbol` is dropped.
+ * @param model The model. @param message The name, then the value.
+ * @return True if the name was a parameter or message and the value was sent.
+ */
+inline bool forward_to_model(const jamoma::Model& model, c74::min::atoms message)
+{
+    if (message.size() >= 2 && static_cast<c74::min::symbol>(message[0]) == c74::min::symbol("symbol")) {
+        message.erase(message.begin());
+    }
+    if (message.empty() || message[0].type() != c74::min::message_type::symbol_argument) {
+        return false;
+    }
+    const std::string name = static_cast<c74::min::symbol>(message[0]).c_str();
+    const c74::min::atoms rest(message.begin() + 1, message.end());
+    const jamoma::Address address = model.address().append(jamoma::Address::parse(name));
+    jamoma::Node* node = jamoma::Registry::instance().names().lookup(address);
+    auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
+    if (data == nullptr || data->service() == jamoma::Service::Return) {
+        return false;
+    }
+    if (address.attribute().empty()) {
+        data->command(to_value(rest));
+    } else { // `<name>:<attribute> <value...>`, as j.send takes it
+        jamoma::Sender sender(jamoma::Registry::instance().names());
+        sender.set_address(address);
+        sender.send(to_value(rest));
+    }
+    return true;
+}
+
+} // namespace jamoma_max

@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 78.0, 100.0, 1166.0, 773.0 ],
+        "rect": [ 252.0, 114.0, 1166.0, 773.0 ],
         "gridsize": [ 5.0, 5.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
@@ -408,7 +408,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 78.0, 126.0, 1166.0, 747.0 ],
+                        "rect": [ 252.0, 140.0, 1166.0, 747.0 ],
                         "showontab": 1,
                         "boxes": [
                             {

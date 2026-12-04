@@ -8,6 +8,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <limits>
 #include <memory>
 #include <string>
 #include <vector>
@@ -208,4 +209,86 @@ TEST_CASE("a setting of the ramp function is reached by address")
     REQUIRE(function.send(Value{Atom("power")}));
     REQUIRE(s.send(Value{f(3.0)}));
     CHECK(p.data.function_parameter("powerValue")[0].as_double() == 3.0);
+}
+
+/** A model address with the attribute `preset:mix` sends the weighted mix of its presets, as the message of the model does (`amogwai~` sends its weights this way). */
+TEST_CASE("a model's preset:mix is reached through its address")
+{
+    Namespace ns;
+    Model m(ns, Address::parse("/m"));
+    Param a(ns, "/m/a");
+    m.presets().new_preset("lo");
+    a.data.command(Value{f(10.0)});
+    m.presets().new_preset("hi");
+    Sender s(ns);
+    s.set_address(Address::parse("/m:preset:mix"));
+    REQUIRE(s.send(Value{Atom("lo"), f(3.0), Atom("hi"), f(1.0)}));
+    REQUIRE(a.data.value() == Value{f(2.5)});
+    // presets by their position (from 1), as `amogwai~` names them, and a list that is not pairs or names no preset reaches nothing
+    REQUIRE(s.send(Value{Atom(std::int64_t(1)), f(1.0), Atom(std::int64_t(2)), f(1.0)}));
+    REQUIRE(a.data.value() == Value{f(5.0)});
+    REQUIRE_FALSE(s.send(Value{Atom("lo"), f(1.0), Atom("hi")}));
+    REQUIRE_FALSE(s.send(Value{Atom("missing"), f(1.0)}));
+    REQUIRE_FALSE(s.send(Value{}));
+    // the form of the old objects, `<model>/preset:mix`, is the same message
+    a.data.command(Value{f(0.0)});
+    Sender old(ns);
+    old.set_address(Address::parse("/m/preset:mix"));
+    REQUIRE(old.send(Value{Atom("lo"), f(3.0), Atom("hi"), f(1.0)}));
+    REQUIRE(a.data.value() == Value{f(2.5)});
+    Sender nothing(ns);
+    nothing.set_address(Address::parse("/n/preset:mix")); // there is no model /n
+    REQUIRE_FALSE(nothing.send(Value{Atom("lo"), f(1.0)}));
+}
+
+/** A model address with the attribute `preset:new` stores the present state as a preset, as the message of the model does (`preset_converter` makes its presets this way). */
+TEST_CASE("a model's preset:new is reached through its address")
+{
+    Namespace ns;
+    Model m(ns, Address::parse("/m"));
+    Param a(ns, "/m/a");
+    m.presets().new_preset("first");
+    a.data.command(Value{f(10.0)});
+    Sender s(ns);
+    s.set_address(Address::parse("/m:preset:new"));
+    REQUIRE(s.send(Value{Atom("ten")}));
+    a.data.command(Value{f(20.0)});
+    // with a position (from 1) in front of the name, and in the form of the old objects, `<model>/preset:new`
+    Sender old(ns);
+    old.set_address(Address::parse("/m/preset:new"));
+    REQUIRE(old.send(Value{Atom(std::int64_t(1)), Atom("twenty")}));
+    a.data.command(Value{f(0.0)});
+    REQUIRE(m.presets().recall("ten").found);
+    CHECK(a.data.value() == Value{f(10.0)});
+    REQUIRE(m.presets().recall("1").found);
+    CHECK(a.data.value() == Value{f(20.0)});
+    CHECK_FALSE(s.send(Value{})); // no name
+}
+
+/** Keys and factors that are not finite numbers must neither be undefined behaviour nor turn values into NaN; a position of digits too long for any integer names nothing. */
+TEST_CASE("preset keys and factors that are not finite are refused or ignored")
+{
+    Namespace ns;
+    Model m(ns, Address::parse("/m"));
+    Param a(ns, "/m/a");
+    a.data.command(Value{f(10.0)});
+    m.presets().new_preset("ten");
+    a.data.command(Value{f(20.0)});
+    m.presets().new_preset("twenty");
+    const double inf = std::numeric_limits<double>::infinity();
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    Sender mix(ns);
+    mix.set_address(Address::parse("/m:preset:mix"));
+    CHECK_FALSE(mix.send(Value{f(nan), f(1.0)}));
+    CHECK_FALSE(mix.send(Value{f(inf), f(1.0)}));
+    // a factor that is not finite counts as 0
+    REQUIRE(mix.send(Value{Atom("ten"), f(inf), Atom("twenty"), f(1.0)}));
+    CHECK(a.data.value() == Value{f(20.0)});
+    CHECK_FALSE(m.presets().recall("99999999999999999999999999").found);
+    Sender make(ns);
+    make.set_address(Address::parse("/m:preset:new"));
+    REQUIRE(make.send(Value{f(nan), Atom("first")}));
+    CHECK(m.presets().names().front() == "first");
+    REQUIRE(make.send(Value{f(inf), Atom("last")}));
+    CHECK(m.presets().names().back() == "last");
 }

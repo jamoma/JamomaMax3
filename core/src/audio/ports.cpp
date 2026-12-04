@@ -8,9 +8,12 @@
 
 #include "jamoma/audio/ports.hpp"
 
+#include "jamoma/dataspace.hpp"
+
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <mutex>
 
 namespace jamoma::audio {
 
@@ -44,8 +47,37 @@ void shape(std::vector<double>& storage, std::vector<double*>& pointers, std::si
 
 } // namespace
 
+/** One signal that is sent to an input. */
+struct SentSource {
+    std::shared_ptr<SharedSignal> signal;   /**< The sender's ring. */
+    Follow follow;                          /**< Audio thread: the reader's memory of it. */
+    std::uint64_t prepared = 0;             /**< Audio thread: the chain the memory belongs to. */
+};
+
+/** What the audio thread adds. */
+struct SentList {
+    std::vector<std::shared_ptr<SentSource>> sources;   /**< The sources. */
+};
+
+/** The signals sent to an input. */
+struct AudioInput::Extra {
+    std::mutex mutex;                                   /**< Guards `sources` (main thread). */
+    std::vector<std::shared_ptr<SentSource>> sources;   /**< All that were added. */
+    Handoff<SentList> handoff;                          /**< To the audio thread. */
+    SignalReader reader;                                /**< Reads the rings, one block late. */
+    std::atomic<std::uint64_t> chain{1};                /**< Counts prepare(), so that the memories start anew. */
+
+    /** Hands the sources to the audio thread; the mutex is locked. */
+    void publish()
+    {
+        auto list = std::make_shared<SentList>();
+        list->sources = sources;
+        handoff.publish(std::move(list));
+    }
+};
+
 AudioInput::AudioInput(std::size_t channels)
-    : Data(Service::Return), channels_(std::max<std::size_t>(channels, 1)), feed_(std::make_shared<InputFeed>(channels_))
+    : Data(Service::Return), channels_(std::max<std::size_t>(channels, 1)), feed_(std::make_shared<InputFeed>(channels_)), extra_(std::make_shared<Extra>())
 {
     const auto apply = [this](bool mute, bool bypass) {
         mute_.store(mute);
@@ -68,18 +100,65 @@ AudioInput::AudioInput(std::size_t channels)
 
 AudioInput::~AudioInput() = default;
 
+bool AudioInput::add_source(std::shared_ptr<SharedSignal> source)
+{
+    if (!source) {
+        return true;
+    }
+    std::lock_guard<std::mutex> lock(extra_->mutex);
+    for (const auto& s : extra_->sources) {
+        if (s->signal == source) {
+            return true;
+        }
+    }
+    if (extra_->sources.size() >= kMaxInputSources) {
+        return false;
+    }
+    auto entry = std::make_shared<SentSource>();
+    entry->signal = std::move(source);
+    extra_->sources.push_back(std::move(entry));
+    extra_->publish();
+    return true;
+}
+
+void AudioInput::remove_from(Extra& extra, const SharedSignal* source)
+{
+    std::lock_guard<std::mutex> lock(extra.mutex);
+    const auto it = std::find_if(extra.sources.begin(), extra.sources.end(), [&](const auto& s) { return s->signal.get() == source; });
+    if (it != extra.sources.end()) {
+        extra.sources.erase(it);
+        extra.publish();
+    }
+}
+
+void AudioInput::remove_source(const SharedSignal* source) { remove_from(*extra_, source); }
+
+std::function<void(const SharedSignal*)> AudioInput::source_remover()
+{
+    return [weak = std::weak_ptr<Extra>(extra_)](const SharedSignal* source) {
+        if (const auto extra = weak.lock()) {
+            remove_from(*extra, source);
+        }
+    };
+}
+
+bool AudioInput::take_mismatch() noexcept { return extra_->reader.take_mismatch(); }
+
 void AudioInput::set_mute(bool on) { set_attribute("mute", Value{Atom(on ? 1 : 0)}); }
 
 void AudioInput::set_bypass(bool on) { set_attribute("bypass", Value{Atom(on ? 1 : 0)}); }
 
 void AudioInput::prepare(std::size_t frames, double sample_rate)
 {
+    Dataspace::set_sample_rate(sample_rate);
     capacity_ = frames;
     shape(block_, pointers_, channels_, frames);
     gains_.assign(frames, 0.0);
     gate_.prepare(sample_rate);
     feed_->raw->restart(frames, sample_rate);
     feed_->dry->restart(frames, sample_rate);
+    extra_->reader.restart(sample_rate);
+    extra_->chain.fetch_add(1);
 }
 
 void AudioInput::process(const double* const* in, double* const* out, std::size_t frames) noexcept
@@ -90,10 +169,22 @@ void AudioInput::process(const double* const* in, double* const* out, std::size_
         }
         return;
     }
-    // The signal that enters is formed in a buffer of its own before it is shared: signals sent to the input (j.send~) can be added here later.
+    // The signal that enters is formed in a buffer of its own before it is shared: the cord signal, then the signals sent to the input (j.send~).
     for (std::size_t c = 0; c < channels_; ++c) {
         std::copy_n(in[c], frames, pointers_[c]);
     }
+    if (const SentList* list = extra_->handoff.acquire()) {
+        const std::uint64_t chain = extra_->chain.load();
+        for (const std::shared_ptr<SentSource>& source : list->sources) {
+            if (source->prepared != chain) {
+                source->prepared = chain;
+                source->follow = Follow{};
+            }
+            extra_->reader.add(*source->signal, source->follow, pointers_.data(), channels_, frames);
+        }
+    }
+    extra_->handoff.release();
+    extra_->reader.advance(frames);
     feed_->raw->write(pointers_.data(), frames);
     gate_.fill(gains_.data(), frames);
     for (std::size_t c = 0; c < channels_; ++c) {
@@ -164,6 +255,7 @@ void AudioOutput::link(std::shared_ptr<const InputFeed> input) { input_.publish(
 
 void AudioOutput::prepare(std::size_t frames, double sample_rate)
 {
+    Dataspace::set_sample_rate(sample_rate);
     seen_dry_ = seen_raw_ = ~0ull;
     equal_power();
     capacity_ = frames;

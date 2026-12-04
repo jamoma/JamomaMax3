@@ -32,6 +32,11 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **The large `mapper` view** has number boxes for the thresholds.
 - **Fixed:** the curve and position lines of the large `mapper` view are visible again, and its output up threshold takes effect.
 - **Fixed:** `j.send` without an address sends each message to the address it names; it kept the first one, so only the first threshold action of a `mapper` worked.
+- **Fixed:** `j.send`, `j.remote` and `j.receive` handle messages from the scheduler (Overdrive) in the order they arrive; a value after `address`
+  could reach the previous or the last address.
+- **Fixed:** `j.parameter`, `j.message` and `j.return` likewise handle values and `address` from the scheduler in the order they arrive.
+- **Changed:** the values of `shape` and `mode` of `balance~` and `panning~` and the shapes of `crossfade~` start with a small letter (`equalPower`,
+  `precisionMode`, `linearPowerFade`). Presets, patches and cue scripts that write the capitalised names must be changed.
 - **The namespace browser is a menu** (`j.namespace_menu`): submenus follow the addresses, and a `mapper` offers only what its input or output can use.
 - **The mapper views** set the minimum and maximum from the range of what is chosen as input or output.
 - **The `mapper` views** have a button that clears the input or the output; setting `output` to `none` now releases it.
@@ -40,9 +45,11 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **Edit Current State** shows the values of a model as text that can be copied into a cue script, and applies what is changed.
 - **`j.stats`.**
 - **`j.dcblock~`, `j.stereo_balance~`, `j.overdrive~`, `j.limiter~`.** `j.stereo_balance~` is the former `j.panorama~`, which still works as an alias.
-- **Audio models:** `input~`, `output~`, `degrade~`, `saturation~`, `limiter~`, `equalizer~`, `spectral_shift~`, `record~`, `balance~` (without its module) and `filter~`, with help patchers.
+- **Audio models:** `input~`, `output~`, `degrade~`, `saturation~`, `limiter~`, `equalizer~`, `spectral_shift~`, `record~`, `balance~` (without its module) and `filter~`, `delay~`, `echo~`, `multidelay~`, `noisegate~`, `hilbert_modulator~`, `tremolo~`, `sine~`, `10harmonics~`, `risset_glissando~`, `panning~`, `crossfade~`, `spectral_gate~`, `soundfile~`, `scope~`, `hipnoscope`, `amogwai~`, `brita~`, with help patchers.
 - **Audio controls in `j.ui`:** gain and mix dials and mute and bypass buttons, and the messages `gain`, `mix`, `mute` and `bypass`. A double click on a dial gives its default value.
 - **`j.receive~`** receives audio by address, for example the meters of a view.
+- **`j.send~`** sends audio to an address without a patch cord: to a `j.in~` (added to what enters, one block late) or to a value object (the mean of each block).
+- **`j.xfade~`** crossfades two signals of one to 32 channels with a position (a float, or the first sample of a signal for each block); attributes `shape` (equalPower, linear, squareRoot) and `mode` (lookupTable, calculate).
 - **Audio in models:** `j.in~` and `j.out~`, with mute, bypass, wet/dry mix and gain that change without clicks, and the model parameters `audio/mute`, `audio/bypass`, `audio/mix` and `audio/gain`.
 - **The remaining dataspaces:** `color`, `angle`, `distance`, `speed`, `orientation` and `none`, and the `speed` unit of `time`. All dataspaces of the old library are now built.
 - **`j.namespace` filters** (`filter/set`, `filter/remove`, `filter/info`, `@filter/list`).

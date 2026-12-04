@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 134.0, 168.0, 657.0, 467.0 ],
+        "rect": [ 134.0, 168.0, 729.0, 613.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
@@ -31,7 +31,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 657.0, 441.0 ],
+                        "rect": [ 0.0, 26.0, 729.0, 587.0 ],
                         "gridsize": [ 5.0, 5.0 ],
                         "showontab": 1,
                         "boxes": [
@@ -189,72 +189,76 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 134.0, 194.0, 657.0, 441.0 ],
+                        "rect": [ 134.0, 194.0, 729.0, 587.0 ],
                         "default_fontsize": 13.0,
                         "gridsize": [ 5.0, 5.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
                                 "box": {
-                                    "clipheight": 44.0,
+                                    "clipheight": 29.2,
                                     "data": {
                                         "clips": [
                                             {
                                                 "absolutepath": "duduk.aif",
                                                 "filename": "duduk.aif",
                                                 "filekind": "audiofile",
-                                                "id": "u155004072",
+                                                "id": "u655000960",
+                                                "loop": 1,
+                                                "content_state": {
+                                                    "followglobaltempo": [ 0 ],
+                                                    "timestretch": [ 0 ],
+                                                    "pitchshift": [ 1.0 ],
+                                                    "play": [ 0 ],
+                                                    "quality": [ "basic" ],
+                                                    "formantcorrection": [ 0 ],
+                                                    "formant": [ 1.0 ],
+                                                    "originallength": [ 0.0, "ticks" ],
+                                                    "originallengthms": [ 0.0 ],
+                                                    "slurtime": [ 0.0 ],
+                                                    "mode": [ "basic" ],
+                                                    "originaltempo": [ 120.0 ],
+                                                    "speed": [ 1.0 ],
+                                                    "basictuning": [ 440 ],
+                                                    "pitchcorrection": [ 0 ],
+                                                    "pitchshiftcent": [ 0 ]
+                                                }
+                                            },
+                                            {
+                                                "absolutepath": "cherokee.aif",
+                                                "filename": "cherokee.aif",
+                                                "filekind": "audiofile",
+                                                "id": "u448004191",
                                                 "loop": 1,
                                                 "content_state": {
                                                     "loop": 1
                                                 }
-                                            }
-                                        ]
-                                    },
-                                    "id": "obj-6",
-                                    "maxclass": "playlist~",
-                                    "mode": "basic",
-                                    "numinlets": 1,
-                                    "numoutlets": 5,
-                                    "outlettype": [ "signal", "signal", "signal", "", "dictionary" ],
-                                    "parameter_enable": 0,
-                                    "patching_rect": [ 26.0, 121.0, 269.0, 45.0 ],
-                                    "quality": "basic",
-                                    "saved_attribute_attributes": {
-                                        "candicane2": {
-                                            "expression": ""
-                                        },
-                                        "candicane3": {
-                                            "expression": ""
-                                        },
-                                        "candicane4": {
-                                            "expression": ""
-                                        },
-                                        "candicane5": {
-                                            "expression": ""
-                                        },
-                                        "candicane6": {
-                                            "expression": ""
-                                        },
-                                        "candicane7": {
-                                            "expression": ""
-                                        },
-                                        "candicane8": {
-                                            "expression": ""
-                                        }
-                                    }
-                                }
-                            },
-                            {
-                                "box": {
-                                    "clipheight": 44.0,
-                                    "data": {
-                                        "clips": [
+                                            },
                                             {
                                                 "absolutepath": "drumLoop.aif",
                                                 "filename": "drumLoop.aif",
                                                 "filekind": "audiofile",
-                                                "id": "u825003819",
+                                                "id": "u764003841",
+                                                "loop": 1,
+                                                "content_state": {
+                                                    "loop": 1
+                                                }
+                                            },
+                                            {
+                                                "absolutepath": "brushes.aif",
+                                                "filename": "brushes.aif",
+                                                "filekind": "audiofile",
+                                                "id": "u618001613",
+                                                "loop": 1,
+                                                "content_state": {
+                                                    "loop": 1
+                                                }
+                                            },
+                                            {
+                                                "absolutepath": "sho0630.aif",
+                                                "filename": "sho0630.aif",
+                                                "filekind": "audiofile",
+                                                "id": "u846004322",
                                                 "loop": 1,
                                                 "content_state": {
                                                     "loop": 1
@@ -262,14 +266,14 @@
                                             }
                                         ]
                                     },
-                                    "id": "obj-4",
+                                    "id": "obj-2",
                                     "maxclass": "playlist~",
                                     "mode": "basic",
                                     "numinlets": 1,
                                     "numoutlets": 5,
                                     "outlettype": [ "signal", "signal", "signal", "", "dictionary" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 320.0, 121.0, 269.0, 45.0 ],
+                                    "patching_rect": [ 35.0, 153.0, 314.0, 151.0 ],
                                     "quality": "basic",
                                     "saved_attribute_attributes": {
                                         "candicane2": {
@@ -314,7 +318,7 @@
                                     "numoutlets": 1,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 289.0, 207.0, 300.0, 175.0 ],
+                                    "patching_rect": [ 298.0, 348.0, 300.0, 175.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -327,7 +331,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 26.0, 207.0, 165.0, 22.0 ],
+                                    "patching_rect": [ 35.0, 348.0, 165.0, 22.0 ],
                                     "text": "output~.model output_help"
                                 }
                             },
@@ -343,7 +347,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 10.0, 9.0, 700.0, 80.0 ]
+                                    "patching_rect": [ 10.0, 9.0, 675.0, 92.0 ]
                                 }
                             },
                             {
@@ -355,7 +359,7 @@
                                     "numinlets": 4,
                                     "numoutlets": 4,
                                     "outlettype": [ "", "", "", "" ],
-                                    "patching_rect": [ 26.0, 256.0, 202.0, 22.0 ],
+                                    "patching_rect": [ 35.0, 397.0, 202.0, 22.0 ],
                                     "text": "route file/time cpu record/file/time"
                                 }
                             },
@@ -368,7 +372,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 25.0, 300.0, 203.0, 22.0 ],
+                                    "patching_rect": [ 34.0, 441.0, 203.0, 22.0 ],
                                     "text": "saturation/active 1"
                                 }
                             }
@@ -377,25 +381,13 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-8", 1 ],
-                                    "source": [ "obj-4", 1 ]
+                                    "source": [ "obj-2", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-8", 0 ],
-                                    "source": [ "obj-4", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-8", 1 ],
-                                    "source": [ "obj-6", 1 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-8", 0 ],
-                                    "source": [ "obj-6", 0 ]
+                                    "source": [ "obj-2", 0 ]
                                 }
                             },
                             {
@@ -438,7 +430,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 657.0, 441.0 ],
+                        "rect": [ 0.0, 26.0, 729.0, 587.0 ],
                         "showontab": 1,
                         "boxes": [],
                         "lines": []
@@ -470,6 +462,7 @@
             "obj-2::obj-10::obj-12::obj-5": [ "Preamp", "Preamp", 0 ],
             "obj-2::obj-10::obj-12::obj-6": [ "live.text", "live.text", 0 ],
             "obj-2::obj-10::obj-17": [ "Master Gain[1]", "Master Gain", 0 ],
+            "obj-2::obj-10::obj-6": [ "live.dial[5]", "Preamp", 0 ],
             "obj-2::obj-10::obj-82": [ "pan", "Pan", 0 ],
             "obj-2::obj-10::obj-90": [ "live.text[4]", "live.text[1]", 0 ],
             "obj-2::obj-10::obj-97": [ "live.numbox", "CPU", 0 ],

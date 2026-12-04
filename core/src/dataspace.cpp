@@ -9,6 +9,7 @@
 #include "jamoma/dataspace.hpp"
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <functional>
 #include <vector>
@@ -20,7 +21,7 @@ namespace {
 const double kPi = 3.14159265358979323846;                                              /**< Pi. */
 const double kDegreesToRadians = kPi / 180.0;                                           /**< Degrees to radians. */
 const double kRadiansToDegrees = 180.0 / kPi;                                           /**< Radians to degrees. */
-const double kSampleRate = 44100.0;                                                     /**< Sample rate of the sample unit. */
+std::atomic<double> g_sample_rate{44100.0};                                             /**< Sample rate of the sample unit. */
 const double kDecibelFloor = -96.0;                                                     /**< Lowest dB value, treated as silence. */
 const double kMidiGainPow = std::log(12.0 / 96.0 + 1.0) / std::log(127.0 / 100.0);      /**< Exponent of the midigain curve (127 is +12 dB). */
 
@@ -351,7 +352,7 @@ Dataspace::Impl make_time()
     d.neutral = "second";
     d.units.push_back(scalar_unit({"second", "s"}, [](double x) { return x; }, [](double x) { return x; }));
     d.units.push_back(scalar_unit({"ms", "millisecond"}, [](double x) { return 0.001 * x; }, [](double x) { return 1000.0 * x; }));
-    d.units.push_back(scalar_unit({"sample"}, [](double x) { return x / kSampleRate; }, [](double x) { return x * kSampleRate; }));
+    d.units.push_back(scalar_unit({"sample"}, [](double x) { return x / g_sample_rate.load(); }, [](double x) { return x * g_sample_rate.load(); }));
     d.units.push_back(scalar_unit({"bpm"}, [](double x) { return 60.0 / x; }, [](double x) { return 60.0 / x; }));
     d.units.push_back(scalar_unit({"Hz", "hz", "Hertz", "fps"}, [](double x) { return 1.0 / x; }, [](double x) { return 1.0 / x; }));
     d.units.push_back(scalar_unit(
@@ -477,6 +478,14 @@ struct DataspaceTables {
         return nullptr;
     }
 };
+
+void Dataspace::set_sample_rate(double rate)
+{
+    if (std::isfinite(rate) && rate > 0.0)
+        g_sample_rate.store(rate);
+}
+
+double Dataspace::sample_rate() { return g_sample_rate.load(); }
 
 const Dataspace* Dataspace::find(std::string_view name)
 {

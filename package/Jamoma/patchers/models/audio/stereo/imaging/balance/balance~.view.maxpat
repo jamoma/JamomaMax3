@@ -40,7 +40,7 @@
             },
             {
                 "box": {
-                    "annotation": "Choose internal calculation mode for panning: FastMode uses a lookup table while PrecisionMode performs trigonometric calculations",
+                    "annotation": "Choose internal calculation mode for panning: fastMode uses a lookup table while precisionMode performs trigonometric calculations",
                     "id": "obj-22",
                     "maxclass": "live.menu",
                     "numinlets": 1,
@@ -52,7 +52,7 @@
                     "presentation_rect": [ 44.0, 44.5, 82.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
-                            "parameter_enum": [ "FastMode", "PrecisionMode" ],
+                            "parameter_enum": [ "fastMode", "precisionMode" ],
                             "parameter_longname": "live.menu[1]",
                             "parameter_mmax": 1,
                             "parameter_modmode": 0,
@@ -77,7 +77,7 @@
                     "presentation_rect": [ 44.0, 27.5, 82.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
-                            "parameter_enum": [ "EqualPower", "Linear", "SquareRoot" ],
+                            "parameter_enum": [ "equalPower", "linear", "squareRoot" ],
                             "parameter_longname": "live.menu",
                             "parameter_mmax": 2,
                             "parameter_modmode": 0,

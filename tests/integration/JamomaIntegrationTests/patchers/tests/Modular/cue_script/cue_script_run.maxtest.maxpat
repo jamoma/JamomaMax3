@@ -598,7 +598,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 500"
+         "text": "delay 2000"
         }
        },
        {
@@ -611,10 +611,10 @@
          "patching_rect": [
           150.0,
           150.0,
-          132.2,
+          200.0,
           20.0
          ],
-         "text": "the model registers"
+         "text": "the model is initialised"
         }
        },
        {
@@ -1530,7 +1530,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 150"
+         "text": "delay 250"
         }
        },
        {

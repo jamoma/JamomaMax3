@@ -1,0 +1,121 @@
+
+- preset "default"
+# "edit a comment"
+#################################
+delay/max_size 1000000
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+delay/left 0
+delay/right 0
+
+- preset "Haas Effect Left"
+# Purpose: the Haas effect (precedence effect) with the sound appearing to come from the left.
+# The right channel is delayed. A mono source in both channels fuses into one image that stays on the left (the earlier channel).
+# The 15 ms delay is inside the fusion range of about 5 to 30 ms. It adds width but no separate echo.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+data/active 1
+delay/max_size 1000000
+delay/left 0
+delay/right 15 ms
+
+- preset "Haas Effect Right"
+# Purpose: the Haas effect (precedence effect) with the sound appearing to come from the right.
+# The left channel is delayed. The image stays on the right (the earlier channel). Same 15 ms as Haas Effect Left.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+data/active 1
+delay/max_size 1000000
+delay/left 15 ms
+delay/right 0
+
+- preset "Interaural Time Difference"
+# Purpose: places a source to one side with delay alone. 0.6 ms is about the largest
+# time difference between the ears. The right channel is delayed so the image moves to the left.
+# Below about 1 ms the image is localised by the delay itself. Compare Haas Effect Left.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+data/active 1
+delay/max_size 1000000
+delay/left 0
+delay/right 0.6 ms
+
+- preset "Echo Threshold"
+# Purpose: shows where the precedence effect ends. At 45 ms the delayed right channel
+# is no longer fused with the left one and is heard as a separate echo. Compare Haas Effect Left (the same channel with 15 ms).
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+data/active 1
+delay/max_size 1000000
+delay/left 0
+delay/right 45 ms
+
+- preset "Doubling"
+# Purpose: artificial double tracking (ADT). Two different short delays mixed with the dry
+# signal make one voice sound like two. Best on a mono voice or a single instrument.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 50.0
+audio/mute 0
+data/active 1
+delay/max_size 1000000
+delay/left 25 ms
+delay/right 35 ms
+
+- preset "Slapback"
+# Purpose: a single clear echo as on 1950s vocals and guitars. 90 ms in both channels
+# with a low mix. There is no feedback so there is only one repeat.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 35.0
+audio/mute 0
+data/active 1
+delay/max_size 1000000
+delay/left 90 ms
+delay/right 90 ms
+
+- preset "Comb Filter"
+# Purpose: a static comb filter. The dry signal plus a 1 ms delayed copy cancels at
+# 500 Hz and every odd multiple of it (1.5 kHz and so on). Try noise as the source.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 50.0
+audio/mute 0
+data/active 1
+delay/max_size 1000000
+delay/left 1 ms
+delay/right 1 ms
+
+- preset "Speaker Time Alignment"
+# Purpose: a utility. Sound travels about 1 m in 2.9 ms. Delay the closer speaker's channel
+# so that sound from both speakers arrives at the same time. Set the delay to the difference of the distances.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+data/active 1
+delay/max_size 1000000
+delay/left 0
+delay/right 2.9 ms
+
+- preset "Latency Compensation"
+# Purpose: a utility. A sample-accurate delay of 512 samples in both channels to line up
+# this chain with another chain that has 512 samples of latency. The value is in samples at any sample rate.
+audio/bypass 0
+audio/gain 0.0
+audio/mix 100.0
+audio/mute 0
+data/active 1
+delay/max_size 1000000
+delay/left 512
+delay/right 512

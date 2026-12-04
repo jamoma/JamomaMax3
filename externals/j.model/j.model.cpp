@@ -43,6 +43,7 @@
 #include "max_editor.hpp"
 #include "max_files.hpp"
 #include "max_inspector.hpp"
+#include "max_model_forward.hpp"
 #include "max_queries.hpp"
 
 using namespace c74::min;
@@ -470,29 +471,8 @@ public:
      * the output); `<name>:<attribute> <value...>` sets that attribute of it. A name that is no parameter or message, and a return, is ignored. The messages above are tried first.
      */
     message<> anything{this, "anything", MIN_FUNCTION {
-        if (!model_ || args.empty()) {
-            return {};
-        }
-        atoms message = args;
-        if (message.size() >= 2 && static_cast<symbol>(message[0]) == symbol("symbol")) {
-            message.erase(message.begin());
-        }
-        if (message[0].type() != message_type::symbol_argument) {
-            return {};
-        }
-        const std::string name = static_cast<symbol>(message[0]).c_str();
-        const atoms rest(message.begin() + 1, message.end());
-        const jamoma::Address address = model_->address().append(jamoma::Address::parse(name));
-        jamoma::Node* node = jamoma::Registry::instance().names().lookup(address);
-        auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
-        if (data != nullptr && data->service() != jamoma::Service::Return) {
-            if (address.attribute().empty()) {
-                data->command(jamoma_max::to_value(rest));
-            } else { // `<name>:<attribute> <value...>`, as j.send takes it
-                jamoma::Sender sender(jamoma::Registry::instance().names());
-                sender.set_address(address);
-                sender.send(jamoma_max::to_value(rest));
-            }
+        if (model_) {
+            jamoma_max::forward_to_model(*model_, args);
         }
         return {};
     }};
@@ -530,21 +510,21 @@ public:
                 // `@amenities none` and the like, given to the model's patcher or abstraction (its box is known now), before anything is recalled.
                 jamoma_max::apply_patcher_attributes(patcher_, maxobj());
                 if (model_) {
-                    // A model inside a model that has not been initialised yet is left to that one, which does it at its place in the order of
-                    // priority (as the old objects); else, as at the top or when it is added later, it initialises itself.
-                    const bool left_to_parent = !model_->initialized() && parent_pending();
-                    if (!left_to_parent && !model_->initialized()) {
-                        model_->init();
-                    }
                     load_default_presets();
-                    if (!left_to_parent) {
-                        recall_default();
-                    }
                     init_watch_ = model_->on_init_changed([this](bool done) {
                         if (done && !in_default_) {
                             in_default_ = true;
                             recall_default();
                             in_default_ = false;
+                        }
+                    });
+                    // Initialised one hop later, when every model of what was loaded has its presets and watches itself. An initialisation
+                    // reaches the models below first, so each recalls its default before the model above it does, whose preset has the last word.
+                    jamoma_max::defer_call(maxobj(), alive_.weak(), [this] {
+                        // A model inside a model that has not been initialised yet is left to that one, which does it at its place in the
+                        // order of priority (as the old objects); else, as at the top or when it is added later, it initialises itself.
+                        if (model_ && !model_->initialized() && !parent_pending()) {
+                            model_->init();
                         }
                     });
                 }

@@ -61,7 +61,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 629.0, 11.5, 197.0, 89.0 ],
-                    "text": "j.parameter mode @type string @description \"Choose internal calculation mode for panning: FastMode uses a lookup table while PrecisionMode performs trigonometric calculations\"",
+                    "text": "j.parameter mode @type string @description \"Choose internal calculation mode for panning: fastMode uses a lookup table while precisionMode performs trigonometric calculations\"",
                     "varname": "mode[1]"
                 }
             },
@@ -177,7 +177,7 @@
                                     "numoutlets": 3,
                                     "outlettype": [ "", "", "" ],
                                     "patching_rect": [ 89.0, 73.0, 232.0, 20.0 ],
-                                    "text": "j.pass FastMode PrecisionMode"
+                                    "text": "j.pass fastMode precisionMode"
                                 }
                             },
                             {
@@ -342,7 +342,7 @@
                                     "numoutlets": 4,
                                     "outlettype": [ "", "", "", "" ],
                                     "patching_rect": [ 92.0, 65.0, 286.0, 20.0 ],
-                                    "text": "j.pass EqualPower Linear SquareRoot"
+                                    "text": "j.pass equalPower linear squareRoot"
                                 }
                             },
                             {

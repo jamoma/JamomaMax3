@@ -91,35 +91,47 @@ public:
     jamoma_max::dump_outlet dump_out{this, "(anything) dump"};                            /**< Outlet 3: the dump outlet. */
 
     /** The address of the node, relative to the model or view of the patcher, or absolute. */
-    attribute<symbol> address{this, "address", "", setter{MIN_FUNCTION {
-        text_ = std::string(static_cast<symbol>(args[0]).c_str());
-        rebind();
+    attribute<symbol, threadsafe::yes> address{this, "address", "", setter{MIN_FUNCTION {
+        const std::string written = static_cast<symbol>(args[0]).c_str();
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this, written] { // in turn with the values (see run_on_main)
+            text_ = written;
+            rebind();
+        });
         return args;
     }}, getter{MIN_GETTER_FUNCTION {
         return atoms{symbol(text_)}; // also when it came as the argument
     }}};
 
     /** The unit the UI object works in (empty: the node's own). */
-    attribute<symbol> unit{this, "unit", "", setter{MIN_FUNCTION {
-        if (remote_) {
-            remote_->set_unit(static_cast<symbol>(args[0]).c_str());
-        }
+    attribute<symbol, threadsafe::yes> unit{this, "unit", "", setter{MIN_FUNCTION {
+        const std::string name = static_cast<symbol>(args[0]).c_str();
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this, name] {
+            if (remote_) {
+                remote_->set_unit(name);
+            }
+        });
         return args;
     }}};
 
     /** Whether the remote works at all. */
-    attribute<int> active{this, "active", 1, style::onoff, setter{MIN_FUNCTION {
-        if (remote_) {
-            remote_->set_active(static_cast<int>(args[0]) != 0);
-        }
+    attribute<int, threadsafe::yes> active{this, "active", 1, style::onoff, setter{MIN_FUNCTION {
+        const bool on = static_cast<int>(args[0]) != 0;
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this, on] {
+            if (remote_) {
+                remote_->set_active(on);
+            }
+        });
         return args;
     }}};
 
     /** Whether changes of the node are kept from the UI object. */
-    attribute<int> freeze{this, "freeze", 0, style::onoff, setter{MIN_FUNCTION {
-        if (remote_) {
-            remote_->set_freeze(static_cast<int>(args[0]) != 0);
-        }
+    attribute<int, threadsafe::yes> freeze{this, "freeze", 0, style::onoff, setter{MIN_FUNCTION {
+        const bool on = static_cast<int>(args[0]) != 0;
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this, on] {
+            if (remote_) {
+                remote_->set_freeze(on);
+            }
+        });
         return args;
     }}};
 
@@ -161,10 +173,12 @@ public:
     }};
 
     /** Answers the attributes on the dump outlet. */
-    message<> dump{this, "dump", MIN_FUNCTION {
-        c74::max::t_atom a;
-        c74::max::atom_setsym(&a, c74::max::gensym(text_.c_str()));
-        c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("address"), 1, &a);
+    message<threadsafe::yes> dump{this, "dump", MIN_FUNCTION {
+        jamoma_max::run_on_main(maxobj(), alive_.weak(), [this] {
+            c74::max::t_atom a;
+            c74::max::atom_setsym(&a, c74::max::gensym(text_.c_str()));
+            c74::max::outlet_anything(dump_out.max_outlet(), c74::max::gensym("address"), 1, &a);
+        });
         return {};
     }};
 

@@ -1,0 +1,538 @@
+#################################
+- preset "default"
+# "edit a comment"
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.00000
+factor.3 3.000000
+factor.4 4.00000
+factor.5 5.000000
+factor.6 6.00000
+factor.7 7.000000
+factor.8 8.00000
+factor.9 9.000000
+factor.10 10.00000
+frequency 110.000000
+harmonic.1/gain 0.00000
+harmonic.2/gain -6.000000
+harmonic.3/gain -12.00000
+harmonic.4/gain -18.000000
+harmonic.5/gain -24.00000
+harmonic.6/gain -30.000000
+harmonic.7/gain -36.00000
+harmonic.8/gain -42.000000
+harmonic.9/gain -48.00000
+harmonic.10/gain -54.000000
+
+
+#################################
+- preset "Sawtooth"
+# Purpose: a bright sawtooth built from ten harmonics, falling as 1/n.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.000000
+factor.3 3.000000
+factor.4 4.000000
+factor.5 5.000000
+factor.6 6.000000
+factor.7 7.000000
+factor.8 8.000000
+factor.9 9.000000
+factor.10 10.000000
+frequency 110.000000
+harmonic.1/gain 0.000000
+harmonic.2/gain -6.020000
+harmonic.3/gain -9.540000
+harmonic.4/gain -12.040000
+harmonic.5/gain -13.980000
+harmonic.6/gain -15.560000
+harmonic.7/gain -16.900000
+harmonic.8/gain -18.060000
+harmonic.9/gain -19.080000
+harmonic.10/gain -20.000000
+
+
+#################################
+- preset "Square"
+# Purpose: a hollow square wave tone: odd harmonics falling as 1/n.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.000000
+factor.3 3.000000
+factor.4 4.000000
+factor.5 5.000000
+factor.6 6.000000
+factor.7 7.000000
+factor.8 8.000000
+factor.9 9.000000
+factor.10 10.000000
+frequency 110.000000
+harmonic.1/gain 0.000000
+harmonic.2/gain -120.000000
+harmonic.3/gain -9.540000
+harmonic.4/gain -120.000000
+harmonic.5/gain -13.980000
+harmonic.6/gain -120.000000
+harmonic.7/gain -16.900000
+harmonic.8/gain -120.000000
+harmonic.9/gain -19.080000
+harmonic.10/gain -120.000000
+
+
+#################################
+- preset "Triangle"
+# Purpose: a mellow, almost pure tone: odd harmonics falling as 1/n squared.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.000000
+factor.3 3.000000
+factor.4 4.000000
+factor.5 5.000000
+factor.6 6.000000
+factor.7 7.000000
+factor.8 8.000000
+factor.9 9.000000
+factor.10 10.000000
+frequency 220.000000
+harmonic.1/gain 0.000000
+harmonic.2/gain -120.000000
+harmonic.3/gain -19.080000
+harmonic.4/gain -120.000000
+harmonic.5/gain -27.960000
+harmonic.6/gain -120.000000
+harmonic.7/gain -33.800000
+harmonic.8/gain -120.000000
+harmonic.9/gain -38.170000
+harmonic.10/gain -120.000000
+
+
+#################################
+- preset "Organ"
+# Purpose: a drawbar organ sound with harmonics 1, 2, 3, 4, 6 and 8.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.000000
+factor.3 3.000000
+factor.4 4.000000
+factor.5 6.000000
+factor.6 8.000000
+factor.7 7.000000
+factor.8 8.000000
+factor.9 9.000000
+factor.10 10.000000
+frequency 220.000000
+harmonic.1/gain 0.000000
+harmonic.2/gain -3.000000
+harmonic.3/gain -6.000000
+harmonic.4/gain -6.000000
+harmonic.5/gain -9.000000
+harmonic.6/gain -12.000000
+harmonic.7/gain -120.000000
+harmonic.8/gain -120.000000
+harmonic.9/gain -120.000000
+harmonic.10/gain -120.000000
+
+
+#################################
+- preset "Vowel Ah"
+# Purpose: suggests a sung ah: harmonics raised around 700 and 1100 Hz.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.000000
+factor.3 3.000000
+factor.4 4.000000
+factor.5 5.000000
+factor.6 6.000000
+factor.7 7.000000
+factor.8 8.000000
+factor.9 9.000000
+factor.10 10.000000
+frequency 110.000000
+harmonic.1/gain -6.000000
+harmonic.2/gain -9.000000
+harmonic.3/gain -12.000000
+harmonic.4/gain -10.000000
+harmonic.5/gain -4.000000
+harmonic.6/gain 0.000000
+harmonic.7/gain -1.000000
+harmonic.8/gain -10.000000
+harmonic.9/gain -6.000000
+harmonic.10/gain -3.000000
+
+
+#################################
+- preset "Church Bell"
+# Purpose: bell-like partials, including the minor third. An approximation.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.000000
+factor.3 2.400000
+factor.4 3.000000
+factor.5 4.000000
+factor.6 5.000000
+factor.7 5.330000
+factor.8 6.670000
+factor.9 8.000000
+factor.10 10.000000
+frequency 220.000000
+harmonic.1/gain 0.000000
+harmonic.2/gain -3.000000
+harmonic.3/gain -3.000000
+harmonic.4/gain -6.000000
+harmonic.5/gain -4.000000
+harmonic.6/gain -9.000000
+harmonic.7/gain -10.000000
+harmonic.8/gain -12.000000
+harmonic.9/gain -14.000000
+harmonic.10/gain -16.000000
+
+
+#################################
+- preset "Metal Bar"
+# Purpose: clangorous: partials after the modes of a free bar. An approximation.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.756000
+factor.3 5.404000
+factor.4 8.933000
+factor.5 13.340000
+factor.6 18.640000
+factor.7 24.810000
+factor.8 31.870000
+factor.9 39.810000
+factor.10 48.640000
+frequency 110.000000
+harmonic.1/gain 0.000000
+harmonic.2/gain -3.000000
+harmonic.3/gain -6.000000
+harmonic.4/gain -9.000000
+harmonic.5/gain -12.000000
+harmonic.6/gain -15.000000
+harmonic.7/gain -18.000000
+harmonic.8/gain -21.000000
+harmonic.9/gain -24.000000
+harmonic.10/gain -27.000000
+
+
+#################################
+- preset "Beating Cluster"
+# Purpose: a dense, slowly beating drone: ten partials 1 % apart.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 1.010000
+factor.3 1.020000
+factor.4 1.030000
+factor.5 1.040000
+factor.6 1.050000
+factor.7 1.060000
+factor.8 1.070000
+factor.9 1.080000
+factor.10 1.090000
+frequency 220.000000
+harmonic.1/gain -6.000000
+harmonic.2/gain -6.000000
+harmonic.3/gain -6.000000
+harmonic.4/gain -6.000000
+harmonic.5/gain -6.000000
+harmonic.6/gain -6.000000
+harmonic.7/gain -6.000000
+harmonic.8/gain -6.000000
+harmonic.9/gain -6.000000
+harmonic.10/gain -6.000000
+
+
+#################################
+- preset "Clarinet"
+# Purpose: a woody, hollow tone: odd harmonics strong, even ones very weak.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.000000
+factor.3 3.000000
+factor.4 4.000000
+factor.5 5.000000
+factor.6 6.000000
+factor.7 7.000000
+factor.8 8.000000
+factor.9 9.000000
+factor.10 10.000000
+frequency 147.000000
+harmonic.1/gain 0.000000
+harmonic.2/gain -30.000000
+harmonic.3/gain -4.000000
+harmonic.4/gain -30.000000
+harmonic.5/gain -7.000000
+harmonic.6/gain -28.000000
+harmonic.7/gain -11.000000
+harmonic.8/gain -24.000000
+harmonic.9/gain -15.000000
+harmonic.10/gain -22.000000
+
+
+#################################
+- preset "Brass"
+# Purpose: a bright, brassy colour, strongest around the third and fourth harmonic.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.000000
+factor.3 3.000000
+factor.4 4.000000
+factor.5 5.000000
+factor.6 6.000000
+factor.7 7.000000
+factor.8 8.000000
+factor.9 9.000000
+factor.10 10.000000
+frequency 233.000000
+harmonic.1/gain -6.000000
+harmonic.2/gain -3.000000
+harmonic.3/gain 0.000000
+harmonic.4/gain 0.000000
+harmonic.5/gain -3.000000
+harmonic.6/gain -6.000000
+harmonic.7/gain -9.000000
+harmonic.8/gain -12.000000
+harmonic.9/gain -15.000000
+harmonic.10/gain -18.000000
+
+
+#################################
+- preset "Missing Fundamental"
+# Purpose: a listening demo: the first partial is off, and 110 Hz is still heard.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.000000
+factor.3 3.000000
+factor.4 4.000000
+factor.5 5.000000
+factor.6 6.000000
+factor.7 7.000000
+factor.8 8.000000
+factor.9 9.000000
+factor.10 10.000000
+frequency 110.000000
+harmonic.1/gain -120.000000
+harmonic.2/gain -6.000000
+harmonic.3/gain -6.000000
+harmonic.4/gain -6.000000
+harmonic.5/gain -6.000000
+harmonic.6/gain -6.000000
+harmonic.7/gain -6.000000
+harmonic.8/gain -6.000000
+harmonic.9/gain -6.000000
+harmonic.10/gain -6.000000
+
+
+#################################
+- preset "Octave Stack"
+# Purpose: a wide, open sound made only of octaves.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.000000
+factor.3 4.000000
+factor.4 8.000000
+factor.5 16.000000
+factor.6 32.000000
+factor.7 64.000000
+factor.8 8.000000
+factor.9 9.000000
+factor.10 10.000000
+frequency 55.000000
+harmonic.1/gain 0.000000
+harmonic.2/gain -3.000000
+harmonic.3/gain -6.000000
+harmonic.4/gain -9.000000
+harmonic.5/gain -12.000000
+harmonic.6/gain -15.000000
+harmonic.7/gain -18.000000
+harmonic.8/gain -120.000000
+harmonic.9/gain -120.000000
+harmonic.10/gain -120.000000
+
+
+#################################
+- preset "Stretched Strings"
+# Purpose: slightly sharp upper partials, as on stiff piano strings. An approximation.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 2.003000
+factor.3 3.012000
+factor.4 4.030000
+factor.5 5.060000
+factor.6 6.104000
+factor.7 7.166000
+factor.8 8.248000
+factor.9 9.353000
+factor.10 10.483000
+frequency 110.000000
+harmonic.1/gain 0.000000
+harmonic.2/gain -5.000000
+harmonic.3/gain -9.000000
+harmonic.4/gain -12.000000
+harmonic.5/gain -15.000000
+harmonic.6/gain -17.000000
+harmonic.7/gain -19.000000
+harmonic.8/gain -21.000000
+harmonic.9/gain -23.000000
+harmonic.10/gain -25.000000
+
+
+#################################
+- preset "Major Chord"
+# Purpose: a pure tuned major chord from one model.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 1.250000
+factor.3 1.500000
+factor.4 2.000000
+factor.5 2.500000
+factor.6 3.000000
+factor.7 4.000000
+factor.8 8.000000
+factor.9 9.000000
+factor.10 10.000000
+frequency 220.000000
+harmonic.1/gain 0.000000
+harmonic.2/gain -3.000000
+harmonic.3/gain -3.000000
+harmonic.4/gain -6.000000
+harmonic.5/gain -9.000000
+harmonic.6/gain -9.000000
+harmonic.7/gain -12.000000
+harmonic.8/gain -120.000000
+harmonic.9/gain -120.000000
+harmonic.10/gain -120.000000
+
+
+#################################
+- preset "Minor Chord"
+# Purpose: a pure tuned minor chord from one model.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 1.200000
+factor.3 1.500000
+factor.4 2.000000
+factor.5 2.400000
+factor.6 3.000000
+factor.7 4.000000
+factor.8 8.000000
+factor.9 9.000000
+factor.10 10.000000
+frequency 220.000000
+harmonic.1/gain 0.000000
+harmonic.2/gain -3.000000
+harmonic.3/gain -3.000000
+harmonic.4/gain -6.000000
+harmonic.5/gain -9.000000
+harmonic.6/gain -9.000000
+harmonic.7/gain -12.000000
+harmonic.8/gain -120.000000
+harmonic.9/gain -120.000000
+harmonic.10/gain -120.000000
+
+
+#################################
+- preset "Singing Bowl"
+# Purpose: slowly beating pairs of partials, like a bowl being rubbed. An approximation.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 1.006000
+factor.3 2.710000
+factor.4 2.722000
+factor.5 5.120000
+factor.6 5.140000
+factor.7 8.170000
+factor.8 8.200000
+factor.9 9.000000
+factor.10 10.000000
+frequency 220.000000
+harmonic.1/gain -3.000000
+harmonic.2/gain -3.000000
+harmonic.3/gain -9.000000
+harmonic.4/gain -9.000000
+harmonic.5/gain -15.000000
+harmonic.6/gain -15.000000
+harmonic.7/gain -21.000000
+harmonic.8/gain -21.000000
+harmonic.9/gain -120.000000
+harmonic.10/gain -120.000000
+
+
+#################################
+- preset "Chorus Unison"
+# Purpose: a warm, detuned ensemble sound: five harmonics, each doubled slightly sharp.
+#################################
+
+audio/gain 0.000000
+audio/mute 0
+factor.1 1.000000
+factor.2 1.005000
+factor.3 2.000000
+factor.4 2.010000
+factor.5 3.000000
+factor.6 3.015000
+factor.7 4.000000
+factor.8 4.020000
+factor.9 5.000000
+factor.10 5.025000
+frequency 165.000000
+harmonic.1/gain -3.000000
+harmonic.2/gain -3.000000
+harmonic.3/gain -9.000000
+harmonic.4/gain -9.000000
+harmonic.5/gain -13.000000
+harmonic.6/gain -13.000000
+harmonic.7/gain -15.000000
+harmonic.8/gain -15.000000
+harmonic.9/gain -17.000000
+harmonic.10/gain -17.000000

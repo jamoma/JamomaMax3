@@ -424,3 +424,27 @@ TEST_CASE("a new preset name is the wanted one or a free numbered one", "[preset
     REQUIRE(presets.new_preset("preset 1"));
     CHECK(presets.unused_name("") == "preset 2");
 }
+
+/** An entry `<model>/preset <name or position>` recalls a preset of a model below (as the presets of `amogwai~` recall one of `hipnoscope`). */
+TEST_CASE("an entry can recall a preset of a model below")
+{
+    Rig r;
+    Data& x = r.add("sub/x", 0.0);
+    jamoma::Model sub(r.ns, Address::parse("/m/sub"));
+    x.command({5.0});
+    sub.presets().new_preset("five");
+    x.command({7.0});
+    sub.presets().new_preset("seven");
+    x.command({0.0});
+    const auto by_name = r.presets.apply({jamoma::PresetEntry{Address::parse("sub/preset"), Value{jamoma::Atom("five")}}});
+    REQUIRE(by_name.skipped.empty());
+    REQUIRE(by_name.applied == 1);
+    REQUIRE(r.number("sub/x") == 5.0);
+    r.presets.apply({jamoma::PresetEntry{Address::parse("sub/preset"), Value{jamoma::Atom(std::int64_t(2))}}}); // by position, from 1
+    REQUIRE(r.number("sub/x") == 7.0);
+    const auto missing = r.presets.apply({jamoma::PresetEntry{Address::parse("sub/preset"), Value{jamoma::Atom("nothing")}},
+                                          jamoma::PresetEntry{Address::parse("other/preset"), Value{jamoma::Atom("five")}}});
+    REQUIRE(missing.applied == 0);
+    REQUIRE(missing.skipped.size() == 2);
+    REQUIRE(r.number("sub/x") == 7.0);
+}
