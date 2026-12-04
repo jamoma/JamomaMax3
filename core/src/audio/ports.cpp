@@ -100,24 +100,25 @@ AudioInput::AudioInput(std::size_t channels)
 
 AudioInput::~AudioInput() = default;
 
-void AudioInput::add_source(std::shared_ptr<SharedSignal> source)
+bool AudioInput::add_source(std::shared_ptr<SharedSignal> source)
 {
     if (!source) {
-        return;
+        return true;
     }
     std::lock_guard<std::mutex> lock(extra_->mutex);
-    if (extra_->sources.size() >= kMaxInputSources) {
-        return;
-    }
     for (const auto& s : extra_->sources) {
         if (s->signal == source) {
-            return;
+            return true;
         }
+    }
+    if (extra_->sources.size() >= kMaxInputSources) {
+        return false;
     }
     auto entry = std::make_shared<SentSource>();
     entry->signal = std::move(source);
     extra_->sources.push_back(std::move(entry));
     extra_->publish();
+    return true;
 }
 
 void AudioInput::remove_from(Extra& extra, const SharedSignal* source)

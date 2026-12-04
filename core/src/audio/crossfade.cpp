@@ -42,6 +42,14 @@ const Tables& tables() noexcept
 
 } // namespace
 
+std::size_t Crossfade::channel_count(double requested) noexcept
+{
+    if (!std::isfinite(requested)) {
+        return 1;
+    }
+    return static_cast<std::size_t>(std::clamp(requested, 1.0, 32.0));
+}
+
 Crossfade::Crossfade(std::size_t channels) : channels_(std::clamp<std::size_t>(channels, 1, 32))
 {
     (void)tables(); // made here, so that the audio thread never makes them

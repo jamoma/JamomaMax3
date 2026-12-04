@@ -5,29 +5,37 @@
 and `brita~`), the two new objects `j.send~` and `j.xfade~`, and two additions to the core that the hipno models needed. `vst~` is left for later, as the
 author asked. **Nobody has listened to or looked at the models yet;** the check list below is for the author.
 
-## Final full run of 2 December 2026
+## Final full run of 4 December 2026
 
-macOS 27.2 arm64, Max 9, on the branch `milestone-9`, after the review of the whole branch and its fix pass (below).
+macOS 27.2 arm64, Max 9, built-in audio devices, on the branch `milestone-9`.
 
 | What | Result |
 |---|---|
-| Every Max test, one test per Max launch | **292 of 292 pass** (270 at the end of milestone 8, 22 new: `j.send~` 4, `j.xfade~` 1, the 17 models 17; 292 again after the fix pass) |
-| Core unit tests (ctest); also under AddressSanitizer + UndefinedBehaviorSanitizer and under ThreadSanitizer | all 628 pass in each, no reports (606 at milestone 8; 628 after the fix pass) |
+| Every Max test, one test per Max launch | **297 of 298 passed.** The one failure, `cue_script_run`, was a race in the test (below); with the test mended it passed 20 runs of 20. Nothing but that test and these notes changed after the full run |
+| Core unit tests (ctest); also under AddressSanitizer + UndefinedBehaviorSanitizer and under ThreadSanitizer | all 635 pass in each, no reports |
 | Tool tests (`python3 -m unittest discover` in each folder of `tools`) | 192 pass |
-| Reference pages and package references | no differences |
+| Test layout, reference pages, package references | no differences |
 | Doxygen | no warnings |
-| Help, model, view and module patchers, 184 of them | 183 open with no message; `hipnoscope.view` opened on its own posts that it does not understand `#2`: it needs its two arguments (`hipnoscope.view <model> <size>`), which the Max test and the two hipno modules give it |
-| CI on GitHub (macOS and Windows) | **pass** on the fix commit `fda2b06` (run 46987163231, both jobs). The run before it (46971935981) failed only because GitHub gave the macOS job no runner |
+| Every patcher of the package, 193 of them | 191 open with no message. `hipnoscope.view` opened on its own posts that it does not understand `#2` (it needs `hipnoscope.view <model> <size>`); `media/easing_functions/generate_SVG_files_for_easing_functions.maxpat`, a helper that draws pictures, needs the third-party object `aka.shell` |
+| CI on GitHub (macOS and Windows) | not run on the commits after `fda2b06` (nothing pushed yet) |
 
-Console lines in the Max tests: "needs a name as first argument, such as name.[4]" (3 times) at every launch of Max, as in milestone 8's run (263 of its 270 tests);
-it comes from Max's start, not from a test or from this milestone. The others are those the tests provoke on purpose.
+**`cue_script_run`:** the test sent its cue before the model of the test patcher was initialised, so the defaults arrived just after the values of the cue
+(15 failures in 20 runs). `j.model` initialises one deferred step later since the change that lets a model's default preset have the last word over its
+submodels'; in the runs with time stamps this was up to about 0.8 s after the model was made, with Max just started. The test now waits 2 s after loading (was 0.5 s)
+and looks at the cue after 250 ms (was 150 ms), which leaves the ramp room.
+
+Console lines in the Max tests: "needs a name as first argument, such as name.[4]" (3 times) comes from Max's start, as in earlier runs; "Node for Max process
+manager quit" comes at Max's end; the others are those the tests provoke on purpose.
+
+The earlier full run (2 December): 292 of 292 Max tests, 628 core tests, 184 patchers opened, and CI passed on `fda2b06` (run 46987163231, both jobs).
 
 ## Review of the whole branch and its fix pass
 
 A reviewer with fresh context read the whole branch. Fixed, each with a test that failed first: `j.send~` kept feeding a `j.in~` that had moved to another
 address (`audio_send_stops_feeding_an_input_that_moved_to_another_address`); `j.xfade~` took an unknown `shape`/`mode` name as the first value and a non-number
 `position` as 0 (now the value is kept, and an unknown name posts an error; the Max test has 60 assertions). Not changed: `preset:mix` to a model already runs on
-the main thread (`j.send` defers to it). Smaller points are noted in the ledger for later.
+the main thread (`j.send` defers to it). The smaller points noted then are done (4 December): non-finite preset keys and
+channel numbers, the order of scheduler messages in `j.parameter`, `j.message` and `j.return`, a warning for a 65th `j.send~`, sharper tests, licence headers and notes.
 
 ## What was built
 
@@ -52,12 +60,13 @@ All differences from the old objects are in `docs/changes.md` ("Audio (milestone
    `amogwai~` and `brita~` (their 12 and 9 presets) with a sound: does the mix of presets sound as it did?
 4. **`j.send~` between two models:** send the output of one model into the `j.in~` of another and see that the sound arrives (one block late).
 5. **`crossfade~`:** two stereo sources, the position from 1 to 2.
-6. **The open questions** in [m9-author-review.md](m9-author-review.md): why the message `clear` of `echo~` cannot be reached by address; whether the names of `j.xfade~`'s
-   `shape` and `mode` should be written without a capital (`linear`); the `hipnoscope` view.
+6. **The open questions** in [m9-author-review.md](m9-author-review.md): the `hipnoscope` view. (The names of values are
+   decided: small first letter.)
 
 ## Known gaps (also in `docs/changes.md` and `docs/later.md`)
 
-- `echo~`: the message `clear` cannot be reached by address (cause not found).
+- A value that a patch sends to a model shortly after it is loaded can be overwritten by the defaults when the model is initialised, if Max is still busy
+  loading. Wait for the model, or send the value later.
 - `multidelay~` makes no sound until its default preset is recalled (its limiter is inactive and `delay/max` is 0 before it), as in the old model.
 - `noisegate~`: a `lookahead` above 10 samples acts as 10 (the old `delay~ 10`).
 - `10harmonics~`: the factors of the partials take effect when `frequency` is sent again.
@@ -67,5 +76,5 @@ All differences from the old objects are in `docs/changes.md` ("Audio (milestone
 
 ## Not covered
 
-- Windows with Max, and the macOS and Windows CI run.
+- Windows with Max, and the macOS and Windows CI run of the latest commits.
 - Anything audible or visible (see the check list above).

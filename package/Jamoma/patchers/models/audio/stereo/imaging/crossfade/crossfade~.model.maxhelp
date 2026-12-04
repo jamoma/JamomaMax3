@@ -78,7 +78,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "patching_rect": [ 150.0, 304.0, 100.0, 49.0 ],
-                                    "text": "shape EqualPowerFade"
+                                    "text": "shape equalPowerFade"
                                 }
                             },
                             {

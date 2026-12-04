@@ -45,6 +45,9 @@ public:
     /** Main thread (a clock): sends the mean of the newest block to the data nodes, if there is one that has not been sent. @return True if a mean was sent. */
     bool deliver();
 
+    /** @return True once after an input had no place for this signal (kMaxInputSources others feed it); it is not asked again until the address is set or the input appears anew. */
+    bool take_refused() noexcept;
+
     /** @return True once after each prepare() if a block was longer than prepared for (and so not sent). */
     bool take_mismatch() noexcept;
 

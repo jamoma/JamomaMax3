@@ -307,7 +307,7 @@
 										165.0,
 										20.0
 									],
-									"text": "sel FastMode PrecisionMode"
+									"text": "sel fastMode precisionMode"
 								}
 							},
 							{
@@ -614,7 +614,7 @@
 										286.0,
 										20.0
 									],
-									"text": "sel EqualPower Linear SquareRoot"
+									"text": "sel equalPower linear squareRoot"
 								}
 							},
 							{

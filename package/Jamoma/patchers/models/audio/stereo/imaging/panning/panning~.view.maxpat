@@ -108,8 +108,8 @@
 							"parameter_shortname": "Shape",
 							"parameter_type": 2,
 							"parameter_enum": [
-								"FastMode",
-								"PrecisionMode"
+								"fastMode",
+								"precisionMode"
 							]
 						}
 					},
@@ -147,9 +147,9 @@
 							"parameter_shortname": "Shape",
 							"parameter_type": 2,
 							"parameter_enum": [
-								"EqualPower",
-								"Linear",
-								"SquareRoot"
+								"equalPower",
+								"linear",
+								"squareRoot"
 							]
 						}
 					},

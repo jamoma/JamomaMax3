@@ -9,6 +9,7 @@
 #include "jamoma/preset.hpp"
 
 #include <algorithm>
+#include <charconv>
 #include <cmath>
 #include <cstdlib>
 
@@ -189,7 +190,8 @@ std::optional<std::size_t> PresetManager::find(std::string_view key) const
         }
     }
     if (!key.empty() && std::all_of(key.begin(), key.end(), [](char c) { return c >= '0' && c <= '9'; })) {
-        const std::size_t position = static_cast<std::size_t>(std::atoll(std::string(key).c_str()));
+        std::size_t position = 0; // stays 0, which names nothing, if the digits do not fit
+        std::from_chars(key.data(), key.data() + key.size(), position);
         if (position >= 1 && position <= presets_.size()) {
             return position - 1;
         }
@@ -299,7 +301,7 @@ bool PresetManager::recall_below(const PresetEntry& entry)
         return false;
     }
     const Atom& key = entry.value[0];
-    const std::string text = key.is_symbol() ? key.as_symbol() : std::to_string(static_cast<long long>(key.as_double()));
+    const std::string text = key.is_symbol() ? key.as_symbol() : std::to_string(key.as_int());
     return below->presets().recall(text).found;
 }
 
@@ -370,8 +372,9 @@ RecallReport PresetManager::mix(const std::vector<std::pair<std::string, double>
         if (!index) {
             return report;
         }
-        parts.emplace_back(*index, std::max(0.0, factor));
-        sum += std::max(0.0, factor);
+        const double used = std::isfinite(factor) ? std::max(0.0, factor) : 0.0;
+        parts.emplace_back(*index, used);
+        sum += used;
     }
     report.found = true;
     if (parts.empty() || sum <= 0.0) {

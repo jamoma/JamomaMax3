@@ -3,9 +3,9 @@
 - preset "default"
 # "edit a comment"
 audio/gain 0.000000
-balance/mode FastMode
+balance/mode fastMode
 balance/position 0.000000
-balance/shape EqualPower
+balance/shape equalPower
 ch.1 1
 ch.2 2
 limiter/active 1

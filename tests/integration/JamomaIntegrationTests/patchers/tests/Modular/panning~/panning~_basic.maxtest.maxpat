@@ -9552,7 +9552,7 @@
           56.8,
           22.0
          ],
-         "text": "Linear"
+         "text": "linear"
         }
        },
        {
@@ -11096,7 +11096,7 @@
           80.0,
           22.0
          ],
-         "text": "SquareRoot"
+         "text": "squareRoot"
         }
        },
        {
@@ -12641,7 +12641,7 @@
           80.0,
           22.0
          ],
-         "text": "EqualPower"
+         "text": "equalPower"
         }
        },
        {
@@ -12675,7 +12675,7 @@
           97.4,
           22.0
          ],
-         "text": "PrecisionMode"
+         "text": "precisionMode"
         }
        },
        {
@@ -18365,7 +18365,7 @@
           56.8,
           22.0
          ],
-         "text": "Linear"
+         "text": "linear"
         }
        },
        {
@@ -18399,7 +18399,7 @@
           97.4,
           22.0
          ],
-         "text": "PrecisionMode"
+         "text": "precisionMode"
         }
        },
        {

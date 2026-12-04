@@ -224,7 +224,7 @@
 										35.0
 									],
 									"style": "",
-									"text": "shape EqualPower"
+									"text": "shape equalPower"
 								}
 							},
 							{

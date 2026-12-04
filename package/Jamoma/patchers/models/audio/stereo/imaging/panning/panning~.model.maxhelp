@@ -184,7 +184,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "patching_rect": [ 124.0, 386.0, 100.0, 35.0 ],
-                                    "text": "shape EqualPower"
+                                    "text": "shape equalPower"
                                 }
                             },
                             {

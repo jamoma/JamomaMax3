@@ -18,6 +18,7 @@
 #include <cmath>
 #include <map>
 #include <mutex>
+#include <set>
 #include <string>
 
 namespace jamoma::audio {
@@ -37,11 +38,13 @@ struct AudioSend::Impl {
         std::function<void(const SharedSignal*)> remover;       /**< Takes the signal from it; harmless once the input is gone. */
     };
     std::map<std::string, Fed> inputs;                  /**< The inputs that have the signal, by node address. */
+    std::set<std::string> values;                       /**< The data nodes that get the mean, by node address: with none, deliver() does not search. */
     std::shared_ptr<void> watch;                        /**< Observes the address. */
     std::size_t capacity = 0;                           /**< The block size prepared for. */
     std::atomic<double> mean{0.0};                      /**< The mean of the newest block. */
     std::atomic<bool> fresh{false};                     /**< The mean has not been delivered. */
     std::atomic<bool> mismatch{false};                  /**< Not yet taken. */
+    std::atomic<bool> refused{false};                   /**< Not yet taken. */
 
     /** @return True if the address names the signal of an input (no attribute, or `signal`). */
     bool to_signal() const
@@ -56,16 +59,28 @@ struct AudioSend::Impl {
         std::lock_guard<std::recursive_mutex> lock(mutex);
         if (auto* input = dynamic_cast<AudioInput*>(object)) {
             if (to_signal()) {
-                input->add_source(signal);
-                inputs[node.str()] = Fed{input, input->source_remover()};
+                if (input->add_source(signal)) {
+                    inputs[node.str()] = Fed{input, input->source_remover()};
+                } else {
+                    refused.store(true);
+                }
             }
+        } else if (is_value(object)) {
+            values.insert(node.str());
         }
+    }
+
+    /** @param object An object. @return True if it is a data node that gets the mean (not an input or an output). */
+    static bool is_value(Object* object)
+    {
+        return dynamic_cast<Data*>(object) != nullptr && dynamic_cast<AudioInput*>(object) == nullptr && dynamic_cast<AudioOutput*>(object) == nullptr;
     }
 
     /** Lets a node go. @param node Its address. */
     void remove(const jamoma::Address& node)
     {
         std::lock_guard<std::recursive_mutex> lock(mutex);
+        values.erase(node.str());
         const auto it = inputs.find(node.str());
         if (it == inputs.end()) {
             return;
@@ -99,6 +114,8 @@ void AudioSend::set_address(const jamoma::Address& address)
         std::lock_guard<std::recursive_mutex> lock(impl_->mutex);
         impl_->watch.reset();
         impl_->release_inputs();
+        impl_->values.clear();
+        impl_->refused.store(false);
         impl_->address = address;
     }
     if (address.empty()) {
@@ -166,6 +183,9 @@ bool AudioSend::deliver()
         if (!impl_->to_signal() && !impl_->address.attribute().empty() && impl_->address.attribute() != "value") {
             return false;
         }
+        if (impl_->values.empty()) {
+            return false;
+        }
         address = impl_->address;
     }
     if (address.empty()) {
@@ -173,14 +193,15 @@ bool AudioSend::deliver()
     }
     bool sent = false;
     for (const Node* node : impl_->ns.find(address)) {
-        auto* data = dynamic_cast<Data*>(node->object());
-        if (data != nullptr && dynamic_cast<AudioInput*>(data) == nullptr && dynamic_cast<AudioOutput*>(data) == nullptr) {
-            data->command(Value{Atom(mean)});
+        if (Impl::is_value(node->object())) {
+            static_cast<Data*>(node->object())->command(Value{Atom(mean)});
             sent = true;
         }
     }
     return sent;
 }
+
+bool AudioSend::take_refused() noexcept { return impl_->refused.exchange(false); }
 
 bool AudioSend::take_mismatch() noexcept { return impl_->mismatch.exchange(false); }
 

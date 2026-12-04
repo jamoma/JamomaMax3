@@ -31,6 +31,9 @@ public:
     /** @param channels The channels of each signal, 1 to 32 (clipped). */
     explicit Crossfade(std::size_t channels);
 
+    /** @param requested Any number, as an argument of the object gives it. @return The channels it stands for: 1 to 32; not a finite number gives 1. */
+    static std::size_t channel_count(double requested) noexcept;
+
     /** @return The channels. */
     std::size_t channels() const noexcept { return channels_; }
 

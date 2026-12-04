@@ -254,6 +254,50 @@ TEST_CASE("audio_send_the_sixty_fifth_sender_is_ignored", "[audio]")
     CHECK(out.back() == static_cast<double>(jamoma::audio::kMaxInputSources - 1));
 }
 
+/** A sender that an input has no place for says so, once; the senders that were taken in do not. */
+TEST_CASE("audio_send_says_when_an_input_has_no_place_for_it", "[audio]")
+{
+    Rig r;
+    std::vector<std::unique_ptr<AudioSend>> senders;
+    for (std::size_t i = 0; i < jamoma::audio::kMaxInputSources; ++i) {
+        senders.push_back(std::make_unique<AudioSend>(r.ns));
+        senders.back()->set_address(Address::parse("/m/audio/in.L"));
+        CHECK_FALSE(senders.back()->take_refused());
+    }
+    r.send.set_address(Address::parse("/m/audio/in.L"));
+    CHECK(r.send.take_refused());
+    CHECK_FALSE(r.send.take_refused());
+    senders.front()->set_address(Address::parse("/m/audio/in.L"));   // one that has its place asks again
+    CHECK_FALSE(senders.front()->take_refused());
+    senders.pop_back();
+    r.send.set_address(Address::parse("/m/audio/in.L"));
+    CHECK_FALSE(r.send.take_refused());
+}
+
+/** A data node that comes, goes and comes back after the address was set gets the mean while it is there. */
+TEST_CASE("audio_send_follows_a_data_node_that_comes_and_goes", "[audio]")
+{
+    Rig r;
+    r.send.set_address(Address::parse("/m/level"));
+    const std::vector<double> b(kBlock, 0.25);
+    const double* pb = b.data();
+    r.send.process(&pb, kBlock);
+    CHECK_FALSE(r.send.deliver());
+    jamoma::Data level(jamoma::Service::Parameter);
+    level.set_type(jamoma::DataType::Decimal);
+    for (int round = 0; round < 2; ++round) {
+        {
+            const auto sub = r.ns.subscribe(Address::parse("/m/level"), level);
+            level.command({0.0});
+            r.send.process(&pb, kBlock);
+            CHECK(r.send.deliver());
+            CHECK(level.get_attribute("value").value()[0].as_double() == Catch::Approx(0.25));
+        }
+        r.send.process(&pb, kBlock);
+        CHECK_FALSE(r.send.deliver());
+    }
+}
+
 /** Senders are added and removed from another thread while the audio runs; the sum is always one of the possible ones. */
 TEST_CASE("audio_send_changes_while_audio_runs", "[audio]")
 {

@@ -53,7 +53,7 @@
                     "presentation_rect": [ 50.0, 44.5, 75.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
-                            "parameter_enum": [ "FastMode", "PrecisionMode" ],
+                            "parameter_enum": [ "fastMode", "precisionMode" ],
                             "parameter_longname": "live.menu[1]",
                             "parameter_mmax": 1,
                             "parameter_modmode": 0,
@@ -78,7 +78,7 @@
                     "presentation_rect": [ 50.0, 27.5, 75.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
-                            "parameter_enum": [ "EqualPowerFade", "LinearPowerFade", "SquareRootFade" ],
+                            "parameter_enum": [ "equalPowerFade", "linearPowerFade", "squareRootFade" ],
                             "parameter_longname": "live.menu",
                             "parameter_mmax": 2,
                             "parameter_modmode": 0,

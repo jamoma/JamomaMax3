@@ -76,11 +76,8 @@ public:
     /** Creates the object. @param args The creation atoms: the number of channels (1), then attributes. */
     explicit j_xfade_tilde(const atoms& args = {})
     {
-        long count = 1;
-        if (!args.empty() && args[0].type() != c74::min::message_type::symbol_argument) {
-            count = static_cast<long>(static_cast<double>(args[0]));
-        }
-        channels_ = static_cast<std::size_t>(std::clamp(count, 1L, 32L));
+        const bool given = !args.empty() && args[0].type() != c74::min::message_type::symbol_argument;
+        channels_ = jamoma::audio::Crossfade::channel_count(given ? static_cast<double>(args[0]) : 1.0);
         fade_ = std::make_unique<jamoma::audio::Crossfade>(channels_);
         first_.resize(channels_);
         second_.resize(channels_);

@@ -16,6 +16,7 @@
 #include <memory>
 #include <string>
 
+#include "jamoma/audio/ports.hpp"
 #include "jamoma/audio/send.hpp"
 #include "jamoma/registry.hpp"
 #include "max_address.hpp"
@@ -143,12 +144,22 @@ private:
     timer<timer_options::defer_delivery> deliver_{this, MIN_FUNCTION {
         if (send_) {
             send_->deliver();
+            tell_refusal();
             if (!text_.empty()) {
                 deliver_.delay(2.0);
             }
         }
         return {};
     }};
+
+    /** Posts a warning if an input had no place for the signal. */
+    void tell_refusal()
+    {
+        if (send_->take_refused()) {
+            c74::max::object_warn(maxobj(), "%s already takes in %d signals sent to it: this one is not added", send_->address().str().c_str(),
+                                  static_cast<int>(jamoma::audio::kMaxInputSources));
+        }
+    }
 
     /** Tells the dump outlet where it sends. @param absolute The address. */
     void report(const jamoma::Address& absolute)
@@ -169,6 +180,7 @@ private:
             return;
         }
         send_->set_address(now);
+        tell_refusal();
         if (!now.empty()) {
             report(now);
             deliver_.delay(2.0);

@@ -44,6 +44,8 @@ class data_object : public c74::min::object<Derived> {
     std::string name_;                     /**< The name (relative address). */
     std::string prefix_;                   /**< The address of the model this object lives in, or empty (then it is at the root). */
     Alive alive_;                          /**< Lets deferred calls see that the object is gone. */
+    std::atomic<int> queued_{0};           /**< What waits for the main thread behind a new `address`; while it is not 0, messages queue up behind it. */
+    bool running_queued_ = false;          /**< Main thread: a queued message is running (what it causes in this object runs at once). */
     ContextWatch watch_;                   /**< Finds the model again when it appears later, is replaced or goes. */
     bool joined_ = false;                  /**< True once the patcher has loaded and the model has been looked for. */
     std::atomic<const void*> view_{nullptr}; /**< The view the object belongs to, if it is a parameter or return in one (its changes are reported there). */
@@ -105,25 +107,25 @@ public:
 
     /** A bang outputs the current value. */
     c74::min::message<threadsafe::yes> bang{this, "bang", MIN_FUNCTION {
-        data_.command(jamoma::Value{});
+        in_order([this] { data_.command(jamoma::Value{}); });
         return {};
     }};
 
     /** An integer is a command. */
     c74::min::message<threadsafe::yes> m_int{this, "int", MIN_FUNCTION {
-        data_.command(to_value(args));
+        in_order([this, v = to_value(args)] { data_.command(v); });
         return {};
     }};
 
     /** A float is a command. */
     c74::min::message<threadsafe::yes> m_float{this, "float", MIN_FUNCTION {
-        data_.command(to_value(args));
+        in_order([this, v = to_value(args)] { data_.command(v); });
         return {};
     }};
 
     /** A list is a command. */
     c74::min::message<threadsafe::yes> m_list{this, "list", MIN_FUNCTION {
-        data_.command(to_value(args));
+        in_order([this, v = to_value(args)] { data_.command(v); });
         return {};
     }};
 
@@ -136,6 +138,14 @@ public:
         if (message.size() >= 2 && static_cast<c74::min::symbol>(message[0]) == c74::min::symbol("symbol")) {
             message.erase(message.begin());
         }
+        in_order([this, message] { handle_message(message); });
+        return {};
+    }};
+
+private:
+    /** Handles a message other than bang, int, float, list, inc and dec. @param message The message, its selector first. */
+    void handle_message(const c74::min::atoms& message)
+    {
         const std::string selector = static_cast<c74::min::symbol>(message[0]).c_str();
         c74::max::t_symbol* name = c74::max::gensym(selector.c_str());
         if (selector == "+") {
@@ -149,25 +159,34 @@ public:
         } else {
             data_.command(to_value(message));
         }
-        return {};
-    }};
+    }
+
+public:
 
     /** Increases the value by the step size (times the argument). */
     c74::min::message<threadsafe::yes> inc{this, "inc", MIN_FUNCTION {
-        data_.inc(to_value(args));
+        in_order([this, v = to_value(args)] { data_.inc(v); });
         return {};
     }};
 
     /** Decreases the value by the step size (times the argument). */
     c74::min::message<threadsafe::yes> dec{this, "dec", MIN_FUNCTION {
-        data_.dec(to_value(args));
+        in_order([this, v = to_value(args)] { data_.dec(v); });
         return {};
     }};
 
-    /** Sets the address (name) of the object in the namespace. */
-    c74::min::message<> address{this, "address", MIN_FUNCTION {
+    /**
+     * Sets the address (name) of the object in the namespace. It is changed on the main thread; from the scheduler (Overdrive) the messages that
+     * follow wait behind it, so that each reaches the address that was set before it.
+     */
+    c74::min::message<threadsafe::yes> address{this, "address", MIN_FUNCTION {
         if (!args.empty()) {
-            subscribe(std::string(static_cast<c74::min::symbol>(args[0]).c_str()));
+            const std::string name = static_cast<c74::min::symbol>(args[0]).c_str();
+            if (c74::max::systhread_ismainthread() && (queued_.load() == 0 || running_queued_)) {
+                subscribe(name);
+            } else {
+                queue([this, name] { subscribe(name); });
+            }
         }
         return {};
     }};
@@ -219,6 +238,36 @@ protected:
     }
 
 private:
+    /**
+     * Runs a message now, as it has always been, unless an earlier one is still waiting for the main thread: then it waits behind it.
+     * @param function What the message does.
+     */
+    template <class F>
+    void in_order(F function)
+    {
+        if (queued_.load() == 0 || (c74::max::systhread_ismainthread() && running_queued_)) {
+            function();
+        } else {
+            queue(std::move(function));
+        }
+    }
+
+    /** Runs a function on the main thread after everything queued before it. @param function The function. */
+    template <class F>
+    void queue(F function)
+    {
+        ++queued_;
+        defer_call(this->maxobj(), alive_.weak(), [this, alive = alive_.weak(), function = std::move(function)] {
+            const bool before = running_queued_;
+            running_queued_ = true;
+            function();
+            if (!alive.expired()) { // what an outlet is connected to may have freed this object
+                running_queued_ = before;
+                --queued_;
+            }
+        });
+    }
+
     /**
      * Handles `symbol <attribute> [values]` (a symbol that names an attribute): alone it queries, with values it sets.
      * @param name The attribute name.

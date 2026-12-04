@@ -7,9 +7,9 @@ audio/bypass 0
 audio/gain 0.000000
 audio/mix 100.000000
 audio/mute 0
-mode FastMode
+mode fastMode
 position 1.000000
-shape EqualPowerFade
+shape equalPowerFade
  
 
 #################################
@@ -21,9 +21,9 @@ audio/bypass 0
 audio/gain 0.000000
 audio/mix 100.000000
 audio/mute 0
-mode FastMode
+mode fastMode
 position 1.000000
-shape EqualPowerFade
+shape equalPowerFade
  
 
 #################################
@@ -35,9 +35,9 @@ audio/bypass 0
 audio/gain 0.000000
 audio/mix 100.000000
 audio/mute 0
-mode FastMode
+mode fastMode
 position 2.000000
-shape EqualPowerFade
+shape equalPowerFade
  
 
 #################################
@@ -49,6 +49,6 @@ audio/bypass 0
 audio/gain 0.000000
 audio/mix 100.000000
 audio/mute 0
-mode FastMode
+mode fastMode
 position 1.500000
-shape EqualPowerFade
+shape equalPowerFade

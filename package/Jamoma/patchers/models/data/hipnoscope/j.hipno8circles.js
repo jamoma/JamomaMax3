@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
+
 autowatch = 1;
 
 // Some constants

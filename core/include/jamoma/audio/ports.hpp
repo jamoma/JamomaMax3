@@ -64,8 +64,9 @@ public:
     /**
      * Main thread: another signal that enters this input (a j.send~), added to the cord signal one block late, before mute and bypass. At most
      * kMaxInputSources are taken in; more are ignored. @param source The sender's signal; the same one is added once.
+     * @return False if the input had no place for it.
      */
-    void add_source(std::shared_ptr<SharedSignal> source);
+    bool add_source(std::shared_ptr<SharedSignal> source);
     /** Main thread: stops adding a signal. @param source The signal passed to add_source(); unknown: nothing. */
     void remove_source(const SharedSignal* source);
     /**

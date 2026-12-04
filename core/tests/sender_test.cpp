@@ -8,6 +8,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <limits>
 #include <memory>
 #include <string>
 #include <vector>
@@ -262,4 +263,32 @@ TEST_CASE("a model's preset:new is reached through its address")
     REQUIRE(m.presets().recall("1").found);
     CHECK(a.data.value() == Value{f(20.0)});
     CHECK_FALSE(s.send(Value{})); // no name
+}
+
+/** Keys and factors that are not finite numbers must neither be undefined behaviour nor turn values into NaN; a position of digits too long for any integer names nothing. */
+TEST_CASE("preset keys and factors that are not finite are refused or ignored")
+{
+    Namespace ns;
+    Model m(ns, Address::parse("/m"));
+    Param a(ns, "/m/a");
+    a.data.command(Value{f(10.0)});
+    m.presets().new_preset("ten");
+    a.data.command(Value{f(20.0)});
+    m.presets().new_preset("twenty");
+    const double inf = std::numeric_limits<double>::infinity();
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    Sender mix(ns);
+    mix.set_address(Address::parse("/m:preset:mix"));
+    CHECK_FALSE(mix.send(Value{f(nan), f(1.0)}));
+    CHECK_FALSE(mix.send(Value{f(inf), f(1.0)}));
+    // a factor that is not finite counts as 0
+    REQUIRE(mix.send(Value{Atom("ten"), f(inf), Atom("twenty"), f(1.0)}));
+    CHECK(a.data.value() == Value{f(20.0)});
+    CHECK_FALSE(m.presets().recall("99999999999999999999999999").found);
+    Sender make(ns);
+    make.set_address(Address::parse("/m:preset:new"));
+    REQUIRE(make.send(Value{f(nan), Atom("first")}));
+    CHECK(m.presets().names().front() == "first");
+    REQUIRE(make.send(Value{f(inf), Atom("last")}));
+    CHECK(m.presets().names().back() == "last");
 }

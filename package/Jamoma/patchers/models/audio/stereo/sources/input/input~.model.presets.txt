@@ -4,9 +4,9 @@
 # "edit a comment"
 source soundfile
 audio/gain 0.
-balance/mode FastMode
+balance/mode fastMode
 balance/position 0.000000
-balance/shape EqualPower
+balance/shape equalPower
 clicktrain/rate 1.000000
 file/loop 1
 file/play 0

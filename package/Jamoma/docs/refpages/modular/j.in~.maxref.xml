@@ -95,9 +95,12 @@ When <at>
 		</objarg>
 	</objarglist>
 	<methodlist>
-		
-		
-		</methodlist>
+		<method name="anything">
+			<arglist />
+			<digest>Send a message to the model</digest>
+			<description>A message in the signal inlet that starts with the name of a parameter or message of the model goes to it, as <m>gain -6</m>; <m>name:attribute value</m> sets an attribute. Other messages are ignored.</description>
+		</method>
+	</methodlist>
 	<attributelist>
 		<attribute name="bypass" get="1" set="1" type="int" size="1">
 			<digest>

@@ -34,6 +34,9 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **Fixed:** `j.send` without an address sends each message to the address it names; it kept the first one, so only the first threshold action of a `mapper` worked.
 - **Fixed:** `j.send`, `j.remote` and `j.receive` handle messages from the scheduler (Overdrive) in the order they arrive; a value after `address`
   could reach the previous or the last address.
+- **Fixed:** `j.parameter`, `j.message` and `j.return` likewise handle values and `address` from the scheduler in the order they arrive.
+- **Changed:** the values of `shape` and `mode` of `balance~` and `panning~` and the shapes of `crossfade~` start with a small letter (`equalPower`,
+  `precisionMode`, `linearPowerFade`). Presets, patches and cue scripts that write the capitalised names must be changed.
 - **The namespace browser is a menu** (`j.namespace_menu`): submenus follow the addresses, and a `mapper` offers only what its input or output can use.
 - **The mapper views** set the minimum and maximum from the range of what is chosen as input or output.
 - **The `mapper` views** have a button that clears the input or the output; setting `output` to `none` now releases it.
@@ -46,7 +49,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **Audio controls in `j.ui`:** gain and mix dials and mute and bypass buttons, and the messages `gain`, `mix`, `mute` and `bypass`. A double click on a dial gives its default value.
 - **`j.receive~`** receives audio by address, for example the meters of a view.
 - **`j.send~`** sends audio to an address without a patch cord: to a `j.in~` (added to what enters, one block late) or to a value object (the mean of each block).
-- **`j.xfade~`** crossfades two signals of one to 32 channels with a position (a float, or the first sample of a signal for each block); attributes `shape` (EqualPower, Linear, SquareRoot) and `mode` (LookupTable, Calculate).
+- **`j.xfade~`** crossfades two signals of one to 32 channels with a position (a float, or the first sample of a signal for each block); attributes `shape` (equalPower, linear, squareRoot) and `mode` (lookupTable, calculate).
 - **Audio in models:** `j.in~` and `j.out~`, with mute, bypass, wet/dry mix and gain that change without clicks, and the model parameters `audio/mute`, `audio/bypass`, `audio/mix` and `audio/gain`.
 - **The remaining dataspaces:** `color`, `angle`, `distance`, `speed`, `orientation` and `none`, and the `speed` unit of `time`. All dataspaces of the old library are now built.
 - **`j.namespace` filters** (`filter/set`, `filter/remove`, `filter/info`, `@filter/list`).

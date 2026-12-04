@@ -66,7 +66,7 @@ bool Sender::send(const Value& value)
                     if (key.is_symbol()) {
                         weighted.emplace_back(key.as_symbol(), 0.0);
                     } else if (key.is_number()) {
-                        weighted.emplace_back(std::to_string(static_cast<long long>(key.as_double())), 0.0);
+                        weighted.emplace_back(std::to_string(key.as_int()), 0.0);
                     } else {
                         pairs = false;
                     }
@@ -86,7 +86,7 @@ bool Sender::send(const Value& value)
                 if (value.size() > at && value[at].is_symbol()) {
                     std::optional<std::size_t> position;
                     if (placed) {
-                        const long long p = static_cast<long long>(value[0].as_double());
+                        const std::int64_t p = value[0].as_int(); // safe for any number
                         position = p >= 1 ? static_cast<std::size_t>(p - 1) : 0;
                     }
                     reached = model->presets().new_preset(value[at].as_symbol(), position) || reached;

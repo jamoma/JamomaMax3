@@ -221,3 +221,16 @@ TEST_CASE("crossfade: four instances are cheap")
     const double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
     CHECK(seconds < 2.0);
 }
+
+/** The channel argument of j.xfade~ is any number a patcher may give: it is brought into 1 to 32 without an undefined conversion. */
+TEST_CASE("crossfade channel count from any number")
+{
+    using jamoma::audio::Crossfade;
+    CHECK(Crossfade::channel_count(2.0) == 2);
+    CHECK(Crossfade::channel_count(3.9) == 3);
+    CHECK(Crossfade::channel_count(0.0) == 1);
+    CHECK(Crossfade::channel_count(-1e300) == 1);
+    CHECK(Crossfade::channel_count(1e300) == 32);
+    CHECK(Crossfade::channel_count(std::numeric_limits<double>::infinity()) == 1);
+    CHECK(Crossfade::channel_count(std::numeric_limits<double>::quiet_NaN()) == 1);
+}

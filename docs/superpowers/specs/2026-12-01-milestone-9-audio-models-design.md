@@ -148,7 +148,7 @@ controls ramped over 10 ms; gain is linear in `j.out~`) apply to these models to
 
 - **Core unit tests** for the sending: a signal added to an input, several senders summed, one block late in both processing orders, a sender or a
   target created and removed from another thread, mute and bypass of the receiving `j.in~`, the mean of a block to a data node, no sender without
-  an address, a different block size or sample rate contributes silence (as for `j.receive~`). Core unit tests for `j.xfade~` (all shapes and modes, positions at the ends and the middle, several channel counts, mute and bypass ramps, a
+  an address, a different block size or sample rate contributes silence (as for `j.receive~`). Core unit tests for `j.xfade~` (all shapes and modes, positions at the ends and the middle, several channel counts, a
   position signal and a float).
 - **Max tests**, quiet, built with `tools/maxtest/make_test.py` and measured as in milestone 6: each model loads, its parameters reach the signal (a
   value from the address to measured samples), a preset recalls, `delay~` delays by the stated amount, `tremolo~` modulates at its frequency,

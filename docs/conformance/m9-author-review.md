@@ -23,6 +23,8 @@ of the model, and whether the name `clear` is taken at the top of a model by som
 
 **To decide.** Find the cause, or keep the model as imported and rename the message (a change from the old model).
 
+**Solved** (3 December 2026): the cause was that `j.message clear` in `echo~` kept the instance number `clear.2`, which it got while a submodel's `clear` held the plain name; a value object now takes the plain name again (see `docs/changes.md`). Checked once with `j.send /ec/clear`.
+
 ## Capital letters in the names of enumerated values (`j.xfade~` `shape`, `mode`)
 
 **Seen.** The attributes `shape` and `mode` of `j.xfade~` are set by name or by number: `EqualPower`, `Linear`, `SquareRoot` and `LookupTable`, `Calculate`
@@ -35,6 +37,8 @@ The models are not affected: `crossfade~` sends the numbers 0 and 1, and its par
 Where it is written: `externals/j.xfade~/j.xfade~.cpp` (`enum_index` and the two `enum_map`s), the reference page of `j.xfade~` and its Max test.
 
 **Decided** (3 December 2026): the names start with a small letter: `equalPower`, `linear`, `squareRoot`, `lookupTable`, `calculate`. Done in `j.xfade~`.
+
+**Done also** (3 December 2026): the values of `balance~`, `panning~` and `crossfade~` start with a small letter too (see `docs/changes.md`).
 
 ## Look at the `hipnoscope` view
 

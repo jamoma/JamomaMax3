@@ -430,7 +430,7 @@
 						49.0
 					],
 					"style": "",
-					"text": "j.parameter shape @type string @description \"Choose the shape of the crossfade: EqualPowerFade, LinearPowerFade or SquareRootFade\"",
+					"text": "j.parameter shape @type string @description \"Choose the shape of the crossfade: equalPowerFade, linearPowerFade or squareRootFade\"",
 					"varname": "shape[1]"
 				}
 			},
@@ -632,7 +632,7 @@
 										22.0
 									],
 									"style": "",
-									"text": "sel FastMode PrecisionMode"
+									"text": "sel fastMode precisionMode"
 								}
 							}
 						],
@@ -896,7 +896,7 @@
 										20.0
 									],
 									"style": "",
-									"text": "sel EqualPowerFade LinearPowerFade SquareRootFade"
+									"text": "sel equalPowerFade linearPowerFade squareRootFade"
 								}
 							},
 							{
