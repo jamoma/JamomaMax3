@@ -21,6 +21,7 @@
 #include "jamoma/data.hpp"
 #include "jamoma/registry.hpp"
 #include "jamoma/version.hpp"
+#include "max_address.hpp"
 #include "max_atoms.hpp"
 #include "max_clock.hpp"
 #include "max_context.hpp"
@@ -96,7 +97,7 @@ public:
     }
 
     c74::min::inlet<> input{this, "(anything) value or message"};         /**< The inlet. */
-    c74::min::outlet<> data_out{this, "(anything) the value"};            /**< Outlet 0: the value. */
+    dump_outlet data_out{this, "(anything) the value"};                   /**< Outlet 0: the value. */
     dump_outlet dump_out{this, "(anything) dump"};                        /**< Outlet 1: the dump outlet (attribute queries answer here). */
 
     /** After construction: registers the second outlet as the dumpout, where Max sends the answers to `get<attribute>` queries. */
@@ -344,15 +345,8 @@ private:
         if (const void* view = view_) { // first: what the outlet is connected to may free this object
             jamoma::Registry::instance().views().report(view, name_, v);
         }
-        if (v.empty()) {
-            data_out.send("bang");
-        } else if (v.size() == 1 && v[0].is_int()) {
-            data_out.send(static_cast<c74::max::t_atom_long>(v[0].as_int()));
-        } else if (v.size() == 1 && v[0].is_float()) {
-            data_out.send(v[0].as_double());
-        } else {
-            data_out.send(to_atoms(v));
-        }
+        // Not through Min's send(): on Windows t_atom_long is `long long`, for which Min has no overload, and an integer would leave as a list.
+        jamoma_max::output_value(data_out.max_outlet(), v);
     }
 
 };

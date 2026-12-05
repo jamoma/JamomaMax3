@@ -121,6 +121,12 @@ target_compile_definitions(jamoma_core_tests PRIVATE JAMOMA_TEST_DATA="${CMAKE_C
 add_executable(registry_exit_test tests/registry_exit_test.cpp)
 target_link_libraries(registry_exit_test PRIVATE jamoma::core)
 add_test(NAME registry_outlives_static_destruction COMMAND registry_exit_test)
+if(WIN32)
+    # It finds jamoma_core.dll only through PATH too. Without this it passes only in a ctest run that happens to discover the tests below,
+    # which leaves their DL_PATHS in the PATH of ctest itself; otherwise Windows shows a "DLL not found" dialog.
+    set_tests_properties(registry_outlives_static_destruction PROPERTIES
+        ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:${JAMOMA_PACKAGE_DIR}/support")
+endif()
 
 # PRE_TEST: discover at ctest time, because the Xcode generator signs the binary only after post-build steps run.
 # DL_PATHS: on Windows the test executable finds jamoma_core.dll only through PATH (there is no rpath).
