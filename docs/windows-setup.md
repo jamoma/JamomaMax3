@@ -1,7 +1,7 @@
 # Setting up a Windows computer for testing JamomaMax3
 
-Written 4 December 2026, from the build files and scripts of the repository. **None of the steps below has been tried on a Windows computer.** CI builds
-the package on Windows and runs the unit tests, the tool tests and the Doxygen check; the externals have never been loaded in Max on Windows.
+Written 4 December 2026, from the build files and scripts of the repository. **On a Windows computer only steps 3 and 4 have been tried** (see step 10).
+CI builds the package on Windows and runs the unit tests, the tool tests and the Doxygen check; the externals have never been loaded in Max on Windows.
 Correct this file as you go.
 
 All commands are for PowerShell.
@@ -124,3 +124,25 @@ from a model that is there.
 ## 10. Notes from the runs
 
 Write down here what failed and what was changed: Windows, Max, Visual Studio and CMake versions first.
+
+### 5 December 2026: build and unit tests (steps 3 and 4)
+
+Versions: Windows 11 Pro 26H2 (10.0.26300), Max 9.2.2, Visual Studio Community 2026 (MSVC 19.52.37029, Windows SDK 10.0.26100), CMake 4.4.4,
+Git 2.56.1, Python 3.13.17, Doxygen 1.18.0 (without Graphviz).
+
+**Nothing failed, and nothing had to be changed**, at commit 9551321:
+
+| Step | Result |
+|---|---|
+| `cmake --preset windows` | succeeded, no warnings |
+| `cmake --build --preset windows` | succeeded, no errors or warnings; all 41 externals built |
+| `ctest --preset windows` | 635 of 635 passed (97 s) |
+| `tools/inventory` tests | 9 run, 1 skipped (`JAMOMA_OLD` not set: no old package) |
+| `tools/package` tests | 71 run, 9 skipped (`install_editors` is for macOS) |
+| `tools/conformance` tests | 7 passed |
+| `--target docs` | succeeded |
+
+The repository was already cloned, with its submodules and `core.longpaths` on, in a folder under `Documents\Development` (62 characters); the long
+path caused no trouble. It was then copied, without `build`, to `C:\dev\JamomaMax3`, where all of the above gave the same results.
+
+Steps 5 and later have not been tried.
