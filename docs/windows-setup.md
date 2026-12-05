@@ -1,7 +1,7 @@
 # Setting up a Windows computer for testing JamomaMax3
 
-Written 4 December 2026, from the build files and scripts of the repository. **On a Windows computer only steps 3 and 4 have been tried** (see step 10).
-CI builds the package on Windows and runs the unit tests, the tool tests and the Doxygen check; the externals have never been loaded in Max on Windows.
+Written 4 December 2026, from the build files and scripts of the repository. **On a Windows computer only steps 3 to 5 have been tried** (step 10).
+CI builds the package on Windows and runs the unit tests, the tool tests and the Doxygen check. In Max on Windows only the smoke test has been run.
 Correct this file as you go.
 
 All commands are for PowerShell.
@@ -74,8 +74,12 @@ exists) and be closed.
 powershell -File scripts\max-smoke.ps1 -PatcherDir tests\smoke\quit_live_objects -Expected "live objects loaded"
 ```
 
-The script has never been run; expect to fix it. It expects Max at `C:\Program Files\Cycling '74\Max 9\Max.exe`. If PowerShell refuses to run it
-because of the execution policy, allow it for that one run. `-OddPath` and `-NoLoader` give two more cases.
+The script expects Max at `C:\Program Files\Cycling '74\Max 9\Max.exe`. If PowerShell refuses to run it because of the execution policy, allow it
+for that one run. `-OddPath` and `-NoLoader` give two more cases. If Max does not quit by itself, the script leaves it running and says what to remove
+by hand afterwards.
+
+`PASS` only says that the patcher loaded and that Max quit cleanly, not that every object was created: search the log of the run for ` error]` too
+(`%APPDATA%\Cycling '74\Max 9\Logs\Max.log`). With `-NoLoader`, one error saying that `j.loader` is not attached is expected.
 
 ## 6. Install the package in Max
 
@@ -118,7 +122,8 @@ from a model that is there.
   ```
 
   Then link `C:\dev\max-test` and `C:\dev\JamomaMax3\tests\integration\JamomaIntegrationTests` into the Max Packages folder, as in step 6.
-- To find out: where Max writes its log (probably `%APPDATA%\Cycling '74\Max 9\Logs\Max.log`) and where max-test writes its results database.
+- Max writes its log to `%APPDATA%\Cycling '74\Max 9\Logs\Max.log`; earlier runs are in `Max.1.log` and so on.
+- To find out: where max-test writes its results database.
 - Until the runner works, single test patchers can be opened by hand.
 
 ## 10. Notes from the runs
@@ -145,4 +150,24 @@ Git 2.56.1, Python 3.13.17, Doxygen 1.18.0 (without Graphviz).
 The repository was already cloned, with its submodules and `core.longpaths` on, in a folder under `Documents\Development` (62 characters); the long
 path caused no trouble. It was then copied, without `build`, to `C:\dev\JamomaMax3`, where all of the above gave the same results.
 
-Steps 5 and later have not been tried.
+### 5 December 2026: smoke test in Max (step 5)
+
+| Case | Result | Errors in the Max log |
+|---|---|---|
+| plain | passed | none |
+| `-OddPath` | passed | none |
+| `-NoLoader` | passed | one, as expected: `j.loader` is not attached |
+
+In all cases Max quit by itself with exit code 0, and no Max crash was found in the Windows event log or in `CrashDumps`. Runs after the first logged
+`crash recovery: patcher no longer exists` for the temporary patcher of an earlier run; why Max looks for it is not known.
+
+Changes to `scripts/max-smoke.ps1`:
+
+- It no longer kills a Max that does not quit (see the working rules in `CLAUDE.md`). No run has gone that way yet.
+- `-OddPath` used a garbled folder name, because Windows PowerShell 5.1 reads a script without a byte order mark as ANSI. The non-ASCII letter is now
+  built from its number.
+
+On section 8: without the warning in the plain case, and with it exactly once in the `-NoLoader` case, the externals seem to share one registry with
+each other and with `j.loader`. Whether `j.receive` and `j.send` reach a model has not been checked.
+
+Steps 6 and later have not been tried.
