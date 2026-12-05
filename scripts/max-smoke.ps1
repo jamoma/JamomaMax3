@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
 #
-# Windows counterpart of max-smoke.sh. UNTESTED: written without access to a Windows machine.
+# Windows counterpart of max-smoke.sh.
 #
 #   scripts\max-smoke.ps1 [-OddPath] [-NoLoader] -PatcherDir <dir with smoke.maxpat and smoke.js> -Expected "<line>"
 #
@@ -28,7 +28,9 @@ if (Test-Path $link) { Write-Error "$link already exists; not touching it"; exit
 
 $work = Join-Path ([System.IO.Path]::GetTempPath()) ("jamoma-smoke-" + [guid]::NewGuid())
 New-Item -ItemType Directory $work | Out-Null
-$stageRoot = if ($OddPath) { Join-Path $documents "Jamoma smoke Åpen\Packages-target" } else { Join-Path $work "stage" }
+# Windows PowerShell 5.1 reads a script without a byte order mark as ANSI, so the non-ASCII letter is built from its number.
+$oddRoot = Join-Path $documents ("Jamoma smoke " + [char]0x00C5 + "pen")
+$stageRoot = if ($OddPath) { Join-Path $oddRoot "Packages-target" } else { Join-Path $work "stage" }
 New-Item -ItemType Directory -Force $stageRoot | Out-Null
 Copy-Item -Recurse (Join-Path $root "package\Jamoma") (Join-Path $stageRoot "Jamoma")
 if ($NoLoader) { Get-ChildItem (Join-Path $stageRoot "Jamoma\extensions") -Filter "j.loader.*" | Remove-Item -Force }
@@ -51,9 +53,15 @@ try {
     if ($status -eq 0) { Write-Output "PASS: '$got', exit 0" }
 }
 finally {
-    if ($proc -and -not $proc.HasExited) { $proc.Kill() }
-    if (Test-Path $link) { (Get-Item $link).Delete() }
-    if ($OddPath) { Remove-Item -Recurse -Force (Join-Path $documents "Jamoma smoke Åpen") -ErrorAction SilentlyContinue }
-    Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
+    if ($proc -and -not $proc.HasExited) {
+        # Never kill Max: it saves a recovery workspace and opens these patchers again at the next start.
+        Write-Output "Max is still running. Quit it by hand, then remove the link '$link' (not its target) and the folder '$work'."
+        if ($OddPath) { Write-Output "Also remove '$oddRoot'." }
+    }
+    else {
+        if (Test-Path $link) { (Get-Item $link).Delete() }
+        if ($OddPath) { Remove-Item -Recurse -Force $oddRoot -ErrorAction SilentlyContinue }
+        Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
+    }
 }
 exit $status
