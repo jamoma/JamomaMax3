@@ -5,6 +5,9 @@
  * @file j.in.cpp
  * @brief j.in (data): the way a model receives data from outside. Values pass through, and the last one is visible in the namespace.
  *
+ * A message that names a parameter or message of the model, or is one of j.model itself (`preset:new` and the like), goes there instead of
+ * out of the outlet, as in the old Jamoma; so a model takes such messages in its inlet.
+ *
  * The object registers a node `data/in.<instance>` in its model (a `Data` of type generic that holds the last value). Attributes `mute`
  * (nothing passes) and `bypass` (stored only: the link to the `j.out` of the same instance is not built yet). See
  * docs/inventory/j.in-j.out.md.
@@ -19,6 +22,7 @@
 #include "jamoma/data.hpp"
 #include "jamoma/registry.hpp"
 #include "max_address.hpp"
+#include "max_model_forward.hpp"
 #include "max_queries.hpp"
 
 using namespace c74::min;
@@ -89,7 +93,7 @@ public:
         pass(jamoma_max::to_value(args));
         return {};
     }};
-    /** Any other message passes, or sets an attribute by name (`mute 1`). */
+    /** Any other message sets an attribute by name (`mute 1`), goes to the model if it is meant for it (see send_to_model()), or passes. */
     message<threadsafe::yes> m_anything{this, "anything", MIN_FUNCTION {
         atoms message = args;
         if (message.size() >= 2 && static_cast<symbol>(message[0]) == symbol("symbol")) {
@@ -106,7 +110,7 @@ public:
                     bypass = number;
                 }
             });
-        } else {
+        } else if (!send_to_model(message)) {
             pass(jamoma_max::to_value(message));
         }
         return {};
@@ -127,6 +131,37 @@ private:
         const std::string prefix = model != nullptr ? model->address().str() : std::string();
         subscription_ = jamoma::Subscription();
         subscription_ = jamoma::Registry::instance().names().subscribe(jamoma::Address::parse(prefix + "/data/in." + instance_), node_);
+    }
+
+    /**
+     * Hands a message to the model if it names a parameter or message of it, or is one of j.model itself. Muting does not stop these.
+     * @param message The message, its selector first. @return True if it was meant for the model: it does not pass then.
+     */
+    bool send_to_model(const atoms& message)
+    {
+        const jamoma::Model* model = jamoma_max::find_model(maxobj());
+        if (model == nullptr) {
+            return false;
+        }
+        const std::string selector = static_cast<symbol>(message[0]).c_str();
+        if (jamoma_max::is_model_object_message(selector)) {
+            jamoma_max::run_on_main(maxobj(), alive_.weak(), [this, message] { jamoma_max::send_to_model_object(maxobj(), message); });
+            return true;
+        }
+        if (jamoma_max::find_in_model(*model, selector) == nullptr) {
+            return false;
+        }
+        if (selector.find(':') == std::string::npos) {
+            jamoma_max::forward_to_model(*model, message); // a value: on the thread that sends it, as the others
+        } else {
+            // Setting an attribute of a parameter goes through the core's Sender, which is for the main thread.
+            jamoma_max::run_on_main(maxobj(), alive_.weak(), [this, message] {
+                if (const jamoma::Model* now = jamoma_max::find_model(maxobj())) {
+                    jamoma_max::forward_to_model(*now, message);
+                }
+            });
+        }
+        return true;
     }
 
     /** Sends a value into the model unless muted. @param in The incoming value. */
