@@ -7,7 +7,7 @@
  *
  * `j.in~ [instance]`: one signal inlet and one outlet that goes to the algorithm. The object is the node `audio/in[.instance]` of its model (a
  * jamoma::audio::AudioInput) with the attributes `mute` and `bypass`, which are reached by address too (`j.send`, the model's `audio/mute` and
- * `audio/bypass`). A message in the inlet goes to the parameter or message of the model it names (`anything`). While either is on, silence goes to the algorithm; while bypassed, the j.out~ of the same instance passes on what entered here.
+ * `audio/bypass`). A message in the inlet goes to the parameter or message of the model it names, or, if it is one of j.model's own (`preset:new` and the like), to j.model (`anything`). While either is on, silence goes to the algorithm; while bypassed, the j.out~ of the same instance passes on what entered here.
  */
 
 #include "c74_min.h"
@@ -88,11 +88,14 @@ public:
 
     /**
      * `<name> <value...>`: as in the old Jamoma, a message in the inlet that is the name of a parameter or message of the model (relative to the
-     * model, `<name>:<attribute>` for an attribute) goes to it, so an audio model takes messages in its leftmost inlet next to the signal. Other messages are ignored.
+     * model, `<name>:<attribute>` for an attribute) goes to it, so an audio model takes messages in its leftmost inlet next to the signal. The messages
+     * of j.model itself (presets, state and so on) go to the j.model object, also as in the old Jamoma. Other messages are ignored.
      */
     message<> anything{this, "anything", MIN_FUNCTION {
         if (const jamoma::Model* model = jamoma_max::find_model(maxobj())) {
-            jamoma_max::forward_to_model(*model, args);
+            if (!jamoma_max::forward_to_model(*model, args)) {
+                jamoma_max::run_on_main(maxobj(), alive_.weak(), [this, message = args] { jamoma_max::send_to_model_object(maxobj(), message); });
+            }
         }
         return {};
     }};

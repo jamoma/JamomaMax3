@@ -186,4 +186,15 @@ Two faults were found and fixed:
 No sound at first had nothing to do with Jamoma: the laptop's speakers were muted in Windows. Max plays through `ad_portaudio Windows WASAPI` at
 48000 Hz.
 
-Steps 8 and 9 have not been tried.
+### 5 December 2026: checks by hand (step 7)
+
+Passed: no errors at start, help patchers without missing objects, reference pages, `j.send` and `j.receive` reaching a model's parameters, a model
+view following them, the drawing and menus of `j.ui`, `soundfile~` and other audio models, the `hipnoscope` view, and quitting without a crash.
+
+Failed at first: `preset:new`, `preset:write` and `preset:read` sent into the leftmost inlet of `degrade~.model` did nothing. Not a Windows fault:
+`j.in~` passed on only the names of parameters and messages, and dropped the messages of `j.model`, which the old `j.in~` passed on. Fixed in `j.in~`;
+the preset messages then worked in Max. There is no Max test for it yet.
+
+Section 8: `j.send` and `j.receive` reach a model, so the copies of `jamoma_core.dll` next to the externals work as one in this install.
+
+Step 9 has not been tried.

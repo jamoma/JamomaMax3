@@ -5,7 +5,7 @@
 		Jamoma model audio input
 	</digest>
 	<description>
-		<o>j.in~</o> is an input conduit for audio signals in a Jamoma model (much like <o>j.in</o> is for control signals). It allows to turn on or off audio signal sent to the model or bypass audio signal processing in the model when used in combination with <o>j.out~</o>. It also passes parameters or messages value changes sent to the model inlet to the addressed parameter or message
+		<o>j.in~</o> is an input conduit for audio signals in a Jamoma model (much like <o>j.in</o> is for control signals). It allows to turn on or off audio signal sent to the model or bypass audio signal processing in the model when used in combination with <o>j.out~</o>. It also passes parameters or messages value changes sent to the model inlet to the addressed parameter or message, and messages such as preset:new to j.model
 	</description>
 	<discussion>
 		Audio input and output management provided by <o>j.in~</o> and <o>j.out~</o> are part of the services enabled by the  <link type="tutorial" name="amenities" module="jamoma">amenities</link> feature of a Jamoma model. When a model's <at>
