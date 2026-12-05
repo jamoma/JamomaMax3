@@ -1,8 +1,8 @@
 # Setting up a Windows computer for testing JamomaMax3
 
-Written 4 December 2026, from the build files and scripts of the repository. **On a Windows computer only steps 3 to 5 have been tried** (step 10).
-CI builds the package on Windows and runs the unit tests, the tool tests and the Doxygen check. In Max on Windows only the smoke test has been run.
-Correct this file as you go.
+Written 4 December 2026, from the build files and scripts of the repository. **Tried on Windows: steps 3 to 6, and part of step 7** (see step 10). CI
+builds the package on Windows and runs the unit tests, the tool tests and the Doxygen check. The Max tests have not been run on Windows. Correct this
+file as you go.
 
 All commands are for PowerShell.
 
@@ -170,4 +170,31 @@ Changes to `scripts/max-smoke.ps1`:
 On section 8: without the warning in the plain case, and with it exactly once in the `-NoLoader` case, the externals seem to share one registry with
 each other and with `j.loader`. Whether `j.receive` and `j.send` reach a model has not been checked.
 
-Steps 6 and later have not been tried.
+### 5 December 2026: install and first checks by hand (steps 6 and 7)
+
+The package was linked into Max as in step 6; Max started with no errors. Max quit without a crash. The other checks of step 7 are not finished.
+
+Two faults were found and fixed:
+
+- **Integers left the data objects as lists.** Opening the help patcher of `j.model` posted `doesn't understand "list"` from the `degrade~` objects.
+  Min's `send()` has no overload for `t_atom_long`, which is `long` on macOS but `long long` on Windows, so an integer went out as a list of one.
+  `print` shows both alike. The data objects now send through `jamoma_max::output_value`. After the rebuild the help patcher opened without errors.
+  Do not pass a `t_atom_long` to Min's `send()`.
+- **`registry_outlives_static_destruction` could not find `jamoma_core.dll`** (a Windows dialog, exit code `0xc0000135`) in a `ctest` run that did not
+  also discover the other tests anew; it had passed only after fresh builds. The test now gets the DLL folder in its own `PATH`.
+
+No sound at first had nothing to do with Jamoma: the laptop's speakers were muted in Windows. Max plays through `ad_portaudio Windows WASAPI` at
+48000 Hz.
+
+### 5 December 2026: checks by hand (step 7)
+
+Passed: no errors at start, help patchers without missing objects, reference pages, `j.send` and `j.receive` reaching a model's parameters, a model
+view following them, the drawing and menus of `j.ui`, `soundfile~` and other audio models, the `hipnoscope` view, and quitting without a crash.
+
+Failed at first: `preset:new`, `preset:write` and `preset:read` sent into the leftmost inlet of `degrade~.model` did nothing. Not a Windows fault:
+`j.in~` passed on only the names of parameters and messages, and dropped the messages of `j.model`, which the old `j.in~` passed on. Fixed in `j.in~`;
+the preset messages then worked in Max. There is no Max test for it yet.
+
+Section 8: `j.send` and `j.receive` reach a model, so the copies of `jamoma_core.dll` next to the externals work as one in this install.
+
+Step 9 has not been tried.
