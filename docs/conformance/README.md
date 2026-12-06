@@ -8,6 +8,8 @@ abstraction `test.list.equals` from the old `JamomaIntegrationTests` package.
 
 ## One-time setup (macOS)
 
+For Windows, setup and what differs when running are in [../windows-setup.md](../windows-setup.md), step 9.
+
 1. Build max-test (it must be built for Max 9; it is not part of this repository):
 
    ```

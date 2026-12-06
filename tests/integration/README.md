@@ -92,7 +92,7 @@ They were written by the Jamoma authors, not by this project.
 
 They run on the Cycling '74 `max-test` package (`github.com/Cycling74/max-test`, MIT), which is not part of this repository. The
 version they were last run with is commit `8c5d833d4b1e454238ced7c866c34acedb69cc07`. The runner expects it in
-`~/Developer/Jamoma/max-test` (`--max-test` changes that) and links it, this folder's package and the Jamoma package into Max's `Packages`
+`~/Developer/Jamoma/max-test`, on Windows in `C:\dev\max-test` (`--max-test` changes that; for Windows see `docs/windows-setup.md`, step 9) and links it, this folder's package and the Jamoma package into Max's `Packages`
 folder while it runs, removing the links again.
 
 ## Refreshing the copy

@@ -8,7 +8,9 @@ import tempfile
 import unittest
 import pathlib
 import os
+from unittest import mock
 
+import open_help
 import run_maxtests as rm
 
 
@@ -202,6 +204,172 @@ class FastModeTests(unittest.TestCase):
     def test_only_tests_that_did_not_pass_are_rerun(self):
         results = {"a": ("PASS", "1"), "b": ("FAIL", "x"), "c": ("TIMEOUT", "y")}
         self.assertEqual(rm.needs_isolated_rerun(results), ["b", "c"])
+
+
+class WindowsTests(unittest.TestCase):
+    def test_a_test_recorded_with_a_windows_path_is_recognised(self):
+        with tempfile.TemporaryDirectory() as d:
+            db = f"{d}/r.db3"
+            make_db(db, [(1, r"C:\x\a.maxtest.maxpat", "t1")], [(1, "x", "Pass")])
+            r = rm.summarize(db, after_test_id=0, wanted=["a.maxtest"])
+        self.assertEqual(r["a.maxtest"][0], "PASS")
+
+    def test_max_is_found_in_the_process_list(self):
+        self.assertTrue(rm.listed_in_tasklist('"Max.exe","10516","Console","1","512,000 K"\n'))
+
+    def test_a_process_list_without_max_is_not_max(self):
+        self.assertFalse(rm.listed_in_tasklist("INFO: No tasks are running which match the specified criteria.\n"))
+
+    def quit_a_max_that_stays(self, windows):
+        """Runs quit_max against a Max that never quits; returns (result, the commands run, whether recovery files were cleared)."""
+        with mock.patch.object(rm, "WINDOWS", windows), mock.patch.object(rm, "max_running", return_value=True), \
+                mock.patch.object(rm, "send_quit"), mock.patch.object(rm.time, "sleep"), \
+                mock.patch.object(rm.subprocess, "run") as run, mock.patch.object(rm, "clear_recovery") as clear:
+            result = rm.quit_max()
+        return result, run.call_args_list, clear.called
+
+    def test_on_windows_a_max_that_does_not_quit_is_left_alone(self):
+        self.assertEqual(self.quit_a_max_that_stays(windows=True), (False, [], False))
+
+    def test_on_macos_a_max_that_does_not_quit_is_killed_and_its_recovery_files_removed(self):
+        result, commands, cleared = self.quit_a_max_that_stays(windows=False)
+        self.assertEqual((result, commands[0].args[0][0], cleared), (True, "pkill", True))
+
+
+class CleanQuitTests(unittest.TestCase):
+    def quit_a_max_that_goes(self, windows):
+        """Runs quit_max against a Max that quits at once; returns (result, whether recovery files were cleared)."""
+        with mock.patch.object(rm, "WINDOWS", windows), mock.patch.object(rm, "max_running", return_value=False), \
+                mock.patch.object(rm, "send_quit"), mock.patch.object(rm, "clear_recovery") as clear:
+            result = rm.quit_max()
+        return result, clear.called
+
+    def test_on_windows_the_workspace_that_max_keeps_after_quitting_is_removed(self):
+        self.assertEqual(self.quit_a_max_that_goes(windows=True), (True, True))
+
+    def test_on_macos_a_clean_quit_removes_nothing(self):
+        self.assertEqual(self.quit_a_max_that_goes(windows=False), (True, False))
+
+
+class OpenedFileLogTests(unittest.TestCase):
+    """open_help.new_log_text: what the log holds about a file opened in a running Max."""
+
+    def test_on_macos_it_is_what_was_added_to_the_log(self):
+        with mock.patch.object(rm, "WINDOWS", False):
+            self.assertEqual(open_help.new_log_text("start\nnew\n", 6), "new\n")
+
+    def test_on_windows_it_is_the_whole_log_which_the_opening_began_anew(self):
+        with mock.patch.object(rm, "WINDOWS", True):
+            self.assertEqual(open_help.new_log_text("new\n", 6000), "new\n")
+
+
+class QuitTimeTests(unittest.TestCase):
+    """When Max on Windows can be asked to quit: a quit while its RNBO server is still starting can leave it hanging."""
+
+    STARTING = "[x info] [1] Max: starting maxdb update (schema version 9.1.1a)\n[x info] [1] integration tests complete\n"
+    STARTED = STARTING + "[x info] [2] Max received node ws port 56227\n"
+
+    def test_on_windows_not_before_the_rnbo_server_has_connected(self):
+        with mock.patch.object(rm, "WINDOWS", True):
+            self.assertFalse(rm.ready_to_quit(self.STARTING, seconds_since_launch=12))
+
+    def test_on_windows_once_the_rnbo_server_has_connected(self):
+        with mock.patch.object(rm, "WINDOWS", True):
+            self.assertTrue(rm.ready_to_quit(self.STARTED, seconds_since_launch=15))
+
+    def test_on_windows_after_a_while_also_without_an_rnbo_server(self):
+        with mock.patch.object(rm, "WINDOWS", True):
+            self.assertTrue(rm.ready_to_quit(self.STARTING, seconds_since_launch=rm.RNBO_WAIT))
+
+    def test_on_macos_at_once(self):
+        with mock.patch.object(rm, "WINDOWS", False):
+            self.assertTrue(rm.ready_to_quit(self.STARTING, seconds_since_launch=3))
+
+
+class DatabaseTests(unittest.TestCase):
+    def test_on_windows_the_database_is_in_max_test_and_named_after_the_folder_of_max(self):
+        found = rm.windows_database(r"C:\Program Files\Cycling '74\Max 9\Max.exe", pathlib.Path("C:/dev/max-test"))
+        self.assertEqual(found, pathlib.Path("C:/dev/max-test/C--Program Files-Cycling '74-Max 9--maxtestresults.db3"))
+
+    def test_without_a_database_no_test_has_run_and_none_is_made(self):
+        with tempfile.TemporaryDirectory() as d:
+            db = pathlib.Path(d) / "r.db3"
+            r = rm.summarize(db, after_test_id=0, wanted=["a.maxtest"])
+            self.assertEqual(r["a.maxtest"], ("TIMEOUT", "no results database"))
+            self.assertFalse(db.exists())
+
+    def package(self, name):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        (pathlib.Path(temp.name) / "package-info.json").write_text(json.dumps({"name": name}))
+        return pathlib.Path(temp.name)
+
+    def test_a_max_test_package_of_another_name_is_a_problem(self):
+        self.assertIn("sampler", rm.max_test_problem(self.package("sampler")))
+
+    def test_a_max_test_package_named_max_test_is_fine(self):
+        self.assertIsNone(rm.max_test_problem(self.package("max-test")))
+
+    def test_a_folder_without_package_info_is_a_problem(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIn("package-info.json", rm.max_test_problem(pathlib.Path(d)))
+
+
+class LinkTests(unittest.TestCase):
+    """The temporary links in the Packages folder: symbolic links, junctions on Windows."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = pathlib.Path(temp.name)
+        self.packages = self.root / "Packages"
+        self.target = self.root / "target"
+        self.packages.mkdir()
+        self.target.mkdir()
+        (self.target / "file.txt").write_text("keep")
+
+    def test_a_link_gives_the_target_and_removing_it_keeps_the_target(self):
+        links = rm.Links(self.packages)
+        links.add("pkg", self.target)
+        self.assertEqual((self.packages / "pkg/file.txt").read_text(), "keep")
+        links.remove()
+        self.assertFalse(os.path.lexists(self.packages / "pkg"))
+        self.assertEqual((self.target / "file.txt").read_text(), "keep")
+
+    def test_a_link_that_was_there_before_is_not_removed(self):
+        first = rm.Links(self.packages)
+        first.add("pkg", self.target)
+        self.addCleanup(first.remove)
+        second = rm.Links(self.packages)
+        second.add("pkg", self.target)
+        second.remove()
+        self.assertTrue(os.path.lexists(self.packages / "pkg"))
+
+    def test_a_link_to_another_place_is_left_and_reported(self):
+        other = self.root / "other"
+        other.mkdir()
+        first = rm.Links(self.packages)
+        first.add("pkg", other)
+        self.addCleanup(first.remove)
+        note = rm.Links(self.packages).add("pkg", self.target)
+        self.assertIn("pkg", note)
+        self.assertIn("other", note)
+
+    def test_a_missing_target_is_an_error(self):
+        with self.assertRaises(ValueError):
+            rm.Links(self.packages).add("pkg", self.root / "nothing")
+
+
+class RecoveryTests(unittest.TestCase):
+    def test_recovery_files_can_be_moved_aside_instead_of_deleted(self):
+        with tempfile.TemporaryDirectory() as d:
+            support, keep = pathlib.Path(d) / "support", pathlib.Path(d) / "keep"
+            (support / "Crash Recovery").mkdir(parents=True)
+            (support / "Crash Recovery/maxworkspace-1.txt").write_text("session")
+            with mock.patch.object(rm, "SUPPORT", support):
+                rm.clear_recovery(keep=keep)
+            self.assertFalse((support / "Crash Recovery/maxworkspace-1.txt").exists())
+            self.assertEqual((keep / "maxworkspace-1.txt").read_text(), "session")
 
 
 class ProgressBarTests(unittest.TestCase):

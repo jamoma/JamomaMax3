@@ -110,21 +110,63 @@ This is not verified. [decisions/0001-shared-state.md](decisions/0001-shared-sta
 `package\Jamoma\support`, and to keep the copies only if that fails; it also names the fallbacks. A sign of split state: `j.receive` gets nothing
 from a model that is there.
 
-## 9. The Max tests (not working on Windows yet)
+## 9. The Max tests
 
-- `tools/maxtest/run_maxtests.py` and `open_help.py` assume macOS: the paths of Max, how it is started and stopped, and symbolic links.
-- Cycling '74's [max-test](https://github.com/Cycling74/max-test) has to be built on the computer:
+### One-time setup: max-test
 
-  ```powershell
-  git clone --recurse-submodules https://github.com/Cycling74/max-test.git C:\dev\max-test
-  cmake -S C:\dev\max-test -B C:\dev\max-test\build -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-  cmake --build C:\dev\max-test\build --config Release
-  ```
+Cycling '74's [max-test](https://github.com/Cycling74/max-test) is not part of this repository and has to be built on the computer. The tests were run
+with commit `8c5d833d4b1e454238ced7c866c34acedb69cc07`. The runner expects it in `C:\dev\max-test` (`--max-test` changes that).
 
-  Then link `C:\dev\max-test` and `C:\dev\JamomaMax3\tests\integration\JamomaIntegrationTests` into the Max Packages folder, as in step 6.
-- Max writes its log to `%APPDATA%\Cycling '74\Max 9\Logs\Max.log`; earlier runs are in `Max.1.log` and so on.
-- To find out: where max-test writes its results database.
-- Until the runner works, single test patchers can be opened by hand.
+```powershell
+git clone --recurse-submodules https://github.com/Cycling74/max-test.git C:\dev\max-test
+git -C C:\dev\max-test checkout 8c5d833d4b1e454238ced7c866c34acedb69cc07
+cmake -S C:\dev\max-test -B C:\dev\max-test\build -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+cmake --build C:\dev\max-test\build --config Release
+```
+
+The configure step writes `C:\dev\max-test\package-info.json`, which names the package `sampler`. max-test looks up its folder as the package
+`max-test` to write its results there; with the other name it posts `sqlite: error opening db` and records nothing. Correct the name, and do it again
+after every new configure step (the runner stops with a message if it is wrong):
+
+```powershell
+$info = "C:\dev\max-test\package-info.json"
+[IO.File]::WriteAllText($info, (Get-Content $info -Raw).Replace('"name" : "sampler"', '"name" : "max-test"'))
+```
+
+The results database is `C:\dev\max-test\C--Program Files-Cycling '74-Max 9--maxtestresults.db3` (named after the folder of Max).
+
+### Running
+
+Max must be closed, and must stay closed until the run is over: the runner starts and quits it for each test, so windows come and go, and audio tests
+may be heard. Python 3.12 or later.
+
+```powershell
+python tools\maxtest\run_maxtests.py --all --out build\maxtests
+```
+
+```powershell
+python tools\maxtest\run_maxtests.py --dir j.model --dir j.ui --out build\maxtests
+```
+
+The options are the same as on macOS ([conformance/README.md](conformance/README.md)). `open_help.py` opens help patchers and reports missing objects:
+
+```powershell
+python tools\maxtest\open_help.py package\Jamoma\help\j.send.maxhelp
+```
+
+What differs from macOS:
+
+- The packages are linked into `Documents\Max 9\Packages` with junctions. A link that is already there (such as `Jamoma` from step 6) is used as it
+  is; the runner says so if it leads to another folder than the one of the runner's own repository, for example when it is run from a second worktree.
+- Max is asked to quit only when its RNBO server has connected (or after 30 seconds): a quit while that server was still starting left a Max
+  without a window that did not end.
+- A Max that does not quit is **not** ended. The runner stops, leaves Max and its links, and says which to remove. Quit Max by hand.
+- Max keeps a recovery workspace also after it quits cleanly, and opens its patchers again at the next start. The runner removes it after each quit.
+  What Max had left before a run is moved to `recovery-before-run` in the `--out` folder (`open_help.py`: `%TEMP%\jamoma-max-recovery`); to have
+  Max open those patchers after all, move the files back to `%APPDATA%\Cycling '74\Max 9\Crash Recovery`.
+- Opening a further file in a running Max (`Max.exe <file>`, as `open_help.py` does) begins `Max.log` anew.
+
+Max writes its log to `%APPDATA%\Cycling '74\Max 9\Logs\Max.log`; earlier runs are in `Max.1.log` and so on.
 
 ## 10. Notes from the runs
 
