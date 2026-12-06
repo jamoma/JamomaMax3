@@ -67,7 +67,7 @@ else:
     MAX_TEST = pathlib.Path.home() / "Developer/Jamoma/max-test"
     QUIT_WAIT = 30
 QUIT_PORT = 7390
-RNBO_WAIT = 30  # seconds after a launch on Windows after which Max is asked to quit also if its RNBO server has not connected
+RNBO_WAIT = 120  # seconds after a launch on Windows after which Max is asked to quit also if its RNBO server has not connected
 
 
 def test_name(path: str) -> str:

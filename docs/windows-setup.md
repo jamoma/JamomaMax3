@@ -1,8 +1,8 @@
 # Setting up a Windows computer for testing JamomaMax3
 
-Written 4 December 2026, from the build files and scripts of the repository. **Tried on Windows: steps 3 to 6, and part of step 7** (see step 10). CI
-builds the package on Windows and runs the unit tests, the tool tests and the Doxygen check. The Max tests have not been run on Windows. Correct this
-file as you go.
+Written 4 December 2026, from the build files and scripts of the repository. **Tried on Windows: steps 3 to 7, and step 9** (see step 10). CI
+builds the package on Windows and runs the unit tests, the tool tests and the Doxygen check. The Max tests have been run on Windows once (6 December
+2026). Correct this file as you go.
 
 All commands are for PowerShell.
 
@@ -158,7 +158,7 @@ What differs from macOS:
 
 - The packages are linked into `Documents\Max 9\Packages` with junctions. A link that is already there (such as `Jamoma` from step 6) is used as it
   is; the runner says so if it leads to another folder than the one of the runner's own repository, for example when it is run from a second worktree.
-- Max is asked to quit only when its RNBO server has connected (or after 30 seconds): a quit while that server was still starting left a Max
+- Max is asked to quit only when its RNBO server has connected (or after 2 minutes): a quit while that server was still starting left a Max
   without a window that did not end.
 - A Max that does not quit is **not** ended. The runner stops, leaves Max and its links, and says which to remove. Quit Max by hand.
 - Max keeps a recovery workspace also after it quits cleanly, and opens its patchers again at the next start. The runner removes it after each quit.
@@ -239,4 +239,37 @@ the preset messages then worked in Max. There is no Max test for it yet.
 
 Section 8: `j.send` and `j.receive` reach a model, so the copies of `jamoma_core.dll` next to the externals work as one in this install.
 
-Step 9 has not been tried.
+### 5 and 6 December 2026: the Max tests (step 9)
+
+Versions as above (Windows 11 Pro 26H2, Max 9.2.2, Visual Studio 2026, Python 3.13.17); max-test at commit 8c5d833d. Externals and tests from
+branch `j-in-model-messages` (fded78c), the runner from branch `windows-maxtests`. `tools/maxtest` tests: 117 pass (the three that failed on
+Windows because of `\` in paths now pass).
+
+A trial run (`j.pass`, `j.in`, `j.in~`, `qmetro`) passed 8 of 8. `open_help.py` found a missing object in a help patcher, and opened `j.send` and
+`j.parameter` without errors.
+
+**All 300 Max tests, in three runs** (a run stops when Max does not quit, and the next one takes what is left): 278 passed, 21 failed, 1 timed out.
+After the reruns below: 287 passed, 13 failed.
+
+| Failed | Cause |
+|---|---|
+| `cue_script_files`, `cue_script_model`, `cue_script_save`, `j_cue_files`, `j_model_preset_files`, `j_model_preset_unsaved`, `j_ui_menu_files`, `record~_basic` (8) | The tests write to `/tmp/...`, which is `C:\tmp` on Windows, and it did not exist. **Passed when `C:\tmp` was created.** A test fault, not a Jamoma fault: they could use a folder that exists everywhere. |
+| `j_model_open` (1) | Same path, but one assertion (`and_its_file_is_answered`) still fails with `C:\tmp` present (`read: cannot open the file`). Not examined. |
+| `j_parameter_type_{array,decimal,integer}_ramp_and_clipmode`, `_ramp_correct_value_and_timing`, `_ramp_and_dataspace` (9) | Not examined. No console errors. Ramps run on the scheduler. |
+| `j_receive_scheduler` (3 assertions) | Not examined. Its patcher says it **needs Overdrive on**; in this Max `overdrive` and `dsp_overdrive` are 0 in `maxpreferences.maxpref`. Likely cause, **not tried**: the preference of the user's Max was not changed. |
+| `j_initialized_basic` (`bangs_when_it_comes_after_the_init`) | Not examined. Fails again when run alone. |
+| `equalizer~_bands` | Not examined. Fails again when run alone; no console errors. |
+| `j_send~_recreate` (timeout: "Max exited before the test finished") | Passed when run alone. Cause unknown. |
+
+The four unexplained failures that reproduce (ramps, `j_receive_scheduler`, `j_initialized_basic`, `equalizer~_bands`) all depend on the scheduler or on
+put-off work: the first thing to try is Overdrive on. Whether the same tests pass on macOS in the same Max settings has not been compared.
+
+**Max did not quit at the end of three of the four runs of the runner** (a Max that stayed without a window, with a `node.exe` child):
+
+- The first two came when Max was asked to quit before its RNBO server had connected (in the second the server needed 34 s, after an mdns error that
+  Max logs and recovers from). The runner now waits for `Max received node ws port` in the log, for up to 2 minutes.
+- The third came **after** the server had connected (the quit followed 3 s later), so this wait does not remove the cause, which is not known. The run
+  of the remaining 33 tests ended without a hang. A Max that has not quit is never ended by the runner; in these runs the author had allowed it
+  to be ended by hand.
+
+Before the first run Max had a recovery workspace from earlier runs; the runner moves such files aside (`recovery-before-run`).
