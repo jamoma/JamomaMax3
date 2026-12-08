@@ -282,9 +282,11 @@ perhaps timing). Whether these pass on macOS has not been compared.
   - With the first wait at **4000 ms the test passes, 13 of 13**. At 2500 ms it still fails. So on this computer the initialisation takes between
     2.5 and 4 s from the load of the patcher, longer than the 1.5 s that is enough on the author's Mac. Why it takes that long here has not been
     looked into.
-  - A wait for the model itself (`j.initialized`) in place of a fixed time would make the test independent of the computer. Not tried.
-- `j_receive_scheduler`: the same cause. It starts after `delay 800` ("the model registers"); with `delay 3000` the test passes (4 of 4). The
-  failures were at every assertion that sends to the model.
+  - **Changed:** the test now starts when `j.initialized /zzeq` bangs, not after a fixed time (the `loadbang` and the `delay 1500` are gone). It
+    passed 13 of 13 in two of three runs; the third run reported "did not start" (Max did not start the test; not seen again, cause unknown).
+- `j_receive_scheduler`: the same cause. It started after `delay 800` ("the model registers"); with `delay 3000` it passes (4 of 4). **Changed in
+  the same way:** it starts when `j.initialized /zzvs` bangs; it passed 4 of 4 in three runs. The failures had been at every assertion that sends
+  to the model.
 - `j_parameter_type_array_ramp_and_dataspace` (`overriding_unit`, which converts a ramp from `xyz` with a tolerance of 10): fails in every run since
   Overdrive was switched on; the decimal and integer versions pass. Not examined further.
 
