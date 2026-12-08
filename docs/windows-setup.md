@@ -256,9 +256,9 @@ After the reruns below: 287 passed, 13 failed; with Overdrive on (see the end of
 | `cue_script_files`, `cue_script_model`, `cue_script_save`, `j_cue_files`, `j_model_preset_files`, `j_model_preset_unsaved`, `j_ui_menu_files`, `record~_basic` (8) | The tests write to `/tmp/...`, which is `C:\tmp` on Windows, and it did not exist. **Passed when `C:\tmp` was created.** A test fault, not a Jamoma fault: they could use a folder that exists everywhere. |
 | `j_model_open` (1) | Same path, but `and_its_file_is_answered` still fails with `C:\tmp` present: the model answers with the **native path** (`C:\tmp\jamoma_m7_zzop.html`, from `target_file`), and the test waits for the path as it sent it (`/tmp/...`). The page itself is written (checked). A test fault: it should compare the file name only. |
 | `j_parameter_type_{array,decimal,integer}_ramp_and_clipmode`, `_ramp_correct_value_and_timing`, `_ramp_and_dataspace` (9) | No console errors. **Passed with Overdrive on**, except `type_array/ramp_and_dataspace` (see the end of this section). |
-| `j_receive_scheduler` (3 assertions) | Its patcher says it needs Overdrive on. **Still fails with Overdrive on**; not examined. |
+| `j_receive_scheduler` (3 assertions) | Its patcher says it needs Overdrive on. **Still fails with Overdrive on**: the model is not initialised after the test's fixed 800 ms; passes with 3000 ms (see below). |
 | `j_initialized_basic` (`bangs_when_it_comes_after_the_init`) | Fails alone with Overdrive off; **passed with it on**. |
-| `equalizer~_bands` | Not examined. Fails again when run alone; no console errors. |
+| `equalizer~_bands` | The model is not initialised after the test's fixed 1500 ms; passes (13 of 13) with 4000 ms (see below). |
 | `j_send~_recreate` (timeout: "Max exited before the test finished") | Passed when run alone. Cause unknown. |
 
 **Overdrive.** In this Max `overdrive` and `dsp_overdrive` were 0 in `maxpreferences.maxpref` (Max's Options menu). Many tests depend on the scheduler
@@ -271,16 +271,20 @@ perhaps timing). Whether these pass on macOS has not been compared.
 
 - `j_model_open`: see the table. The file is written; the answer is the native path. Not tried: a changed test that compares the file name only.
 - `equalizer~_bands`: five assertions fail in every run, among them those that look at the gains of the later bands after `band/insert` and
-  `band/remove`; the number of bands is right. Not the delays of 300 and 500 ms (made 1500 ms: same failures), not the integers the test sends as
-  gains (floats: same failures); `j_parameter_array_insert_remove` passes, so `array/insert` itself works. **Found with `error` objects that post
-  the values of a copy of the test: the gains the test sends to the three bands (1, 2, 3) never take effect, they stay 0.** The test sets the bands
-  to 3 and then waits with one `deferlow` before it sends the gains; the resize of the arrays of parameters seems not to be finished by then on
-  Windows, so the values go to instances that are not there yet and are lost, without an error. With `delay 2500` in place of that `deferlow` the
-  gains arrive (1, 2 and 3), and the later bands then move up as the test expects. So: a wait in the test that is too short for Windows, or a
-  `j.send` that drops a value for an address that is about to appear. Not decided which. (In that probe another assertion, `there_is_one_more_band`, failed, with the band count passing
-  through 5; not explained.) `j_receive_scheduler`, which also sends right after something is created, may have the same cause.
-- `j_receive_scheduler`: fails with Overdrive on, in two of three runs at every assertion of the steps that hand a message to the scheduler
-  thread. Not examined further.
+  `band/remove`; the number of bands is right. **Cause: the model is not initialised when the test starts to send, and the test waits only 1500 ms
+  for that** (`delay 1500`, "the model finishes loading"; CLAUDE.md: a test that sends values to a model must wait for its initialisation). Found
+  with `error` objects that post the values in a copy of the test (which stands outside the repository):
+  - The gains the test sends (1, 2, 3) never arrive; they stay 0. It is **not the resize** of the arrays: a control that does not change `bands`
+    shows the same loss, and `bands` then goes to 4 by itself, which is the initialisation. A gain sent 1.0 s after a 1.5 s wait arrived, and one
+    sent up to 0.5 s after it did not, also for band 1, which existed from the start. (An earlier version of this note blamed the resize and
+    instances that were not there yet; that was wrong.)
+  - Not the delays of 300 and 500 ms (made 1500 ms: same failures), not the integers the test sends as gains (floats: same failures).
+  - With the first wait at **4000 ms the test passes, 13 of 13**. At 2500 ms it still fails. So on this computer the initialisation takes between
+    2.5 and 4 s from the load of the patcher, longer than the 1.5 s that is enough on the author's Mac. Why it takes that long here has not been
+    looked into.
+  - A wait for the model itself (`j.initialized`) in place of a fixed time would make the test independent of the computer. Not tried.
+- `j_receive_scheduler`: the same cause. It starts after `delay 800` ("the model registers"); with `delay 3000` the test passes (4 of 4). The
+  failures were at every assertion that sends to the model.
 - `j_parameter_type_array_ramp_and_dataspace` (`overriding_unit`, which converts a ramp from `xyz` with a tolerance of 10): fails in every run since
   Overdrive was switched on; the decimal and integer versions pass. Not examined further.
 
