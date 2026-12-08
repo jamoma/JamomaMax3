@@ -249,20 +249,23 @@ A trial run (`j.pass`, `j.in`, `j.in~`, `qmetro`) passed 8 of 8. `open_help.py` 
 `j.parameter` without errors.
 
 **All 300 Max tests, in three runs** (a run stops when Max does not quit, and the next one takes what is left): 278 passed, 21 failed, 1 timed out.
-After the reruns below: 287 passed, 13 failed.
+After the reruns below: 287 passed, 13 failed; with Overdrive on (see the end of this section): 296 passed, 4 failed.
 
 | Failed | Cause |
 |---|---|
 | `cue_script_files`, `cue_script_model`, `cue_script_save`, `j_cue_files`, `j_model_preset_files`, `j_model_preset_unsaved`, `j_ui_menu_files`, `record~_basic` (8) | The tests write to `/tmp/...`, which is `C:\tmp` on Windows, and it did not exist. **Passed when `C:\tmp` was created.** A test fault, not a Jamoma fault: they could use a folder that exists everywhere. |
 | `j_model_open` (1) | Same path, but one assertion (`and_its_file_is_answered`) still fails with `C:\tmp` present (`read: cannot open the file`). Not examined. |
-| `j_parameter_type_{array,decimal,integer}_ramp_and_clipmode`, `_ramp_correct_value_and_timing`, `_ramp_and_dataspace` (9) | Not examined. No console errors. Ramps run on the scheduler. |
-| `j_receive_scheduler` (3 assertions) | Not examined. Its patcher says it **needs Overdrive on**; in this Max `overdrive` and `dsp_overdrive` are 0 in `maxpreferences.maxpref`. Likely cause, **not tried**: the preference of the user's Max was not changed. |
-| `j_initialized_basic` (`bangs_when_it_comes_after_the_init`) | Not examined. Fails again when run alone. |
+| `j_parameter_type_{array,decimal,integer}_ramp_and_clipmode`, `_ramp_correct_value_and_timing`, `_ramp_and_dataspace` (9) | No console errors. **Passed with Overdrive on**, except `type_array/ramp_and_dataspace` (see the end of this section). |
+| `j_receive_scheduler` (3 assertions) | Its patcher says it needs Overdrive on. **Still fails with Overdrive on**; not examined. |
+| `j_initialized_basic` (`bangs_when_it_comes_after_the_init`) | Fails alone with Overdrive off; **passed with it on**. |
 | `equalizer~_bands` | Not examined. Fails again when run alone; no console errors. |
 | `j_send~_recreate` (timeout: "Max exited before the test finished") | Passed when run alone. Cause unknown. |
 
-The four unexplained failures that reproduce (ramps, `j_receive_scheduler`, `j_initialized_basic`, `equalizer~_bands`) all depend on the scheduler or on
-put-off work: the first thing to try is Overdrive on. Whether the same tests pass on macOS in the same Max settings has not been compared.
+**Overdrive.** In this Max `overdrive` and `dsp_overdrive` were 0 in `maxpreferences.maxpref` (Max's Options menu). Many tests depend on the scheduler
+thread, so **switch Overdrive on before running the Max tests** (the runner does not check it). With it on (the author set it), the 13 tests that
+still failed were run again: 9 passed (the 8 ramp tests and `j_initialized_basic`), 4 failed: `equalizer~_bands` (fewer assertions fail than
+before), `j_model_open`, `j_receive_scheduler`, and `j_parameter_type_array_ramp_and_dataspace` (`overriding_unit`, which passed in the full run:
+perhaps timing). Not examined; whether these pass on macOS has not been compared.
 
 **Max did not quit at the end of three of the four runs of the runner** (a Max that stayed without a window, with a `node.exe` child):
 
