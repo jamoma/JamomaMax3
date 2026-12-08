@@ -271,9 +271,14 @@ perhaps timing). Whether these pass on macOS has not been compared.
 
 - `j_model_open`: see the table. The file is written; the answer is the native path. Not tried: a changed test that compares the file name only.
 - `equalizer~_bands`: five assertions fail in every run, among them those that look at the gains of the later bands after `band/insert` and
-  `band/remove`; the number of bands is right. **Not timing** (all delays of 300 and 500 ms made 1500 ms: same failures) and **not the integers**
-  the test sends as gains (floats: same failures). `j_parameter_array_insert_remove` passes, so `array/insert` itself works. Cause not found; it
-  needs prints in a copy of the test.
+  `band/remove`; the number of bands is right. Not the delays of 300 and 500 ms (made 1500 ms: same failures), not the integers the test sends as
+  gains (floats: same failures); `j_parameter_array_insert_remove` passes, so `array/insert` itself works. **Found with `error` objects that post
+  the values of a copy of the test: the gains the test sends to the three bands (1, 2, 3) never take effect, they stay 0.** The test sets the bands
+  to 3 and then waits with one `deferlow` before it sends the gains; the resize of the arrays of parameters seems not to be finished by then on
+  Windows, so the values go to instances that are not there yet and are lost, without an error. With `delay 2500` in place of that `deferlow` the
+  gains arrive (1, 2 and 3), and the later bands then move up as the test expects. So: a wait in the test that is too short for Windows, or a
+  `j.send` that drops a value for an address that is about to appear. Not decided which. (In that probe another assertion, `there_is_one_more_band`, failed, with the band count passing
+  through 5; not explained.) `j_receive_scheduler`, which also sends right after something is created, may have the same cause.
 - `j_receive_scheduler`: fails with Overdrive on, in two of three runs at every assertion of the steps that hand a message to the scheduler
   thread. Not examined further.
 - `j_parameter_type_array_ramp_and_dataspace` (`overriding_unit`, which converts a ramp from `xyz` with a tolerance of 10): fails in every run since
