@@ -287,8 +287,18 @@ perhaps timing). Whether these pass on macOS has not been compared.
 - `j_receive_scheduler`: the same cause. It started after `delay 800` ("the model registers"); with `delay 3000` it passes (4 of 4). **Changed in
   the same way:** it starts when `j.initialized /zzvs` bangs; it passed 4 of 4 in three runs. The failures had been at every assertion that sends
   to the model.
-- `j_parameter_type_array_ramp_and_dataspace` (`overriding_unit`, which converts a ramp from `xyz` with a tolerance of 10): fails in every run since
-  Overdrive was switched on; the decimal and integer versions pass. Not examined further.
+- `j_parameter_type_array_ramp_and_dataspace` (`overriding_unit`): fails in every run with Overdrive on (with it off, `overriding_unit` passed and
+  `default_unit` failed instead); the decimal and integer versions pass. Looked into with taps (`error` objects) in copies of the test and of
+  `test.list.equals`, never in the real files. **The Jamoma side is fine; the comparison is what fails:**
+  - The two lists it compares (test.2 through `j.unit`, and test.3) are the same: 36 values each, and the difference of every pair, computed with
+    `vexpr` and with `expr`, is 0.
+  - `test.list.equals` still answers 0: inside it, one element pair (the value 0.71) is judged different by `test.equals` although both numbers are
+    the same and the other 35 pairs pass. The same element each time.
+  - The result depends on the thread: the same two lists give 1 when the left one arrives through `deferlow` (main thread), and 0 when it arrives
+    directly or after `delay 1` (scheduler thread, Overdrive on). A copy of the comparison with constant lists of 12 to 48 values gives 1 everywhere.
+  - So the cause is in the comparison (max-test's `test.equals` or the abstraction `test.list.equals` around it), not in `j.parameter`, `j.unit` or
+    the ramp. Not found why it fails for that one element. Untried: a `deferlow` in front of the left inlet in the test (it makes the test pass in
+    a copy), or checking whether `test.equals` reads its inlet number in a way that is not safe on the scheduler thread.
 
 Max did not quit in two of the three runs of these four tests either (ended by hand, as allowed).
 
