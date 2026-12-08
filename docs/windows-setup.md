@@ -254,7 +254,7 @@ After the reruns below: 287 passed, 13 failed; with Overdrive on (see the end of
 | Failed | Cause |
 |---|---|
 | `cue_script_files`, `cue_script_model`, `cue_script_save`, `j_cue_files`, `j_model_preset_files`, `j_model_preset_unsaved`, `j_ui_menu_files`, `record~_basic` (8) | The tests write to `/tmp/...`, which is `C:\tmp` on Windows, and it did not exist. **Passed when `C:\tmp` was created.** A test fault, not a Jamoma fault: they could use a folder that exists everywhere. |
-| `j_model_open` (1) | Same path, but one assertion (`and_its_file_is_answered`) still fails with `C:\tmp` present (`read: cannot open the file`). Not examined. |
+| `j_model_open` (1) | Same path, but `and_its_file_is_answered` still fails with `C:\tmp` present: the model answers with the **native path** (`C:\tmp\jamoma_m7_zzop.html`, from `target_file`), and the test waits for the path as it sent it (`/tmp/...`). The page itself is written (checked). A test fault: it should compare the file name only. |
 | `j_parameter_type_{array,decimal,integer}_ramp_and_clipmode`, `_ramp_correct_value_and_timing`, `_ramp_and_dataspace` (9) | No console errors. **Passed with Overdrive on**, except `type_array/ramp_and_dataspace` (see the end of this section). |
 | `j_receive_scheduler` (3 assertions) | Its patcher says it needs Overdrive on. **Still fails with Overdrive on**; not examined. |
 | `j_initialized_basic` (`bangs_when_it_comes_after_the_init`) | Fails alone with Overdrive off; **passed with it on**. |
@@ -265,7 +265,21 @@ After the reruns below: 287 passed, 13 failed; with Overdrive on (see the end of
 thread, so **switch Overdrive on before running the Max tests** (the runner does not check it). With it on (the author set it), the 13 tests that
 still failed were run again: 9 passed (the 8 ramp tests and `j_initialized_basic`), 4 failed: `equalizer~_bands` (fewer assertions fail than
 before), `j_model_open`, `j_receive_scheduler`, and `j_parameter_type_array_ramp_and_dataspace` (`overriding_unit`, which passed in the full run:
-perhaps timing). Not examined; whether these pass on macOS has not been compared.
+perhaps timing). Whether these pass on macOS has not been compared.
+
+**The four that still fail, looked into on 8 December** (each run three times; probes used a copy of the tests in the scratchpad):
+
+- `j_model_open`: see the table. The file is written; the answer is the native path. Not tried: a changed test that compares the file name only.
+- `equalizer~_bands`: five assertions fail in every run, among them those that look at the gains of the later bands after `band/insert` and
+  `band/remove`; the number of bands is right. **Not timing** (all delays of 300 and 500 ms made 1500 ms: same failures) and **not the integers**
+  the test sends as gains (floats: same failures). `j_parameter_array_insert_remove` passes, so `array/insert` itself works. Cause not found; it
+  needs prints in a copy of the test.
+- `j_receive_scheduler`: fails with Overdrive on, in two of three runs at every assertion of the steps that hand a message to the scheduler
+  thread. Not examined further.
+- `j_parameter_type_array_ramp_and_dataspace` (`overriding_unit`, which converts a ramp from `xyz` with a tolerance of 10): fails in every run since
+  Overdrive was switched on; the decimal and integer versions pass. Not examined further.
+
+Max did not quit in two of the three runs of these four tests either (ended by hand, as allowed).
 
 **Max did not quit at the end of three of the four runs of the runner** (a Max that stayed without a window, with a `node.exe` child):
 
