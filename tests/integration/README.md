@@ -58,6 +58,8 @@ Use no timed `delay` to order steps. Work that Max or an object has put off (bin
 `deferlow`, one for each time the work is put off in a row. A `delay` is only for what takes real time (a ramp, the network, handing a message to the
 scheduler thread), and has a comment beside it that says why.
 
+**Audio.** `; dsp start` blocks the main thread of Max for about 0.7 s while the audio driver opens (Windows, measured), and with Overdrive on the delays of the test run on the scheduler thread meanwhile. A `delay` after `; dsp start` ends before audio runs, and the messages that go through the main thread (a `j.send` to a model, a parameter) arrive after the test has read its measurements. So a test that starts audio waits for the `dspstate~` of the patcher (`TestPatcher.audio` adds it as `au_<prefix>_state`): its left outlet sends 1 when audio runs, and `sel 1` and `onebang 1` after it start the next step (a test that makes or deletes signal objects while audio runs rebuilds the chain, and `dspstate~` then sends 1 again and again; `onebang` needs its argument 1 to let the first bang through). Never use a `delay` for it. This assumes audio is off when the test starts, as in a Max that the runner has launched; the tests end with `; dsp stop`.
+
 A `preset <name>` message loses its name on the way through `send` and `receive`; send the name alone and put `prepend preset` beside the model.
 
 `tools/maxtest/make_test.py` builds patchers in both shapes (`blocks` and `receive`; `chain` with `step`, `send`, `wait`, `delay`, `watch`, `expect` and `dut`). To lay out a patcher, run

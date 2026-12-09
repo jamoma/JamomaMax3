@@ -44,6 +44,7 @@ see `docs/windows-setup.md`.
 - Max tests are read from top to bottom: steps ordered with triggers, as few timed `delay` objects as possible (`deferlow` for put-off work), heavy
   logic in a subpatcher. Build new ones with `tools/maxtest/make_test.py`.
 - A model is initialised some time after the patch has loaded. A test that sends values to a model must wait for that, or the defaults overwrite them.
+- A test that starts audio waits for `dspstate~` (its left outlet sends 1 once audio runs; then `sel 1` and `onebang 1`, as the chain can be rebuilt), never for a `delay`: `; dsp start` blocks the main thread for about 0.7 s on Windows, and with Overdrive on a delay runs out on the scheduler thread before the messages that go through the main thread have been handled. See "Audio" in `tests/integration/README.md`. The Windows runs of the Max tests have Overdrive on.
 - Max writes console errors to its log (`Logs/Max.log` in the Max 9 application support folder) as `[time error] ...`, without the object name. Search
   the log of a run for ` error]` before reporting it. To see which `print` posted a line, put a `prepend TAG` before it.
 - If audio level checks fail at random, check the audio device first: Bluetooth headphones change sample rate and stall mid-run.
