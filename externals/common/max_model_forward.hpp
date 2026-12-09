@@ -5,7 +5,7 @@
  * @file max_model_forward.hpp
  * @brief Sends a message of the form `<name> <value...>` to the parameter or message of that name below a model.
  *
- * Used by j.model (its fallback for any message) and by j.in~ (a message in the signal inlet goes to the model, as in the old Jamoma).
+ * Used by j.model (its fallback for any message) and by j.in and j.in~ (a message in the inlet goes to the model, as in the old Jamoma).
  */
 
 #pragma once
@@ -20,6 +20,18 @@
 #include "max_context.hpp"
 
 namespace jamoma_max {
+
+/**
+ * @param model The model. @param name A name relative to the model, with or without `:<attribute>`.
+ * @return The parameter or message of that name below the model, or null (also for a return).
+ */
+inline jamoma::Data* find_in_model(const jamoma::Model& model, const std::string& name)
+{
+    const jamoma::Address address = model.address().append(jamoma::Address::parse(name));
+    jamoma::Node* node = jamoma::Registry::instance().names().lookup(address);
+    auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
+    return data != nullptr && data->service() != jamoma::Service::Return ? data : nullptr;
+}
 
 /**
  * @brief Sends the value to the parameter or message `<name>` below the model (the name is relative to the model); `<name>:<attribute>` sets that attribute of it.
@@ -38,12 +50,11 @@ inline bool forward_to_model(const jamoma::Model& model, c74::min::atoms message
     }
     const std::string name = static_cast<c74::min::symbol>(message[0]).c_str();
     const c74::min::atoms rest(message.begin() + 1, message.end());
-    const jamoma::Address address = model.address().append(jamoma::Address::parse(name));
-    jamoma::Node* node = jamoma::Registry::instance().names().lookup(address);
-    auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
-    if (data == nullptr || data->service() == jamoma::Service::Return) {
+    jamoma::Data* data = find_in_model(model, name);
+    if (data == nullptr) {
         return false;
     }
+    const jamoma::Address address = model.address().append(jamoma::Address::parse(name));
     if (address.attribute().empty()) {
         data->command(to_value(rest));
     } else { // `<name>:<attribute> <value...>`, as j.send takes it

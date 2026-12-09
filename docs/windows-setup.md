@@ -235,7 +235,10 @@ view following them, the drawing and menus of `j.ui`, `soundfile~` and other aud
 
 Failed at first: `preset:new`, `preset:write` and `preset:read` sent into the leftmost inlet of `degrade~.model` did nothing. Not a Windows fault:
 `j.in~` passed on only the names of parameters and messages, and dropped the messages of `j.model`, which the old `j.in~` passed on. Fixed in `j.in~`;
-the preset messages then worked in Max. There is no Max test for it yet.
+the preset messages then worked in Max. The data `j.in` passed such messages out of its outlet instead; it now passes
+them on in the same way. The Max tests `j_in_model_messages` and `j_in~_model_messages` cover both. Without max-test (step 9) they were run here with
+stand-ins for `test.assert` and `test.terminate`: every assertion passed, and with the objects as they were before the two fixes the assertions about
+the faults failed. They have not been run with max-test.
 
 Section 8: `j.send` and `j.receive` reach a model, so the copies of `jamoma_core.dll` next to the externals work as one in this install.
 
