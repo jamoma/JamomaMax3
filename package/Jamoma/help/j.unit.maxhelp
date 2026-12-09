@@ -10,7 +10,6 @@
         },
         "classnamespace": "box",
         "rect": [ 102.0, 85.0, 1108.0, 700.0 ],
-        "default_fontsize": 12.0,
         "gridsize": [ 5.0, 5.0 ],
         "toolbarvisible": 0,
         "lefttoolbarpinned": 2,
@@ -79,7 +78,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 830.0, 176.0, 174.0, 22.0 ],
+                                    "patching_rect": [ 830.0, 176.0, 174.0, 23.0 ],
                                     "text": "Query dataspace & units"
                                 }
                             },
@@ -121,7 +120,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 830.0, 391.5, 136.0, 47.0 ],
+                                    "patching_rect": [ 830.0, 391.5, 136.0, 48.0 ],
                                     "text": "Get defined dataspace & units"
                                 }
                             },
@@ -137,7 +136,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 830.0, 221.0, 140.0, 74.0 ],
+                                    "patching_rect": [ 830.0, 221.0, 140.0, 76.0 ],
                                     "text": "Get umenu formatted Jamoma dataspaces & units lists"
                                 }
                             },
@@ -507,7 +506,7 @@
                                                 "box": {
                                                     "allowdrag": 0,
                                                     "id": "obj-22",
-                                                    "items": [ "second", ",", "ms", ",", "sample", ",", "bpm", ",", "Hz", ",", "midinote", ",", "cents", ",", "mel", ",", "bark" ],
+                                                    "items": [ "second", ",", "ms", ",", "sample", ",", "bpm", ",", "Hz", ",", "midinote", ",", "cents", ",", "mel", ",", "bark", ",", "speed" ],
                                                     "labelclick": 1,
                                                     "maxclass": "umenu",
                                                     "numinlets": 1,
@@ -549,7 +548,7 @@
                                                 "box": {
                                                     "allowdrag": 0,
                                                     "id": "obj-28",
-                                                    "items": [ "second", ",", "ms", ",", "sample", ",", "bpm", ",", "Hz", ",", "midinote", ",", "cents", ",", "mel", ",", "bark" ],
+                                                    "items": [ "second", ",", "ms", ",", "sample", ",", "bpm", ",", "Hz", ",", "midinote", ",", "cents", ",", "mel", ",", "bark", ",", "speed" ],
                                                     "labelclick": 1,
                                                     "maxclass": "umenu",
                                                     "numinlets": 1,
@@ -565,7 +564,7 @@
                                                 "box": {
                                                     "allowdrag": 0,
                                                     "id": "obj-29",
-                                                    "items": [ "gain", ",", "time", ",", "position", ",", "temperature" ],
+                                                    "items": [ "none", ",", "gain", ",", "time", ",", "position", ",", "temperature", ",", "color", ",", "angle", ",", "distance", ",", "speed", ",", "orientation" ],
                                                     "labelclick": 1,
                                                     "maxclass": "umenu",
                                                     "numinlets": 1,
@@ -1102,7 +1101,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 10.0, 10.0, 138.0, 58.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 110.12001037597656, 57.60000228881836 ]
                                 }
                             },
                             {
@@ -1657,7 +1656,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 15.0, 75.0, 213.0, 47.0 ],
+                                    "patching_rect": [ 15.0, 75.0, 213.0, 48.0 ],
                                     "text": "aed -> xyz"
                                 }
                             },
@@ -1965,7 +1964,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 10.0, 10.0, 138.0, 58.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 110.12001037597656, 57.60000228881836 ]
                                 }
                             },
                             {
@@ -2337,7 +2336,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 15.0, 75.0, 213.0, 47.0 ],
+                                    "patching_rect": [ 15.0, 75.0, 213.0, 48.0 ],
                                     "text": "aed -> xyz"
                                 }
                             },
@@ -2694,7 +2693,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 10.0, 10.0, 138.0, 58.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 110.12001037597656, 57.60000228881836 ]
                                 }
                             },
                             {
@@ -2715,7 +2714,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 686.0, 234.0, 179.0, 221.0 ],
+                                    "patching_rect": [ 686.0, 234.0, 179.0, 227.0 ],
                                     "text": "When presenting gain values in views, the live.slider object can be used with the following custom settings:\n\nRange: -96 12\nUnit style: custom\nUnit: \"%.1f dB\"\nExponent: 0.5\n\nThis wil numerically present the values using the dB unit, but slider interaction will be the same as for the midigain unit, with a finer resolution in the top gain region."
                                 }
                             },
@@ -2753,7 +2752,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 134.0, 234.0, 239.0, 60.0 ],
+                                    "patching_rect": [ 134.0, 234.0, 239.0, 62.0 ],
                                     "text": "Rather than the default Max/MSP convention that a midi value of 128 is like multiplying by 1.0, in the j.unit, a midivalue of 100 is like multiplying with 1.0"
                                 }
                             },
@@ -2806,7 +2805,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 16.0, 75.0, 177.0, 47.0 ],
+                                    "patching_rect": [ 16.0, 75.0, 177.0, 48.0 ],
                                     "text": "midi -> a"
                                 }
                             },
@@ -2834,7 +2833,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 93.0, 375.0, 108.0, 62.0 ],
+                                    "patching_rect": [ 93.0, 375.0, 108.0, 64.0 ],
                                     "text": "j.unit @dataspace gain @input midigain @output linear"
                                 }
                             },
@@ -2929,7 +2928,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 10.0, 10.0, 138.0, 58.0 ]
+                                    "patching_rect": [ 10.0, 10.0, 110.12001037597656, 57.60000228881836 ]
                                 }
                             },
                             {
@@ -2941,7 +2940,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 12.0, 155.0, 36.0, 74.0 ],
+                                    "patching_rect": [ 12.0, 155.0, 36.0, 75.0 ],
                                     "text": "cmy:\nhsl:\nhsv:\nrgb:\nrgb8:"
                                 }
                             },
@@ -3087,6 +3086,7 @@
                                             {
                                                 "box": {
                                                     "angle": 270.0,
+                                                    "background": 1,
                                                     "bgcolor": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 1 ],
                                                     "border": 1,
                                                     "id": "obj-31",
@@ -3104,6 +3104,7 @@
                                             {
                                                 "box": {
                                                     "angle": 270.0,
+                                                    "background": 1,
                                                     "bgcolor": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 1 ],
                                                     "border": 1,
                                                     "id": "obj-30",
@@ -3121,6 +3122,7 @@
                                             {
                                                 "box": {
                                                     "angle": 270.0,
+                                                    "background": 1,
                                                     "bgcolor": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 1 ],
                                                     "border": 1,
                                                     "id": "obj-27",
@@ -3290,7 +3292,7 @@
                                                 "box": {
                                                     "allowdrag": 0,
                                                     "id": "obj-22",
-                                                    "items": [ "rgb", ",", "hsv", ",", "hsl", ",", "rgb8", ",", "cmy" ],
+                                                    "items": [ "cmy", ",", "hsl", ",", "hsv", ",", "rgb", ",", "rgb8" ],
                                                     "labelclick": 1,
                                                     "maxclass": "umenu",
                                                     "numinlets": 1,
@@ -3332,7 +3334,7 @@
                                                 "box": {
                                                     "allowdrag": 0,
                                                     "id": "obj-28",
-                                                    "items": [ "rgb", ",", "hsv", ",", "hsl", ",", "rgb8", ",", "cmy" ],
+                                                    "items": [ "cmy", ",", "hsl", ",", "hsv", ",", "rgb", ",", "rgb8" ],
                                                     "labelclick": 1,
                                                     "maxclass": "umenu",
                                                     "numinlets": 1,
@@ -3348,7 +3350,7 @@
                                                 "box": {
                                                     "allowdrag": 0,
                                                     "id": "obj-29",
-                                                    "items": [ "angle", ",", "color", ",", "distance", ",", "gain", ",", "none", ",", "orientation", ",", "position", ",", "speed", ",", "temperature", ",", "time" ],
+                                                    "items": [ "none", ",", "gain", ",", "time", ",", "position", ",", "temperature", ",", "color", ",", "angle", ",", "distance", ",", "speed", ",", "orientation" ],
                                                     "labelclick": 1,
                                                     "maxclass": "umenu",
                                                     "numinlets": 1,
@@ -3770,6 +3772,7 @@
                                             {
                                                 "box": {
                                                     "angle": 270.0,
+                                                    "background": 1,
                                                     "bgcolor": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 1 ],
                                                     "border": 1,
                                                     "id": "obj-31",
@@ -3787,6 +3790,7 @@
                                             {
                                                 "box": {
                                                     "angle": 270.0,
+                                                    "background": 1,
                                                     "bgcolor": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 1 ],
                                                     "border": 1,
                                                     "id": "obj-30",
@@ -3804,6 +3808,7 @@
                                             {
                                                 "box": {
                                                     "angle": 270.0,
+                                                    "background": 1,
                                                     "bgcolor": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 1 ],
                                                     "border": 1,
                                                     "id": "obj-27",
@@ -3973,7 +3978,7 @@
                                                 "box": {
                                                     "allowdrag": 0,
                                                     "id": "obj-22",
-                                                    "items": [ "rgb", ",", "hsv", ",", "hsl", ",", "rgb8", ",", "cmy" ],
+                                                    "items": [ "cmy", ",", "hsl", ",", "hsv", ",", "rgb", ",", "rgb8" ],
                                                     "labelclick": 1,
                                                     "maxclass": "umenu",
                                                     "numinlets": 1,
@@ -4015,7 +4020,7 @@
                                                 "box": {
                                                     "allowdrag": 0,
                                                     "id": "obj-28",
-                                                    "items": [ "rgb", ",", "hsv", ",", "hsl", ",", "rgb8", ",", "cmy" ],
+                                                    "items": [ "cmy", ",", "hsl", ",", "hsv", ",", "rgb", ",", "rgb8" ],
                                                     "labelclick": 1,
                                                     "maxclass": "umenu",
                                                     "numinlets": 1,
@@ -4031,7 +4036,7 @@
                                                 "box": {
                                                     "allowdrag": 0,
                                                     "id": "obj-29",
-                                                    "items": [ "angle", ",", "color", ",", "distance", ",", "gain", ",", "none", ",", "orientation", ",", "position", ",", "speed", ",", "temperature", ",", "time" ],
+                                                    "items": [ "none", ",", "gain", ",", "time", ",", "position", ",", "temperature", ",", "color", ",", "angle", ",", "distance", ",", "speed", ",", "orientation" ],
                                                     "labelclick": 1,
                                                     "maxclass": "umenu",
                                                     "numinlets": 1,
@@ -4320,7 +4325,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 50.0, 155.0, 325.0, 74.0 ],
+                                    "patching_rect": [ 50.0, 155.0, 325.0, 75.0 ],
                                     "text": "cyan (0-255), magenta (0-255), yellow (0-255)\nhue (0-360), saturation (0-100), lightness (0-100)\nhue (0-360), saturation (0-100), value (0-100)\nred (0-1), green (0-1), blue (0-1)\nred (0-255), green (0-255), blue (0-255)"
                                 }
                             },
@@ -4333,7 +4338,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 10.0, 126.0, 240.0, 22.0 ],
+                                    "patching_rect": [ 10.0, 126.0, 240.0, 23.0 ],
                                     "text": "5 colorspaces are currently available:"
                                 }
                             },
@@ -4517,29 +4522,15 @@
                             },
                             {
                                 "box": {
-                                    "color": [
-                                        0.989256,
-                                        0.417462,
-                                        0.031845,
-                                        1.0
-                                    ],
+                                    "color": [ 0.989256, 0.417462, 0.031845, 1.0 ],
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-4",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
-                                    "outlettype": [
-                                        "",
-                                        ""
-                                    ],
-                                    "patching_rect": [
-                                        405.0,
-                                        554.0,
-                                        323.0,
-                                        22.0
-                                    ],
-                                    "style": "",
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 405.0, 554.0, 323.0, 22.0 ],
                                     "text": "j.unit @dataspace color @input rgb @output hsl"
                                 }
                             },
@@ -4608,29 +4599,15 @@
                             },
                             {
                                 "box": {
-                                    "color": [
-                                        0.989256,
-                                        0.417462,
-                                        0.031845,
-                                        1.0
-                                    ],
+                                    "color": [ 0.989256, 0.417462, 0.031845, 1.0 ],
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-37",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
-                                    "outlettype": [
-                                        "",
-                                        ""
-                                    ],
-                                    "patching_rect": [
-                                        405.0,
-                                        363.0,
-                                        323.0,
-                                        22.0
-                                    ],
-                                    "style": "",
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 405.0, 363.0, 323.0, 22.0 ],
                                     "text": "j.unit @dataspace color @input hsl @output rgb"
                                 }
                             },
@@ -4643,7 +4620,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 10.0, 75.0, 388.0, 47.0 ],
+                                    "patching_rect": [ 10.0, 75.0, 388.0, 48.0 ],
                                     "text": "Colorspace conversion"
                                 }
                             },
@@ -4664,397 +4641,180 @@
                         "lines": [
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-2",
-                                        1
-                                    ],
-                                    "source": [
-                                        "obj-13",
-                                        0
-                                    ]
+                                    "destination": [ "obj-2", 1 ],
+                                    "source": [ "obj-13", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-2",
-                                        2
-                                    ],
-                                    "source": [
-                                        "obj-15",
-                                        0
-                                    ]
+                                    "destination": [ "obj-2", 2 ],
+                                    "source": [ "obj-15", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-45",
-                                        2
-                                    ],
-                                    "source": [
-                                        "obj-20",
-                                        0
-                                    ]
+                                    "destination": [ "obj-4", 0 ],
+                                    "source": [ "obj-2", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-45",
-                                        1
-                                    ],
-                                    "source": [
-                                        "obj-21",
-                                        0
-                                    ]
+                                    "destination": [ "obj-45", 2 ],
+                                    "source": [ "obj-20", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-45",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-22",
-                                        0
-                                    ]
+                                    "destination": [ "obj-45", 1 ],
+                                    "source": [ "obj-21", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-16",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-3",
-                                        2
-                                    ]
+                                    "destination": [ "obj-45", 0 ],
+                                    "source": [ "obj-22", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-17",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-3",
-                                        1
-                                    ]
+                                    "destination": [ "obj-37", 0 ],
+                                    "source": [ "obj-29", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-19",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-3",
-                                        0
-                                    ]
+                                    "destination": [ "obj-16", 0 ],
+                                    "source": [ "obj-3", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-22",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-30",
-                                        0
-                                    ]
+                                    "destination": [ "obj-17", 0 ],
+                                    "source": [ "obj-3", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-13",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-44",
-                                        1
-                                    ]
+                                    "destination": [ "obj-19", 0 ],
+                                    "source": [ "obj-3", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-15",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-44",
-                                        2
-                                    ]
+                                    "destination": [ "obj-22", 0 ],
+                                    "source": [ "obj-30", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-8",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-44",
-                                        0
-                                    ]
+                                    "destination": [ "obj-4", 0 ],
+                                    "source": [ "obj-31", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-30",
-                                        0
-                                    ],
-                                    "order": 2,
-                                    "source": [
-                                        "obj-50",
-                                        0
-                                    ]
+                                    "destination": [ "obj-29", 0 ],
+                                    "midpoints": [ 718.5, 402.0, 920.0, 402.0, 920.0, 293.0, 443.5, 293.0 ],
+                                    "source": [ "obj-37", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-51",
-                                        0
-                                    ],
-                                    "midpoints": [
-                                        414.5,
-                                        191.5,
-                                        469.5,
-                                        191.5
-                                    ],
-                                    "order": 1,
-                                    "source": [
-                                        "obj-50",
-                                        0
-                                    ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [
-                                        "obj-52",
-                                        0
-                                    ],
-                                    "midpoints": [
-                                        414.5,
-                                        191.5,
-                                        524.5,
-                                        191.5
-                                    ],
+                                    "destination": [ "obj-44", 0 ],
                                     "order": 0,
-                                    "source": [
-                                        "obj-50",
-                                        0
-                                    ]
+                                    "source": [ "obj-37", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-21",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-51",
-                                        0
-                                    ]
+                                    "destination": [ "obj-6", 0 ],
+                                    "midpoints": [ 414.5, 376.0, 225.5, 376.0 ],
+                                    "order": 1,
+                                    "source": [ "obj-37", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-20",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-52",
-                                        0
-                                    ]
+                                    "destination": [ "obj-3", 0 ],
+                                    "source": [ "obj-4", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-5",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-6",
-                                        0
-                                    ]
+                                    "destination": [ "obj-31", 0 ],
+                                    "midpoints": [ 718.5, 587.0, 921.0, 587.0, 921.0, 497.0, 443.5, 497.0 ],
+                                    "source": [ "obj-4", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-2",
-                                        0
-                                    ],
-                                    "source": [
-                                        "obj-8",
-                                        0
-                                    ]
+                                    "destination": [ "obj-13", 0 ],
+                                    "source": [ "obj-44", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-4",
-                                        0
-                                    ],
-                                    "disabled": 0,
-                                    "hidden": 0,
-                                    "source": [
-                                        "obj-2",
-                                        0
-                                    ]
+                                    "destination": [ "obj-15", 0 ],
+                                    "source": [ "obj-44", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-37",
-                                        0
-                                    ],
-                                    "disabled": 0,
-                                    "hidden": 0,
-                                    "source": [
-                                        "obj-29",
-                                        0
-                                    ]
+                                    "destination": [ "obj-8", 0 ],
+                                    "source": [ "obj-44", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-4",
-                                        0
-                                    ],
-                                    "disabled": 0,
-                                    "hidden": 0,
-                                    "source": [
-                                        "obj-31",
-                                        0
-                                    ]
+                                    "destination": [ "obj-37", 0 ],
+                                    "source": [ "obj-45", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-29",
-                                        0
-                                    ],
-                                    "disabled": 0,
-                                    "hidden": 0,
-                                    "midpoints": [
-                                        718.5,
-                                        372.0,
-                                        920.0,
-                                        372.0,
-                                        920.0,
-                                        293.0,
-                                        443.5,
-                                        293.0
-                                    ],
-                                    "source": [
-                                        "obj-37",
-                                        1
-                                    ]
+                                    "destination": [ "obj-30", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-50", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-44",
-                                        0
-                                    ],
-                                    "disabled": 0,
-                                    "hidden": 0,
-                                    "source": [
-                                        "obj-37",
-                                        0
-                                    ]
+                                    "destination": [ "obj-51", 0 ],
+                                    "midpoints": [ 414.5, 191.5, 469.5, 191.5 ],
+                                    "order": 1,
+                                    "source": [ "obj-50", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-6",
-                                        0
-                                    ],
-                                    "disabled": 0,
-                                    "hidden": 0,
-                                    "midpoints": [
-                                        414.5,
-                                        376.0,
-                                        225.5,
-                                        376.0
-                                    ],
-                                    "source": [
-                                        "obj-37",
-                                        0
-                                    ]
+                                    "destination": [ "obj-52", 0 ],
+                                    "midpoints": [ 414.5, 191.5, 524.5, 191.5 ],
+                                    "order": 0,
+                                    "source": [ "obj-50", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-3",
-                                        0
-                                    ],
-                                    "disabled": 0,
-                                    "hidden": 0,
-                                    "source": [
-                                        "obj-4",
-                                        0
-                                    ]
+                                    "destination": [ "obj-21", 0 ],
+                                    "source": [ "obj-51", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-31",
-                                        0
-                                    ],
-                                    "disabled": 0,
-                                    "hidden": 0,
-                                    "midpoints": [
-                                        718.5,
-                                        566.0,
-                                        921.0,
-                                        566.0,
-                                        921.0,
-                                        497.0,
-                                        443.5,
-                                        497.0
-                                    ],
-                                    "source": [
-                                        "obj-4",
-                                        1
-                                    ]
+                                    "destination": [ "obj-20", 0 ],
+                                    "source": [ "obj-52", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [
-                                        "obj-37",
-                                        0
-                                    ],
-                                    "disabled": 0,
-                                    "hidden": 0,
-                                    "source": [
-                                        "obj-45",
-                                        0
-                                    ]
+                                    "destination": [ "obj-5", 0 ],
+                                    "source": [ "obj-6", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-2", 0 ],
+                                    "source": [ "obj-8", 0 ]
                                 }
                             }
                         ],

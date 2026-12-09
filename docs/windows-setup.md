@@ -103,6 +103,8 @@ Restart Max.
 - [ ] The `hipnoscope` view is drawn correctly.
 - [ ] Max quits without a crash.
 
+The full list of what to check by hand is in [windows-manual-checklist.md](windows-manual-checklist.md).
+
 ## 8. If objects do not see each other
 
 All externals must share one copy of `jamoma_core.dll`. The build copies it next to every external and **assumes that Windows loads it only once**.
@@ -327,3 +329,19 @@ Max did not quit in two of the three runs of these four tests either (ended by h
   to be ended by hand.
 
 Before the first run Max had a recovery workspace from earlier runs; the runner moves such files aside (`recovery-before-run`).
+
+### 9 December 2026: checks by hand ([windows-manual-checklist.md](windows-manual-checklist.md))
+
+At commit 2b33fc1 with the fixes below, Max 9.2.2, Overdrive on. `tools/maxtest/open_help.py` opened all 43 help patchers without missing
+objects or errors. By hand the author went through the list: **25 of 27 items done, no problems found**. The two items about the author's own
+old patchers (section 6 of the list) were left for later.
+
+Found and fixed on the way:
+- The embedded models in the help patchers of `j.in~`, `j.out~`, `j.message_array`, `j.receive~`, `j.remote_array` and `j.send~` were drawn
+  on white; they now use the standard colours with a frame (`bgmode` 0, `border` 1).
+- `j.namespace.maxhelp` always asked whether to save: the `jit.cellblock` objects and the `umenu` that `j.namespace` fills after loading mark
+  the patcher as changed (`neverdirty` on the cellblocks does not help). A `clean` to `thispatcher` 6 s after loading removes the question;
+  closing it within those 6 s still asks.
+- In `j.unit.maxhelp` the panels behind the labels of the two unit bpatchers covered the menus; they are now in the background layer.
+- Saving `echo~.model.maxhelp` in Max 9.2.2 stored a selection in every clip of its `playlist~`, so all clips were selected (orange) at
+  load. The `selection` entries were removed; check for them after saving a patcher with a `playlist~`.
