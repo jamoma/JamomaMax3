@@ -66,7 +66,7 @@ A `preset <name>` message loses its name on the way through `send` and `receive`
 python3 tools/maxtest/layout_patcher.py <path>/<name>.maxtest.maxpat
 ```
 
-(running it twice changes nothing). A patcher in one of the two shapes is arranged accordingly (the inside of a step is left as `make_test.py` arranged it); any other patcher is laid out so that every object sits below the objects that feed it, with its left edge lined up with theirs where the row allows (a chain is a straight vertical line), and the targets of a left outlet left of the targets of a right outlet. **Do not run it over a patcher that has been arranged by hand.**
+(running it twice changes nothing). A patcher in one of the two shapes is arranged accordingly (the inside of a step is left as `make_test.py` arranged it); any other patcher is laid out so that every object sits below the objects that feed it, with its left edge lined up with theirs where the row allows (a chain is a straight vertical line), and the targets of a left outlet left of the targets of a right outlet. **Do not run it over a patcher that has been arranged by hand.** The window is at most 1200 points wide (`MAX_WINDOW_WIDTH` in `layout_patcher.py`); a patch that is wider than that is scrolled to the right.
 
 Every `test.assert` has a toggle directly above it, fed by whatever checks the result and feeding the assert. It does not change the test; when the
 check passes the toggle turns on, so a patcher that you open in Max shows at a glance whether its checks pass (the patcher runs itself on opening

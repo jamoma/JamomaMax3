@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 34.0, 96.0, 1660.0, 798.0 ],
+        "rect": [ 34.0, 96.0, 1200.0, 798.0 ],
         "boxes": [
             {
                 "box": {

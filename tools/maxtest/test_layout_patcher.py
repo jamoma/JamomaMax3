@@ -120,6 +120,19 @@ class LayoutTests(unittest.TestCase):
         self.assertGreaterEqual(p["rect"][2], right)
         self.assertGreaterEqual(p["rect"][3], bottom)
 
+    def test_a_wide_patcher_gets_a_window_that_fits_the_screen(self):
+        boxes = [box("src", "source", outlets=40)] + [box(f"b{i}", "an object with a fairly long text") for i in range(40)]
+        p = patcher(boxes, [line("src", i, f"b{i}") for i in range(40)])
+        lp.layout(p)
+        right = max(e["box"]["patching_rect"][0] + e["box"]["patching_rect"][2] for e in p["boxes"])
+        self.assertGreater(right, lp.MAX_WINDOW_WIDTH)          # the content is wider than the limit
+        self.assertEqual(p["rect"][2], lp.MAX_WINDOW_WIDTH)     # the window is not: Max scrolls to the rest
+
+    def test_a_narrow_patcher_keeps_a_window_that_fits_its_content(self):
+        p = patcher([box("a", "a fairly long text for an object box"), box("b")], [line("a", 0, "b")])
+        lp.layout(p)
+        self.assertLess(p["rect"][2], lp.MAX_WINDOW_WIDTH)
+
     def test_laying_out_twice_gives_the_same_result(self):
         p = patcher([box("a", outlets=2), box("b"), box("c")], [line("a", 0, "b"), line("a", 1, "c")])
         lp.layout(p)

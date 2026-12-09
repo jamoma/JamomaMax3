@@ -9,7 +9,7 @@
 			"modernui" : 1
 		}
 ,
-		"rect" : [ 359.0, 79.0, 1463.0, 907.0 ],
+		"rect" : [ 359.0, 79.0, 1200.0, 907.0 ],
 		"bglocked" : 0,
 		"openinpresentation" : 0,
 		"default_fontsize" : 12.0,
