@@ -1230,7 +1230,7 @@ TEST_CASE("init of a position array outputs a position")
 }
 
 /** The order of the attributes of the box does not matter. */
-TEST_CASE("the default of an array does not depend on the order of type, dataspace and unit")
+TEST_CASE("the default of an array does not depend on the order of type and dataspace and unit")
 {
     Data d;
     d.set_dataspace("position");

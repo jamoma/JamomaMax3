@@ -103,7 +103,7 @@
       578.8,
       22.0
      ],
-     "text": "test.assert JamomaIntegrationTests/test.list.equals/attributes_apply_before_the_first_comparison"
+     "text": "test.assert Jamoma/Modular/test_list_equals/attributes_apply_before_the_first_comparison"
     }
    },
    {
