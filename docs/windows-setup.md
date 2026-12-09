@@ -258,7 +258,7 @@ After the reruns below: 287 passed, 13 failed; with Overdrive on (see the end of
 |---|---|
 | `cue_script_files`, `cue_script_model`, `cue_script_save`, `j_cue_files`, `j_model_preset_files`, `j_model_preset_unsaved`, `j_ui_menu_files`, `record~_basic` (8) | The tests write to `/tmp/...`, which is `C:\tmp` on Windows, and it did not exist. **Passed when `C:\tmp` was created.** A test fault, not a Jamoma fault: they could use a folder that exists everywhere. |
 | `j_model_open` (1) | Same path, but `and_its_file_is_answered` still fails with `C:\tmp` present: the model answers with the **native path** (`C:\tmp\jamoma_m7_zzop.html`, from `target_file`), and the test waits for the path as it sent it (`/tmp/...`). The page itself is written (checked). A test fault: it should compare the file name only. |
-| `j_parameter_type_{array,decimal,integer}_ramp_and_clipmode`, `_ramp_correct_value_and_timing`, `_ramp_and_dataspace` (9) | No console errors. **Passed with Overdrive on**, except `type_array/ramp_and_dataspace` (see the end of this section). |
+| `j_parameter_type_{array,decimal,integer}_ramp_and_clipmode`, `_ramp_correct_value_and_timing`, `_ramp_and_dataspace` (9) | No console errors. **Passed with Overdrive on**, except `type_array/ramp_and_dataspace`, which failed until `test.list.equals` was fixed (see the end of this section). |
 | `j_receive_scheduler` (3 assertions) | Its patcher says it needs Overdrive on. **Still fails with Overdrive on**: the model is not initialised after the test's fixed 800 ms; passes with 3000 ms (see below). |
 | `j_initialized_basic` (`bangs_when_it_comes_after_the_init`) | Fails alone with Overdrive off; **passed with it on**. |
 | `equalizer~_bands` | The model is not initialised after the test's fixed 1500 ms; passes (13 of 13) with 4000 ms (see below). |
@@ -290,18 +290,29 @@ perhaps timing). Whether these pass on macOS has not been compared.
 - `j_receive_scheduler`: the same cause. It started after `delay 800` ("the model registers"); with `delay 3000` it passes (4 of 4). **Changed in
   the same way:** it starts when `j.initialized /zzvs` bangs; it passed 4 of 4 in three runs. The failures had been at every assertion that sends
   to the model.
-- `j_parameter_type_array_ramp_and_dataspace` (`overriding_unit`): fails in every run with Overdrive on (with it off, `overriding_unit` passed and
-  `default_unit` failed instead); the decimal and integer versions pass. Looked into with taps (`error` objects) in copies of the test and of
-  `test.list.equals`, never in the real files. **The Jamoma side is fine; the comparison is what fails:**
-  - The two lists it compares (test.2 through `j.unit`, and test.3) are the same: 36 values each, and the difference of every pair, computed with
-    `vexpr` and with `expr`, is 0.
-  - `test.list.equals` still answers 0: inside it, one element pair (the value 0.71) is judged different by `test.equals` although both numbers are
-    the same and the other 35 pairs pass. The same element each time.
-  - The result depends on the thread: the same two lists give 1 when the left one arrives through `deferlow` (main thread), and 0 when it arrives
-    directly or after `delay 1` (scheduler thread, Overdrive on). A copy of the comparison with constant lists of 12 to 48 values gives 1 everywhere.
-  - So the cause is in the comparison (max-test's `test.equals` or the abstraction `test.list.equals` around it), not in `j.parameter`, `j.unit` or
-    the ramp. Not found why it fails for that one element. Untried: a `deferlow` in front of the left inlet in the test (it makes the test pass in
-    a copy), or checking whether `test.equals` reads its inlet number in a way that is not safe on the scheduler thread.
+- `j_parameter_type_array_ramp_and_dataspace` (`overriding_unit`): failed in every run with Overdrive on (with it off, `overriding_unit` passed and
+  `default_unit` failed instead); the decimal and integer versions pass. **Cause found, and fixed in the helper `test.list.equals`, not in Jamoma.**
+  Looked into with taps (`error` objects) in copies of the test and of `test.list.equals`, never in the real files:
+  - The two lists that are compared (test.2 through `j.unit`, and test.3) have the same 36 values, differing only by round-off of about 1e-16
+    (the pair with the value 0.71 by 6.7e-16, the largest of all 8.9e-16).
+  - `test.equals` allows `tolerance * epsilon * max(1, |value|)`. Its defaults on a 64-bit Max are double precision and tolerance 2, which is
+    4.4e-16 for 0.71: that pair is the only one of 48 over the limit, and the one that failed. With `@tolerance 20 @single_precision 1` (about
+    2.4e-6) all 48 pass: a second `test.equals` with those attributes, fed the same values, said 1 for every pair.
+  - In the runner the attributes of the helper had not reached `test.equals` when the comparison ran: `patcherargs` sent `tolerance 2`,
+    `single_precision 1` and `tolerance 20` through `j.pass` 1.28 s **after** the 48 comparisons (log of the probe). `patcherargs` sends its
+    attributes after the `loadbang` of the patcher that holds it (a known behaviour of Max; in a repro with stock objects only, a `loadbang` at the
+    top asks the abstraction for the tolerance and gets 0, and the attribute arrives 30 ms later). By hand the test passes: the attributes are
+    there first.
+  - **The fix:** `test.list.equals` sends a bang to its `patcherargs` (through a `t l b` in front of each list inlet of the comparison) just before
+    the lists go in, which makes it send the attributes again, at once (checked in the repro; a `patcherargs` with no attributes sends `done` only,
+    so helpers without attributes are not affected). A comment in the helper says why. New test:
+    `test_list_equals/test_list_equals_attributes` (two lists that differ by 7e-16, `@single_precision 1 @tolerance 20`): it failed before the
+    fix and passes now. The ramp test passed in three runs after it (it failed in every one of five before). The 21 test patchers that use
+    `test.list.equals` pass.
+  - The earlier explanations given here (the comparison depends on the thread, `proxy_getinlet`, a `deferlow` in front of the inlet) were not the
+    cause. `deferlow` only happened to give the attributes time to arrive.
+  - A related change since: an array parameter in a vector dataspace now starts as a vector, so the lone `0.` that the two parameters posted at the
+    start is gone (see `docs/changes.md`). It was not the cause of this failure.
 
 Max did not quit in two of the three runs of these four tests either (ended by hand, as allowed).
 
