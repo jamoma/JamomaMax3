@@ -66,6 +66,7 @@ struct Data::Impl : std::enable_shared_from_this<Data::Impl> {
     std::string dataspace;                 /**< The dataspace name, or empty. */
     std::string unit;                      /**< The unit of the value, or empty for the neutral unit. */
     Value default_value;                   /**< The default value. */
+    bool default_explicit = false;         /**< Whether the default was set by the user. */
     double stepsize = 0.1;                 /**< The step size. */
     bool stepsize_explicit = false;        /**< Whether the step size was set by the user. */
     bool active = true;                    /**< Whether commands are accepted. */
@@ -156,6 +157,7 @@ struct Data::Impl : std::enable_shared_from_this<Data::Impl> {
     /** Resets value, default, step size and range to the defaults of the current type (as the old setType). */
     void apply_type_defaults()
     {
+        default_explicit = false;
         if (!ramp_drive_explicit) {
             ramp_drive = (type == DataType::Integer || type == DataType::Decimal || type == DataType::Array) ? "max" : "none";
         }
@@ -187,6 +189,30 @@ struct Data::Impl : std::enable_shared_from_this<Data::Impl> {
             if (!range_explicit) range.clear();
             break;
         }
+        apply_vector_default();
+    }
+
+    /**
+     * An array in a vector dataspace (position, color, orientation) starts as a vector of the length of its unit, not as one number. The default
+     * follows the unit when it changes, unless the user set it; the value follows when nobody has set it either.
+     */
+    void apply_vector_default()
+    {
+        if (type != DataType::Array || default_explicit) {
+            return;
+        }
+        const Dataspace* space = Dataspace::find(dataspace);
+        std::optional<Value> start;
+        if (space != nullptr) {
+            start = space->default_value(effective_unit());
+        }
+        if (!start) {
+            start = Value{flt(0.0)}; // no dataspace, or a unit it does not have: the single 0 of any array
+        }
+        if (value == default_value) {
+            value = *start;
+        }
+        default_value = *start;
     }
 
     /**
@@ -507,6 +533,7 @@ void Data::set_default(const Value& value)
 {
     std::lock_guard<std::mutex> lock(impl_->mutex);
     impl_->default_value = value;
+    impl_->default_explicit = true;
 }
 
 Value Data::default_value() const
@@ -580,6 +607,7 @@ void Data::set_dataspace(std::string name)
 {
     std::lock_guard<std::mutex> lock(impl_->mutex);
     impl_->dataspace = std::move(name);
+    impl_->apply_vector_default();
 }
 
 std::string Data::dataspace() const
@@ -592,6 +620,7 @@ void Data::set_unit(std::string unit)
 {
     std::lock_guard<std::mutex> lock(impl_->mutex);
     impl_->unit = std::move(unit);
+    impl_->apply_vector_default();
 }
 
 std::string Data::unit() const

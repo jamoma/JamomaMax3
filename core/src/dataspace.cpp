@@ -45,6 +45,7 @@ struct UnitDefinition {
     Scalar scalar_from;               /**< Scalar: neutral to unit (empty for vector units). */
     Vector vector_to;                 /**< Vector: unit to neutral (empty for scalar units). */
     Vector vector_from;               /**< Vector: neutral to unit (empty for scalar units). */
+    std::vector<double> start;        /**< The numbers an array of this unit starts with (empty: a single 0). */
 };
 
 /** The units of a dataspace. */
@@ -87,6 +88,19 @@ UnitDefinition vector_unit(std::vector<std::string> names, Vector to, Vector fro
     u.vector_to = std::move(to);
     u.vector_from = std::move(from);
     return u;
+}
+
+/** Tells what an array of a unit starts with: as many numbers as the unit has. @param d The dataspace. @param unit A unit name. @param values The start. */
+void start_with(Dataspace::Impl& d, std::string_view unit, std::vector<double> values)
+{
+    for (UnitDefinition& u : d.units) {
+        for (const std::string& n : u.names) {
+            if (n == unit) {
+                u.start = std::move(values);
+                return;
+            }
+        }
+    }
 }
 
 /** @return The gain dataspace tables. */
@@ -230,6 +244,9 @@ Dataspace::Impl make_orientation()
     d.units.push_back(vector_unit({"quaternion", "quat"}, [](const std::vector<double>& v) { return v; }, [](const std::vector<double>& v) { return v; }));
     d.units.push_back(vector_unit({"euler", "ypr"}, euler_to_quaternion, quaternion_to_euler));
     d.units.push_back(vector_unit({"axis", "xyza"}, axis_to_quaternion, quaternion_to_axis));
+    start_with(d, "quaternion", {0.0, 0.0, 0.0, 1.0}); // the rotation of nothing; four zeros are no rotation
+    start_with(d, "euler", {0.0, 0.0, 0.0});
+    start_with(d, "axis", {0.0, 0.0, 0.0, 0.0});       // a zero angle round a zero axis is the same rotation
     return d;
 }
 
@@ -330,6 +347,9 @@ Dataspace::Impl make_color()
         }));
     d.units.push_back(vector_unit({"rgb"}, [](V v) { return scaled(v, 1.0, 0.0); }, [](V v) { return scaled(v, 1.0, 0.0); }));
     d.units.push_back(vector_unit({"rgb8"}, [](V v) { return scaled(v, 1.0 / 255.0, 0.0); }, [](V v) { return scaled(v, 255.0, 0.0); }));
+    for (const char* unit : {"cmy", "hsl", "hsv", "rgb", "rgb8"}) {
+        start_with(d, unit, {0.0, 0.0, 0.0}); // three numbers in every unit; there is no alpha
+    }
     return d;
 }
 
@@ -435,6 +455,12 @@ Dataspace::Impl make_position()
             const double y = at(v, 1);
             return std::vector<double>{std::sqrt(x * x + y * y), std::atan2(x, y) * kRadiansToDegrees, at(v, 2)};
         }));
+    for (const char* unit : {"cart3D", "spherical", "openGL", "cylindrical"}) {
+        start_with(d, unit, {0.0, 0.0, 0.0});
+    }
+    for (const char* unit : {"cart2D", "polar"}) {
+        start_with(d, unit, {0.0, 0.0}); // in the plane
+    }
     return d;
 }
 
@@ -516,6 +542,23 @@ std::vector<std::string> Dataspace::unit_names() const
 bool Dataspace::has_unit(std::string_view unit) const
 {
     return impl_->find_unit(unit) != nullptr;
+}
+
+std::optional<Value> Dataspace::default_value(std::string_view unit) const
+{
+    const UnitDefinition* u = impl_->find_unit(unit);
+    if (u == nullptr) {
+        return std::nullopt;
+    }
+    Value result;
+    if (u->start.empty()) {
+        result.push_back(Atom(0.0));
+    } else {
+        for (double x : u->start) {
+            result.push_back(Atom(x));
+        }
+    }
+    return result;
 }
 
 std::optional<Value> Dataspace::convert(const Value& input, std::string_view from, std::string_view to) const

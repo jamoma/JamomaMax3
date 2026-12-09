@@ -63,6 +63,13 @@ public:
      */
     bool has_unit(std::string_view unit) const;
     /**
+     * @brief What an array in a unit starts with: one number for a scalar unit, and for a vector unit as many as it has (position: xyz, aed, openGL and daz 3,
+     * xy and ad 2, all 0; color: 3 zeros in every unit; orientation: quaternion 0 0 0 1, euler 0 0 0, axis 0 0 0 0).
+     * @param unit The unit name.
+     * @return The start value, or nothing if the unit is unknown.
+     */
+    std::optional<Value> default_value(std::string_view unit) const;
+    /**
      * @brief Converts a value between two units of this dataspace.
      * @param input The value.
      * @param from The unit of the input.

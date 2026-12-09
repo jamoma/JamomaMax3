@@ -16,6 +16,7 @@
 #include <cmath>
 #include <cstdint>
 #include <limits>
+#include <memory>
 #include <vector>
 
 #include "jamoma/data.hpp"
@@ -1168,4 +1169,149 @@ TEST_CASE("a setting of the ramp function can be watched")
     CHECK(heard.back()[0].as_double() == 4.0);
     d.set_function_parameter("powerValue", Value{Atom("much")}); // refused: nothing to hear
     CHECK(heard.size() == 3);
+}
+
+namespace {
+
+/** A float list. @param values The numbers. @return The value. */
+Value floats(std::initializer_list<double> values)
+{
+    Value v;
+    for (double x : values) {
+        v.push_back(f(x));
+    }
+    return v;
+}
+
+/** An array parameter in a dataspace and unit (set after the type, as `@type array @dataspace .. @unit ..` does). */
+std::unique_ptr<Data> array_in(const char* dataspace, const char* unit)
+{
+    auto d = std::make_unique<Data>();
+    d->set_type(DataType::Array);
+    d->set_dataspace(dataspace);
+    d->set_unit(unit);
+    return d;
+}
+
+} // namespace
+
+/** An array in a vector dataspace starts as a vector of the length of its unit: one number is not a position, a colour or an orientation. */
+TEST_CASE("array defaults follow the length of the unit")
+{
+    struct Case {
+        const char* dataspace;
+        const char* unit;
+        Value expected;
+    };
+    const std::vector<Case> cases{
+        {"position", "xyz", floats({0, 0, 0})},      {"position", "xy", floats({0, 0})},          {"position", "aed", floats({0, 0, 0})},
+        {"position", "ad", floats({0, 0})},          {"position", "openGL", floats({0, 0, 0})},   {"position", "daz", floats({0, 0, 0})},
+        {"color", "rgb", floats({0, 0, 0})},         {"color", "rgb8", floats({0, 0, 0})},        {"color", "cmy", floats({0, 0, 0})},
+        {"color", "hsl", floats({0, 0, 0})},         {"color", "hsv", floats({0, 0, 0})},
+        {"orientation", "quaternion", floats({0, 0, 0, 1})}, {"orientation", "euler", floats({0, 0, 0})}, {"orientation", "axis", floats({0, 0, 0, 0})},
+    };
+    for (const Case& c : cases) {
+        INFO(c.dataspace << " " << c.unit);
+        auto d = array_in(c.dataspace, c.unit);
+        REQUIRE(d->default_value() == c.expected);
+        REQUIRE(d->value() == c.expected);
+    }
+}
+
+/** init outputs the whole vector. */
+TEST_CASE("init of a position array outputs a position")
+{
+    Fixture x(DataType::Array);
+    x.data.set_dataspace("position");
+    x.data.set_unit("xyz");
+    x.data.init();
+    REQUIRE(x.outputs.size() == 1);
+    REQUIRE(x.outputs[0] == floats({0, 0, 0}));
+}
+
+/** The order of the attributes of the box does not matter. */
+TEST_CASE("the default of an array does not depend on the order of type, dataspace and unit")
+{
+    Data d;
+    d.set_dataspace("position");
+    d.set_unit("xy");
+    d.set_type(DataType::Array);
+    REQUIRE(d.default_value() == floats({0, 0}));
+
+    Data e;
+    e.set_unit("aed");
+    e.set_dataspace("position");   // setting the dataspace resets the unit in a j.unit, here the unit set before stays
+    e.set_type(DataType::Array);
+    REQUIRE(e.default_value() == floats({0, 0, 0}));
+}
+
+/** A dataspace without a unit uses its neutral unit (cart3D, rgb, quaternion). */
+TEST_CASE("an array with a dataspace and no unit starts in the neutral unit")
+{
+    Data p;
+    p.set_type(DataType::Array);
+    p.set_dataspace("position");
+    REQUIRE(p.default_value() == floats({0, 0, 0}));
+
+    Data o;
+    o.set_type(DataType::Array);
+    o.set_dataspace("orientation");
+    REQUIRE(o.default_value() == floats({0, 0, 0, 1}));
+}
+
+/** The unit changes after the default was made: the default follows, with the value that was never set. */
+TEST_CASE("a new unit gives a new default")
+{
+    auto d = array_in("position", "xyz");
+    d->set_unit("xy");
+    REQUIRE(d->default_value() == floats({0, 0}));
+    REQUIRE(d->value() == floats({0, 0}));
+    d->set_unit("xyz");
+    REQUIRE(d->default_value() == floats({0, 0, 0}));
+}
+
+/** What the user set is kept. */
+TEST_CASE("a default or a value that was set is not replaced by the unit")
+{
+    auto d = array_in("position", "xyz");
+    d->set_default(floats({1, 2, 3}));
+    d->set_unit("xy");
+    REQUIRE(d->default_value() == floats({1, 2, 3}));
+
+    auto e = array_in("position", "xyz");
+    Value out;
+    e->set_output([&out](const Value& v) { out = v; });
+    e->command(floats({4, 5, 6}));
+    e->set_unit("xy");
+    REQUIRE(e->value() == floats({4, 5, 6}));
+}
+
+/** Scalar dataspaces, no dataspace and the other types keep the single 0. */
+TEST_CASE("only an array in a vector dataspace changes its default")
+{
+    REQUIRE(array_in("gain", "dB")->default_value() == floats({0}));
+    REQUIRE(array_in("time", "ms")->default_value() == floats({0}));
+    REQUIRE(array_in("temperature", "Celsius")->default_value() == floats({0}));
+    REQUIRE(array_in("angle", "degree")->default_value() == floats({0}));
+    REQUIRE(array_in("distance", "meters")->default_value() == floats({0}));
+    REQUIRE(array_in("speed", "km/h")->default_value() == floats({0}));
+    REQUIRE(array_in("none", "none")->default_value() == floats({0}));
+
+    Data none;
+    none.set_type(DataType::Array);
+    REQUIRE(none.default_value() == floats({0}));
+
+    Data decimal;
+    decimal.set_type(DataType::Decimal);
+    decimal.set_dataspace("position");
+    decimal.set_unit("xyz");
+    REQUIRE(decimal.default_value() == floats({0}));
+}
+
+/** A new type starts from the defaults again (as the old setType). */
+TEST_CASE("a position array that becomes decimal gets a single 0")
+{
+    auto d = array_in("position", "xyz");
+    d->set_type(DataType::Decimal);
+    REQUIRE(d->default_value() == floats({0}));
 }
