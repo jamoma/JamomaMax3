@@ -323,20 +323,20 @@
    },
    {
     "box": {
-     "id": "loadbang",
+     "id": "initialized",
      "maxclass": "newobj",
      "numinlets": 1,
      "numoutlets": 1,
      "outlettype": [
-      ""
+      "bang"
      ],
      "patching_rect": [
       30.0,
       30.0,
-      68.4,
+      150.0,
       22.0
      ],
-     "text": "loadbang"
+     "text": "j.initialized /zzcr"
     }
    },
    {
@@ -585,40 +585,6 @@
        },
        {
         "box": {
-         "id": "w0",
-         "maxclass": "newobj",
-         "numinlets": 2,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          30.0,
-          150.0,
-          74.2,
-          22.0
-         ],
-         "text": "delay 2000"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          200.0,
-          20.0
-         ],
-         "text": "the model is initialised"
-        }
-       },
-       {
-        "box": {
          "id": "t1",
          "maxclass": "newobj",
          "numinlets": 1,
@@ -821,18 +787,6 @@
         "patchline": {
          "source": [
           "t0",
-          0
-         ],
-         "destination": [
-          "w0",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "w0",
           0
          ],
          "destination": [
@@ -6914,7 +6868,7 @@
    {
     "patchline": {
      "source": [
-      "loadbang",
+      "initialized",
       0
      ],
      "destination": [
