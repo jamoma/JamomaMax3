@@ -257,7 +257,7 @@ After the reruns below: 287 passed, 13 failed; with Overdrive on (see the end of
 | Failed | Cause |
 |---|---|
 | `cue_script_files`, `cue_script_model`, `cue_script_save`, `j_cue_files`, `j_model_preset_files`, `j_model_preset_unsaved`, `j_ui_menu_files`, `record~_basic` (8) | The tests write to `/tmp/...`, which is `C:\tmp` on Windows, and it did not exist. **Passed when `C:\tmp` was created.** A test fault, not a Jamoma fault: they could use a folder that exists everywhere. |
-| `j_model_open` (1) | Same path, but `and_its_file_is_answered` still fails with `C:\tmp` present: the model answers with the **native path** (`C:\tmp\jamoma_m7_zzop.html`, from `target_file`), and the test waits for the path as it sent it (`/tmp/...`). The page itself is written (checked). A test fault: it should compare the file name only. |
+| `j_model_open` (1) | Same path, but `and_its_file_is_answered` still fails with `C:\tmp` present: the model answers with the **native path** (`C:\tmp\jamoma_m7_zzop.html`, from `target_file`), and the test waits for the path as it sent it (`/tmp/...`). The page itself is written (checked). A test fault: it should compare the file name only. | **Fixed:** the test now compares the file name only (`regexp`), and passes (9 of 9, three runs).
 | `j_parameter_type_{array,decimal,integer}_ramp_and_clipmode`, `_ramp_correct_value_and_timing`, `_ramp_and_dataspace` (9) | No console errors. **Passed with Overdrive on**, except `type_array/ramp_and_dataspace`, which failed until `test.list.equals` was fixed (see the end of this section). |
 | `j_receive_scheduler` (3 assertions) | Its patcher says it needs Overdrive on. **Still fails with Overdrive on**: the model is not initialised after the test's fixed 800 ms; passes with 3000 ms (see below). |
 | `j_initialized_basic` (`bangs_when_it_comes_after_the_init`) | Fails alone with Overdrive off; **passed with it on**. |
@@ -272,7 +272,7 @@ perhaps timing). Whether these pass on macOS has not been compared.
 
 **The four that still fail, looked into on 8 December** (each run three times; probes used a copy of the tests in the scratchpad):
 
-- `j_model_open`: see the table. The file is written; the answer is the native path. Not tried: a changed test that compares the file name only.
+- `j_model_open`: see the table. The file is written; the answer is the native path. Fixed in the test: it compares the file name only and passes.
 - `equalizer~_bands`: five assertions fail in every run, among them those that look at the gains of the later bands after `band/insert` and
   `band/remove`; the number of bands is right. **Cause: the model is not initialised when the test starts to send, and the test waits only 1500 ms
   for that** (`delay 1500`, "the model finishes loading"; CLAUDE.md: a test that sends values to a model must wait for its initialisation). Found

@@ -2221,9 +2221,12 @@
         "box": {
          "id": "o1_0_1",
          "maxclass": "newobj",
-         "numinlets": 2,
-         "numoutlets": 2,
+         "numinlets": 1,
+         "numoutlets": 5,
          "outlettype": [
+          "",
+          "",
+          "",
           "",
           ""
          ],
@@ -2233,7 +2236,7 @@
           184.4,
           22.0
          ],
-         "text": "sel /tmp/jamoma_m7_zzop.html"
+         "text": "regexp (jamoma_m7_zzop.html)"
         }
        },
        {
@@ -2608,7 +2611,7 @@
         "patchline": {
          "source": [
           "o1_0_1",
-          0
+          1
          ],
          "destination": [
           "o1_0_2",
