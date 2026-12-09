@@ -774,8 +774,8 @@
 									"args": [
 										"jout/without_amenities~"
 									],
-									"bgmode": 2,
-									"border": 0,
+									"bgmode": 0,
+									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,
 									"enablehscroll": 0,
@@ -1252,8 +1252,8 @@
 									"args": [
 										"jout/with_amenities~"
 									],
-									"bgmode": 2,
-									"border": 0,
+									"bgmode": 0,
+									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,
 									"enablehscroll": 0,
@@ -2844,8 +2844,8 @@
 									"args": [
 										"jout/myModel~"
 									],
-									"bgmode": 2,
-									"border": 0,
+									"bgmode": 0,
+									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,
 									"enablehscroll": 0,

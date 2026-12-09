@@ -775,8 +775,8 @@
 									"args": [
 										"jin/without_amenities~"
 									],
-									"bgmode": 2,
-									"border": 0,
+									"bgmode": 0,
+									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,
 									"enablehscroll": 0,
@@ -1253,8 +1253,8 @@
 									"args": [
 										"jin/with_amenities~"
 									],
-									"bgmode": 2,
-									"border": 0,
+									"bgmode": 0,
+									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,
 									"enablehscroll": 0,
@@ -2346,8 +2346,8 @@
 									"args": [
 										"addressing_parameter"
 									],
-									"bgmode": 2,
-									"border": 0,
+									"bgmode": 0,
+									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,
 									"enablehscroll": 0,
@@ -3817,8 +3817,8 @@
 									"args": [
 										"jin/myModel~"
 									],
-									"bgmode": 2,
-									"border": 0,
+									"bgmode": 0,
+									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,
 									"enablehscroll": 0,
