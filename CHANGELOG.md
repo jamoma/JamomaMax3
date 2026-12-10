@@ -6,6 +6,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ### New features
 
+- **Bundle identifiers** of the externals are `org.jamoma.<name>` (were `no.trondlossius.jamoma.<name>`).
 - **Cue scripts:** the `cue_script` model runs hand-written cues with waits, ramps, units and ramp functions again, reloads the script when its
   file is saved, and offers the present values as cue lines (`get_state`). It is driven by the new object `j.cue_script`.
 - **Fixed:** `j.cue` `write`, `j.model` `preset:write` and the like with a file name without a folder could not write; they now write beside

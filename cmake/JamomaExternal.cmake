@@ -63,8 +63,8 @@ function(jamoma_add_external)
             BUNDLE_EXTENSION "mxo"
             XCODE_ATTRIBUTE_WRAPPER_EXTENSION "mxo"
             XCODE_ATTRIBUTE_PRODUCT_NAME "${JE_NAME}"
-            XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "no.trondlossius.jamoma.${JE_BUNDLE_NAME}"
-            MACOSX_BUNDLE_GUI_IDENTIFIER "no.trondlossius.jamoma.${JE_BUNDLE_NAME}"
+            XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "org.jamoma.${JE_BUNDLE_NAME}"
+            MACOSX_BUNDLE_GUI_IDENTIFIER "org.jamoma.${JE_BUNDLE_NAME}"
             MACOSX_BUNDLE_INFO_PLIST "${CMAKE_SOURCE_DIR}/cmake/Info.plist.in"
             BUILD_WITH_INSTALL_RPATH ON
             INSTALL_RPATH "@loader_path/../../../../support")
