@@ -12,7 +12,18 @@ namespace jamoma {
 
 Version version() noexcept
 {
-    return Version{0, 7, 0};
+    return Version{3, 0, 0, "alpha.1"};
+}
+
+std::string version_string()
+{
+    const Version v = version();
+    std::string text = std::to_string(v.major) + "." + std::to_string(v.minor) + "." + std::to_string(v.patch);
+    if (v.prerelease != nullptr && v.prerelease[0] != '\0') {
+        text += "-";
+        text += v.prerelease;
+    }
+    return text;
 }
 
 int abi_version() noexcept
