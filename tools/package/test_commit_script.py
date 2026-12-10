@@ -34,10 +34,14 @@ class CommitScriptTests(unittest.TestCase):
         self.git("commit", "-q", "-m", "one")
         return self.git("rev-parse", "--short=11", "HEAD")
 
-    def run_script(self):
-        subprocess.run(["cmake", f"-DSOURCE_DIR={self.source}", f"-DOUTPUT={self.header}", "-P", str(SCRIPT)], env=self.env,
+    def run_script(self, *options):
+        subprocess.run(["cmake", f"-DSOURCE_DIR={self.source}", f"-DOUTPUT={self.header}", *options, "-P", str(SCRIPT)], env=self.env,
                        check=True, capture_output=True)
         return self.header.read_text(encoding="utf-8")
+
+    def run_script_requiring_a_clean_commit(self):
+        return subprocess.run(["cmake", f"-DSOURCE_DIR={self.source}", f"-DOUTPUT={self.header}", "-DREQUIRE_CLEAN=ON", "-P", str(SCRIPT)],
+                              env=self.env, capture_output=True, text=True)
 
     def test_names_the_commit(self):
         commit = self.commit_one_file()
@@ -55,6 +59,22 @@ class CommitScriptTests(unittest.TestCase):
 
     def test_is_empty_without_a_repository(self):
         self.assertIn('#define JAMOMA_COMMIT ""\n', self.run_script())
+
+    def test_a_release_build_refuses_a_changed_file(self):
+        self.commit_one_file()
+        (self.source / "file.txt").write_text("two\n", encoding="utf-8")
+        result = self.run_script_requiring_a_clean_commit()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("uncommitted", result.stderr)
+
+    def test_a_release_build_refuses_a_build_without_a_commit(self):
+        result = self.run_script_requiring_a_clean_commit()
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_a_release_build_accepts_a_clean_commit(self):
+        commit = self.commit_one_file()
+        self.assertEqual(self.run_script_requiring_a_clean_commit().returncode, 0)
+        self.assertIn(f'#define JAMOMA_COMMIT "{commit}"\n', self.header.read_text(encoding="utf-8"))
 
     def test_leaves_the_header_alone_when_nothing_changed(self):
         self.commit_one_file()

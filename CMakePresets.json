@@ -18,11 +18,27 @@
       "architecture": "x64",
       "binaryDir": "${sourceDir}/build/windows",
       "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "macos-release",
+      "displayName": "macOS release (Xcode, arm64 + x86_64; refuses uncommitted changes)",
+      "inherits": "macos",
+      "binaryDir": "${sourceDir}/build/macos-release",
+      "cacheVariables": { "JAMOMA_REQUIRE_CLEAN_COMMIT": "ON" }
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Windows release (x64; refuses uncommitted changes)",
+      "inherits": "windows",
+      "binaryDir": "${sourceDir}/build/windows-release",
+      "cacheVariables": { "JAMOMA_REQUIRE_CLEAN_COMMIT": "ON" }
     }
   ],
   "buildPresets": [
     { "name": "macos", "configurePreset": "macos", "configuration": "Debug" },
-    { "name": "windows", "configurePreset": "windows", "configuration": "Debug" }
+    { "name": "windows", "configurePreset": "windows", "configuration": "Debug" },
+    { "name": "macos-release", "configurePreset": "macos-release", "configuration": "Release" },
+    { "name": "windows-release", "configurePreset": "windows-release", "configuration": "Release" }
   ],
   "testPresets": [
     {
@@ -31,6 +47,14 @@
     },
     {
       "name": "windows", "configurePreset": "windows", "configuration": "Debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "macos-release", "configurePreset": "macos-release", "configuration": "Release",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "windows-release", "configurePreset": "windows-release", "configuration": "Release",
       "output": { "outputOnFailure": true }
     }
   ]
