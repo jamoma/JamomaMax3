@@ -4,7 +4,16 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
+## 3.0.0-alpha.1
+
+The first alpha of Jamoma 3 for Max 9, for people who know the old Jamoma: a proof of concept that the framework is up and running on macOS
+and Windows. What it holds, what is not there yet and what feedback is wanted: [`docs/for-jamoma-developers.md`](docs/for-jamoma-developers.md).
+Everything that deliberately differs from the old JamomaMax objects is in [`docs/changes.md`](docs/changes.md).
+
 ### New features
+
+- **Windows:** the package runs in Max 9 on Windows (x64) as well as on macOS (universal), signed and notarised on macOS.
+- **Version 3.0.0-alpha.1**, shown at start as `Jamoma 3.0.0-alpha.1 (<commit>) (abi 1) loaded`.
 
 - **Bundle identifiers** of the externals are `org.jamoma.<name>` (were `no.trondlossius.jamoma.<name>`).
 - **Cue scripts:** the `cue_script` model runs hand-written cues with waits, ramps, units and ramp functions again, reloads the script when its

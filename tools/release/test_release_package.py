@@ -125,6 +125,12 @@ class ChangelogTests(unittest.TestCase):
     def test_section_is_cut_at_the_next_heading(self):
         self.assertEqual(release_package.changelog_section(self.TEXT, VERSION), "First alpha.\n\n- A")
 
+    def test_changelog_has_a_section_for_the_version(self):
+        version = json.loads((ROOT / "package/Jamoma/package-info.json").read_text(encoding="utf-8"))["version"]
+        section = release_package.changelog_section((ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), version)
+        self.assertTrue(section)
+        self.assertNotIn("\n## ", section)
+
     def test_missing_section_is_an_error(self):
         with self.assertRaises(ValueError):
             release_package.changelog_section(self.TEXT, "9.9.9")

@@ -4,6 +4,18 @@ A clean-room rewrite of the Jamoma modular framework for Max 9, keeping what pat
 
 Licence: BSD 3-clause (see `LICENSE`).
 
+## Install a release
+
+1. Download `Jamoma-<version>.zip` from the [releases](https://github.com/jamoma/JamomaMax3/releases) page and unpack it. It holds one folder,
+   `Jamoma`, for macOS and Windows.
+2. Move the `Jamoma` folder into the Packages folder of Max 9: `~/Documents/Max 9/Packages` on macOS, `Documents\Max 9\Packages` on Windows.
+   On Windows, if Max reports that files are blocked, open the zip's Properties, tick **Unblock**, and unpack it again.
+3. Start (or restart) Max. The Max console shows `Jamoma 3.0.0-alpha.1 (…) (abi 1) loaded`.
+4. Open a help patcher to begin, for example `j.model` (Alt/Option-click the object in a patcher, or search for it in the File Browser).
+
+The first releases are alphas for people who know the old Jamoma: see [`docs/for-jamoma-developers.md`](docs/for-jamoma-developers.md).
+Problems and questions go to the [issues](https://github.com/jamoma/JamomaMax3/issues).
+
 ## What works
 
 - **The modular framework:** models, parameters, messages and returns in one OSC-addressed namespace (`j.model`, `j.parameter`, `j.message`,
@@ -16,8 +28,7 @@ Licence: BSD 3-clause (see `LICENSE`).
 What differs from the old Jamoma is listed in [`docs/changes.md`](docs/changes.md), new features in [`CHANGELOG.md`](CHANGELOG.md), ideas not yet
 built in [`docs/later.md`](docs/later.md).
 
-**Platforms:** macOS 12 or later (Apple silicon and Intel). The server builds and unit-tests a Windows version, but it has not been run in Max.
-There is no downloadable release yet.
+**Platforms:** Max 9 on macOS 12 or later (Apple silicon and Intel) and on Windows 10 or later (x64). Every Max test passes on both.
 
 ## Build
 
@@ -33,9 +44,9 @@ cmake --build --preset macos --target docs   # needs Doxygen; any warning is an 
 
 On Windows use the `windows` preset in every command; it needs Visual Studio with C++.
 
-## Install the package in Max 9
+## Use a build in Max 9
 
-The Max package folder must be named `Jamoma`. After building, link the package folder into Max and restart Max:
+The Max package folder must be named `Jamoma`. After building, link the package folder into Max (instead of an installed release) and restart Max:
 
 ```
 ln -s "$PWD/package/Jamoma" "$HOME/Documents/Max 9/Packages/Jamoma"
@@ -56,6 +67,10 @@ python3 tools/refpages/check_refpages.py --package package/Jamoma --externals ex
 `tools/maxtest/run_maxtests.py --list <list> --out build/x --fast 10` is a quicker mode for development. Sanitizer builds must not write into the
 package that Max uses:
 `cmake -S . -B build/tsan -G Ninja -DCMAKE_CXX_FLAGS=-fsanitize=thread -DJAMOMA_PACKAGE_DIR=$PWD/build/tsan/package`.
+
+## Releases
+
+Pushing a `v*` tag builds, signs, notarises and publishes a release on GitHub; see [`docs/releasing.md`](docs/releasing.md).
 
 ## Layout
 
