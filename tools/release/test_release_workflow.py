@@ -29,10 +29,72 @@ def jobs(text):
     return dict(zip(parts[1::2], parts[2::2]))
 
 
+def ungated_secrets(text):
+    """Returns the lines (numbered) that mention `secrets` outside a step whose own `if:` is the tag condition (optionally after `always() &&`).
+
+    Lines are read by indentation: a step starts at "      - " and ends at the next line indented four spaces or less; the step's `if:`
+    is the line "        if: ..." directly inside it. Comment lines are ignored.
+    """
+    allowed = {TAG_CONDITION, f"always() && {TAG_CONDITION}"}
+    found = []
+    step_gated = False
+    in_step = False
+    for number, line in enumerate(text.splitlines(), 1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        if line.startswith("      - "):
+            in_step, step_gated = True, False
+        elif indent <= 4:
+            in_step, step_gated = False, False
+        elif in_step and indent == 8 and stripped.startswith("if:"):
+            step_gated = stripped[len("if:"):].strip() in allowed
+        if re.search(r"\bsecrets\b", line) and not (in_step and step_gated):
+            found.append(f"{number}: {stripped}")
+    return found
+
+
 def steps(job_text):
     """The text of each step of a job."""
     body = job_text.split("    steps:\n", 1)[-1] if "    steps:\n" in job_text else ""
     return [s for s in re.split(r"^(?=      - )", body, flags=re.MULTILINE) if s.strip()]
+
+
+GATED = f"if: {TAG_CONDITION}"
+
+
+class UngatedSecretsTests(unittest.TestCase):
+    """The checker itself: each workflow below leaks a secret and must be refused."""
+
+    def leaks(self, text):
+        self.assertNotEqual(ungated_secrets(text), [], text)
+
+    def test_a_gated_step_is_accepted(self):
+        text = f"jobs:\n  a:\n    steps:\n      - name: x\n        {GATED}\n        env:\n          S: ${{{{ secrets.S }}}}\n"
+        self.assertEqual(ungated_secrets(text), [])
+
+    def test_always_and_the_condition_is_accepted(self):
+        text = f"jobs:\n  a:\n    steps:\n      - name: x\n        if: always() && {TAG_CONDITION}\n        run: echo ${{{{ secrets.S }}}}\n"
+        self.assertEqual(ungated_secrets(text), [])
+
+    def test_negated_condition(self):
+        self.leaks(f"jobs:\n  a:\n    steps:\n      - name: x\n        if: ${{{{ !({TAG_CONDITION}) }}}}\n        run: echo ${{{{ secrets.S }}}}\n")
+
+    def test_condition_only_in_a_comment(self):
+        self.leaks(f"jobs:\n  a:\n    steps:\n      - name: x\n        # {GATED}\n        run: echo ${{{{ secrets.S }}}}\n")
+
+    def test_workflow_level_env(self):
+        self.leaks(f"env:\n  S: ${{{{ secrets.S }}}}\njobs:\n  a:\n    steps:\n      - name: x\n        {GATED}\n        run: echo\n")
+
+    def test_job_level_env_after_steps(self):
+        self.leaks(f"jobs:\n  a:\n    steps:\n      - name: x\n        {GATED}\n        run: echo\n    env:\n      S: ${{{{ secrets.S }}}}\n")
+
+    def test_index_form(self):
+        self.leaks(f"jobs:\n  a:\n    steps:\n      - name: x\n        run: echo ${{{{ secrets['S'] }}}}\n")
+
+    def test_whole_secrets_context(self):
+        self.leaks(f"jobs:\n  a:\n    steps:\n      - name: x\n        run: echo ${{{{ toJSON(secrets) }}}}\n")
 
 
 class ReleaseWorkflowTests(unittest.TestCase):
@@ -48,12 +110,7 @@ class ReleaseWorkflowTests(unittest.TestCase):
         self.assertNotIn("branches", triggers)
 
     def test_every_secret_is_behind_the_tag_condition(self):
-        for name, job in self.jobs.items():
-            for step in steps(job):
-                if "secrets." in step:
-                    self.assertIn(TAG_CONDITION, step, f"{name}: {step.splitlines()[0]}")
-            head = job.split("    steps:\n", 1)[0]
-            self.assertNotIn("secrets.", head, name)
+        self.assertEqual(ungated_secrets(self.text), [])
 
     def test_publishing_job_is_behind_the_tag_condition(self):
         publish = self.jobs["publish"]

@@ -104,6 +104,28 @@ class ProblemTests(Trees):
         self.assertTrue(any("nowhere.maxpat" in p for p in problems), problems)
 
 
+class ZipTests(Trees):
+    def test_archive_with_appledouble_entries_is_a_problem(self):
+        import zipfile
+        archive = self.tmp / "bad.zip"
+        with zipfile.ZipFile(archive, "w") as z:
+            z.writestr("Jamoma/package-info.json", "{}")
+            z.writestr("Jamoma/._package-info.json", "")
+            z.writestr("__MACOSX/Jamoma/._x", "")
+        problems = release_package.zip_problems(archive)
+        self.assertEqual(len(problems), 2, problems)
+
+    @unittest.skipUnless(sys.platform == "darwin", "ditto and xattr exist on macOS only")
+    def test_zip_leaves_out_extended_attributes(self):
+        import zipfile
+        pkg = self.assembled()
+        subprocess.run(["xattr", "-w", "org.jamoma.test", "1", str(pkg / "package-info.json")], check=True)
+        archive = release_package.make_zip(pkg, self.tmp / "Jamoma.zip")
+        names = zipfile.ZipFile(archive).namelist()
+        self.assertIn("Jamoma/package-info.json", names)
+        self.assertEqual(release_package.zip_problems(archive), [], names)
+
+
 @unittest.skipUnless(sys.platform == "darwin", "codesign exists on macOS only")
 class SignatureTests(unittest.TestCase):
     def test_signature_problems_reports_ad_hoc_signing(self):

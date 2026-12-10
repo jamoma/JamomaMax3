@@ -116,13 +116,13 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
         run: |
-          ditto -c -k --keepParent build/release/Jamoma build/notarize.zip
+          python3 tools/release/release_package.py zip build/release/Jamoma build/notarize.zip
           scripts/sign-macos.sh notarize build/notarize.zip build/release/notarization-log.json
           scripts/sign-macos.sh staple build/release/Jamoma | tee build/release/staple.txt
       - name: Zip
         run: |
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then name="Jamoma-$VERSION"; else name="Jamoma-$VERSION-unsigned"; fi
-          ditto -c -k --keepParent build/release/Jamoma "build/release/$name.zip"
+          python3 tools/release/release_package.py zip build/release/Jamoma "build/release/$name.zip"
           (cd build/release && shasum -a 256 "$name.zip" > "$name.zip.sha256")
       - uses: actions/upload-artifact@v4
         with:

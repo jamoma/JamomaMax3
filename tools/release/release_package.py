@@ -5,6 +5,7 @@
 
     release_package.py assemble --mac package/Jamoma --windows <windows build> --out <folder>
     release_package.py check <folder>/Jamoma --version 3.0.0-alpha.1 [--team-id <Apple team id>]
+    release_package.py zip <folder>/Jamoma <file>.zip
     release_package.py notes --version 3.0.0-alpha.1 [--changelog CHANGELOG.md]
 
 assemble copies the macOS package folder (patchers, help, docs, media, misc, init, the .mxo bundles, support/) and adds from the Windows build
@@ -13,6 +14,8 @@ not need: `__pycache__` folders, `.pyc` files, `.DS_Store`, and the stub referen
 real ones are in `docs/refpages/`).
 
 check prints one line per problem and exits with 1 if there is one (see package_problems; with --team-id also signature_problems).
+zip makes the archive (macOS: ditto, keeping bundle structure, without resource forks and extended attributes, which would otherwise become
+`._` files on other systems) and refuses one that holds AppleDouble entries.
 notes prints the CHANGELOG.md section of a version, for the release notes.
 """
 
@@ -139,6 +142,23 @@ def signature_problems(pkg, team_id):
     return problems
 
 
+def make_zip(pkg, archive):
+    """Zips the package folder (with the folder itself at the top) without extended attributes; returns the archive's path."""
+    pkg, archive = pathlib.Path(pkg), pathlib.Path(archive)
+    if archive.exists():
+        archive.unlink()
+    subprocess.run(["ditto", "-c", "-k", "--norsrc", "--noextattr", "--keepParent", str(pkg), str(archive)], check=True)
+    return archive
+
+
+def zip_problems(archive):
+    """Returns the AppleDouble entries (`._*`, `__MACOSX/`) of a zip, which must not reach users, one text per entry."""
+    import zipfile
+    with zipfile.ZipFile(archive) as z:
+        return [f"{name}: AppleDouble entry in the zip" for name in z.namelist()
+                if name.startswith("__MACOSX/") or pathlib.PurePosixPath(name).name.startswith("._")]
+
+
 def changelog_section(text, version):
     """Returns the body of the `## <version>` section of a changelog (up to the next `## ` heading), without surrounding blank lines."""
     match = re.search(rf"^## {re.escape(version)}\b[^\n]*\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL)
@@ -159,6 +179,9 @@ def main(argv):
     c.add_argument("package")
     c.add_argument("--version", required=True)
     c.add_argument("--team-id")
+    z = commands.add_parser("zip")
+    z.add_argument("package")
+    z.add_argument("archive")
     n = commands.add_parser("notes")
     n.add_argument("--version", required=True)
     n.add_argument("--changelog", default=str(ROOT / "CHANGELOG.md"))
@@ -170,6 +193,11 @@ def main(argv):
         problems = package_problems(args.package, args.version)
         if args.team_id:
             problems += signature_problems(args.package, args.team_id)
+        for problem in problems:
+            print(problem)
+        return 1 if problems else 0
+    if args.command == "zip":
+        problems = zip_problems(make_zip(args.package, args.archive))
         for problem in problems:
             print(problem)
         return 1 if problems else 0
