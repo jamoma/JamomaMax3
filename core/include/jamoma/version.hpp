@@ -10,6 +10,8 @@
 
 #include "jamoma/export.hpp"
 
+#include <string>
+
 namespace jamoma {
 
 /**
@@ -18,13 +20,14 @@ namespace jamoma {
  * It is compiled into every external that includes the header, so an external
  * built against an older header reports an older value than the installed library.
  */
-inline constexpr int kAbiVersion = 1;
+inline constexpr int kAbiVersion = 2;
 
 /** A semantic version number. */
 struct Version {
     int major; /**< Incremented for incompatible changes. */
     int minor; /**< Incremented for compatible additions. */
     int patch; /**< Incremented for compatible fixes. */
+    const char* prerelease; /**< Pre-release label such as "alpha.1"; empty for a final release. */
 };
 
 /**
@@ -32,6 +35,13 @@ struct Version {
  * @return The library's semantic version.
  */
 JAMOMA_API Version version() noexcept;
+
+/**
+ * @brief The version of the core library as text.
+ * @return The version in semantic-versioning form, such as "3.0.0-alpha.1"
+ *         (no hyphen and label for a final release).
+ */
+JAMOMA_API std::string version_string();
 
 /**
  * @brief The binary-interface version of the core library.

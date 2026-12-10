@@ -63,8 +63,8 @@ function(jamoma_add_external)
             BUNDLE_EXTENSION "mxo"
             XCODE_ATTRIBUTE_WRAPPER_EXTENSION "mxo"
             XCODE_ATTRIBUTE_PRODUCT_NAME "${JE_NAME}"
-            XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "no.trondlossius.jamoma.${JE_BUNDLE_NAME}"
-            MACOSX_BUNDLE_GUI_IDENTIFIER "no.trondlossius.jamoma.${JE_BUNDLE_NAME}"
+            XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "org.jamoma.${JE_BUNDLE_NAME}"
+            MACOSX_BUNDLE_GUI_IDENTIFIER "org.jamoma.${JE_BUNDLE_NAME}"
             MACOSX_BUNDLE_INFO_PLIST "${CMAKE_SOURCE_DIR}/cmake/Info.plist.in"
             BUILD_WITH_INSTALL_RPATH ON
             INSTALL_RPATH "@loader_path/../../../../support")
@@ -76,7 +76,7 @@ function(jamoma_add_external)
             VERBATIM)
     endif()
     if(WIN32)
-        # Windows branch: built in CI, never loaded in Max; mirrors max-sdk-base's settings.
+        # Windows branch (built in CI and on Windows, tested in Max 9 there); mirrors max-sdk-base's settings.
         target_compile_definitions(${target} PRIVATE MAXAPI_USE_MSCRT WIN_VERSION _USE_MATH_DEFINES NOMINMAX)
         target_compile_options(${target} PRIVATE /MP /Zc:__cplusplus /permissive-)
         target_link_libraries(${target} PRIVATE

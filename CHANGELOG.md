@@ -4,8 +4,17 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
+## 3.0.0-alpha.1
+
+The first alpha of Jamoma 3 for Max 9, for people who know the old Jamoma: a proof of concept that the framework is up and running on macOS
+and Windows. What it holds, what is not there yet and what feedback is wanted: [`docs/for-jamoma-developers.md`](https://github.com/jamoma/JamomaMax3/blob/v3.0.0-alpha.1/docs/for-jamoma-developers.md).
+Everything that deliberately differs from the old JamomaMax objects is in [`docs/changes.md`](https://github.com/jamoma/JamomaMax3/blob/v3.0.0-alpha.1/docs/changes.md).
+
 ### New features
 
+- **Windows:** the package runs in Max 9 on Windows (x64) as well as on macOS (universal), signed and notarised on macOS.
+- **Version 3.0.0-alpha.1**, shown at start as `Jamoma 3.0.0-alpha.1 (<commit>) (abi 2) loaded`.
+- **Bundle identifiers** of the externals are `org.jamoma.<name>` (were `no.trondlossius.jamoma.<name>`).
 - **Cue scripts:** the `cue_script` model runs hand-written cues with waits, ramps, units and ramp functions again, reloads the script when its
   file is saved, and offers the present values as cue lines (`get_state`). It is driven by the new object `j.cue_script`.
 - **Fixed:** `j.cue` `write`, `j.model` `preset:write` and the like with a file name without a folder could not write; they now write beside
@@ -19,7 +28,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - **Editors:** the package has the TextMate bundle "Jamoma" (the old "OSC for Jamoma", revised for this version) and the same for Sublime Text, in
   `misc/editors`: syntax colouring, snippets and a list of the cues. A script named `*.cuescript.txt`, or with `# OSC for Jamoma` as its first
   line, gets the syntax by itself. Preset files (`*.presets.txt`) have a syntax of their own, with a list of the presets.
-- **The message at start** names the commit Jamoma was built from, as in `Jamoma 0.7.0 (1a2b3c4d5e6) (abi 1) loaded`; a `+` after it means
+- **The message at start** names the commit Jamoma was built from, as in `Jamoma 3.0.0-alpha.1 (1a2b3c4d5e6) (abi 2) loaded`; a `+` after it means
   that files had changed since that commit.
 - **The model menu of `j.ui`** opens a reference page made from the running model, the help patcher and the patcher of the model; `j.model` takes `model:reference/open`, `model:reference/write`, `model:help/open` and `model:internal/open`.
 - **`array/insert` and `array/remove`** for the array objects; **Add Band** and **Remove Band** of the equalizer act at the band shown.

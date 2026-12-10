@@ -35,8 +35,8 @@ public:
             jamoma::set_deprecation_report([](const std::string& text) { c74::max::object_warn(nullptr, "Jamoma: %s", text.c_str()); });
             const std::string commit = JAMOMA_COMMIT; // empty in a build without git
             const std::string built_from = commit.empty() ? std::string() : " (" + commit + ")";
-            c74::max::post("Jamoma %d.%d.%d%s (abi %d) loaded", jamoma::version().major, jamoma::version().minor,
-                jamoma::version().patch, built_from.c_str(), jamoma::abi_version());
+            c74::max::post("Jamoma %s%s (abi %d) loaded", jamoma::version_string().c_str(), built_from.c_str(),
+                jamoma::abi_version());
         } else {
             c74::max::error("Jamoma: core ABI mismatch (loader built for abi %d, library is abi %d)",
                 jamoma::kAbiVersion, jamoma::abi_version());

@@ -1,7 +1,7 @@
 {
 	"name": "Jamoma",
 	"displayname": "Jamoma",
-	"version": "0.7.0",
+	"version": "3.0.0-alpha.1",
 	"author": "The Jamoma Group",
 	"authors": [],
 	"description": "A modular framework for Max: models, parameters, presets and cues, addressed with OSC.",
@@ -17,6 +17,12 @@
 			"platform": [
 				"x64",
 				"aarch64"
+			]
+		},
+		"windows": {
+			"min_version": "10",
+			"platform": [
+				"x64"
 			]
 		}
 	},
