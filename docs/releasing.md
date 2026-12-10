@@ -15,6 +15,9 @@ environment was set up on 10 December 2026 with two protection rules:
 So someone with write access who pushes a tag with a changed workflow still cannot sign without the reviewer's approval. Check the run's
 commit before approving.
 
+A **ruleset** (Settings → Rules → Rulesets → "Release tags v*", made the same day) also stops anyone but repository admins from creating,
+moving or deleting `v*` tags.
+
 In **Settings → Environments → release → Environment secrets**, add these six. Only the author handles their values. Do not add them as
 repository secrets as well: those would be readable by any workflow run.
 
