@@ -1,0 +1,160 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
+#
+# The release: on a pushed v* tag, build both platforms, sign and notarise macOS, assemble one package and publish it as a GitHub
+# pre-release. Run by hand (workflow_dispatch) it is a dry run: unsigned, nothing published, the zip kept as an artifact.
+# The signing secrets are used only in steps that carry the tag condition (tools/release/test_release_workflow.py checks this).
+# How to set up the secrets and cut a release: docs/releasing.md.
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version, and the tag against it
+        id: version
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("package/Jamoma/package-info.json"))["version"])')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "${GITHUB_REF_NAME#v}" != "$version" ]; then
+            echo "The tag $GITHUB_REF_NAME does not match the version $version in package-info.json" >&2
+            exit 1
+          fi
+
+  windows:
+    needs: version
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Configure
+        run: cmake --preset windows-release
+      - name: Build
+        run: cmake --build --preset windows-release
+      - name: Unit tests
+        run: ctest --preset windows-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: |
+            package/Jamoma/externals/*.mxe64
+            package/Jamoma/externals/*.dll
+            package/Jamoma/extensions/*.mxe64
+            package/Jamoma/extensions/*.dll
+          if-no-files-found: error
+
+  macos:
+    needs: [version, windows]
+    runs-on: macos-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Configure
+        run: cmake --preset macos-release
+      - name: Build
+        run: cmake --build --preset macos-release
+      - name: Unit tests
+        run: ctest --preset macos-release
+      - name: Release tool tests
+        run: python3 -m unittest discover -s tools/release
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-build
+          path: build/windows-build
+      - name: Import the signing certificate
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          keychain_password=$(uuidgen)
+          echo "$MACOS_CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$keychain_password" "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/certificate.p12"
+          echo "SIGN_KEYCHAIN=$keychain" >> "$GITHUB_ENV"
+      - name: Sign
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
+        run: scripts/sign-macos.sh sign package/Jamoma
+      - name: Assemble
+        run: python3 tools/release/release_package.py assemble --mac package/Jamoma --windows build/windows-build --out build/release
+      - name: Check (signed)
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: python3 tools/release/release_package.py check build/release/Jamoma --version "$VERSION" --team-id "$APPLE_TEAM_ID"
+      - name: Check (dry run, unsigned)
+        if: ${{ !(github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) }}
+        run: python3 tools/release/release_package.py check build/release/Jamoma --version "$VERSION"
+      - name: Notarise and staple
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          ditto -c -k --keepParent build/release/Jamoma build/notarize.zip
+          scripts/sign-macos.sh notarize build/notarize.zip build/release/notarization-log.json
+          scripts/sign-macos.sh staple build/release/Jamoma | tee build/release/staple.txt
+      - name: Zip
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then name="Jamoma-$VERSION"; else name="Jamoma-$VERSION-unsigned"; fi
+          ditto -c -k --keepParent build/release/Jamoma "build/release/$name.zip"
+          (cd build/release && shasum -a 256 "$name.zip" > "$name.zip.sha256")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: |
+            build/release/*.zip
+            build/release/*.sha256
+            build/release/notarization-log.json
+            build/release/staple.txt
+          if-no-files-found: warn
+      - name: Remove the signing keychain
+        if: always() && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        run: |
+          if [ -n "${SIGN_KEYCHAIN:-}" ]; then security delete-keychain "$SIGN_KEYCHAIN"; fi
+
+  publish:
+    needs: [version, macos]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      - name: Publish the pre-release
+        run: |
+          python3 tools/release/release_package.py notes --version "$VERSION" > notes.md
+          gh release create "$GITHUB_REF_NAME" --prerelease --title "Jamoma $VERSION" --notes-file notes.md \
+            release/*.zip release/*.sha256 release/notarization-log.json
