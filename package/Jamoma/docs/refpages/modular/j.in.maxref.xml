@@ -5,7 +5,7 @@
 		Jamoma model input
 	</digest>
 	<description>
-		<o>j.in</o> is an input conduit for control signals in a Jamoma model (most often these are Jitter matrices), much like <o>j.in~</o> is for audio signals. It allows to turn on or off messages sent to the model or bypass the value processing in the model when used in combination with <o>j.out</o>. It also passes parameters or messages value sent to the model inlet to the addressed parameter or message
+		<o>j.in</o> is an input conduit for control signals in a Jamoma model (most often these are Jitter matrices), much like <o>j.in~</o> is for audio signals. It allows to turn on or off messages sent to the model or bypass the value processing in the model when used in combination with <o>j.out</o>. It also passes parameters or messages value sent to the model inlet to the addressed parameter or message, and messages such as preset:new to <o>j.model</o>
 	</description>
 	<discussion>
 		Control input and output management provided by <o>j.in</o> and <o>j.out</o> are part of the services enabled by the  <link type="tutorial" name="amenities" module="jamoma">amenities</link> feature of a Jamoma model. When a model's <at>
@@ -107,7 +107,7 @@ When <at>
 			<digest>
 				Value to send to the model
 			</digest>
-			<description>Values coming at <i>j.in</i> inlet are output at <i>j.in</i> leftmost outlet. When the incoming message matches a parameter or message name in the model, the value(s) attached as argument to this message are forwarded to the addressed parameter in the model.<br />
+			<description>Values coming at <i>j.in</i> inlet are output at <i>j.in</i> leftmost outlet. When the incoming message matches a parameter or message name in the model, the value(s) attached as argument to this message are forwarded to the addressed parameter in the model instead. Messages of <o>j.model</o> itself (preset, preset:..., state:..., model:..., init, dump and alias/remove) go to <o>j.model</o>. Muting does not stop these.<br />
 				<br />When paired with a <o>j.out</o> object whose <at>bypass</at> attribute is set to 1, values coming at <o>j.in</o> inlet are silenced from its outlet and directly sent to <o>j.out</o>
 			</description>
 		</method>

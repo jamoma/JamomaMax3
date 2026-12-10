@@ -482,7 +482,7 @@
 					"outlettype" : [ "bang" ],
 					"patching_rect" : [ 81.0, 210.0, 57.0, 22.0 ],
 					"style" : "default",
-					"text" : "del 1100"
+					"text" : "del 500"
 				}
 
 			}

@@ -177,6 +177,43 @@
 					"style": "default",
 					"text": "patcherargs"
 				}
+			},
+			{
+				"box": {
+					"id": "obj-12",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"bang",
+						"bang"
+					],
+					"patching_rect": [
+						33.0,
+						98.0,
+						42.0,
+						22.0
+					],
+					"style": "default",
+					"text": "t b b"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-13",
+					"linecount": 6,
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						120.0,
+						161.0,
+						320.0,
+						80.0
+					],
+					"style": "default",
+					"text": "sel 1 also bangs patcherargs, so that the delay time is set before the delay starts: patcherargs sends the arguments of this object only after the loadbang of the patcher that holds it (a known behaviour of Max), which can be after the model has reported that it is initialised."
+				}
 			}
 		],
 		"lines": [
@@ -211,7 +248,7 @@
 			{
 				"patchline": {
 					"destination": [
-						"obj-8",
+						"obj-12",
 						0
 					],
 					"disabled": 0,
@@ -260,6 +297,34 @@
 					"hidden": 0,
 					"source": [
 						"obj-8",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-2",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-12",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-8",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-12",
 						0
 					]
 				}

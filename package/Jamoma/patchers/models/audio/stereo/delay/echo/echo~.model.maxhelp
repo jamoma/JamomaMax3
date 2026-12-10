@@ -179,7 +179,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 796.0, 445.0, 149.0, 51.0 ],
+                                    "patching_rect": [ 796.0, 445.0, 149.0, 52.0 ],
                                     "text": "...or they can be instanciated separately:"
                                 }
                             },
@@ -191,7 +191,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 794.0, 337.0, 153.0, 51.0 ],
+                                    "patching_rect": [ 794.0, 337.0, 153.0, 52.0 ],
                                     "text": "filter~.view and limiter~.view are available in the panel"
                                 }
                             },
@@ -218,7 +218,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 194.0, 302.0, 228.0, 37.0 ],
+                                    "patching_rect": [ 194.0, 302.0, 228.0, 38.0 ],
                                     "text": "this model contains 2 sub-models : \nfilter~.model and limiter~.model"
                                 }
                             },
@@ -269,7 +269,8 @@
                                     "patching_rect": [ 27.0, 415.0, 165.0, 47.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_initial": [ 0.0 ],
+                                            "parameter_initial": [ -12 ],
+                                            "parameter_initial_enable": 1,
                                             "parameter_longname": "Gain",
                                             "parameter_mmax": 6.0,
                                             "parameter_mmin": -70.0,

@@ -12,7 +12,7 @@
   "rect": [
    34.0,
    96.0,
-   5635.8,
+   1200.0,
    1876.0
   ],
   "boxes": [
@@ -1317,18 +1317,59 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
-         "numoutlets": 1,
+         "numinlets": 1,
+         "numoutlets": 4,
          "outlettype": [
+          "",
+          "",
+          "",
+          ""
+         ],
+         "patching_rect": [
+          30.0,
+          110.0,
+          74.2,
+          22.0
+         ],
+         "text": "dspstate~"
+        }
+       },
+       {
+        "box": {
+         "id": "w0_sel",
+         "maxclass": "newobj",
+         "numinlets": 2,
+         "numoutlets": 2,
+         "outlettype": [
+          "bang",
           ""
          ],
          "patching_rect": [
           30.0,
           150.0,
-          74.2,
+          39.0,
           22.0
          ],
-         "text": "delay 300"
+         "text": "sel 1"
+        }
+       },
+       {
+        "box": {
+         "id": "w0_once",
+         "maxclass": "newobj",
+         "numinlets": 2,
+         "numoutlets": 2,
+         "outlettype": [
+          "bang",
+          "bang"
+         ],
+         "patching_rect": [
+          30.0,
+          190.0,
+          60.0,
+          22.0
+         ],
+         "text": "onebang 1"
         }
        },
        {
@@ -1341,10 +1382,10 @@
          "patching_rect": [
           150.0,
           150.0,
-          126.4,
+          330.0,
           20.0
          ],
-         "text": "audio has to start"
+         "text": "dspstate~ sends 1 when audio runs: a delay would end before it on the scheduler thread (Overdrive)"
         }
        },
        {
@@ -1532,11 +1573,11 @@
        {
         "patchline": {
          "source": [
-          "t0",
+          "w0",
           0
          ],
          "destination": [
-          "w0",
+          "w0_sel",
           0
          ]
         }
@@ -1544,7 +1585,19 @@
        {
         "patchline": {
          "source": [
-          "w0",
+          "w0_sel",
+          0
+         ],
+         "destination": [
+          "w0_once",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "w0_once",
           0
          ],
          "destination": [
@@ -1674,7 +1727,7 @@
       "rect": [
        34.0,
        96.0,
-       2466.8,
+       1200.0,
        730.0
       ],
       "boxes": [
@@ -3159,7 +3212,7 @@
       "rect": [
        34.0,
        96.0,
-       2495.8,
+       1200.0,
        730.0
       ],
       "boxes": [
@@ -4644,7 +4697,7 @@
       "rect": [
        34.0,
        96.0,
-       2611.8,
+       1200.0,
        730.0
       ],
       "boxes": [
@@ -6129,7 +6182,7 @@
       "rect": [
        34.0,
        96.0,
-       2069.8,
+       1200.0,
        770.0
       ],
       "boxes": [
@@ -7673,7 +7726,7 @@
       "rect": [
        34.0,
        96.0,
-       2235.4,
+       1200.0,
        770.0
       ],
       "boxes": [
@@ -9276,7 +9329,7 @@
       "rect": [
        34.0,
        96.0,
-       1863.6,
+       1200.0,
        770.0
       ],
       "boxes": [
@@ -11548,7 +11601,7 @@
       "rect": [
        34.0,
        96.0,
-       1219.6,
+       1200.0,
        730.0
       ],
       "boxes": [

@@ -17465,6 +17465,61 @@
 					"style": "",
 					"text": "p Basic"
 				}
+			},
+			{
+				"box": {
+					"id": "obj-77",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [ "bang" ],
+					"patching_rect": [900.0, 20.0, 60.0, 22.0],
+					"text": "loadbang"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-78",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [ "bang" ],
+					"patching_rect": [900.0, 50.0, 70.0, 22.0],
+					"text": "delay 6000"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-79",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [ "" ],
+					"patching_rect": [900.0, 80.0, 40.0, 22.0],
+					"text": "clean"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-80",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [ "", "" ],
+					"patching_rect": [900.0, 110.0, 80.0, 22.0],
+					"text": "thispatcher"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-81",
+					"linecount": 5,
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [990.0, 20.0, 320.0, 80.0],
+					"text": "Six seconds after loading, the patcher is marked as unchanged. Without this, the jit.cellblock objects and the umenu that j.namespace fills when the patcher is opened make Max ask whether to save it when it is closed."
+				}
 			}
 		],
 		"lines": [
@@ -17522,6 +17577,24 @@
 						"obj-9",
 						0
 					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [ "obj-78", 0 ],
+					"source": [ "obj-77", 0 ]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [ "obj-79", 0 ],
+					"source": [ "obj-78", 0 ]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [ "obj-80", 0 ],
+					"source": [ "obj-79", 0 ]
 				}
 			}
 		],

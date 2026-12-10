@@ -12,7 +12,7 @@
   "rect": [
    34.0,
    96.0,
-   5942.2,
+   1200.0,
    1572.0
   ],
   "boxes": [
@@ -513,20 +513,20 @@
    },
    {
     "box": {
-     "id": "loadbang",
+     "id": "initialized",
      "maxclass": "newobj",
      "numinlets": 1,
      "numoutlets": 1,
      "outlettype": [
-      ""
+      "bang"
      ],
      "patching_rect": [
       30.0,
       30.0,
-      68.4,
+      150.0,
       22.0
      ],
-     "text": "loadbang"
+     "text": "j.initialized /zzris"
     }
    },
    {
@@ -561,7 +561,7 @@
       "rect": [
        34.0,
        96.0,
-       1716.6,
+       1200.0,
        730.0
       ],
       "boxes": [
@@ -1040,40 +1040,6 @@
           22.0
          ],
          "text": "s j_reference_interface_shows_parameter_begin"
-        }
-       },
-       {
-        "box": {
-         "id": "w0",
-         "maxclass": "newobj",
-         "numinlets": 2,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          30.0,
-          150.0,
-          74.2,
-          22.0
-         ],
-         "text": "delay 800"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          172.8,
-          20.0
-         ],
-         "text": "the model finishes loading"
         }
        },
        {
@@ -1598,18 +1564,6 @@
           0
          ],
          "destination": [
-          "w0",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "w0",
-          0
-         ],
-         "destination": [
           "t1",
           0
          ]
@@ -1896,7 +1850,7 @@
       "rect": [
        34.0,
        96.0,
-       1529.6,
+       1200.0,
        450.0
       ],
       "boxes": [
@@ -3241,7 +3195,7 @@
       "rect": [
        34.0,
        96.0,
-       1367.2,
+       1200.0,
        610.0
       ],
       "boxes": [
@@ -6875,7 +6829,7 @@
       "rect": [
        34.0,
        96.0,
-       1506.4,
+       1200.0,
        610.0
       ],
       "boxes": [
@@ -9891,7 +9845,7 @@
    {
     "patchline": {
      "source": [
-      "loadbang",
+      "initialized",
       0
      ],
      "destination": [

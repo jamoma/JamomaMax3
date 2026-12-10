@@ -58,6 +58,8 @@ Use no timed `delay` to order steps. Work that Max or an object has put off (bin
 `deferlow`, one for each time the work is put off in a row. A `delay` is only for what takes real time (a ramp, the network, handing a message to the
 scheduler thread), and has a comment beside it that says why.
 
+**Audio.** `; dsp start` blocks the main thread of Max for about 0.7 s while the audio driver opens (Windows, measured), and with Overdrive on the delays of the test run on the scheduler thread meanwhile. A `delay` after `; dsp start` ends before audio runs, and the messages that go through the main thread (a `j.send` to a model, a parameter) arrive after the test has read its measurements. So a test that starts audio waits for the `dspstate~` of the patcher (`TestPatcher.audio` adds it as `au_<prefix>_state`): its left outlet sends 1 when audio runs, and `sel 1` and `onebang 1` after it start the next step (a test that makes or deletes signal objects while audio runs rebuilds the chain, and `dspstate~` then sends 1 again and again; `onebang` needs its argument 1 to let the first bang through). Never use a `delay` for it. This assumes audio is off when the test starts, as in a Max that the runner has launched; the tests end with `; dsp stop`.
+
 A `preset <name>` message loses its name on the way through `send` and `receive`; send the name alone and put `prepend preset` beside the model.
 
 `tools/maxtest/make_test.py` builds patchers in both shapes (`blocks` and `receive`; `chain` with `step`, `send`, `wait`, `delay`, `watch`, `expect` and `dut`). To lay out a patcher, run
@@ -66,7 +68,7 @@ A `preset <name>` message loses its name on the way through `send` and `receive`
 python3 tools/maxtest/layout_patcher.py <path>/<name>.maxtest.maxpat
 ```
 
-(running it twice changes nothing). A patcher in one of the two shapes is arranged accordingly (the inside of a step is left as `make_test.py` arranged it); any other patcher is laid out so that every object sits below the objects that feed it, with its left edge lined up with theirs where the row allows (a chain is a straight vertical line), and the targets of a left outlet left of the targets of a right outlet. **Do not run it over a patcher that has been arranged by hand.**
+(running it twice changes nothing). A patcher in one of the two shapes is arranged accordingly (the inside of a step is left as `make_test.py` arranged it); any other patcher is laid out so that every object sits below the objects that feed it, with its left edge lined up with theirs where the row allows (a chain is a straight vertical line), and the targets of a left outlet left of the targets of a right outlet. **Do not run it over a patcher that has been arranged by hand.** The window is at most 1200 points wide (`MAX_WINDOW_WIDTH` in `layout_patcher.py`); a patch that is wider than that is scrolled to the right.
 
 Every `test.assert` has a toggle directly above it, fed by whatever checks the result and feeding the assert. It does not change the test; when the
 check passes the toggle turns on, so a patcher that you open in Max shows at a glance whether its checks pass (the patcher runs itself on opening
@@ -92,7 +94,7 @@ They were written by the Jamoma authors, not by this project.
 
 They run on the Cycling '74 `max-test` package (`github.com/Cycling74/max-test`, MIT), which is not part of this repository. The
 version they were last run with is commit `8c5d833d4b1e454238ced7c866c34acedb69cc07`. The runner expects it in
-`~/Developer/Jamoma/max-test` (`--max-test` changes that) and links it, this folder's package and the Jamoma package into Max's `Packages`
+`~/Developer/Jamoma/max-test`, on Windows in `C:\dev\max-test` (`--max-test` changes that; for Windows see `docs/windows-setup.md`, step 9) and links it, this folder's package and the Jamoma package into Max's `Packages`
 folder while it runs, removing the links again.
 
 ## Refreshing the copy

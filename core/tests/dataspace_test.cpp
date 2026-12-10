@@ -510,3 +510,24 @@ TEST_CASE("the sample unit uses the current sample rate")
     jamoma::Dataspace::set_sample_rate(44100.0);
     REQUIRE(close(scalar("time", 1.0, "ms", "sample"), 44.1));
 }
+
+/** The value an array of a unit starts with: as many numbers as the unit has (one for a scalar unit). */
+TEST_CASE("the default value of a unit")
+{
+    const jamoma::Dataspace* position = jamoma::Dataspace::find("position");
+    REQUIRE(position != nullptr);
+    REQUIRE(position->default_value("xyz")->size() == 3);
+    REQUIRE(position->default_value("cart2D")->size() == 2);
+    REQUIRE(position->default_value("aed")->size() == 3);
+    REQUIRE(position->default_value("polar")->size() == 2);
+    REQUIRE_FALSE(position->default_value("nonsense").has_value());
+
+    const jamoma::Dataspace* orientation = jamoma::Dataspace::find("orientation");
+    REQUIRE(orientation != nullptr);
+    REQUIRE(orientation->default_value("quaternion")->size() == 4);
+    REQUIRE((*orientation->default_value("quaternion"))[3] == jamoma::Atom(1.0));
+    REQUIRE(orientation->default_value("euler")->size() == 3);
+
+    REQUIRE(jamoma::Dataspace::find("gain")->default_value("dB")->size() == 1);
+    REQUIRE(jamoma::Dataspace::find("none")->default_value("none")->size() == 1);
+}

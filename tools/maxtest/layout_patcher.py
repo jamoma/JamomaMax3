@@ -34,6 +34,7 @@ GAP = 24.0      # least space between two boxes in a row
 MARGIN = 30.0   # space around the whole patcher
 CHAR = 5.8      # width of one character of a box text (Arial 12 needs about 5; the rest is margin, so that Max does not wrap the text)
 HEIGHT = 22.0   # height of a box
+MAX_WINDOW_WIDTH = 1200.0  # the widest window a patcher gets: a wider patch is scrolled (the window of a 24000 wide patch is no use)
 
 
 def box_width(box) -> float:
@@ -117,7 +118,7 @@ def layout(patcher) -> None:
         right = max(right, x + width[i])
         bottom = max(bottom, y + h)
     rect = patcher.get("rect", [60.0, 60.0, 400.0, 300.0])
-    patcher["rect"] = [rect[0], rect[1], max(400.0, round(right + MARGIN, 1)), max(240.0, round(bottom + MARGIN, 1))]
+    patcher["rect"] = [rect[0], rect[1], max(400.0, min(MAX_WINDOW_WIDTH, round(right + MARGIN, 1))), max(240.0, round(bottom + MARGIN, 1))]
 
 
 def _chain(patcher):
@@ -190,7 +191,7 @@ def _layout_chain(patcher, column):
             bottom = max(bottom, r[1] + r[3])
         right = max(e["box"]["patching_rect"][0] + e["box"]["patching_rect"][2] for e in rest)
     rect = patcher.get("rect", [60.0, 60.0, 400.0, 300.0])
-    patcher["rect"] = [rect[0], rect[1], max(400.0, round(right + MARGIN, 1)), max(240.0, round(bottom + MARGIN, 1))]
+    patcher["rect"] = [rect[0], rect[1], max(400.0, min(MAX_WINDOW_WIDTH, round(right + MARGIN, 1))), max(240.0, round(bottom + MARGIN, 1))]
 
 
 def _depths(count, forward):

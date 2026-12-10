@@ -1484,7 +1484,7 @@
 									"args": [
 										"player.3"
 									],
-									"bgmode": 2,
+									"bgmode": 0,
 									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,
@@ -1755,7 +1755,7 @@
 									"args": [
 										"player.2"
 									],
-									"bgmode": 2,
+									"bgmode": 0,
 									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,
@@ -2026,7 +2026,7 @@
 									"args": [
 										"player.1"
 									],
-									"bgmode": 2,
+									"bgmode": 0,
 									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,
@@ -2555,7 +2555,7 @@
 									"args": [
 										"/spat"
 									],
-									"bgmode": 2,
+									"bgmode": 0,
 									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,
@@ -3129,7 +3129,7 @@
 									"args": [
 										"spat"
 									],
-									"bgmode": 2,
+									"bgmode": 0,
 									"border": 1,
 									"clickthrough": 0,
 									"embed": 1,

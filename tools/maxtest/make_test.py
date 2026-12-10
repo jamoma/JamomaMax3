@@ -227,6 +227,7 @@ class TestPatcher:
 
         Receives: `<prefix>_dsp` 1/0 starts and stops audio, `<prefix>_count` bang starts the counter, `<prefix>_reset` bang forgets the extremes of every
         measure(), `<prefix>_snap` bang reads them. A test must be quiet: connect nothing to `dac~`.
+        Wait for audio with the `dspstate~` it adds, `au_<prefix>_state` (its left outlet sends 1 once audio runs, then `sel 1` and `onebang 1`), never with a `delay`.
         """
         p = f"au_{prefix}"
         self.obj(f"{p}_dsp", f"r {prefix}_dsp", 0, 1)
