@@ -760,6 +760,40 @@
 					],
 					"text": "thispatcher"
 				}
+			},
+			{
+				"box": {
+					"id": "lb",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						"bang"
+					],
+					"patching_rect": [
+						460.0,
+						620.0,
+						200.0,
+						22.0
+					],
+					"text": "loadbang"
+				}
+			},
+			{
+				"box": {
+					"id": "sl",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"outlettype": [],
+					"patching_rect": [
+						680.0,
+						620.0,
+						200.0,
+						22.0
+					],
+					"text": "s zzsv_loaded"
+				}
 			}
 		],
 		"lines": [
@@ -795,6 +829,18 @@
 					],
 					"destination": [
 						"tp",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"sl",
+						0
+					],
+					"source": [
+						"lb",
 						0
 					]
 				}

@@ -260,25 +260,6 @@
        },
        {
         "box": {
-         "id": "t1",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 2,
-         "outlettype": [
-          "",
-          ""
-         ],
-         "patching_rect": [
-          30.0,
-          230.0,
-          51.0,
-          22.0
-         ],
-         "text": "t b b"
-        }
-       },
-       {
-        "box": {
          "id": "s1_0",
          "maxclass": "newobj",
          "numinlets": 1,
@@ -313,9 +294,27 @@
        },
        {
         "box": {
+         "id": "r1",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          30.0,
+          310.0,
+          96.0,
+          22.0
+         ],
+         "text": "r zzsv_loaded"
+        }
+       },
+       {
+        "box": {
          "id": "w1",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -323,10 +322,10 @@
          "patching_rect": [
           30.0,
           350.0,
-          80.0,
+          68.4,
           22.0
          ],
-         "text": "delay 1500"
+         "text": "deferlow"
         }
        },
        {
@@ -339,10 +338,10 @@
          "patching_rect": [
           150.0,
           350.0,
-          236.6,
+          330.0,
           20.0
          ],
-         "text": "the patcher with every external loads"
+         "text": "waits until the patcher with every external has loaded"
         }
        }
       ],
@@ -398,30 +397,6 @@
        {
         "patchline": {
          "source": [
-          "w0",
-          0
-         ],
-         "destination": [
-          "t1",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "t1",
-          1
-         ],
-         "destination": [
-          "m1_0",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
           "m1_0",
           0
          ],
@@ -433,24 +408,36 @@
        },
        {
         "patchline": {
-         "source": [
-          "t1",
+         "destination": [
+          "m1_0",
           0
          ],
-         "destination": [
-          "w1",
+         "source": [
+          "w0",
           0
          ]
         }
        },
        {
         "patchline": {
-         "source": [
+         "destination": [
           "w1",
           0
          ],
+         "source": [
+          "r1",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
          "destination": [
           "done",
+          0
+         ],
+         "source": [
+          "w1",
           0
          ]
         }
@@ -651,7 +638,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -659,10 +646,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          80.0,
+          68.4,
           22.0
          ],
-         "text": "delay 1000"
+         "text": "deferlow"
         }
        },
        {
@@ -675,10 +662,10 @@
          "patching_rect": [
           150.0,
           150.0,
-          132.2,
+          180.0,
           20.0
          ],
-         "text": "the file is written"
+         "text": "Max writes the file at once"
         }
        },
        {
