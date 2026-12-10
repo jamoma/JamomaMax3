@@ -345,3 +345,26 @@ Found and fixed on the way:
 - In `j.unit.maxhelp` the panels behind the labels of the two unit bpatchers covered the menus; they are now in the background layer.
 - Saving `echo~.model.maxhelp` in Max 9.2.2 stored a selection in every clip of its `playlist~`, so all clips were selected (orange) at
   load. The `selection` entries were removed; check for them after saving a patcher with a `playlist~`.
+
+### 10 December 2026: the full Max test suite
+
+At commit 8084167, Max 9.2.2, Overdrive on, one test per launch of Max. **300 of 303 passed** (in five runs of the runner: a run stops when Max
+does not quit, and the next takes what is left). On macOS all 303 passed at the same commit, one at a time.
+
+**The three that failed** waited a fixed time for their models to load (`delay 800`, `delay 1500` in `mapper_thresholds`), like the
+`cue_script` tests before: `mapper/mapper_thresholds` and `j.reference_interface/j_reference_interface_shows` failed in each of three runs
+alone, `j.send/j_send_dynamic` in one of three. They now start when `j.initialized` of their models bangs (two models, with a
+`counter`/`sel` barrier, in `mapper_thresholds`); the first two passed three runs each, `j_send_dynamic` eight. In the run of 9 December all
+three had passed: Max may now have been busier at the start of each launch (see the database update below).
+
+**Max did not quit** after 51, 135, 3, 3 and 33 tests (about one launch in 40). Each time Max stayed without a window, used no CPU and still
+responded; it was ended by hand (as allowed) and the rest was run. What was looked at:
+- The test before it differed each time, and those tests pass alone. The hung launches had been asked to quit 1.4 and 1.8 s after the RNBO
+  server connected, which many launches that quit had too (some after 0.8 s).
+- Ending the `node.exe` child (the RNBO server) of a hung Max did not make it quit: Max is not waiting for that server.
+- Every launch starts an update of Max's file database (`Max: starting maxdb update` in `Max.log`); in all but the first launch of a run the
+  quit interrupted it (`Max: aborting maxdb update`), in hung and clean launches alike. After two hangs at the third test in a row, Max was
+  started once on its own and left until `Max: maxdb update complete` (18 s); the next hang came after 33 tests. Not shown to be the cause.
+
+The log of a launch ends at the quit request, also when Max hangs, so it says nothing more; the next step would be a dump of a hung Max. The
+results do not depend on it: each test has reported before Max is asked to quit.
