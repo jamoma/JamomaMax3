@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 # SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
 #
-# The release: on a pushed v* tag, build both platforms, sign and notarise macOS, assemble one package and publish it as a GitHub
+# The release: on a pushed v* tag, build both platforms, sign and notarise macOS (job sign, environment release), assemble one package and publish it as a GitHub
 # pre-release. Run by hand (workflow_dispatch) it is a dry run: unsigned, nothing published, the zip kept as an artifact.
 # The signing secrets are used only in steps that carry the tag condition (tools/release/test_release_workflow.py checks this).
 # How to set up the secrets and cut a release: docs/releasing.md.
@@ -77,6 +77,46 @@ jobs:
         with:
           name: windows-build
           path: build/windows-build
+      - name: Assemble
+        run: python3 tools/release/release_package.py assemble --mac package/Jamoma --windows build/windows-build --out build/release
+      - name: Check (unsigned)
+        run: python3 tools/release/release_package.py check build/release/Jamoma --version "$VERSION"
+      - name: Zip (unsigned)
+        run: |
+          # The package as a tar for the signing job (an artifact keeps neither bundle structure nor permissions on its own),
+          # and an unsigned zip to try out.
+          tar -C build/release -cf build/package.tar Jamoma
+          python3 tools/release/release_package.py zip build/release/Jamoma "build/release/Jamoma-$VERSION-unsigned.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: build/package.tar
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-unsigned
+          path: build/release/Jamoma-*-unsigned.zip
+          if-no-files-found: error
+
+  # Signing runs only for a pushed v* tag, under the protected environment "release", which holds the signing credentials
+  # (approval by a reviewer, tags v* only; see docs/releasing.md).
+  sign:
+    needs: [version, macos]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    environment: release
+    runs-on: macos-latest
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: package
+          path: build
+      - name: Unpack
+        run: |
+          mkdir -p build/release
+          tar -C build/release -xf build/package.tar
       - name: Import the signing certificate
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         env:
@@ -98,17 +138,12 @@ jobs:
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         env:
           SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY }}
-        run: scripts/sign-macos.sh sign package/Jamoma
-      - name: Assemble
-        run: python3 tools/release/release_package.py assemble --mac package/Jamoma --windows build/windows-build --out build/release
+        run: scripts/sign-macos.sh sign build/release/Jamoma
       - name: Check (signed)
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: python3 tools/release/release_package.py check build/release/Jamoma --version "$VERSION" --team-id "$APPLE_TEAM_ID"
-      - name: Check (dry run, unsigned)
-        if: ${{ !(github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) }}
-        run: python3 tools/release/release_package.py check build/release/Jamoma --version "$VERSION"
       - name: Notarise and staple
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         env:
@@ -122,9 +157,8 @@ jobs:
           python3 tools/release/release_package.py check build/release/Jamoma --version "$VERSION" --team-id "$APPLE_TEAM_ID"
       - name: Zip
         run: |
-          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF_TYPE" = tag ]; then name="Jamoma-$VERSION"; else name="Jamoma-$VERSION-unsigned"; fi
-          python3 tools/release/release_package.py zip build/release/Jamoma "build/release/$name.zip"
-          (cd build/release && shasum -a 256 "$name.zip" > "$name.zip.sha256")
+          python3 tools/release/release_package.py zip build/release/Jamoma "build/release/Jamoma-$VERSION.zip"
+          (cd build/release && shasum -a 256 "Jamoma-$VERSION.zip" > "Jamoma-$VERSION.zip.sha256")
       - uses: actions/upload-artifact@v4
         with:
           name: release
@@ -133,14 +167,14 @@ jobs:
             build/release/*.sha256
             build/release/notarization-log.json
             build/release/staple.txt
-          if-no-files-found: warn
+          if-no-files-found: error
       - name: Remove the signing keychain
         if: always() && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         run: |
           if [ -n "${SIGN_KEYCHAIN:-}" ]; then security delete-keychain "$SIGN_KEYCHAIN"; fi
 
   publish:
-    needs: [version, macos]
+    needs: [version, sign]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:

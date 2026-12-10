@@ -126,20 +126,32 @@ class ReleaseWorkflowTests(unittest.TestCase):
             self.assertRegex(self.jobs[name], r"needs:.*version", name)
 
     def test_keychain_is_removed_even_after_a_failure(self):
-        removal = [s for s in steps(self.jobs["macos"]) if "delete-keychain" in s]
+        removal = [s for s in steps(self.jobs["sign"]) if "delete-keychain" in s]
         self.assertTrue(removal)
         self.assertIn("always()", removal[0])
 
     def test_zip_is_named_signed_only_for_a_pushed_tag(self):
-        zip_step = [s for s in steps(self.jobs["macos"]) if s.startswith("      - name: Zip")][0]
-        self.assertIn('"$GITHUB_EVENT_NAME" = push', zip_step)
-        self.assertIn('"$GITHUB_REF_TYPE" = tag', zip_step)
+        unsigned = [s for s in steps(self.jobs["macos"]) if s.startswith("      - name: Zip")][0]
+        self.assertIn("-unsigned.zip", unsigned)
+        signed = [s for s in steps(self.jobs["sign"]) if s.startswith("      - name: Zip")][0]
+        self.assertNotIn("unsigned", signed)
 
     def test_signatures_are_checked_again_after_stapling(self):
-        step = [s for s in steps(self.jobs["macos"]) if "staple" in s and "notarize" in s][0]
+        step = [s for s in steps(self.jobs["sign"]) if "staple" in s and "notarize" in s][0]
         after = step.split("sign-macos.sh staple", 1)[1]
         self.assertIn("release_package.py check", after)
         self.assertIn("--team-id", after)
+
+    def test_secrets_are_used_only_in_the_release_environment(self):
+        for name, job in self.jobs.items():
+            if re.search(r"\bsecrets\b", job):
+                head = job.split("    steps:\n", 1)[0]
+                self.assertRegex(head, r"(?m)^    environment: release$", name)
+                self.assertIn(f"if: {TAG_CONDITION}", head, name)
+
+    def test_the_build_job_needs_no_environment(self):
+        self.assertNotIn("environment:", self.jobs["macos"])
+        self.assertNotRegex(self.jobs["macos"], r"\bsecrets\b")
 
     def test_ci_uses_no_secrets(self):
         self.assertNotIn("secrets.", CI.read_text(encoding="utf-8"))

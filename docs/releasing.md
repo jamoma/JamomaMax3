@@ -1,11 +1,22 @@
 # Releasing
 
 A release is built, signed, notarised and published by GitHub Actions (`.github/workflows/release.yml`) when a tag `v<version>` is pushed. The
-signing secrets are used only by that run; the ordinary CI (`ci.yml`) and the dry run use none.
+signing secrets are used only by that run's `sign` job; the ordinary CI (`ci.yml`) and the dry run use none.
 
-## Once: the secrets
+## Once: the environment and the secrets
 
-In the repository's **Settings → Secrets and variables → Actions**, add six repository secrets. Only the author handles their values.
+The secrets live in the GitHub **Environment `release`** (Settings → Environments → release), not among the repository secrets. The
+environment was set up on 10 December 2026 with two protection rules:
+
+- **Required reviewer:** `lossius`. Each release run stops before the `sign` job until the reviewer approves it on the run's page
+  (Review deployments → Approve). Self-review is allowed, since there is one maintainer.
+- **Deployment tags:** only tags matching `v*` may use the environment; a branch, a pull request or another tag cannot reach its secrets.
+
+So someone with write access who pushes a tag with a changed workflow still cannot sign without the reviewer's approval. Check the run's
+commit before approving.
+
+In **Settings → Environments → release → Environment secrets**, add these six. Only the author handles their values. Do not add them as
+repository secrets as well: those would be readable by any workflow run.
 
 | Secret | What it holds |
 |---|---|
@@ -21,8 +32,10 @@ the account must belong to a legal entity, and only these secrets change.
 
 ## A dry run
 
-**Actions → release → Run workflow** on a branch builds both platforms, assembles and checks the package, and keeps an unsigned
-`Jamoma-<version>-unsigned.zip` as an artifact of the run. Nothing is signed or published. Do this before tagging.
+**Actions → release → Run workflow** builds both platforms, assembles and checks the package, and keeps an unsigned
+`Jamoma-<version>-unsigned.zip` as an artifact of the run. Nothing is signed or published, and no approval is needed. Do this before
+tagging. GitHub offers Run workflow only for a workflow that is on `main`; before the first merge, a throwaway branch with a temporary
+`branches:` trigger did the same (the workflow test refuses that trigger, so such a branch must never be merged).
 
 ## Cutting a release
 
@@ -35,7 +48,8 @@ the account must belong to a legal entity, and only these secrets change.
 3. Run the checks of the README (unit tests, every Max test one at a time) and the Windows checks (`docs/windows-manual-checklist.md`).
 4. Merge into `main` and push.
 5. Tag the merge commit `v<version>` (annotated) and push the tag. The workflow refuses a tag that differs from `package-info.json`.
-6. Watch the run. It ends with a GitHub **pre-release** holding `Jamoma-<version>.zip`, its SHA-256 and Apple's notarisation log.
+6. Watch the run. When the `sign` job waits, check that the run is for the tag and commit you pushed, and approve it. The run ends with a
+   GitHub **pre-release** holding `Jamoma-<version>.zip`, its SHA-256 and Apple's notarisation log.
 
 If the run fails after the tag was pushed, fix the problem on a branch, merge, delete the tag on GitHub and locally, and tag again.
 
