@@ -26,8 +26,10 @@ the account must belong to a legal entity, and only these secrets change.
 
 ## Cutting a release
 
-1. Set the version in the three places a tool test keeps equal: `core/src/version.cpp`, `project(... VERSION ...)` and `JAMOMA_PRERELEASE` in
-   `CMakeLists.txt`, and `package/Jamoma/package-info.json`; and in `core/tests/version_test.cpp`.
+1. Set the version in the three places that `tools/package/test_package_info.py` keeps equal (`core/src/version.cpp`;
+   `project(... VERSION ...)` and `JAMOMA_PRERELEASE` in `CMakeLists.txt`; `package/Jamoma/package-info.json`), and in the unit test
+   `core/tests/version_test.cpp`. In `CHANGELOG.md`, links in the new section must be absolute (`https://github.com/.../blob/v<version>/...`):
+   the section becomes the release notes, where relative links do not work.
 2. In `CHANGELOG.md`, give the `Unreleased` section's entries a heading `## <version>` with a short opening paragraph (it becomes the release
    notes), and leave an empty `## Unreleased` above it.
 3. Run the checks of the README (unit tests, every Max test one at a time) and the Windows checks (`docs/windows-manual-checklist.md`).

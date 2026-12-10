@@ -119,9 +119,10 @@ jobs:
           python3 tools/release/release_package.py zip build/release/Jamoma build/notarize.zip
           scripts/sign-macos.sh notarize build/notarize.zip build/release/notarization-log.json
           scripts/sign-macos.sh staple build/release/Jamoma | tee build/release/staple.txt
+          python3 tools/release/release_package.py check build/release/Jamoma --version "$VERSION" --team-id "$APPLE_TEAM_ID"
       - name: Zip
         run: |
-          if [ "$GITHUB_REF_TYPE" = "tag" ]; then name="Jamoma-$VERSION"; else name="Jamoma-$VERSION-unsigned"; fi
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF_TYPE" = tag ]; then name="Jamoma-$VERSION"; else name="Jamoma-$VERSION-unsigned"; fi
           python3 tools/release/release_package.py zip build/release/Jamoma "build/release/$name.zip"
           (cd build/release && shasum -a 256 "$name.zip" > "$name.zip.sha256")
       - uses: actions/upload-artifact@v4

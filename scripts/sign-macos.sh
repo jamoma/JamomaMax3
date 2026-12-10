@@ -22,7 +22,8 @@ sign_item() {
     local item=$1
     local keychain_args=()
     if [ -n "${SIGN_KEYCHAIN:-}" ]; then keychain_args=(--keychain "$SIGN_KEYCHAIN"); fi
-    codesign --force --timestamp --options runtime "${keychain_args[@]}" -s "$SIGN_IDENTITY" "$item"
+    # ${a[@]+...}: an empty array is "unbound" under set -u in macOS's bash 3.2
+    codesign --force --timestamp --options runtime ${keychain_args[@]+"${keychain_args[@]}"} -s "$SIGN_IDENTITY" "$item"
     codesign --verify --strict "$item"
 }
 
@@ -39,12 +40,17 @@ notarize)
     zip=${2:?usage: sign-macos.sh notarize <zip> <log file>}
     log=${3:?usage: sign-macos.sh notarize <zip> <log file>}
     : "${APPLE_ID:?}" "${APPLE_TEAM_ID:?}" "${APPLE_APP_PASSWORD:?}"
+    # notarytool may exit non-zero on a rejection: keep its answer, so the log can still be fetched.
     result=$(xcrun notarytool submit "$zip" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" \
-        --wait --output-format json)
+        --wait --output-format json) || true
     echo "$result"
-    id=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["id"])' "$result")
-    status=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["status"])' "$result")
-    xcrun notarytool log "$id" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" "$log"
+    id=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("id", ""))' "$result" 2>/dev/null) || id=""
+    status=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("status", ""))' "$result" 2>/dev/null) || status=""
+    if [ -z "$id" ]; then
+        echo "Notarisation was not submitted (no submission id in the answer above)" >&2
+        exit 1
+    fi
+    xcrun notarytool log "$id" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" "$log" || true
     if [ "$status" != "Accepted" ]; then
         echo "Notarisation ended with status $status (see $log)" >&2
         exit 1

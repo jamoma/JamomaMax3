@@ -152,6 +152,8 @@ class ChangelogTests(unittest.TestCase):
         section = release_package.changelog_section((ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), version)
         self.assertTrue(section)
         self.assertNotIn("\n## ", section)
+        # The section becomes the release notes on GitHub, where relative links do not resolve.
+        self.assertNotRegex(section, r"\]\((?!https?://)")
 
     def test_missing_section_is_an_error(self):
         with self.assertRaises(ValueError):

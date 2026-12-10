@@ -130,6 +130,17 @@ class ReleaseWorkflowTests(unittest.TestCase):
         self.assertTrue(removal)
         self.assertIn("always()", removal[0])
 
+    def test_zip_is_named_signed_only_for_a_pushed_tag(self):
+        zip_step = [s for s in steps(self.jobs["macos"]) if s.startswith("      - name: Zip")][0]
+        self.assertIn('"$GITHUB_EVENT_NAME" = push', zip_step)
+        self.assertIn('"$GITHUB_REF_TYPE" = tag', zip_step)
+
+    def test_signatures_are_checked_again_after_stapling(self):
+        step = [s for s in steps(self.jobs["macos"]) if "staple" in s and "notarize" in s][0]
+        after = step.split("sign-macos.sh staple", 1)[1]
+        self.assertIn("release_package.py check", after)
+        self.assertIn("--team-id", after)
+
     def test_ci_uses_no_secrets(self):
         self.assertNotIn("secrets.", CI.read_text(encoding="utf-8"))
 

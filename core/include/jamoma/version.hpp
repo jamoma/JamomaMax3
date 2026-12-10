@@ -20,7 +20,7 @@ namespace jamoma {
  * It is compiled into every external that includes the header, so an external
  * built against an older header reports an older value than the installed library.
  */
-inline constexpr int kAbiVersion = 1;
+inline constexpr int kAbiVersion = 2;
 
 /** A semantic version number. */
 struct Version {

@@ -10,7 +10,7 @@ Licence: BSD 3-clause (see `LICENSE`).
    `Jamoma`, for macOS and Windows.
 2. Move the `Jamoma` folder into the Packages folder of Max 9: `~/Documents/Max 9/Packages` on macOS, `Documents\Max 9\Packages` on Windows.
    On Windows, if Max reports that files are blocked, open the zip's Properties, tick **Unblock**, and unpack it again.
-3. Start (or restart) Max. The Max console shows `Jamoma 3.0.0-alpha.1 (…) (abi 1) loaded`.
+3. Start (or restart) Max. The Max console shows `Jamoma 3.0.0-alpha.1 (…) (abi 2) loaded`.
 4. Open a help patcher to begin, for example `j.model` (Alt/Option-click the object in a patcher, or search for it in the File Browser).
 
 The first releases are alphas for people who know the old Jamoma: see [`docs/for-jamoma-developers.md`](docs/for-jamoma-developers.md).
