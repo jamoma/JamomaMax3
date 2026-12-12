@@ -86,6 +86,9 @@ public:
     Registry& operator=(const Registry&) = delete; /**< A registry is never assigned. */
 
 private:
+    /** The unit tests put the loader state back to its start with this; the library itself never does. */
+    friend struct RegistryTestAccess;
+
     /** Creates the registry and its instance id. Only instance() calls it. */
     Registry() noexcept;
 

@@ -112,6 +112,7 @@ TEST_CASE("gain floors")
 /** Time: the cases of the old TimeDataspace test. */
 TEST_CASE("time conversions match the old tests")
 {
+    Dataspace::set_sample_rate(44100.0); // the sample unit depends on it, and other tests change it
     REQUIRE(close(scalar("time", 256.0, "second", "second"), 256.0));
     REQUIRE(close(scalar("time", 1234.5, "millisecond", "second"), 1.2345));
     REQUIRE(close(scalar("time", 1.23 * 44100.0, "sample", "second"), 1.23));

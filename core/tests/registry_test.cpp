@@ -5,15 +5,29 @@
  * @file registry_test.cpp
  * @brief Unit tests for the process-wide registry of the core library.
  *
- * Each test case runs in its own process under ctest, so the state of the
- * registry is fresh in every case. Run directly, the cases that depend on a
- * fresh state come before the one that attaches the loader.
+ * The registry is one object per process and its loader state is never undone by
+ * the library. The cases that need the start state reset it themselves, so they
+ * pass in any order, also when all tests run in one process.
  */
 
 #include <catch2/catch_test_macros.hpp>
 
 #include "jamoma/registry.hpp"
 #include "jamoma/version.hpp"
+
+namespace jamoma {
+
+/** Test access to the registry's private loader state. */
+struct RegistryTestAccess {
+    /** Puts the registry back to where no loader has attached and nobody has warned about it. */
+    static void forget_loader()
+    {
+        Registry::instance().loader_attached_ = false;
+        Registry::instance().missing_loader_warned_ = false;
+    }
+};
+
+} // namespace jamoma
 
 /** There is exactly one registry in a process. */
 TEST_CASE("instance is a singleton")
@@ -40,6 +54,7 @@ TEST_CASE("check_abi accepts current and rejects other")
 /** An external may run before the loader did: the registry works and reports that no loader attached. */
 TEST_CASE("usable without loader")
 {
+    jamoma::RegistryTestAccess::forget_loader();
     REQUIRE_FALSE(jamoma::Registry::instance().loader_attached());
     REQUIRE(jamoma::Registry::instance().instance_id() != 0);
 }
@@ -47,6 +62,7 @@ TEST_CASE("usable without loader")
 /** A loader built against another ABI is refused and nothing is attached. */
 TEST_CASE("try_attach_loader rejects an ABI mismatch")
 {
+    jamoma::RegistryTestAccess::forget_loader();
     REQUIRE_FALSE(jamoma::Registry::instance().try_attach_loader(jamoma::kAbiVersion + 1));
     REQUIRE_FALSE(jamoma::Registry::instance().loader_attached());
 }
@@ -54,6 +70,7 @@ TEST_CASE("try_attach_loader rejects an ABI mismatch")
 /** A loader built against this ABI is accepted and attached. */
 TEST_CASE("try_attach_loader accepts the current ABI")
 {
+    jamoma::RegistryTestAccess::forget_loader();
     REQUIRE(jamoma::Registry::instance().try_attach_loader(jamoma::kAbiVersion));
     REQUIRE(jamoma::Registry::instance().loader_attached());
 }
@@ -61,6 +78,7 @@ TEST_CASE("try_attach_loader accepts the current ABI")
 /** The missing-loader warning is claimed by exactly one caller in the process, however many externals ask. */
 TEST_CASE("claim_missing_loader_warning is granted once")
 {
+    jamoma::RegistryTestAccess::forget_loader();
     REQUIRE(jamoma::Registry::instance().claim_missing_loader_warning());
     REQUIRE_FALSE(jamoma::Registry::instance().claim_missing_loader_warning());
     REQUIRE_FALSE(jamoma::Registry::instance().claim_missing_loader_warning());
@@ -69,6 +87,7 @@ TEST_CASE("claim_missing_loader_warning is granted once")
 /** With the loader attached there is nothing to warn about, and the claim is refused. */
 TEST_CASE("claim_missing_loader_warning is refused when the loader attached")
 {
+    jamoma::RegistryTestAccess::forget_loader();
     jamoma::Registry::instance().attach_loader();
     REQUIRE_FALSE(jamoma::Registry::instance().claim_missing_loader_warning());
 }
