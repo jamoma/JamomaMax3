@@ -5,3 +5,4 @@ package/Jamoma/extensions/
 package/Jamoma/support/
 .DS_Store
 package/Jamoma/docs/*.maxref.xml
+__pycache__/
