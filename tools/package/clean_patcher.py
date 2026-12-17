@@ -5,12 +5,12 @@
 
     clean_patcher.py <patcher>...
 
-* Custom colours go: of comments, objects, messages, panels and every other box, and of the patcher backgrounds (subpatchers too). Jamoma objects
-  (`j.…` boxes and bpatchers) keep theirs, except `j.textslider` and
-  `j.ui`, which get their default colours (they follow the Max theme). `filtergraph~` keeps its colours too: views stack several of them, and
-  transparent backgrounds and curves of their own colour are what make each one visible.
+* Custom colours go: of comments, objects (Jamoma objects too: `j.parameter`, `j.remote` and the others use their default look, as in the patchers the
+  author saved in Max), messages, panels and every other box, and of the patcher backgrounds (subpatchers too). The colours of patch cords stay.
+  `filtergraph~` keeps its colours: views stack several of them, and transparent backgrounds and curves of their own colour are what make each one visible.
 * Every font is Arial; a bold variant (`Lato Black`, `… Heavy`, `… Bold`) becomes Arial with the bold face.
-* Font size 13 becomes 12.
+* Font size 13 becomes 12, and so do 10 and 11 in the boxes that show text (objects, messages, comments, number boxes, menus and text edits) and as the
+  default size of a patcher. Other sizes stay.
 * A module under its name from before Jamoma 0.6, `jmod.<name>` (a bpatcher, an object or a dependency), gets its present name `<name>.module`.
 * In help patchers (`.maxhelp`) a default font size of 10 becomes 12.
 * In help patchers every pane has the header of Max: the first tab (the leftmost; the patcher itself if there are no tabs) `jsui helpdetails.js`,
@@ -24,9 +24,6 @@ to be run through it without being asked.
 import json
 import os
 import sys
-
-#: Jamoma objects whose custom colours go like those of other boxes.
-DEFAULT_COLOURS = {"j.textslider", "j.ui"}
 
 #: The header of the old help patchers.
 OLD_HEADER = "j.maxhelpui.maxpat"
@@ -57,18 +54,11 @@ def _modules(patcher) -> None:
 #: Max objects whose colours are part of how a patcher works, and stay.
 KEEP_COLOURS = {"filtergraph~"}
 
+#: Boxes that show text: their sizes 10 and 11 become 12 (a size on a button or a panel is part of its design).
+TEXT_BOXES = {"newobj", "message", "comment", "number", "flonum", "umenu", "textedit"}
+
 #: Words in a font name that mean bold.
 BOLD = ("bold", "black", "heavy")
-
-
-def _is_jamoma(box) -> bool:
-    """True for a Jamoma object: its class, the object in its text, or the patcher a bpatcher loads starts with `j.`."""
-    words = str(box.get("text", "")).split()
-    if str(box.get("maxclass", "")).startswith("j."):
-        return True
-    if box.get("maxclass") == "newobj" and words and words[0].startswith("j."):
-        return True
-    return box.get("maxclass") == "bpatcher" and str(box.get("name", "")).startswith("j.")
 
 
 def _drop_colours(keys) -> None:
@@ -77,14 +67,14 @@ def _drop_colours(keys) -> None:
         del keys[key]
 
 
-def _fonts(keys, name_key, size_key) -> None:
-    """Arial (bold for a bold variant) and no size 13, for the font keys of a box or patcher dictionary."""
+def _fonts(keys, name_key, size_key, small_too=False) -> None:
+    """Arial (bold for a bold variant) and no size 13, for the font keys of a box or patcher dictionary; small_too also raises 10 and 11 to 12."""
     name = keys.get(name_key)
     if name is not None:
         if any(word in str(name).lower() for word in BOLD) and name_key == "fontname":
             keys["fontface"] = 1
         keys[name_key] = "Arial"
-    if keys.get(size_key) == 13:
+    if keys.get(size_key) == 13 or (small_too and keys.get(size_key) in (10, 11)):
         keys[size_key] = 12.0
 
 
@@ -148,20 +138,18 @@ def help_headers(patcher, name) -> None:
 
 
 def clean(patcher, help_patcher=False, help_name=None) -> None:
-    """Cleans a patcher dictionary (and the patchers inside it) in place; help_patcher raises a default font size of 10 to 12, and
+    """Cleans a patcher dictionary (and the patchers inside it) in place; help_patcher is kept for the callers (every patcher now gets the same fonts), and
     help_name (the object or model of a help patcher, given for the outermost patcher only) puts its headers right."""
     if help_name:
         help_headers(patcher, help_name)
     _modules(patcher)
     _drop_colours(patcher)
-    _fonts(patcher, "default_fontname", "default_fontsize")
-    if help_patcher and patcher.get("default_fontsize") == 10:
-        patcher["default_fontsize"] = 12.0
+    _fonts(patcher, "default_fontname", "default_fontsize", small_too=True)
     for entry in patcher.get("boxes", []):
         box = entry["box"]
-        if box.get("maxclass") not in KEEP_COLOURS and (not _is_jamoma(box) or box.get("maxclass") in DEFAULT_COLOURS):
+        if box.get("maxclass") not in KEEP_COLOURS:
             _drop_colours(box)
-        _fonts(box, "fontname", "fontsize")
+        _fonts(box, "fontname", "fontsize", small_too=box.get("maxclass") in TEXT_BOXES)
         if "patcher" in box:
             clean(box["patcher"], help_patcher)
 

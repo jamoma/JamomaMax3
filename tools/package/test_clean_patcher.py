@@ -29,8 +29,9 @@ class HelpFontSizeTests(unittest.TestCase):
         cp.clean(p, help_patcher=True)
         self.assertEqual((p["default_fontsize"], inner["default_fontsize"]), (12.0, 12.0))
 
-    def test_other_patchers_keep_a_default_size_of_10(self):
-        self.assertEqual(cleaned(default_fontsize=10.0)["default_fontsize"], 10.0)
+    def test_other_patchers_get_12_for_a_default_size_of_10_or_11_too(self):
+        self.assertEqual(cleaned(default_fontsize=10.0)["default_fontsize"], 12.0)
+        self.assertEqual(cleaned(default_fontsize=11.0)["default_fontsize"], 12.0)
 
 
 def tab(text, x, *boxes):
@@ -122,13 +123,18 @@ class ColourTests(unittest.TestCase):
         for e in p["boxes"]:
             self.assertEqual([k for k in e["box"] if "color" in k], [], e["box"])
 
-    def test_jamoma_objects_keep_their_colours(self):
+    def test_jamoma_objects_lose_their_colours_too(self):
         c = [0.1, 0.2, 0.3, 1.0]
         p = cleaned(box("newobj", "j.parameter a", color=c), box("j.meter~", bgcolor=c, headercolor=c),
                     box("bpatcher", name="j.maxhelpui.maxpat", bgcolor=c))
-        self.assertEqual(p["boxes"][0]["box"]["color"], c)
-        self.assertEqual(p["boxes"][1]["box"]["headercolor"], c)
-        self.assertEqual(p["boxes"][2]["box"]["bgcolor"], c)
+        for e in p["boxes"]:
+            self.assertEqual([k for k in e["box"] if "color" in k], [], e["box"])
+
+    def test_patch_cords_keep_their_colours(self):
+        c = [0.9, 0.5, 0.0, 0.9]
+        p = {"boxes": [], "lines": [{"patchline": {"source": ["a", 0], "destination": ["b", 0], "color": c}}]}
+        cp.clean(p)
+        self.assertEqual(p["lines"][0]["patchline"]["color"], c)
 
     def test_filter_graphs_keep_their_colours(self):
         c = [0.1, 0.1, 0.1, 0.0]
@@ -169,6 +175,16 @@ class FontTests(unittest.TestCase):
                     box("comment", "w", fontname="Lato Heavy"))
         for e in p["boxes"]:
             self.assertEqual((e["box"]["fontname"], e["box"]["fontface"]), ("Arial", 1))
+
+    def test_sizes_10_and_11_become_12_in_text_boxes_and_the_default(self):
+        p = cleaned(box("newobj", "a", fontsize=10.0), box("message", "b", fontsize=11.0), box("comment", "c", fontsize=10.0),
+                    box("number", fontsize=10.0), box("flonum", fontsize=11.0), box("umenu", fontsize=10.0), default_fontsize=10.0)
+        self.assertEqual([e["box"]["fontsize"] for e in p["boxes"]], [12.0] * 6)
+        self.assertEqual(p["default_fontsize"], 12.0)
+
+    def test_sizes_of_other_boxes_stay(self):
+        p = cleaned(box("textbutton", fontsize=10.0), box("j.ui", fontsize=10.0))
+        self.assertEqual([e["box"]["fontsize"] for e in p["boxes"]], [10.0, 10.0])
 
     def test_size_13_becomes_12_and_other_sizes_stay(self):
         p = cleaned(box("comment", "a", fontsize=13.0), box("comment", "b", fontsize=13), box("comment", "c", fontsize=18.0), default_fontsize=13.0)
