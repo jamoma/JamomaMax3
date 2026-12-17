@@ -536,6 +536,133 @@
 									],
 									"style": ""
 								}
+							},
+							{
+								"box": {
+									"id": "obj-m11-t",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 2,
+									"outlettype": [
+										"",
+										""
+									],
+									"patching_rect": [
+										900,
+										400,
+										48.5,
+										22.0
+									],
+									"text": "t l l"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-m11-len",
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 2,
+									"outlettype": [
+										"",
+										""
+									],
+									"patching_rect": [
+										960,
+										430,
+										55.0,
+										22.0
+									],
+									"text": "zl len"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-m11-gt",
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										960,
+										460,
+										35.5,
+										22.0
+									],
+									"text": "> 1"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-m11-gate",
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										900,
+										500,
+										42.0,
+										22.0
+									],
+									"text": "gate"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-m11-note",
+									"maxclass": "comment",
+									"numinlets": 1,
+									"numoutlets": 0,
+									"patching_rect": [
+										900,
+										625,
+										330,
+										62
+									],
+									"text": "The size jit.movie reports becomes dim only with adapt on; otherwise a file that opens would replace the dim of a preset. With a texture as output jit.movie can answer with the width only, which would make the picture one pixel high."
+								}
+							},
+							{
+								"box": {
+									"id": "obj-m11-adapt",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 3,
+									"outlettype": [
+										"",
+										"",
+										""
+									],
+									"patching_rect": [
+										1060,
+										500,
+										113.5,
+										22.0
+									],
+									"text": "j.receive adapt"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-m11-gate2",
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										900,
+										590,
+										42.0,
+										22.0
+									],
+									"text": "gate"
+								}
 							}
 						],
 						"lines": [
@@ -688,20 +815,6 @@
 							{
 								"patchline": {
 									"destination": [
-										"obj-33",
-										0
-									],
-									"disabled": 0,
-									"hidden": 0,
-									"source": [
-										"obj-32",
-										9
-									]
-								}
-							},
-							{
-								"patchline": {
-									"destination": [
 										"obj-34",
 										1
 									],
@@ -793,6 +906,102 @@
 									"hidden": 0,
 									"source": [
 										"obj-50",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-32",
+										9
+									],
+									"destination": [
+										"obj-m11-t",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-m11-t",
+										1
+									],
+									"destination": [
+										"obj-m11-len",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-m11-len",
+										0
+									],
+									"destination": [
+										"obj-m11-gt",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-m11-gt",
+										0
+									],
+									"destination": [
+										"obj-m11-gate",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-m11-t",
+										0
+									],
+									"destination": [
+										"obj-m11-gate",
+										1
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-m11-gate",
+										0
+									],
+									"destination": [
+										"obj-m11-gate2",
+										1
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-m11-adapt",
+										0
+									],
+									"destination": [
+										"obj-m11-gate2",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-m11-gate2",
+										0
+									],
+									"destination": [
+										"obj-33",
 										0
 									]
 								}
@@ -2685,7 +2894,7 @@
 						22.0
 					],
 					"style": "",
-					"text": "jit.movie @output_texture 1"
+					"text": "jit.movie @output_texture 1 @automatic 0"
 				}
 			},
 			{

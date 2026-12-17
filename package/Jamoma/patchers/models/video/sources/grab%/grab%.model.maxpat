@@ -2290,7 +2290,7 @@
 						22.0
 					],
 					"style": "",
-					"text": "jit.grab 640 480 @unique 1 @output_texture 1",
+					"text": "jit.grab 640 480 @unique 1 @output_texture 1 @automatic 0",
 					"varname": "generator"
 				}
 			},
