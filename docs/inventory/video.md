@@ -60,6 +60,21 @@ mode 0 gives `input1 * a + input2 * (1 - a)`, mode 1 gives `input1 * (1 - a) + i
 
 New: the same formula in a `jit.gl.pix`. Note that `jit.gl.pix` does not pass alpha on (its output is opaque, whatever its settings), while `jit.fx` objects, `jit.gl.slab` and `jit.gl.texture` do: models that must keep transparency use those.
 
+## chromakey%
+
+Old: `fx/chromakey%/chromakey%.model.maxpat`. Parameters `key/color` (RGB, 0-1), `tolerance`, `fade`, `key/min`, `key/max`, `alphaignore`; return `key/image` (input 1, for the view's colour picker); two inputs into `jit.chromakey`.
+Measured: with `d` the sum of the absolute differences between input 1 and `key/color` over red, green and blue, `r = clamp(1 - (d - tolerance) / fade, 0, 1)` and the output is input 1 mixed with input 2 by `key/min + (key/max - key/min) * r`.
+
+New: the same formula in a `jit.gl.pix`; the output is opaque. `jit.chromakey` computes in 8 bits, so on a short fade the old values differ by a few steps. `jit.fx.co.chromakey` has no `key/min` or `key/max` and is not used.
+
+## keyscreen%
+
+Old: `fx/keyscreen%/keyscreen%.model.maxpat`. Parameters `key/red`, `key/green`, `key/blue`, `tolerance` (all four tolerances of `jit.keyscreen`), `mode`, and `key`, `mask`, `target` (1-3, an input each); three inputs.
+Measured, and not what the names or the reference page suggest: the input chosen by `target` is compared with the key colour (alpha against 0); where it is within `tolerance` the output is the input chosen by `mask`, elsewhere the input
+chosen by `key`. With `mode` 0 all four planes must match, with `mode` 1 each plane is decided by itself. An opaque target never matches in mode 0 unless `tolerance` is 1.
+
+New: the same in a `jit.gl.pix`; the output is opaque.
+
 ## window%
 
 Old: `output/window%/window%.model.maxpat`. `j.in 1` straight into a `jit.window @visible 0`, shown at `j.init`. Parameters `name` (default `my_context`; a second argument of the
