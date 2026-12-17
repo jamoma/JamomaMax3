@@ -40,3 +40,13 @@ Old: `fx/brcosa%/brcosa%.model.maxpat`. Parameters `brightness` (decimal, defaul
 Presets: `default`, `chateau de preset`, `top`, `contrast`; the first two have absolute addresses under `/brcosa%/`.
 
 New: `jit.fx.brcosa`, `jit.fx.rgb2luma`. The attributes of a `jit.fx` object exist only after its first picture: `j.fx_ready` sends the parameters again at that moment.
+
+## window%
+
+Old: `output/window%/window%.model.maxpat`. `j.in 1` straight into a `jit.window @visible 0`, shown at `j.init`. Parameters `name` (default `my_context`; a second argument of the
+model replaces it), `border`, `floating`, `fsmenubar`, `grow`, `size`, `position`, `interpolate`, `fullscreen`, `fullscreen/shortcut`, `depthbuffer`, `sync`, `doublebuffer`, `shared`, `fsaa`,
+`mousewheel/active`, `pickray/active`, `idlemouse/active`; message `front`; returns `mouse`, `mousewheel`, `pickray`, `idlemouse`. The preset `default` has `interp`, which is no parameter
+(the parameter is `interpolate`), so it sets nothing.
+
+New: the same `jit.window`, with a `jit.gl.render` and a `jit.gl.videoplane` that follow the parameter `name`. A patch chooses its context by that name: GPU objects with
+`@drawto <name>` render in this window, and objects without `drawto` take whatever context exists. The window is redrawn for each frame that comes in.
