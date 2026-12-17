@@ -559,7 +559,7 @@
 						"",
 						""
 					],
-					"text": "jit.gl.pix"
+					"text": "jit.gl.slab"
 				}
 			}
 		],
