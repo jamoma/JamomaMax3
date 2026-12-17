@@ -1,0 +1,34 @@
+# Inventory: video models (milestone 11)
+
+## Jitter in Max 9
+
+Asked in Max 9 on macOS on 17 December 2026, with a throwaway max-test patcher that script-created the objects and read results back with JavaScript.
+Input: a 16 x 16 4-plane char matrix of one colour (ARGB 255 200 100 50); "effect" is `jit.fx.brcosa`.
+
+| Question | Observation |
+|---|---|
+| Matrix into an effect, no `jit.world` or `jit.gl.render` in Max | Nothing comes out. No error, no crash |
+| The same with a `jit.world @visible 0 @enable 1` anywhere, no `drawto` | `jit_gl_texture` out; read back 255 100 50 25 at brightness 0.5. Matrices are uploaded by the effect |
+| The world is inside an abstraction only | Works |
+| The world has `@enable 0` | Nothing comes out |
+| `jit.window @visible 0` alone, no render object | Nothing comes out: a window is not a context |
+| `jit.window` plus `jit.gl.render` | Works |
+| Two worlds | Works. A texture from an effect with `@drawto` world 1 into one with `@drawto` world 2 reads back right: textures are shared |
+| A world is deleted, renamed, or made after the effect | Works; an existing effect keeps outputting after its world is deleted and another is made |
+| One texture into two effects with different brightness | Both outputs are right |
+| Texture through `j.in` and `j.out` in a model; effect inside a model, world outside | Unchanged `jit_gl_texture`; works |
+| Matrix through `j.in` and `j.out` | Unchanged `jit_matrix` |
+| `j.receive /<model>/data/out.1` | Receives the texture message |
+| `j.send` or `j.remote` to `/<model>/data/in.1` | Nothing comes out of the `j.in`, **also for a plain integer**: not about video. Not needed by this milestone |
+| Texture into `jit.matrix @adapt 1` | Synchronous read-back, exact values; ten different frames in one scheduler tick came back right, in order |
+| Texture into `jit.gl.asyncread <world>` | Outputs on every frame the world renders, not once per input: first the framebuffer, then after the texture arrives a black 16 x 16 frame, then the texture, repeatedly |
+
+## Rulings
+
+1. **Context.** GPU objects in a model take no `drawto`: they attach to whatever context exists. The models that start or end a chain bring one: each source
+   (`movie%`, `grab%`, `noise%`) and `texture2matrix%` contains a `jit.world #0_context @visible 0 @enable 1`, and `window%` pairs its `jit.window` with a
+   `jit.gl.render`. Effects bring none.
+2. **Tests** make their own `jit.world @visible 0 @enable 1`, and read back synchronously through `jit.matrix @adapt 1`: no waiting for frames.
+3. **`async`** of `texture2matrix%` uses `jit.gl.asyncread` on the model's own world, gated so that frames come out only in answer to input, without the
+   framebuffer and black frames that precede the first texture.
+4. **`preview%`** can monitor a model with `j.receive`.
