@@ -3232,7 +3232,7 @@
 						21.0
 					],
 					"style": "",
-					"text": "jit.window @pos 0 45 @visible 0",
+					"text": "jit.window my_context @pos 0 45 @visible 0",
 					"varname": "window"
 				}
 			},
