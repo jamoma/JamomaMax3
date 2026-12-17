@@ -9,12 +9,12 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 221.0, 286.0, 577.0, 335.0 ],
+        "rect": [ 221.0, 286.0, 805.0, 572.0 ],
         "boxes": [
             {
                 "box": {
                     "fontname": "Arial",
-                    "fontsize": 14.0,
+                    "fontsize": 12.0,
                     "id": "obj-4",
                     "maxclass": "newobj",
                     "numinlets": 0,
@@ -127,7 +127,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 306.5, 106.0, 67.0, 24.0 ],
+                    "patching_rect": [ 335.75, 139.5, 67.0, 22.0 ],
                     "text": "p qmetro"
                 }
             },
@@ -140,7 +140,7 @@
                     "numinlets": 2,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 402.0, 188.0, 84.0, 22.0 ],
+                    "patching_rect": [ 420.0, 299.0, 84.0, 22.0 ],
                     "text": "route address"
                 }
             },
@@ -153,14 +153,14 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 356.0, 188.0, 32.5, 22.0 ],
+                    "patching_rect": [ 374.0, 299.0, 32.5, 22.0 ],
                     "text": "j.init"
                 }
             },
             {
                 "box": {
                     "fontname": "Arial",
-                    "fontsize": 14.0,
+                    "fontsize": 12.0,
                     "id": "obj-59",
                     "maxclass": "newobj",
                     "numinlets": 2,
@@ -589,7 +589,7 @@
                                 "patchline": {
                                     "color": [ 0.0, 0.0, 0.0, 1.0 ],
                                     "destination": [ "obj-41", 2 ],
-                                    "midpoints": [ 246.5, 249.254028, 45.0, 249.254028 ],
+                                    "midpoints": [ 246.5, 249.254028, 55.0, 249.254028 ],
                                     "source": [ "obj-53", 1 ]
                                 }
                             },
@@ -623,7 +623,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 356.0, 213.0, 65.0, 24.0 ],
+                    "patching_rect": [ 374.0, 336.0, 65.0, 22.0 ],
                     "text": "p priority"
                 }
             },
@@ -635,7 +635,7 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 198.0, 188.0, 25.0, 25.0 ]
+                    "patching_rect": [ 216.0, 359.0, 25.0, 25.0 ]
                 }
             },
             {
@@ -647,7 +647,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 198.0, 159.0, 223.0, 22.0 ],
+                    "patching_rect": [ 216.0, 256.0, 223.0, 22.0 ],
                     "text": "j.model @description \"noise generator\""
                 }
             },
@@ -660,7 +660,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 14.0, 177.0, 131.0, 22.0 ],
+                    "patching_rect": [ 14.0, 299.0, 131.0, 22.0 ],
                     "text": "j.out 1 @tags video"
                 }
             },
@@ -673,7 +673,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 14.0, 78.5, 32.5, 22.0 ],
+                    "patching_rect": [ 14.0, 98.25, 32.5, 22.0 ],
                     "text": "j.in"
                 }
             },
@@ -687,7 +687,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 172.5, 66.5, 320.0, 35.0 ],
+                    "patching_rect": [ 188.35, 91.75, 320.0, 35.0 ],
                     "text": "j.parameter planes @type integer @range 1 4 @default 4 @clipmode both @description \"Number of matrix planes\"",
                     "varname": "synth/noise/planes"
                 }
@@ -701,7 +701,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 172.5, 106.0, 118.0, 22.0 ],
+                    "patching_rect": [ 188.35, 139.5, 118.0, 22.0 ],
                     "text": "prepend planecount"
                 }
             },
@@ -714,7 +714,7 @@
                     "numinlets": 0,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 14.0, 42.0, 25.0, 25.0 ]
+                    "patching_rect": [ 14.0, 43.5, 25.0, 25.0 ]
                 }
             },
             {
@@ -726,7 +726,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 67.0, 39.0, 163.0, 22.0 ],
+                    "patching_rect": [ 72.3, 39.0, 163.0, 22.0 ],
                     "text": "j.parameter dim @type array"
                 }
             },
@@ -738,7 +738,7 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 14.0, 211.0, 25.0, 25.0 ]
+                    "patching_rect": [ 14.0, 359.0, 25.0, 25.0 ]
                 }
             },
             {
@@ -750,7 +750,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 67.0, 78.5, 77.0, 22.0 ],
+                    "patching_rect": [ 72.3, 98.25, 77.0, 22.0 ],
                     "text": "prepend dim"
                 }
             },
@@ -763,7 +763,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "jit_matrix", "" ],
-                    "patching_rect": [ 14.0, 144.0, 141.0, 22.0 ],
+                    "patching_rect": [ 14.0, 203.0, 141.0, 22.0 ],
                     "text": "jit.noise 4 char 640 480"
                 }
             },
@@ -774,7 +774,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "jit_gl_texture" ],
-                    "patching_rect": [ 14.0, 149.0, 120.0, 22.0 ],
+                    "patching_rect": [ 14.0, 264.0, 120.0, 22.0 ],
                     "text": "j.video_controls"
                 }
             },
@@ -862,7 +862,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 14.0, 119.0, 81.0, 22.0 ],
+                    "patching_rect": [ 14.0, 232.0, 81.0, 22.0 ],
                     "text": "jit.gl.pix"
                 }
             },
@@ -873,7 +873,7 @@
                     "numinlets": 1,
                     "numoutlets": 3,
                     "outlettype": [ "jit_matrix", "bang", "" ],
-                    "patching_rect": [ 334.0, 177.0, 282.5, 22.0 ],
+                    "patching_rect": [ 216.0, 221.0, 282.5, 22.0 ],
                     "text": "jit.world #0_context @visible 0 @enable 1"
                 }
             }
@@ -930,21 +930,21 @@
             {
                 "patchline": {
                     "destination": [ "obj-11", 0 ],
-                    "midpoints": [ 182.0, 134.5, 23.5, 134.5 ],
+                    "midpoints": [ 197.85, 182.25, 23.5, 182.25 ],
                     "source": [ "obj-20", 0 ]
                 }
             },
             {
                 "patchline": {
                     "destination": [ "obj-11", 0 ],
-                    "midpoints": [ 76.5, 120.75, 23.5, 120.75 ],
+                    "midpoints": [ 81.8, 161.625, 23.5, 161.625 ],
                     "source": [ "obj-32", 0 ]
                 }
             },
             {
                 "patchline": {
                     "destination": [ "obj-11", 0 ],
-                    "midpoints": [ 316.0, 141.0, 23.5, 141.0 ],
+                    "midpoints": [ 345.25, 192.0, 23.5, 192.0 ],
                     "source": [ "obj-4", 0 ]
                 }
             },

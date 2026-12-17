@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 100.0, 100.0, 760.0, 510.0 ],
+        "rect": [ 100.0, 100.0, 765.0, 520.0 ],
         "boxes": [
             {
                 "box": {
@@ -43,7 +43,7 @@
                     "numoutlets": 2,
                     "offset": [ 0.0, 0.0 ],
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 30.0, 140.0, 150.0, 70.0 ],
+                    "patching_rect": [ 30.0, 146.0, 150.0, 70.0 ],
                     "viewvisibility": 1
                 }
             },
@@ -54,7 +54,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 30.0, 240.0, 131.0, 22.0 ],
+                    "patching_rect": [ 30.0, 246.0, 131.0, 22.0 ],
                     "text": "texture2matrix%.model"
                 }
             },
@@ -64,7 +64,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 170.0, 241.0, 330.0, 20.0 ],
+                    "patching_rect": [ 175.0, 247.0, 330.0, 20.0 ],
                     "text": "reads the texture back, so that it can be shown here"
                 }
             },
@@ -78,7 +78,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "jit_matrix", "" ],
-                    "patching_rect": [ 30.0, 280.0, 240.0, 180.0 ],
+                    "patching_rect": [ 30.0, 290.0, 240.0, 180.0 ],
                     "pwinoutlettype": 0,
                     "stereo": 0,
                     "sync": 1
