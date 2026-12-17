@@ -408,5 +408,6 @@ to, and so is a value the function refuses. Choosing a function again starts fro
 - They need an OpenGL context to output anything: a `window%`, one of the video sources, or a `jit.world` in the patch.
 - `video/mute`, `video/freeze` and `video/bypass` belong to every model whose ports are marked `@tags video`. Mute outputs one black frame and then nothing, freeze holds the frame that was last output, bypass passes input 1 on unprocessed.
 - `grab%` always outputs textures. Its parameter `output_texture` is kept for old presets and switches nothing.
+- `j.ui` sizes the host of its view or module as the old object did, but only for patchers named `.view` or `.module`: a subpatcher of your own with a `j.ui` in it keeps its window. The patchers do not count as changed by it.
 - `movie%` takes the size of a file that opens into `dim` only while `adapt` is on. Otherwise `dim`, from a preset for instance, stays as it is.
 - `movie%` always outputs textures. Its parameter `output_texture` is kept for old presets and switches nothing.

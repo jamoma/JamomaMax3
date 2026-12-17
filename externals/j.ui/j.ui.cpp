@@ -97,6 +97,7 @@ public:
         jamoma_max::defer_call(maxobj(), alive_.weak(), [this] {
             bind();
             watch_.start([this] { bind(); });
+            fit_host();
         });
     }
 
@@ -656,6 +657,128 @@ private:
             c74::max::jpatcher_set_rect(view, &window);
             c74::max::jpatcher_set_dirty(view, changed);
             return;
+        }
+    }
+
+    /**
+     * @param patcher A patcher. @param kind `.view` or `.module`.
+     * @return The name of the patcher's file without that ending, or nothing if it is a file of another kind.
+     */
+    static std::optional<std::string> name_as(const c74::max::t_object* patcher, const std::string& kind)
+    {
+        c74::max::t_symbol* s = c74::max::jpatcher_get_name(const_cast<c74::max::t_object*>(patcher));
+        std::string name = s != nullptr && s->s_name != nullptr ? s->s_name : "";
+        const std::string suffix = ".maxpat";
+        if (name.size() > suffix.size() && name.compare(name.size() - suffix.size(), suffix.size(), suffix) == 0) {
+            name.erase(name.size() - suffix.size());
+        }
+        if (name.size() <= kind.size() || name.compare(name.size() - kind.size(), kind.size(), kind) != 0) {
+            return std::nullopt;
+        }
+        return name.substr(0, name.size() - kind.size());
+    }
+
+    /** @param patcher A patcher. @return The box of its first j.ui, or null. */
+    static c74::max::t_object* first_panel(c74::max::t_object* patcher)
+    {
+        for (c74::max::t_object* box = c74::max::jpatcher_get_firstobject(patcher); box != nullptr; box = c74::max::jbox_get_nextobject(box)) {
+            if (c74::max::jbox_get_maxclass(box) == c74::max::gensym("j.ui")) {
+                return box;
+            }
+        }
+        return nullptr;
+    }
+
+    /**
+     * Gives what hosts a view or module the size of its panel: the bpatcher it is shown in, or the window of the object box that loaded it. A patcher
+     * opened by itself is left alone, and nothing counts as changed afterwards.
+     * @param patcher The patcher of the view or module. @param title The title of the window of an object box.
+     * @param width The width to give. @param height The height to give.
+     */
+    static void size_host(c74::max::t_object* patcher, const std::string& title, double width, double height)
+    {
+        auto* box = static_cast<c74::max::t_object*>(c74::max::object_attr_getobj(patcher, c74::max::gensym("box")));
+        auto* outer = const_cast<c74::max::t_object*>(static_cast<const c74::max::t_object*>(jamoma_max::parent_patcher(patcher)));
+        if (box == nullptr || outer == nullptr) {
+            return;
+        }
+        const char outer_changed = c74::max::jpatcher_get_dirty(outer);
+        const char changed = c74::max::jpatcher_get_dirty(patcher);
+        if (c74::max::object_classname(box) == c74::max::gensym("bpatcher")) {
+            c74::max::t_rect rect{};
+            c74::max::jbox_get_patching_rect(box, &rect);
+            rect.width = width;
+            rect.height = height;
+            c74::max::jbox_set_patching_rect(box, &rect);
+            if (c74::max::object_attr_getlong(box, c74::max::gensym("presentation")) != 0) {
+                c74::max::jbox_get_presentation_rect(box, &rect);
+                rect.width = width;
+                rect.height = height;
+                c74::max::jbox_set_presentation_rect(box, &rect);
+            }
+        } else {
+            c74::max::t_rect window{};
+            if (c74::max::jpatcher_get_rect(patcher, &window) == 0) {
+                window.width = width;
+                window.height = height;
+                c74::max::object_attr_setlong(patcher, c74::max::gensym("toolbarvisible"), 0);
+                c74::max::object_attr_setlong(patcher, c74::max::gensym("enablehscroll"), 0);
+                c74::max::object_attr_setlong(patcher, c74::max::gensym("enablevscroll"), 0);
+                c74::max::jpatcher_set_rect(patcher, &window);
+                c74::max::object_attr_setsym(patcher, c74::max::gensym("title"), c74::max::gensym(title.c_str()));
+                for (const char* flag : {"nogrow", "nozoom"}) {
+                    c74::max::t_atom a[2];
+                    c74::max::atom_setsym(a, c74::max::gensym("flags"));
+                    c74::max::atom_setsym(a + 1, c74::max::gensym(flag));
+                    c74::max::object_method_typed(patcher, c74::max::gensym("window"), 2, a, nullptr);
+                }
+                c74::max::t_atom exec;
+                c74::max::atom_setsym(&exec, c74::max::gensym("exec"));
+                c74::max::object_method_typed(patcher, c74::max::gensym("window"), 1, &exec, nullptr);
+            }
+        }
+        c74::max::jpatcher_set_dirty(patcher, changed);
+        c74::max::jpatcher_set_dirty(outer, outer_changed);
+    }
+
+    /**
+     * Once loaded: if this is the first panel of a view or module, gives what hosts that view or module the size of the panel, as the old j.ui did. A view
+     * in a bpatcher of a module that has no panel of its own sizes what hosts the module too.
+     */
+    void fit_host()
+    {
+        c74::max::t_object* patcher = own_patcher();
+        if (patcher == nullptr) {
+            return;
+        }
+        std::optional<std::string> name = name_as(patcher, ".view");
+        if (!name) {
+            name = name_as(patcher, ".module");
+        }
+        c74::max::t_object* box = first_panel(patcher);
+        if (!name || box == nullptr || c74::max::jbox_get_object(box) != reinterpret_cast<c74::max::t_object*>(maxobj())) {
+            return;
+        }
+        c74::max::t_rect panel{};
+        if (c74::max::object_attr_getlong(patcher, c74::max::gensym("openinpresentation")) != 0) {
+            c74::max::jbox_get_presentation_rect(box, &panel);
+        } else {
+            c74::max::jbox_get_patching_rect(box, &panel);
+            panel.x = panel.y = 0;
+        }
+        if (panel.width <= 0 || panel.height <= 0) {
+            return;
+        }
+        const double width = panel.x + panel.width;
+        const double height = panel.y + panel.height;
+        size_host(patcher, *name, width, height);
+        auto* outer = const_cast<c74::max::t_object*>(static_cast<const c74::max::t_object*>(jamoma_max::parent_patcher(patcher)));
+        auto* host = static_cast<c74::max::t_object*>(c74::max::object_attr_getobj(patcher, c74::max::gensym("box")));
+        if (outer == nullptr || host == nullptr || c74::max::object_classname(host) != c74::max::gensym("bpatcher") || first_panel(outer) != nullptr) {
+            return;
+        }
+        if (const std::optional<std::string> module = name_as(outer, ".module")) {
+            size_host(outer, *module, width, height);
         }
     }
 
