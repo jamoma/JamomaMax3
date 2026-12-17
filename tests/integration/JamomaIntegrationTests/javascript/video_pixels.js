@@ -4,6 +4,7 @@
 // Pixels for the tests of the video models.
 //   solid r g b                outputs a 16 x 16 picture of one colour (0-255) from outlet 0, as a jit_matrix
 //   halves r g b r2 g2 b2      the same with a left and a right half
+//   stacked r g b r2 g2 b2     the same with a top and a bottom half
 //   sized w h r g b            a picture of one colour and another size
 //   jit_matrix <name>          keeps a copy of the picture that comes in (put `jit.matrix @adapt 1` before, to read a texture back)
 //   expect x y r g b           outlet 1: 1 if the kept picture has that colour at (x, y), within 3, else 0
@@ -31,6 +32,16 @@ function halves(r, g, b, r2, g2, b2) {
     for (var x = 0; x < 16; x++) {
         for (var y = 0; y < 16; y++) {
             source.setcell2d(x, y, 255, x < 8 ? r : r2, x < 8 ? g : g2, x < 8 ? b : b2);
+        }
+    }
+    outlet(0, "jit_matrix", source.name);
+}
+
+function stacked(r, g, b, r2, g2, b2) {
+    source.dim = [16, 16];
+    for (var x = 0; x < 16; x++) {
+        for (var y = 0; y < 16; y++) {
+            source.setcell2d(x, y, 255, y < 8 ? r : r2, y < 8 ? g : g2, y < 8 ? b : b2);
         }
     }
     outlet(0, "jit_matrix", source.name);

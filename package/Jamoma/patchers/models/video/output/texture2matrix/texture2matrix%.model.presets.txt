@@ -1,0 +1,11 @@
+- preset "default"
+# "edit comment"
+dim 0 0
+async 0
+ 
+
+- preset "small"
+# "a small matrix, read back without waiting"
+dim 160 120
+async 1
+ 
