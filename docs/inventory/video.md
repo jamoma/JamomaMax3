@@ -64,6 +64,13 @@ Old: `sources/noise%/noise%.model.maxpat`. A `jit.noise 4 char 640 480` driven b
 
 New: the same, with a `jit.gl.pix` that uploads the matrix, and a `jit.world` of its own as context.
 
+## grab%
+
+Old: `sources/grab%/grab%.model.maxpat`. A `jit.grab 640 480 @unique 1` driven by a `qmetro`, with the parameters `device`, `input`, `dim`, `status` (`open` or `close`) and `output_texture`, the messages `direct` and `settings`, and
+the returns `devicelist` and `inputlist`. The preset `default` has `status open`: the camera is switched on when the model loads.
+
+New: the same, with `jit.grab @output_texture 1` and a `jit.world` of its own as context. The test runs a copy of the model with the `jit.grab` replaced, so that no camera is opened.
+
 ## preview%
 
 Old: `output/preview%/preview%.module.maxpat`; it has no model patcher, the `j.model` is in the module. Parameters `monitoredModel`, `in|out`, `in|out_instance`, `window`, `window_size`,
