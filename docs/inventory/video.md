@@ -71,6 +71,14 @@ the returns `devicelist` and `inputlist`. The preset `default` has `status open`
 
 New: the same, with `jit.grab @output_texture 1` and a `jit.world` of its own as context. The test runs a copy of the model with the `jit.grab` replaced, so that no camera is opened.
 
+## input%
+
+Old: `sources/input%/input%.model.maxpat`. Holds `grab%` as `cam`, `movie%` as `movie` and `noise%` as `noise`, all with `@amenities none`. `source` (`cam`, `file`, `noise`) chooses through an embedded `coll` which of them gets the bangs of the
+frame motor, and `dim` is sent on to all three. The preset `default` selects `file` with `wheel.mov` and stops the frame motors of the three, which also holds for the camera: it is opened by the default of `grab%`.
+
+New: the same, with a texture out. In texture mode `jit.movie` and `jit.grab` output by themselves while a `jit.world` runs, so both have `@automatic 0`: otherwise a source that is not chosen still sends pictures. A Max test cannot close
+a patcher with an embedded `coll`, so the tests run a copy that maps the source with a `sel`.
+
 ## preview%
 
 Old: `output/preview%/preview%.module.maxpat`; it has no model patcher, the `j.model` is in the module. Parameters `monitoredModel`, `in|out`, `in|out_instance`, `window`, `window_size`,
