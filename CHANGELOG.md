@@ -4,6 +4,12 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
+- The xy pad of the large `mapper` view follows the colour theme of Max (background, curve and centre lines) instead of a fixed light grey.
+  The red position lines are unchanged.
+- Function row of the large `mapper` view: no frames or colons around "Function" and the parameter labels, and no parameter field for functions
+  without parameters (the easing functions, `linear`).
+- The large `mapper` view shows all parameters and their values also when the function is changed from outside the view (before: only the first).
+
 ## 3.0.0-alpha.1
 
 The first alpha of Jamoma 3 for Max 9, for people who know the old Jamoma: a proof of concept that the framework is up and running on macOS

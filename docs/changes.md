@@ -224,7 +224,7 @@ Corrections after the author went through the help patchers:
   follow the addresses, where the old object opened a window with a search field. A `mapper` input is offered parameters and returns, an output
   parameters and messages. There is no search; an address can still be typed in the field.
 - **The large `mapper` view** has a number for each threshold (new; they could only be set by message). Its pad shows the curve and the red
-  position lines again, on a light ground in every theme.
+  position lines again, and the pad follows the colour theme of Max.
 - **The output up threshold of the `mapper`** now takes effect: the old model had no connection from it to `j.map`, so it stayed at 1 and
   returned to 1 when the output was chosen again.
 - **Threshold actions of the `mapper` are sent only when their threshold is crossed.** The old model also sent an action when it was typed or
