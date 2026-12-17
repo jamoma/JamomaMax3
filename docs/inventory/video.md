@@ -50,3 +50,11 @@ model replaces it), `border`, `floating`, `fsmenubar`, `grow`, `size`, `position
 
 New: the same `jit.window`, with a `jit.gl.render` and a `jit.gl.videoplane` that follow the parameter `name`. A patch chooses its context by that name: GPU objects with
 `@drawto <name>` render in this window, and objects without `drawto` take whatever context exists. The window is redrawn for each frame that comes in.
+
+## movie%
+
+Old: `sources/movie%/movie%.model.maxpat`. A `jit.movie` driven by a `qmetro` (`framemotor`, `framemotor/fps`); `j.in 1` passes messages on to it. Parameters also for the file
+(`file/path`, `file/play`, `rate`, `loop/*`), `vol`, `dim`, `adapt`, `unique`, `colormode` and `output_texture`; message `frame` sends `time $1`, which is in the time units of the file
+and not a frame number. Presets: `default` opens `countdown.mov` of Max.
+
+New: the same, with `jit.movie @output_texture 1` and a `jit.world` of its own as context. `output_texture` is kept so that presets recall; it switches nothing.

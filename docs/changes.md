@@ -407,3 +407,4 @@ to, and so is a value the function refuses. Choosing a function again starts fro
 - Video models process on the GPU: they take a `jit_matrix` or a `jit_gl_texture` and output a `jit_gl_texture`. A patcher that needs the output as a matrix puts `texture2matrix%` after the model.
 - They need an OpenGL context to output anything: a `window%`, one of the video sources, or a `jit.world` in the patch.
 - `video/mute`, `video/freeze` and `video/bypass` belong to every model whose ports are marked `@tags video`. Mute outputs one black frame and then nothing, freeze holds the frame that was last output, bypass passes input 1 on unprocessed.
+- `movie%` always outputs textures. Its parameter `output_texture` is kept for old presets and switches nothing.

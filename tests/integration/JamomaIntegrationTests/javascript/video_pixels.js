@@ -8,6 +8,7 @@
 //   sized w h r g b            a picture of one colour and another size
 //   jit_matrix <name>          keeps a copy of the picture that comes in (put `jit.matrix @adapt 1` before, to read a texture back)
 //   expect x y r g b           outlet 1: 1 if the kept picture has that colour at (x, y), within 3, else 0
+//   near x y r g b             the same within 60, for pictures that have been through a video codec
 //   size w h                   outlet 1: 1 if the kept picture has that size, else 0
 //   clear                      forgets the picture: expect and size give 0 until the next one
 // Behind outlet 0 put a `jit.gl.pix` where the object under test should get a texture. The patcher needs a `jit.world @visible 0 @enable 1`.
@@ -54,18 +55,28 @@ function jit_matrix(name) {
 }
 
 function expect(x, y, r, g, b) {
+    compare(x, y, r, g, b, 3);
+}
+
+function near(x, y, r, g, b) {
+    compare(x, y, r, g, b, 60);
+}
+
+function compare(x, y, r, g, b, tolerance) {
     if (kept === null) {
         outlet(1, 0);
         return;
     }
     var cell = kept.getcell([x, y]);
-    var ok = Math.abs(cell[1] - r) <= 3 && Math.abs(cell[2] - g) <= 3 && Math.abs(cell[3] - b) <= 3;
+    var ok = Math.abs(cell[1] - r) <= tolerance && Math.abs(cell[2] - g) <= tolerance && Math.abs(cell[3] - b) <= tolerance;
     outlet(1, ok ? 1 : 0);
 }
 
 function size(w, h) {
     outlet(1, kept !== null && kept.dim[0] == w && kept.dim[1] == h ? 1 : 0);
 }
+
+compare.local = 1;
 
 function clear() {
     kept = null;
