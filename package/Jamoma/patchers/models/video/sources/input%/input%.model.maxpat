@@ -1629,6 +1629,156 @@
 					],
 					"text": "The camera is on while it is the chosen source."
 				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-t1",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1200,
+						520,
+						35.5,
+						22.0
+					],
+					"text": "t 1"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-t0",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1250,
+						520,
+						35.5,
+						22.0
+					],
+					"text": "t 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-change",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						1200,
+						560,
+						68.0,
+						22.0
+					],
+					"text": "change 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-do",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						1200,
+						600,
+						61.5,
+						22.0
+					],
+					"text": "sel 1 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-st",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1400,
+						480,
+						146.0,
+						22.0
+					],
+					"text": "j.receive cam/status"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-stsel",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						1400,
+						520,
+						107.0,
+						22.0
+					],
+					"text": "sel open close"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-is1",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1400,
+						560,
+						48.5,
+						22.0
+					],
+					"text": "set 1"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-is0",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1460,
+						560,
+						48.5,
+						22.0
+					],
+					"text": "set 0"
+				}
 			}
 		],
 		"lines": [
@@ -1939,11 +2089,35 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-m11-open",
+						0
+					],
+					"destination": [
+						"obj-m11-camsend",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-close",
+						0
+					],
+					"destination": [
+						"obj-m11-camsend",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-m11-camsel",
 						0
 					],
 					"destination": [
-						"obj-m11-open",
+						"obj-m11-t1",
 						0
 					]
 				}
@@ -1955,7 +2129,7 @@
 						1
 					],
 					"destination": [
-						"obj-m11-close",
+						"obj-m11-t0",
 						0
 					]
 				}
@@ -1967,7 +2141,7 @@
 						2
 					],
 					"destination": [
-						"obj-m11-close",
+						"obj-m11-t0",
 						0
 					]
 				}
@@ -1975,11 +2149,59 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-m11-t1",
+						0
+					],
+					"destination": [
+						"obj-m11-change",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-t0",
+						0
+					],
+					"destination": [
+						"obj-m11-change",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-change",
+						0
+					],
+					"destination": [
+						"obj-m11-do",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-do",
+						0
+					],
+					"destination": [
 						"obj-m11-open",
 						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-do",
+						1
 					],
 					"destination": [
-						"obj-m11-camsend",
+						"obj-m11-close",
 						0
 					]
 				}
@@ -1987,11 +2209,59 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-m11-close",
+						"obj-m11-st",
 						0
 					],
 					"destination": [
-						"obj-m11-camsend",
+						"obj-m11-stsel",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-stsel",
+						0
+					],
+					"destination": [
+						"obj-m11-is1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-stsel",
+						1
+					],
+					"destination": [
+						"obj-m11-is0",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-is1",
+						0
+					],
+					"destination": [
+						"obj-m11-change",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-is0",
+						0
+					],
+					"destination": [
+						"obj-m11-change",
 						0
 					]
 				}
