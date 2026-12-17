@@ -58,3 +58,11 @@ Old: `sources/movie%/movie%.model.maxpat`. A `jit.movie` driven by a `qmetro` (`
 and not a frame number. Presets: `default` opens `countdown.mov` of Max.
 
 New: the same, with `jit.movie @output_texture 1` and a `jit.world` of its own as context. `output_texture` is kept so that presets recall; it switches nothing.
+
+## preview%
+
+Old: `output/preview%/preview%.module.maxpat`; it has no model patcher, the `j.model` is in the module. Parameters `monitoredModel`, `in|out`, `in|out_instance`, `window`, `window_size`,
+`window_position`, `colormode`. It listened with `j.receive` to `<model>/data/<in|out>.<instance>:signal` and read the frames into a `jit.matrix @adapt 1`.
+
+New: the same, listening to `<model>/data/<in|out>.<instance>`, where the texture message arrives. `j.model` is told the name of its presets file (`@presets`), since it would otherwise
+look for one named after the module. An empty listing of the ports (the model has been deleted) no longer switches the preview off.

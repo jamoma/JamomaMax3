@@ -19,3 +19,16 @@ function is() {
     }
     outlet(0, ok ? 1 : 0);
 }
+
+//   pixel <model> <object> <x> <y> <r> <g> <b>    outputs 1 if the jit.matrix with that scripting name, in the abstraction, holds that colour at
+//                                                 (x, y), within 3, else 0
+function pixel(model, object, x, y, r, g, b) {
+    var holder = this.patcher.getnamed(model);
+    var box = holder ? holder.subpatcher().getnamed(object) : null;
+    var ok = false;
+    if (box) {
+        var cell = new JitterMatrix(String(box.getattr("name"))).getcell([x, y]);
+        ok = cell && Math.abs(cell[1] - r) <= 3 && Math.abs(cell[2] - g) <= 3 && Math.abs(cell[3] - b) <= 3;
+    }
+    outlet(0, ok ? 1 : 0);
+}
