@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 100.0, 100.0, 800.0, 934.0 ],
+        "rect": [ 100.0, 100.0, 819.0, 1079.0 ],
         "boxes": [
             {
                 "box": {
@@ -19,7 +19,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "bang" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 232.0, 769.0, 24.0, 24.0 ]
+                    "patching_rect": [ 244.0, 895.0, 24.0, 24.0 ]
                 }
             },
             {
@@ -43,7 +43,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 30.0, 157.0, 700.0, 20.0 ],
+                    "patching_rect": [ 30.0, 163.0, 700.0, 20.0 ],
                     "text": "It does nothing by itself outside a model."
                 }
             },
@@ -53,7 +53,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 30.0, 198.0, 260.0, 20.0 ],
+                    "patching_rect": [ 30.0, 205.0, 260.0, 20.0 ],
                     "text": "How it is patched inside a model:"
                 }
             },
@@ -64,7 +64,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 30.0, 228.0, 104.0, 22.0 ],
+                    "patching_rect": [ 30.0, 247.0, 104.0, 22.0 ],
                     "text": "j.in 1 @tags video"
                 }
             },
@@ -75,7 +75,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 30.0, 273.0, 58.0, 22.0 ],
+                    "patching_rect": [ 30.0, 292.0, 58.0, 22.0 ],
                     "text": "the effect"
                 }
             },
@@ -86,7 +86,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "jit_gl_texture" ],
-                    "patching_rect": [ 30.0, 303.0, 92.0, 22.0 ],
+                    "patching_rect": [ 30.0, 336.0, 92.0, 22.0 ],
                     "text": "j.video_controls"
                 }
             },
@@ -97,7 +97,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 30.0, 337.0, 111.0, 22.0 ],
+                    "patching_rect": [ 30.0, 380.0, 111.0, 22.0 ],
                     "text": "j.out 1 @tags video"
                 }
             },
@@ -108,7 +108,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 180.0, 298.0, 320.0, 47.0 ],
+                    "patching_rect": [ 183.0, 317.0, 320.0, 47.0 ],
                     "text": "left inlet: the processed texture.\nRight inlet: the unprocessed input, for bypass. A source has no input and leaves it unconnected."
                 }
             },
@@ -118,7 +118,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 30.0, 419.0, 300.0, 20.0 ],
+                    "patching_rect": [ 30.0, 480.0, 300.0, 20.0 ],
                     "text": "Try it on brcosa%, which contains one:"
                 }
             },
@@ -130,7 +130,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "int" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 30.0, 449.0, 24.0, 22.0 ]
+                    "patching_rect": [ 30.0, 522.0, 24.0, 22.0 ]
                 }
             },
             {
@@ -139,7 +139,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 65.0, 451.0, 230.0, 20.0 ],
+                    "patching_rect": [ 68.0, 524.0, 230.0, 20.0 ],
                     "text": "1. start a picture to try it with"
                 }
             },
@@ -150,7 +150,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "bang" ],
-                    "patching_rect": [ 30.0, 489.0, 69.0, 22.0 ],
+                    "patching_rect": [ 30.0, 566.0, 69.0, 22.0 ],
                     "text": "qmetro 500"
                 }
             },
@@ -161,7 +161,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "jit_matrix", "" ],
-                    "patching_rect": [ 30.0, 529.0, 106.0, 22.0 ],
+                    "patching_rect": [ 30.0, 610.0, 106.0, 22.0 ],
                     "text": "jit.noise 4 char 8 6"
                 }
             },
@@ -249,7 +249,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 30.0, 569.0, 49.0, 22.0 ],
+                    "patching_rect": [ 30.0, 654.0, 49.0, 22.0 ],
                     "text": "jit.gl.pix"
                 }
             },
@@ -259,7 +259,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 113.0, 570.0, 160.0, 20.0 ],
+                    "patching_rect": [ 116.0, 655.0, 160.0, 20.0 ],
                     "text": "makes a texture of it"
                 }
             },
@@ -270,7 +270,7 @@
                     "numinlets": 1,
                     "numoutlets": 3,
                     "outlettype": [ "jit_matrix", "bang", "" ],
-                    "patching_rect": [ 475.0, 373.0, 170.0, 22.0 ],
+                    "patching_rect": [ 487.0, 416.0, 170.0, 22.0 ],
                     "text": "jit.world @visible 0 @enable 1"
                 }
             },
@@ -280,7 +280,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 475.0, 399.0, 260.0, 20.0 ],
+                    "patching_rect": [ 487.0, 460.0, 260.0, 20.0 ],
                     "text": "the OpenGL context that GPU objects need"
                 }
             },
@@ -301,7 +301,7 @@
                     "numoutlets": 2,
                     "offset": [ 0.0, 0.0 ],
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 30.0, 639.0, 300.0, 70.0 ],
+                    "patching_rect": [ 30.0, 734.0, 300.0, 70.0 ],
                     "viewvisibility": 1
                 }
             },
@@ -312,7 +312,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 444.0, 593.0, 338.0, 33.0 ],
+                    "patching_rect": [ 456.0, 678.0, 338.0, 33.0 ],
                     "text": "2. lower the brightness, so that the effect is easy to see.\nThen:"
                 }
             },
@@ -324,7 +324,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "int" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 475.0, 638.0, 24.0, 22.0 ]
+                    "patching_rect": [ 487.0, 733.0, 24.0, 22.0 ]
                 }
             },
             {
@@ -334,7 +334,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 475.0, 670.0, 214.0, 22.0 ],
+                    "patching_rect": [ 487.0, 777.0, 214.0, 22.0 ],
                     "text": "j.send /videocontrolshelp/video/bypass"
                 }
             },
@@ -344,7 +344,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 506.0, 639.0, 202.0, 20.0 ],
+                    "patching_rect": [ 525.0, 734.0, 202.0, 20.0 ],
                     "text": "the picture as it was before brcosa%"
                 }
             },
@@ -356,7 +356,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "int" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 475.0, 705.0, 24.0, 22.0 ]
+                    "patching_rect": [ 487.0, 821.0, 24.0, 22.0 ]
                 }
             },
             {
@@ -366,7 +366,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 475.0, 739.0, 209.0, 22.0 ],
+                    "patching_rect": [ 487.0, 865.0, 209.0, 22.0 ],
                     "text": "j.send /videocontrolshelp/video/freeze"
                 }
             },
@@ -376,7 +376,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 506.0, 706.0, 123.0, 20.0 ],
+                    "patching_rect": [ 525.0, 822.0, 123.0, 20.0 ],
                     "text": "holds the frame it has"
                 }
             },
@@ -388,7 +388,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "int" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 475.0, 778.0, 24.0, 22.0 ]
+                    "patching_rect": [ 487.0, 909.0, 24.0, 22.0 ]
                 }
             },
             {
@@ -398,7 +398,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 475.0, 808.0, 203.0, 22.0 ],
+                    "patching_rect": [ 487.0, 953.0, 203.0, 22.0 ],
                     "text": "j.send /videocontrolshelp/video/mute"
                 }
             },
@@ -408,7 +408,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 506.0, 779.0, 37.0, 20.0 ],
+                    "patching_rect": [ 525.0, 910.0, 37.0, 20.0 ],
                     "text": "black"
                 }
             },
@@ -419,7 +419,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "jit_matrix" ],
-                    "patching_rect": [ 30.0, 729.0, 107.0, 22.0 ],
+                    "patching_rect": [ 30.0, 845.0, 107.0, 22.0 ],
                     "text": "j.texture_readback"
                 }
             },
@@ -433,7 +433,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "jit_matrix", "" ],
-                    "patching_rect": [ 30.0, 769.0, 200.0, 150.0 ],
+                    "patching_rect": [ 30.0, 895.0, 200.0, 150.0 ],
                     "pwinoutlettype": 0,
                     "stereo": 0,
                     "sync": 1
@@ -507,7 +507,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-5", 1 ],
-                    "midpoints": [ 39.5, 260.1328125, 112.5, 260.1328125 ],
+                    "midpoints": [ 39.5, 279.132812, 115.5, 279.132812 ],
                     "order": 0,
                     "source": [ "obj-3", 0 ]
                 }

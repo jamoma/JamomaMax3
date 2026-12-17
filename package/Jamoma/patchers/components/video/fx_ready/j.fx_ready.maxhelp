@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 100.0, 100.0, 800.0, 782.0 ],
+        "rect": [ 100.0, 100.0, 812.0, 845.0 ],
         "boxes": [
             {
                 "box": {
@@ -34,7 +34,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "int" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 30.0, 157.0, 24.0, 24.0 ]
+                    "patching_rect": [ 30.0, 163.0, 24.0, 24.0 ]
                 }
             },
             {
@@ -43,7 +43,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 65.0, 159.0, 159.0, 20.0 ],
+                    "patching_rect": [ 68.0, 165.0, 159.0, 20.0 ],
                     "text": "1. start a picture to try it with"
                 }
             },
@@ -54,7 +54,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "bang" ],
-                    "patching_rect": [ 30.0, 197.0, 69.0, 22.0 ],
+                    "patching_rect": [ 30.0, 209.0, 69.0, 22.0 ],
                     "text": "qmetro 500"
                 }
             },
@@ -65,7 +65,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "jit_matrix", "" ],
-                    "patching_rect": [ 30.0, 237.0, 106.0, 22.0 ],
+                    "patching_rect": [ 30.0, 253.0, 106.0, 22.0 ],
                     "text": "jit.noise 4 char 8 6"
                 }
             },
@@ -153,7 +153,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 30.0, 277.0, 49.0, 22.0 ],
+                    "patching_rect": [ 30.0, 297.0, 49.0, 22.0 ],
                     "text": "jit.gl.pix"
                 }
             },
@@ -163,7 +163,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 81.0, 278.0, 117.0, 20.0 ],
+                    "patching_rect": [ 93.0, 298.0, 117.0, 20.0 ],
                     "text": "makes a texture of it"
                 }
             },
@@ -174,7 +174,7 @@
                     "numinlets": 1,
                     "numoutlets": 3,
                     "outlettype": [ "jit_matrix", "bang", "" ],
-                    "patching_rect": [ 300.0, 651.0, 170.0, 22.0 ],
+                    "patching_rect": [ 312.0, 696.0, 170.0, 22.0 ],
                     "text": "jit.world @visible 0 @enable 1"
                 }
             },
@@ -184,7 +184,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 300.0, 677.0, 260.0, 20.0 ],
+                    "patching_rect": [ 312.0, 740.0, 260.0, 20.0 ],
                     "text": "the OpenGL context that GPU objects need"
                 }
             },
@@ -195,7 +195,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "bang" ],
-                    "patching_rect": [ 30.0, 342.0, 61.0, 22.0 ],
+                    "patching_rect": [ 30.0, 362.0, 61.0, 22.0 ],
                     "text": "j.fx_ready"
                 }
             },
@@ -206,7 +206,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 300.0, 327.0, 340.0, 47.0 ],
+                    "patching_rect": [ 312.0, 347.0, 340.0, 47.0 ],
                     "text": "2. brightness is set to 0.3 when the patcher opens, before the effect has seen a picture. The bang from j.fx_ready sends it again once the picture starts."
                 }
             },
@@ -217,7 +217,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 300.0, 387.0, 99.0, 22.0 ],
+                    "patching_rect": [ 312.0, 416.0, 99.0, 22.0 ],
                     "text": "loadmess set 0.3"
                 }
             },
@@ -232,7 +232,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "bang" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 300.0, 427.0, 60.0, 22.0 ]
+                    "patching_rect": [ 312.0, 460.0, 60.0, 22.0 ]
                 }
             },
             {
@@ -242,7 +242,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 300.0, 467.0, 81.0, 22.0 ],
+                    "patching_rect": [ 312.0, 504.0, 81.0, 22.0 ],
                     "text": "brightness $1"
                 }
             },
@@ -253,7 +253,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "jit_gl_texture", "" ],
-                    "patching_rect": [ 30.0, 507.0, 69.0, 22.0 ],
+                    "patching_rect": [ 30.0, 544.0, 69.0, 22.0 ],
                     "text": "jit.fx.brcosa"
                 }
             },
@@ -264,7 +264,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "jit_matrix", "" ],
-                    "patching_rect": [ 30.0, 547.0, 109.0, 22.0 ],
+                    "patching_rect": [ 30.0, 588.0, 109.0, 22.0 ],
                     "text": "jit.matrix @adapt 1"
                 }
             },
@@ -274,7 +274,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 180.0, 549.0, 260.0, 20.0 ],
+                    "patching_rect": [ 192.0, 590.0, 260.0, 20.0 ],
                     "text": "reads the texture back, to show it here"
                 }
             },
@@ -288,7 +288,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "jit_matrix", "" ],
-                    "patching_rect": [ 30.0, 587.0, 200.0, 150.0 ],
+                    "patching_rect": [ 30.0, 632.0, 200.0, 150.0 ],
                     "pwinoutlettype": 0,
                     "stereo": 0,
                     "sync": 1

@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 100.0, 100.0, 800.0, 824.0 ],
+        "rect": [ 100.0, 100.0, 812.0, 890.0 ],
         "boxes": [
             {
                 "box": {
@@ -32,7 +32,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 30.0, 157.0, 700.0, 20.0 ],
+                    "patching_rect": [ 30.0, 163.0, 700.0, 20.0 ],
                     "text": "In a Jamoma patch you will normally use the model texture2matrix%, which is built on this."
                 }
             },
@@ -44,7 +44,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "int" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 30.0, 194.0, 24.0, 24.0 ]
+                    "patching_rect": [ 30.0, 205.0, 24.0, 24.0 ]
                 }
             },
             {
@@ -53,7 +53,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 65.0, 196.0, 230.0, 20.0 ],
+                    "patching_rect": [ 68.0, 207.0, 230.0, 20.0 ],
                     "text": "1. start a picture to try it with"
                 }
             },
@@ -64,7 +64,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "bang" ],
-                    "patching_rect": [ 30.0, 234.0, 69.0, 22.0 ],
+                    "patching_rect": [ 30.0, 251.0, 69.0, 22.0 ],
                     "text": "qmetro 500"
                 }
             },
@@ -75,7 +75,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "jit_matrix", "" ],
-                    "patching_rect": [ 30.0, 274.0, 106.0, 22.0 ],
+                    "patching_rect": [ 30.0, 295.0, 106.0, 22.0 ],
                     "text": "jit.noise 4 char 8 6"
                 }
             },
@@ -163,7 +163,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 30.0, 314.0, 49.0, 22.0 ],
+                    "patching_rect": [ 30.0, 339.0, 49.0, 22.0 ],
                     "text": "jit.gl.pix"
                 }
             },
@@ -173,7 +173,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 81.0, 315.0, 117.0, 20.0 ],
+                    "patching_rect": [ 93.0, 340.0, 117.0, 20.0 ],
                     "text": "makes a texture of it"
                 }
             },
@@ -184,7 +184,7 @@
                     "numinlets": 1,
                     "numoutlets": 3,
                     "outlettype": [ "jit_matrix", "bang", "" ],
-                    "patching_rect": [ 323.0, 666.0, 170.0, 22.0 ],
+                    "patching_rect": [ 335.0, 714.0, 170.0, 22.0 ],
                     "text": "jit.world @visible 0 @enable 1"
                 }
             },
@@ -194,7 +194,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 323.0, 692.0, 260.0, 20.0 ],
+                    "patching_rect": [ 335.0, 758.0, 260.0, 20.0 ],
                     "text": "the OpenGL context that GPU objects need"
                 }
             },
@@ -204,7 +204,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 323.0, 297.0, 380.0, 20.0 ],
+                    "patching_rect": [ 335.0, 318.0, 380.0, 20.0 ],
                     "text": "2. size of the matrix that comes out. 0 0 is the size of the input."
                 }
             },
@@ -215,7 +215,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 323.0, 322.0, 48.0, 22.0 ],
+                    "patching_rect": [ 335.0, 360.0, 48.0, 22.0 ],
                     "text": "dim 0 0"
                 }
             },
@@ -226,7 +226,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 388.0, 322.0, 48.0, 22.0 ],
+                    "patching_rect": [ 400.0, 360.0, 48.0, 22.0 ],
                     "text": "dim 4 3"
                 }
             },
@@ -237,7 +237,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 453.0, 322.0, 75.0, 22.0 ],
+                    "patching_rect": [ 465.0, 360.0, 75.0, 22.0 ],
                     "text": "dim 320 240"
                 }
             },
@@ -248,7 +248,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 323.0, 427.0, 380.0, 33.0 ],
+                    "patching_rect": [ 335.0, 465.0, 380.0, 33.0 ],
                     "text": "3. with async 0 Max waits for the GPU and you get the current frame. With async 1 it does not wait, and the frame comes a little later."
                 }
             },
@@ -259,7 +259,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 323.0, 472.0, 50.0, 22.0 ],
+                    "patching_rect": [ 335.0, 520.0, 50.0, 22.0 ],
                     "text": "async 0"
                 }
             },
@@ -270,7 +270,7 @@
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 389.0, 472.0, 50.0, 22.0 ],
+                    "patching_rect": [ 401.0, 520.0, 50.0, 22.0 ],
                     "text": "async 1"
                 }
             },
@@ -281,7 +281,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "jit_matrix" ],
-                    "patching_rect": [ 30.0, 539.0, 107.0, 22.0 ],
+                    "patching_rect": [ 30.0, 587.0, 107.0, 22.0 ],
                     "text": "j.texture_readback"
                 }
             },
@@ -295,7 +295,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "jit_matrix", "" ],
-                    "patching_rect": [ 30.0, 594.0, 240.0, 180.0 ],
+                    "patching_rect": [ 30.0, 642.0, 240.0, 180.0 ],
                     "pwinoutlettype": 0,
                     "stereo": 0,
                     "sync": 1
