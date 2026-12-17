@@ -662,7 +662,8 @@ private:
 
     /**
      * @param patcher A patcher. @param kind `.view` or `.module`.
-     * @return The name of the patcher's file without that ending, or nothing if it is a file of another kind.
+     * @return The name of the patcher's file up to that ending, which may be followed by one more word (`.view.large`), or nothing if it is a file
+     *         of another kind.
      */
     static std::optional<std::string> name_as(const c74::max::t_object* patcher, const std::string& kind)
     {
@@ -672,10 +673,15 @@ private:
         if (name.size() > suffix.size() && name.compare(name.size() - suffix.size(), suffix.size(), suffix) == 0) {
             name.erase(name.size() - suffix.size());
         }
-        if (name.size() <= kind.size() || name.compare(name.size() - kind.size(), kind.size(), kind) != 0) {
+        const std::size_t at = name.rfind(kind);
+        if (at == std::string::npos || at == 0) {
             return std::nullopt;
         }
-        return name.substr(0, name.size() - kind.size());
+        const std::string rest = name.substr(at + kind.size());
+        if (!rest.empty() && (rest.size() < 2 || rest.front() != '.' || rest.find('.', 1) != std::string::npos)) {
+            return std::nullopt;
+        }
+        return name.substr(0, at);
     }
 
     /** @param patcher A patcher. @return The box of its first j.ui, or null. */

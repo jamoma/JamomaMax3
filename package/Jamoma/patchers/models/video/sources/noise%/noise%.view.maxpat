@@ -312,12 +312,7 @@
 						""
 					],
 					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						-1.0,
-						150.0,
-						70.0
-					],
+					"presentation_rect": [0.0, 0.0, 150.0, 70.0],
 					"text": "/no_model_address"
 				}
 			}

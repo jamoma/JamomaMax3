@@ -51,12 +51,7 @@
 						19.0
 					],
 					"presentation": 1,
-					"presentation_rect": [
-						265.0,
-						21.0,
-						39.0,
-						19.0
-					],
+					"presentation_rect": [261.0, 21.0, 39.0, 19.0],
 					"text": "name"
 				}
 			},

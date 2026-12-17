@@ -14756,12 +14756,7 @@
 						70.0
 					],
 					"presentation": 1,
-					"presentation_rect": [
-						2.0,
-						1.0,
-						900.0,
-						665.0
-					],
+					"presentation_rect": [0.0, 0.0, 902.0, 666.0],
 					"text": "/mapper"
 				}
 			}
