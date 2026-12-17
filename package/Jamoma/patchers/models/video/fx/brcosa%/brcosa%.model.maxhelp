@@ -13,7 +13,7 @@
 			100.0,
 			100.0,
 			760.0,
-			700.0
+			709.0
 		],
 		"default_fontsize": 12.0,
 		"default_fontname": "Arial",
@@ -38,7 +38,7 @@
 						2.0,
 						2.0,
 						700.0,
-						80.0
+						105.0
 					]
 				}
 			},
@@ -50,11 +50,11 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						30.0,
-						100.0,
+						123.0,
 						640.0,
-						34.0
+						20.0
 					],
-					"text": "Adjusts the brightness, contrast and saturation of a texture, and can make it monochrome. Start the toggle to send a picture through."
+					"text": "Start the toggle to send a picture through."
 				}
 			},
 			{
@@ -65,7 +65,7 @@
 					"numoutlets": 1,
 					"patching_rect": [
 						30.0,
-						160.0,
+						169.0,
 						24.0,
 						22.0
 					],
@@ -82,8 +82,8 @@
 					"numoutlets": 1,
 					"patching_rect": [
 						30.0,
-						200.0,
-						74.5,
+						209.0,
+						63.0,
 						22.0
 					],
 					"outlettype": [
@@ -100,8 +100,8 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
-						240.0,
-						159.0,
+						249.0,
+						119.0,
 						22.0
 					],
 					"outlettype": [
@@ -119,8 +119,8 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
-						280.0,
-						81.0,
+						289.0,
+						49.0,
 						22.0
 					],
 					"outlettype": [
@@ -138,7 +138,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						110.0,
-						280.0,
+						289.0,
 						220.0,
 						20.0
 					],
@@ -153,7 +153,7 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
-						330.0,
+						339.0,
 						300.0,
 						70.0
 					],
@@ -175,8 +175,8 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
-						430.0,
-						152.5,
+						439.0,
+						131.0,
 						22.0
 					],
 					"outlettype": [
@@ -194,7 +194,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						210.0,
-						430.0,
+						439.0,
 						330.0,
 						20.0
 					],
@@ -209,7 +209,7 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
-						470.0,
+						479.0,
 						240.0,
 						180.0
 					],

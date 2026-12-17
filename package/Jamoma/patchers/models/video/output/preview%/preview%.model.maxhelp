@@ -13,7 +13,7 @@
 			100.0,
 			100.0,
 			760.0,
-			720.0
+			746.0
 		],
 		"default_fontsize": 12.0,
 		"default_fontname": "Arial",
@@ -25,7 +25,7 @@
 					"id": "obj-header",
 					"ignoreclick": 1,
 					"jsarguments": [
-						"preview%.model"
+						"preview%.module"
 					],
 					"maxclass": "jsui",
 					"numinlets": 1,
@@ -38,7 +38,7 @@
 						2.0,
 						2.0,
 						700.0,
-						80.0
+						122.0
 					]
 				}
 			},
@@ -50,11 +50,11 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						30.0,
-						100.0,
+						140.0,
 						640.0,
-						48.0
+						34.0
 					],
-					"text": "preview% shows what comes out of (or goes into) another video model, without a patch cord to it. Start the toggle, and set the parameter monitoredModel to the address of the model: click the message /previewsource."
+					"text": "Start the toggle, and set the parameter monitoredModel to the address of the model: click the message /previewsource."
 				}
 			},
 			{
@@ -65,7 +65,7 @@
 					"numoutlets": 1,
 					"patching_rect": [
 						30.0,
-						170.0,
+						196.0,
 						24.0,
 						22.0
 					],
@@ -82,8 +82,8 @@
 					"numoutlets": 1,
 					"patching_rect": [
 						30.0,
-						210.0,
-						74.5,
+						236.0,
+						63.0,
 						22.0
 					],
 					"outlettype": [
@@ -100,8 +100,8 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
-						250.0,
-						159.0,
+						276.0,
+						119.0,
 						22.0
 					],
 					"outlettype": [
@@ -119,8 +119,8 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
-						290.0,
-						81.0,
+						316.0,
+						49.0,
 						22.0
 					],
 					"outlettype": [
@@ -138,7 +138,7 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
-						340.0,
+						366.0,
 						300.0,
 						70.0
 					],
@@ -160,7 +160,7 @@
 					"numoutlets": 1,
 					"patching_rect": [
 						30.0,
-						450.0,
+						476.0,
 						300.0,
 						140.0
 					],
@@ -181,8 +181,8 @@
 					"numoutlets": 1,
 					"patching_rect": [
 						360.0,
-						460.0,
-						120.0,
+						486.0,
+						89.0,
 						22.0
 					],
 					"outlettype": [
@@ -199,8 +199,8 @@
 					"numoutlets": 1,
 					"patching_rect": [
 						360.0,
-						500.0,
-						237.0,
+						526.0,
+						201.0,
 						22.0
 					],
 					"outlettype": [
@@ -217,7 +217,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						360.0,
-						430.0,
+						456.0,
 						240.0,
 						20.0
 					],

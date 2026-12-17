@@ -1,162 +1,104 @@
 {
-	"patcher": {
-		"fileversion": 1,
-		"appversion": {
-			"major": 9,
-			"minor": 0,
-			"revision": 0,
-			"architecture": "x64",
-			"modernui": 1
-		},
-		"classnamespace": "box",
-		"rect": [
-			100.0,
-			100.0,
-			760.0,
-			700.0
-		],
-		"default_fontsize": 12.0,
-		"default_fontname": "Arial",
-		"boxes": [
-			{
-				"box": {
-					"border": 0,
-					"filename": "helpdetails.js",
-					"id": "obj-header",
-					"ignoreclick": 1,
-					"jsarguments": [
-						"noise%.model"
-					],
-					"maxclass": "jsui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"parameter_enable": 0,
-					"patching_rect": [
-						2.0,
-						2.0,
-						700.0,
-						80.0
-					]
-				}
-			},
-			{
-				"box": {
-					"id": "obj-1",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						30.0,
-						100.0,
-						640.0,
-						34.0
-					],
-					"text": "noise% outputs random pixels as a texture, in grey (planes 1) or in colour (planes 4). Turn on framemotor to see them move."
-				}
-			},
-			{
-				"box": {
-					"id": "obj-2",
-					"maxclass": "bpatcher",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						30.0,
-						330.0,
-						150.0,
-						70.0
-					],
-					"name": "noise%.module.maxpat",
-					"args": [
-						"noisehelp"
-					],
-					"outlettype": [
-						"",
-						""
-					]
-				}
-			},
-			{
-				"box": {
-					"id": "obj-3",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						30.0,
-						430.0,
-						152.5,
-						22.0
-					],
-					"outlettype": [
-						"",
-						""
-					],
-					"text": "texture2matrix%.model"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-4",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						210.0,
-						430.0,
-						330.0,
-						20.0
-					],
-					"text": "reads the texture back, so that it can be shown here"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-5",
-					"maxclass": "jit.pwindow",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"patching_rect": [
-						30.0,
-						470.0,
-						240.0,
-						180.0
-					],
-					"outlettype": [
-						"",
-						""
-					]
-				}
-			}
-		],
-		"lines": [
-			{
-				"patchline": {
-					"source": [
-						"obj-2",
-						0
-					],
-					"destination": [
-						"obj-3",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-3",
-						0
-					],
-					"destination": [
-						"obj-5",
-						0
-					]
-				}
-			}
-		]
-	}
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 2,
+            "revision": 2,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "box",
+        "rect": [ 100.0, 100.0, 760.0, 510.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "border": 0,
+                    "filename": "helpdetails.js",
+                    "id": "obj-header",
+                    "ignoreclick": 1,
+                    "jsarguments": [ "noise%.model" ],
+                    "maxclass": "jsui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 2.0, 2.0, 700.0, 122.0 ]
+                }
+            },
+            {
+                "box": {
+                    "args": [ "noisehelp" ],
+                    "bgmode": 0,
+                    "border": 0,
+                    "clickthrough": 0,
+                    "enablehscroll": 0,
+                    "enablevscroll": 0,
+                    "id": "obj-2",
+                    "lockeddragscroll": 0,
+                    "lockedsize": 0,
+                    "maxclass": "bpatcher",
+                    "name": "noise%.module.maxpat",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "offset": [ 0.0, 0.0 ],
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 30.0, 140.0, 150.0, 70.0 ],
+                    "viewvisibility": 1
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-3",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 30.0, 240.0, 131.0, 22.0 ],
+                    "text": "texture2matrix%.model"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 170.0, 241.0, 330.0, 20.0 ],
+                    "text": "reads the texture back, so that it can be shown here"
+                }
+            },
+            {
+                "box": {
+                    "depthbuffer": 1,
+                    "doublebuffer": 1,
+                    "fsaa": 0,
+                    "id": "obj-5",
+                    "maxclass": "jit.pwindow",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "outlettype": [ "jit_matrix", "" ],
+                    "patching_rect": [ 30.0, 280.0, 240.0, 180.0 ],
+                    "pwinoutlettype": 0,
+                    "stereo": 0,
+                    "sync": 1
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-3", 0 ],
+                    "source": [ "obj-2", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-3", 0 ]
+                }
+            }
+        ],
+        "autosave": 0
+    }
 }

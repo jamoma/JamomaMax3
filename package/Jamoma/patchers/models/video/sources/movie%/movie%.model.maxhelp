@@ -13,7 +13,7 @@
 			100.0,
 			100.0,
 			760.0,
-			700.0
+			493.0
 		],
 		"default_fontsize": 12.0,
 		"default_fontname": "Arial",
@@ -38,23 +38,8 @@
 						2.0,
 						2.0,
 						700.0,
-						80.0
+						105.0
 					]
-				}
-			},
-			{
-				"box": {
-					"id": "obj-1",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						30.0,
-						100.0,
-						640.0,
-						34.0
-					],
-					"text": "Plays a movie file and outputs it as textures. Choose a file and turn on framemotor."
 				}
 			},
 			{
@@ -65,7 +50,7 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
-						330.0,
+						123.0,
 						300.0,
 						140.0
 					],
@@ -87,8 +72,8 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
-						500.0,
-						152.5,
+						293.0,
+						131.0,
 						22.0
 					],
 					"outlettype": [
@@ -106,7 +91,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						210.0,
-						500.0,
+						293.0,
 						330.0,
 						20.0
 					],
@@ -121,7 +106,7 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
-						540.0,
+						333.0,
 						240.0,
 						180.0
 					],
