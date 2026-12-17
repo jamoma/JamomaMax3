@@ -99,14 +99,14 @@
 					"patching_rect": [
 						200.0,
 						100.0,
-						40.0,
+						30.0,
 						20.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
 						6.0,
 						26.0,
-						36.0,
+						30.0,
 						20.0
 					],
 					"text": "size"

@@ -15,7 +15,7 @@
 		],
 		"bglocked": 0,
 		"openinpresentation": 1,
-		"default_fontsize": 10.0,
+		"default_fontsize": 12.0,
 		"default_fontface": 0,
 		"default_fontname": "Arial",
 		"gridonopen": 0,
@@ -69,7 +69,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-12",
 					"linecount": 2,
 					"maxclass": "newobj",
@@ -94,7 +94,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-20",
 					"maxclass": "newobj",
 					"numinlets": 1,

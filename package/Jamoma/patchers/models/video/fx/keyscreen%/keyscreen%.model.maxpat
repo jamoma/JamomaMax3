@@ -15,7 +15,7 @@
 		],
 		"bglocked": 0,
 		"openinpresentation": 0,
-		"default_fontsize": 10.0,
+		"default_fontsize": 12.0,
 		"default_fontface": 0,
 		"default_fontname": "Arial",
 		"gridonopen": 0,
@@ -37,14 +37,8 @@
 		"boxes": [
 			{
 				"box": {
-					"color": [
-						0.572549,
-						0.572549,
-						0.0,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-56",
 					"linecount": 2,
 					"maxclass": "newobj",
@@ -82,7 +76,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-21",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -94,7 +88,7 @@
 					"patching_rect": [
 						41.0,
 						441.0,
-						37.0,
+						104.0,
 						19.0
 					],
 					"text": "j.in 1 @tags video"
@@ -103,7 +97,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-20",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -115,7 +109,7 @@
 					"patching_rect": [
 						81.0,
 						441.0,
-						37.0,
+						104.0,
 						19.0
 					],
 					"text": "j.in 2 @tags video"
@@ -178,7 +172,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"frgb": 0.0,
 					"id": "obj-16",
 					"maxclass": "comment",
@@ -187,7 +181,7 @@
 					"patching_rect": [
 						56.0,
 						542.0,
-						87.0,
+						99.0,
 						19.0
 					],
 					"text": "VIDEO OUTPUT"
@@ -211,7 +205,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1009",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -232,7 +226,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1010",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -244,7 +238,7 @@
 					"patching_rect": [
 						123.0,
 						441.0,
-						37.0,
+						104.0,
 						19.0
 					],
 					"text": "j.in 3 @tags video"
@@ -252,14 +246,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1017",
 					"linecount": 2,
 					"maxclass": "newobj",
@@ -281,14 +269,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1019",
 					"linecount": 2,
 					"maxclass": "newobj",
@@ -310,14 +292,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1021",
 					"linecount": 2,
 					"maxclass": "newobj",
@@ -339,14 +315,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1041",
 					"linecount": 2,
 					"maxclass": "newobj",
@@ -368,14 +338,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1043",
 					"linecount": 2,
 					"maxclass": "newobj",
@@ -397,14 +361,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1045",
 					"linecount": 2,
 					"maxclass": "newobj",
@@ -426,14 +384,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1047",
 					"linecount": 3,
 					"maxclass": "newobj",
@@ -455,14 +407,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1054",
 					"linecount": 2,
 					"maxclass": "newobj",

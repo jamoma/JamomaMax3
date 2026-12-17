@@ -15,7 +15,7 @@
 		],
 		"bglocked": 0,
 		"openinpresentation": 1,
-		"default_fontsize": 10.0,
+		"default_fontsize": 12.0,
 		"default_fontface": 0,
 		"default_fontname": "Arial",
 		"gridonopen": 0,
@@ -37,14 +37,8 @@
 		"boxes": [
 			{
 				"box": {
-					"color": [
-						0.619608,
-						0.0,
-						0.360784,
-						0.698039
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-4",
 					"maxclass": "newobj",
 					"numinlets": 11,
@@ -65,7 +59,7 @@
 					"patching_rect": [
 						412.166687,
 						141.0,
-						103.0,
+						154.0,
 						19.0
 					],
 					"text": "j.list2parameter 2"
@@ -75,7 +69,7 @@
 				"box": {
 					"annotation": "none",
 					"fontname": "Arial",
-					"fontsize": 11.0,
+					"fontsize": 12.0,
 					"id": "obj-11",
 					"maxclass": "number",
 					"minimum": 0,
@@ -129,7 +123,7 @@
 				"box": {
 					"annotation": "none",
 					"fontname": "Arial",
-					"fontsize": 11.0,
+					"fontsize": 12.0,
 					"id": "obj-62",
 					"maxclass": "number",
 					"minimum": 0,
@@ -158,14 +152,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-2",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -215,7 +203,7 @@
 				"box": {
 					"annotation": "none",
 					"fontname": "Arial",
-					"fontsize": 11.0,
+					"fontsize": 12.0,
 					"id": "obj-58",
 					"maxclass": "number",
 					"minimum": 0,
@@ -244,14 +232,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -274,14 +256,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-5",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -295,7 +271,7 @@
 					"patching_rect": [
 						354.0,
 						52.0,
-						90.0,
+						91.0,
 						19.0
 					],
 					"text": "j.remote source",
@@ -307,7 +283,7 @@
 					"annotation": "Choose between 'cam', 'file' , 'noise' as input",
 					"autopopulate": 1,
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"hint": "",
 					"id": "obj-8",
 					"items": [
@@ -345,14 +321,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.572549,
-						0.572549,
-						0.0,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-17",
 					"linecount": 2,
 					"maxclass": "newobj",

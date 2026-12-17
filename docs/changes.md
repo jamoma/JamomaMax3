@@ -411,6 +411,7 @@ to, and so is a value the function refuses. Choosing a function again starts fro
 - `j.ui` sizes the host of its view or module as the old object did, but only for patchers named `.view` or `.module`: a subpatcher of your own with a `j.ui` in it keeps its window. The patchers do not count as changed by it.
 - `input%` opens the camera when `cam` is chosen as source and closes it when another source is chosen. In the views of `input%` and `grab%` a toggle "camera on" replaces the close/open menu of `status`; the parameter is as before.
 - `yfade%` outputs a frame at both outputs for every frame in: at `yfade` 0 the second output is black, at 1 the first. The old model left that output at its last frame.
+- The video models have no custom colours, not even on Jamoma objects (`j.parameter`, `j.remote` and the others), and their text is size 12; the old ones had coloured Jamoma objects and size 10. The import cleaner (`tools/package/clean_patcher.py`) now does the same for every import.
 - `chromakey%`, `keyscreen%` and `alphablend%` output opaque pictures. In the old models the alpha plane was mixed or selected with the colours.
 - `movie%` takes the size of a file that opens into `dim` only while `adapt` is on. Otherwise `dim`, from a preset for instance, stays as it is.
 - `movie%` always outputs textures. Its parameter `output_texture` is kept for old presets and switches nothing.

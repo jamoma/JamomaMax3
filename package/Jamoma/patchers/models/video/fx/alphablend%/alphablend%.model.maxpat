@@ -15,7 +15,7 @@
 		],
 		"bglocked": 0,
 		"openinpresentation": 0,
-		"default_fontsize": 10.0,
+		"default_fontsize": 12.0,
 		"default_fontface": 0,
 		"default_fontname": "Arial",
 		"gridonopen": 0,
@@ -38,7 +38,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -50,7 +50,7 @@
 					"patching_rect": [
 						149.0,
 						128.0,
-						37.0,
+						104.0,
 						19.0
 					],
 					"text": "j.in 1 @tags video"
@@ -58,14 +58,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.572549,
-						0.572549,
-						0.0,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-37",
 					"linecount": 2,
 					"maxclass": "newobj",
@@ -88,7 +82,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-10",
 					"maxclass": "newobj",
 					"numinlets": 2,
@@ -100,7 +94,7 @@
 					"patching_rect": [
 						11.0,
 						76.0,
-						105.0,
+						109.0,
 						19.0
 					],
 					"text": "zl compare inverse"
@@ -175,7 +169,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1005",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -195,14 +189,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1086",
 					"linecount": 3,
 					"maxclass": "newobj",
@@ -225,7 +213,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1024",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -237,7 +225,7 @@
 					"patching_rect": [
 						209.0,
 						128.0,
-						37.0,
+						104.0,
 						19.0
 					],
 					"text": "j.in 2 @tags video"

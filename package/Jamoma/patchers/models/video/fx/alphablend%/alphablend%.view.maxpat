@@ -15,7 +15,7 @@
 		],
 		"bglocked": 0,
 		"openinpresentation": 1,
-		"default_fontsize": 10.0,
+		"default_fontsize": 12.0,
 		"default_fontface": 0,
 		"default_fontname": "Arial",
 		"gridonopen": 0,
@@ -38,7 +38,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"frgb": 0.0,
 					"id": "obj-18",
 					"maxclass": "comment",
@@ -47,14 +47,14 @@
 					"patching_rect": [
 						15.0,
 						30.0,
-						106.0,
+						109.0,
 						19.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
 						15.0,
 						30.0,
-						106.0,
+						109.0,
 						19.0
 					],
 					"text": "Alpha blend mode:"
@@ -63,7 +63,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-2",
 					"items": [
 						"normal",
@@ -97,14 +97,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.8,
-						0.839216,
-						0.709804,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-86",
 					"linecount": 2,
 					"maxclass": "newobj",
@@ -129,7 +123,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-37",
 					"maxclass": "newobj",
 					"numinlets": 1,

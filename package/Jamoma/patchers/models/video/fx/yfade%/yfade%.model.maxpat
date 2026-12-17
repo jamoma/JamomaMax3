@@ -15,7 +15,7 @@
 		],
 		"bglocked": 0,
 		"openinpresentation": 0,
-		"default_fontsize": 10.0,
+		"default_fontsize": 12.0,
 		"default_fontface": 0,
 		"default_fontname": "Arial",
 		"gridonopen": 0,
@@ -53,7 +53,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-12",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -73,14 +73,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.572549,
-						0.572549,
-						0.0,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-20",
 					"linecount": 3,
 					"maxclass": "newobj",
@@ -151,7 +145,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1002",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -171,14 +165,8 @@
 			},
 			{
 				"box": {
-					"color": [
-						0.0,
-						0.572549,
-						0.811765,
-						1.0
-					],
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1010",
 					"linecount": 6,
 					"maxclass": "newobj",
@@ -201,7 +189,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 10.0,
+					"fontsize": 12.0,
 					"id": "obj-1003",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -213,7 +201,7 @@
 					"patching_rect": [
 						315.0,
 						54.0,
-						78.0,
+						104.0,
 						19.0
 					],
 					"text": "j.in 1 @tags video"

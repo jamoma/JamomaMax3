@@ -1814,7 +1814,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-8",
 									"maxclass": "newobj",
 									"numinlets": 2,
@@ -1855,12 +1855,6 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
 									"fontsize": 12.0,
 									"id": "obj-1099",
@@ -1884,12 +1878,6 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontface": 0,
 									"fontname": "Arial",
 									"fontsize": 12.0,
@@ -2179,7 +2167,7 @@
 									"patching_rect": [
 										280.0,
 										281.254028,
-										33.0,
+										42.0,
 										22.0
 									],
 									"style": "",
@@ -2362,14 +2350,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 11.0,
+									"fontsize": 12.0,
 									"id": "obj-50",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -2380,7 +2362,7 @@
 									"patching_rect": [
 										20.0,
 										305.254028,
-										40.0,
+										41.0,
 										21.0
 									],
 									"style": "",
@@ -2448,7 +2430,7 @@
 									"patching_rect": [
 										20.0,
 										270.254028,
-										50.0,
+										70.0,
 										22.0
 									],
 									"style": "",
@@ -2608,12 +2590,6 @@
 							},
 							{
 								"patchline": {
-									"color": [
-										0.892849,
-										0.53068,
-										0.045335,
-										0.9
-									],
 									"destination": [
 										"obj-7",
 										0
@@ -2752,12 +2728,6 @@
 							},
 							{
 								"patchline": {
-									"color": [
-										0.0,
-										0.0,
-										0.0,
-										1.0
-									],
 									"destination": [
 										"obj-41",
 										2
@@ -2792,12 +2762,6 @@
 							},
 							{
 								"patchline": {
-									"color": [
-										0.732237,
-										0.0,
-										0.0,
-										0.9
-									],
 									"destination": [
 										"obj-3",
 										0
@@ -2818,12 +2782,6 @@
 							},
 							{
 								"patchline": {
-									"color": [
-										0.732237,
-										0.0,
-										0.0,
-										0.9
-									],
 									"destination": [
 										"obj-3",
 										0
@@ -2890,7 +2848,7 @@
 					"patching_rect": [
 						32.5,
 						280.0,
-						215.0,
+						232.0,
 						22.0
 					],
 					"style": "",
@@ -3015,7 +2973,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-6",
 									"maxclass": "newobj",
 									"numinlets": 2,
@@ -3026,7 +2984,7 @@
 									"patching_rect": [
 										344.5,
 										249.0,
-										54.0,
+										55.0,
 										21.0
 									],
 									"style": "",
@@ -3036,7 +2994,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-5",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3058,7 +3016,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-1",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3078,14 +3036,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.060987,
-										0.494647,
-										0.768395,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-2",
 									"linecount": 2,
 									"maxclass": "newobj",
@@ -3109,7 +3061,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-9",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3130,7 +3082,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-8",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3141,7 +3093,7 @@
 									"patching_rect": [
 										266.0,
 										110.0,
-										106.0,
+										109.0,
 										21.0
 									],
 									"style": "",
@@ -3151,7 +3103,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-4",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3162,7 +3114,7 @@
 									"patching_rect": [
 										144.0,
 										81.0,
-										111.0,
+										113.0,
 										21.0
 									],
 									"style": "",
@@ -3172,7 +3124,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-3",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3183,7 +3135,7 @@
 									"patching_rect": [
 										24.0,
 										48.0,
-										111.0,
+										115.0,
 										21.0
 									],
 									"style": "",
@@ -3192,14 +3144,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.060987,
-										0.494647,
-										0.768395,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-1041",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3211,7 +3157,7 @@
 									"patching_rect": [
 										388.5,
 										110.0,
-										381.0,
+										399.0,
 										21.0
 									],
 									"style": "",
@@ -3221,14 +3167,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.060987,
-										0.494647,
-										0.768395,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-1042",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3240,7 +3180,7 @@
 									"patching_rect": [
 										24.0,
 										19.0,
-										381.0,
+										392.0,
 										21.0
 									],
 									"style": "",
@@ -3250,14 +3190,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.060987,
-										0.494647,
-										0.768395,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-1043",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3269,7 +3203,7 @@
 									"patching_rect": [
 										266.0,
 										81.0,
-										381.0,
+										394.0,
 										21.0
 									],
 									"style": "",
@@ -3279,14 +3213,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.060987,
-										0.494647,
-										0.768395,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-1053",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3298,7 +3226,7 @@
 									"patching_rect": [
 										144.0,
 										48.0,
-										379.0,
+										396.0,
 										21.0
 									],
 									"style": "",
@@ -3583,14 +3511,8 @@
 						"boxes": [
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-95",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3612,14 +3534,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-94",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3631,7 +3547,7 @@
 									"patching_rect": [
 										408.0,
 										158.0,
-										215.0,
+										223.0,
 										21.0
 									],
 									"style": "",
@@ -3641,14 +3557,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-93",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3659,7 +3569,7 @@
 									"patching_rect": [
 										408.0,
 										268.0,
-										101.0,
+										102.0,
 										21.0
 									],
 									"style": "",
@@ -3670,7 +3580,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-91",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3681,7 +3591,7 @@
 									"patching_rect": [
 										408.0,
 										242.0,
-										62.0,
+										63.0,
 										21.0
 									],
 									"style": "",
@@ -3691,7 +3601,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-88",
 									"maxclass": "newobj",
 									"numinlets": 2,
@@ -3712,7 +3622,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-2",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3723,7 +3633,7 @@
 									"patching_rect": [
 										285.0,
 										176.0,
-										107.0,
+										110.0,
 										21.0
 									],
 									"style": "",
@@ -3733,14 +3643,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-5",
 									"linecount": 2,
 									"maxclass": "newobj",
@@ -3764,7 +3668,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-36",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3775,7 +3679,7 @@
 									"patching_rect": [
 										160.0,
 										115.0,
-										107.0,
+										111.0,
 										21.0
 									],
 									"style": "",
@@ -3785,14 +3689,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-37",
 									"linecount": 2,
 									"maxclass": "newobj",
@@ -3816,7 +3714,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-1",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3827,7 +3725,7 @@
 									"patching_rect": [
 										17.0,
 										115.0,
-										76.0,
+										79.0,
 										21.0
 									],
 									"style": "",
@@ -3839,7 +3737,7 @@
 								"box": {
 									"allowdrag": 0,
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-3",
 									"items": [
 										"one shot",
@@ -3870,7 +3768,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-4",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3881,7 +3779,7 @@
 									"patching_rect": [
 										17.0,
 										54.0,
-										90.0,
+										94.0,
 										21.0
 									],
 									"style": "",
@@ -3890,14 +3788,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-1028",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -3909,7 +3801,7 @@
 									"patching_rect": [
 										17.0,
 										16.0,
-										551.0,
+										572.0,
 										21.0
 									],
 									"style": "",
@@ -4181,7 +4073,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-10",
 									"maxclass": "newobj",
 									"numinlets": 2,
@@ -4193,7 +4085,7 @@
 									"patching_rect": [
 										19.0,
 										52.0,
-										65.0,
+										66.0,
 										21.0
 									],
 									"style": "",
@@ -4286,14 +4178,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-4",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -4305,7 +4191,7 @@
 									"patching_rect": [
 										505.0,
 										12.0,
-										330.0,
+										341.0,
 										21.0
 									],
 									"style": "",
@@ -4403,14 +4289,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-5",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -4422,7 +4302,7 @@
 									"patching_rect": [
 										505.0,
 										115.0,
-										355.0,
+										371.0,
 										21.0
 									],
 									"style": "",
@@ -4432,14 +4312,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-9",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -4451,7 +4325,7 @@
 									"patching_rect": [
 										565.0,
 										42.0,
-										326.0,
+										340.0,
 										21.0
 									],
 									"style": "",
@@ -4461,14 +4335,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-6",
 									"linecount": 3,
 									"maxclass": "newobj",
@@ -4491,14 +4359,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-39",
 									"linecount": 2,
 									"maxclass": "newobj",
@@ -4522,7 +4384,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-1",
 									"maxclass": "message",
 									"numinlets": 2,
@@ -4533,7 +4395,7 @@
 									"patching_rect": [
 										293.0,
 										397.0,
-										47.0,
+										48.0,
 										21.0
 									],
 									"style": "",
@@ -4543,7 +4405,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-2",
 									"maxclass": "message",
 									"numinlets": 2,
@@ -4554,7 +4416,7 @@
 									"patching_rect": [
 										123.0,
 										196.5,
-										45.0,
+										46.0,
 										21.0
 									],
 									"style": "",
@@ -4564,7 +4426,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-34",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -4575,7 +4437,7 @@
 									"patching_rect": [
 										105.5,
 										71.0,
-										93.0,
+										97.0,
 										21.0
 									],
 									"style": "",
@@ -4585,7 +4447,7 @@
 							{
 								"box": {
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-30",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -4596,7 +4458,7 @@
 									"patching_rect": [
 										19.0,
 										115.0,
-										78.0,
+										80.0,
 										21.0
 									],
 									"style": "",
@@ -4605,14 +4467,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-1033",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -4624,7 +4480,7 @@
 									"patching_rect": [
 										105.5,
 										44.0,
-										394.0,
+										408.0,
 										21.0
 									],
 									"style": "",
@@ -4633,14 +4489,8 @@
 							},
 							{
 								"box": {
-									"color": [
-										0.0,
-										0.572549,
-										0.811765,
-										1.0
-									],
 									"fontname": "Arial",
-									"fontsize": 10.0,
+									"fontsize": 12.0,
 									"id": "obj-1051",
 									"maxclass": "newobj",
 									"numinlets": 1,
@@ -4652,7 +4502,7 @@
 									"patching_rect": [
 										19.0,
 										19.0,
-										336.0,
+										345.0,
 										21.0
 									],
 									"style": "",
