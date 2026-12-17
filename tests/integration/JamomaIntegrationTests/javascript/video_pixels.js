@@ -10,6 +10,8 @@
 //   expect x y r g b           outlet 1: 1 if the kept picture has that colour at (x, y), within 3, else 0
 //   near x y r g b             the same within 60, for pictures that have been through a video codec
 //   size w h                   outlet 1: 1 if the kept picture has that size, else 0
+//   grey / coloured            outlet 1: 1 if the kept picture has no colour in any pixel / has colour in some pixel
+//   remember / differs         keeps the picture aside / outlet 1: 1 if the kept picture differs from the one put aside
 //   clear                      forgets the picture: expect and size give 0 until the next one
 // Behind outlet 0 put a `jit.gl.pix` where the object under test should get a texture. The patcher needs a `jit.world @visible 0 @enable 1`.
 inlets = 1;
@@ -80,4 +82,47 @@ compare.local = 1;
 
 function clear() {
     kept = null;
+}
+
+function spread() {
+    var most = 0;
+    for (var x = 0; x < kept.dim[0]; x++) {
+        for (var y = 0; y < kept.dim[1]; y++) {
+            var c = kept.getcell([x, y]);
+            most = Math.max(most, Math.abs(c[1] - c[2]), Math.abs(c[2] - c[3]));
+        }
+    }
+    return most;
+}
+spread.local = 1;
+
+function grey() {
+    outlet(1, kept !== null && spread() <= 3 ? 1 : 0);
+}
+
+function coloured() {
+    outlet(1, kept !== null && spread() > 30 ? 1 : 0);
+}
+
+var aside = null;
+
+function remember() {
+    aside = kept;
+    kept = null;
+}
+
+function differs() {
+    if (kept === null || aside === null) {
+        outlet(1, 0);
+        return;
+    }
+    for (var x = 0; x < kept.dim[0]; x++) {
+        for (var y = 0; y < kept.dim[1]; y++) {
+            if (String(kept.getcell([x, y])) != String(aside.getcell([x, y]))) {
+                outlet(1, 1);
+                return;
+            }
+        }
+    }
+    outlet(1, 0);
 }

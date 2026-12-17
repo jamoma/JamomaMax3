@@ -10,6 +10,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - The video model `window%` is back: it draws textures and matrices in an OpenGL window.
 - The video model `movie%` is back: it outputs textures.
 - The video module `preview%` is back: it shows the video of another model.
+- The video model `noise%` is back: it outputs textures.
 - The header of `j.ui` shows mute, freeze and bypass buttons for a video model, and `j.ui` takes the message `freeze`.
 - A model with a `j.in` or `j.out` marked `@tags video` has the parameters `video/mute` and `video/freeze`, and with such an input also `video/bypass`.
 - The xy pad of the large `mapper` view follows the colour theme of Max (background, curve and centre lines) instead of a fixed light grey.
