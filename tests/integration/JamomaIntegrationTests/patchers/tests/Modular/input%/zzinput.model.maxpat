@@ -1538,6 +1538,97 @@
 			},
 			{
 				"box": {
+					"id": "obj-m11-camsel",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 4,
+					"outlettype": [
+						"",
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						900,
+						500,
+						133.0,
+						22.0
+					],
+					"text": "sel cam file noise"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-open",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						900,
+						540,
+						42.0,
+						22.0
+					],
+					"text": "open"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-close",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						980,
+						540,
+						48.5,
+						22.0
+					],
+					"text": "close"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-camsend",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						900,
+						580,
+						126.5,
+						22.0
+					],
+					"text": "j.send cam/status"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-camnote",
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"outlettype": [],
+					"patching_rect": [
+						900,
+						610,
+						280,
+						22.0
+					],
+					"text": "The camera is on while it is the chosen source."
+				}
+			},
+			{
+				"box": {
 					"id": "obj-zz-t1",
 					"maxclass": "newobj",
 					"numinlets": 1,
@@ -1866,6 +1957,78 @@
 					],
 					"destination": [
 						"obj-m11-1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-1005",
+						0
+					],
+					"destination": [
+						"obj-m11-camsel",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-camsel",
+						0
+					],
+					"destination": [
+						"obj-m11-open",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-camsel",
+						1
+					],
+					"destination": [
+						"obj-m11-close",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-camsel",
+						2
+					],
+					"destination": [
+						"obj-m11-close",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-open",
+						0
+					],
+					"destination": [
+						"obj-m11-camsend",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-close",
+						0
+					],
+					"destination": [
+						"obj-m11-camsend",
 						0
 					]
 				}

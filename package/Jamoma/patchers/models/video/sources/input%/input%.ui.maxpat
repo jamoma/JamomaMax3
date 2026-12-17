@@ -1197,7 +1197,7 @@
 						21.0
 					],
 					"style": "",
-					"text": "j.remote cam/vdevice"
+					"text": "j.remote cam/device"
 				}
 			},
 			{
@@ -1315,41 +1315,6 @@
 					],
 					"style": "",
 					"text": "j.remote cam/status"
-				}
-			},
-			{
-				"box": {
-					"allowdrag": 0,
-					"arrow": 0,
-					"id": "obj-49",
-					"items": [
-						"close",
-						",",
-						"open"
-					],
-					"maxclass": "umenu",
-					"numinlets": 1,
-					"numoutlets": 3,
-					"outlettype": [
-						"int",
-						"",
-						""
-					],
-					"parameter_enable": 0,
-					"patching_rect": [
-						36.166656,
-						225.0,
-						100.0,
-						21.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						119.948227,
-						143.5,
-						57.0,
-						21.0
-					],
-					"style": ""
 				}
 			},
 			{
@@ -1761,6 +1726,167 @@
 					"style": "",
 					"text": "combine * /cam/toinputmenu"
 				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-camtoggle",
+					"maxclass": "toggle",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						800,
+						700,
+						20,
+						20
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						113.0,
+						143.5,
+						20.0,
+						20.0
+					],
+					"parameter_enable": 0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-camlabel",
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"outlettype": [],
+					"patching_rect": [
+						830,
+						700,
+						66,
+						22.0
+					],
+					"text": "camera on",
+					"presentation": 1,
+					"presentation_rect": [
+						134.0,
+						143.5,
+						66.0,
+						20.0
+					],
+					"fontsize": 10.0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-fromstatus",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						800,
+						760,
+						107.0,
+						22.0
+					],
+					"text": "sel open close"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-set1",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						800,
+						800,
+						48.5,
+						22.0
+					],
+					"text": "set 1"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-set0",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						860,
+						800,
+						48.5,
+						22.0
+					],
+					"text": "set 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-tostatus",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						960,
+						760,
+						61.5,
+						22.0
+					],
+					"text": "sel 1 0"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-mopen",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						960,
+						800,
+						42.0,
+						22.0
+					],
+					"text": "open"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m11-mclose",
+					"maxclass": "message",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1020,
+						800,
+						48.5,
+						22.0
+					],
+					"text": "close"
+				}
 			}
 		],
 		"lines": [
@@ -1784,7 +1910,7 @@
 					],
 					"source": [
 						"obj-10",
-						0
+						1
 					]
 				}
 			},
@@ -1836,7 +1962,7 @@
 					],
 					"source": [
 						"obj-12",
-						0
+						1
 					]
 				}
 			},
@@ -2111,30 +2237,6 @@
 			{
 				"patchline": {
 					"destination": [
-						"obj-49",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"midpoints": [
-						45.666656,
-						283.0,
-						22.166656,
-						283.0,
-						22.166656,
-						220.0,
-						45.666656,
-						220.0
-					],
-					"source": [
-						"obj-36",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
 						"obj-47",
 						0
 					],
@@ -2223,20 +2325,6 @@
 					"source": [
 						"obj-48",
 						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-36",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-49",
-						1
 					]
 				}
 			},
@@ -2512,6 +2600,126 @@
 					"hidden": 0,
 					"source": [
 						"obj-9",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-36",
+						0
+					],
+					"destination": [
+						"obj-m11-fromstatus",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-fromstatus",
+						0
+					],
+					"destination": [
+						"obj-m11-set1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-fromstatus",
+						1
+					],
+					"destination": [
+						"obj-m11-set0",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-set1",
+						0
+					],
+					"destination": [
+						"obj-m11-camtoggle",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-set0",
+						0
+					],
+					"destination": [
+						"obj-m11-camtoggle",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-camtoggle",
+						0
+					],
+					"destination": [
+						"obj-m11-tostatus",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-tostatus",
+						0
+					],
+					"destination": [
+						"obj-m11-mopen",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-tostatus",
+						1
+					],
+					"destination": [
+						"obj-m11-mclose",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-mopen",
+						0
+					],
+					"destination": [
+						"obj-36",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m11-mclose",
+						0
+					],
+					"destination": [
+						"obj-36",
 						0
 					]
 				}
