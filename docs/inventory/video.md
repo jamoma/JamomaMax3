@@ -32,3 +32,11 @@ Input: a 16 x 16 4-plane char matrix of one colour (ARGB 255 200 100 50); "effec
 3. **`async`** of `texture2matrix%` uses `jit.gl.asyncread` on the model's own world, gated so that frames come out only in answer to input, without the
    framebuffer and black frames that precede the first texture.
 4. **`preview%`** can monitor a model with `j.receive`.
+
+## brcosa%
+
+Old: `fx/brcosa%/brcosa%.model.maxpat`. Parameters `brightness` (decimal, default 1), `contrast` (decimal, 0-4, default 1), `saturation` (decimal, 0-4, default 1), all with
+`@clipmode none`, and `monochrome` (boolean). `j.in 1` into `jit.brcosa`; `monochrome` routes its output through `jit.rgb2luma` (which gave a one-plane matrix) or straight to `j.out 1`.
+Presets: `default`, `chateau de preset`, `top`, `contrast`; the first two have absolute addresses under `/brcosa%/`.
+
+New: `jit.fx.brcosa`, `jit.fx.rgb2luma`. The attributes of a `jit.fx` object exist only after its first picture: `j.fx_ready` sends the parameters again at that moment.

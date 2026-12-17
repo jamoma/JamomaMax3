@@ -401,3 +401,9 @@ to, and so is a value the function refuses. Choosing a function again starts fro
 - **Fixed:** the default preset of a model has the last word over the default presets of the models inside it, also when the model's own `j.model` is made before those of its submodels. `amogwai~` started with the shifter's own default instead of its mix. A `j.model` now initialises one deferred step later, when every model of what was loaded has read its presets. Checked by the `amogwai~` test. A value sent to a model before it is initialised is overwritten by the defaults, and with the extra step this can last a little longer after a patch is loaded.
 - **Fixed:** a `j.in~` or `j.out~` that got an instance number because the ports of a submodel held its name for a moment takes its own name once it is free (as value objects do): the shifter `spectral_shift~`, which holds a `limiter~`, had `audio/out.1` and `audio/out.2` instead of `audio/out.L` and `audio/out.R`, so its view and that of `amogwai~` showed no returns. Checked by the `amogwai~` test.
 - **Fixed:** `soundfile~.view`: the import had removed the see-through background of the position slider, which then hid the waveform, and replaced the symbol fonts and colours of the play and loop buttons. All are the old ones again. Compared with the old view; no committed test.
+
+## Video models
+
+- Video models process on the GPU: they take a `jit_matrix` or a `jit_gl_texture` and output a `jit_gl_texture`. A patcher that needs the output as a matrix puts `texture2matrix%` after the model.
+- They need an OpenGL context to output anything: a `window%`, one of the video sources, or a `jit.world` in the patch.
+- `video/mute`, `video/freeze` and `video/bypass` belong to every model whose ports are marked `@tags video`. Mute outputs one black frame and then nothing, freeze holds the frame that was last output, bypass passes input 1 on unprocessed.
