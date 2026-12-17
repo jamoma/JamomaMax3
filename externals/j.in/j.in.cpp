@@ -59,7 +59,7 @@ public:
     jamoma_max::dump_outlet data_out{this, "(anything) the data"};     /**< Outlet 0. */
     jamoma_max::dump_outlet dump_out{this, "(anything) dump"};         /**< Outlet 1: the dump outlet. */
 
-    attribute<symbol> tags{this, "tags", ""};        /**< Accepted so that old patchers load (the old object used it to mark a Jitter matrix port); no effect. */
+    attribute<symbol> tags{this, "tags", ""};        /**< Read when the object joins its model: `video` marks a video port, which gives the model video/mute, freeze and bypass. */
     /** When on, nothing passes. */
     attribute<int> mute{this, "mute", 0, style::onoff, setter{MIN_FUNCTION {
         mute_.store(static_cast<int>(args[0]));
@@ -130,6 +130,8 @@ private:
         const jamoma::Model* model = jamoma_max::find_model(maxobj());
         const std::string prefix = model != nullptr ? model->address().str() : std::string();
         subscription_ = jamoma::Subscription();
+        const std::string tag = static_cast<symbol>(tags.get()).c_str();
+        node_.set_tags(tag.empty() ? std::vector<std::string>{} : std::vector<std::string>{tag}); // `video` gives the model its video/* controls
         subscription_ = jamoma::Registry::instance().names().subscribe(jamoma::Address::parse(prefix + "/data/in." + instance_), node_);
     }
 

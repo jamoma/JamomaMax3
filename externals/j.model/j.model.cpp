@@ -29,6 +29,7 @@
 #include "c74_min.h"
 
 #include "jamoma/audio/amenities.hpp"
+#include "jamoma/video/amenities.hpp"
 #include "jamoma/data.hpp"
 #include "jamoma/explorer.hpp"
 #include "jamoma/model.hpp"
@@ -59,6 +60,7 @@ class j_model : public c74::min::object<j_model> {
     std::unique_ptr<jamoma::Model> model_;     /**< The model. */
     std::array<jamoma_max::MaxClock, 4> audio_clocks_; /**< Drive the ramps of the audio controls, one each. */
     std::unique_ptr<jamoma::audio::AudioAmenities> audio_; /**< The audio controls of the `audio` amenity. */
+    std::unique_ptr<jamoma::video::VideoAmenities> video_; /**< The controls of a model with ports tagged `video`. */
     jamoma::Subscription active_sub_;          /**< The registration of `data/active` below the model. */
     std::string amenities_text_ = "all";       /**< The amenities as set (the `data` amenity provides `data/active`). */
     std::shared_ptr<void> init_watch_;         /**< Recalls the default preset whenever the model has been initialised (a parent model may do it). */
@@ -102,6 +104,7 @@ public:
         explorer_.reset();
         watches_.clear();
         audio_.reset();
+        video_.reset();
         if (model_) {
             jamoma::Registry::instance().contexts().remove(patcher_, model_.get());
         }
@@ -815,9 +818,14 @@ private:
      * the `audio` (or `all`) amenity the controls `audio/mute|bypass|mix|gain` for the audio ports of the model.
      * @param kept The values the audio controls start with, when they are made anew for a model that is placed again.
      */
-    void make_amenities(const jamoma::audio::AudioAmenities::Levels& kept = {})
+    void make_amenities(const jamoma::audio::AudioAmenities::Levels& kept = {}, const jamoma::video::VideoAmenities::Levels& kept_video = {})
     {
         active_sub_ = jamoma::Subscription();
+        if (!model_) {
+            video_.reset();
+        } else if (!video_) { // made by the ports' tag, whatever the amenities say; else it stays, with its values
+            video_ = std::make_unique<jamoma::video::VideoAmenities>(jamoma::Registry::instance().names(), model_->address(), kept_video);
+        }
         const bool audio = amenities_text_.find("all") != std::string::npos || amenities_text_.find("audio") != std::string::npos;
         if (!audio || !model_) {
             audio_.reset();
@@ -881,6 +889,7 @@ private:
         std::vector<jamoma::Preset> kept;
         std::string saved; // what counts as saved moves with the presets
         const auto levels = audio_ ? audio_->levels() : jamoma::audio::AudioAmenities::Levels{}; // the audio settings move with the model
+        const auto video_levels = video_ ? video_->levels() : jamoma::video::VideoAmenities::Levels{}; // and the video settings
         if (model_) {
             kept = model_->presets().presets();
             saved = model_->presets().saved_text();
@@ -889,6 +898,7 @@ private:
         if (model_) {
             active_sub_ = jamoma::Subscription();
             audio_.reset();
+            video_.reset();
             init_watch_.reset();
             jamoma::Registry::instance().contexts().remove(patcher_, model_.get());
             model_.reset();
@@ -903,7 +913,7 @@ private:
         }
         model_->presets().restore_saved_text(std::move(saved));
         unsaved_watch_ = model_->presets().observe([this] { follow_unsaved(); });
-        make_amenities(levels);
+        make_amenities(levels, video_levels);
         jamoma::Registry::instance().contexts().add(patcher_, model_.get());
         placing_ = false;
         if (explorer_) {

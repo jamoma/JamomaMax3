@@ -4,6 +4,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
+- A model with a `j.in` or `j.out` marked `@tags video` has the parameters `video/mute` and `video/freeze`, and with such an input also `video/bypass`.
 - The xy pad of the large `mapper` view follows the colour theme of Max (background, curve and centre lines) instead of a fixed light grey.
   The red position lines are unchanged.
 - Function row of the large `mapper` view: no frames or colons around "Function" and the parameter labels, and no parameter field for functions

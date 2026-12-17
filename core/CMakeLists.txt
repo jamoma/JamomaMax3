@@ -49,7 +49,8 @@ add_library(jamoma_core SHARED
     src/audio/panorama.cpp
     src/audio/overdrive.cpp
     src/running_stats.cpp
-    src/audio/limiter.cpp)
+    src/audio/limiter.cpp
+    src/video/amenities.cpp)
 add_library(jamoma::core ALIAS jamoma_core)
 target_include_directories(jamoma_core PUBLIC include)
 target_compile_definitions(jamoma_core PRIVATE JAMOMA_CORE_BUILDING)
@@ -109,6 +110,7 @@ add_executable(jamoma_core_tests
     tests/audio_shared_signal_test.cpp
     tests/audio_ports_test.cpp
     tests/audio_amenities_test.cpp
+    tests/video_amenities_test.cpp
     tests/audio_receive_test.cpp
     tests/audio_crossfade_test.cpp
     tests/audio_send_test.cpp
