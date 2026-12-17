@@ -68,7 +68,7 @@ class j_ui : public c74::min::object<j_ui>, public c74::min::ui_operator<300, 70
     jamoma_max::Settle settle_;                        /**< Redraws once for a burst of attribute changes. */
     std::string model_;                                /**< The address of the model the panel is bound to (empty: waiting). */
     std::unique_ptr<jamoma::Receiver> active_watch_;   /**< Follows `data/active` of the model so that the button shows its value. */
-    std::array<std::unique_ptr<jamoma::Receiver>, 4> audio_watches_; /**< Follow audio/gain, mix, mute and bypass, in that order. */
+    std::array<std::unique_ptr<jamoma::Receiver>, 7> audio_watches_; /**< Follow the controls of kWatched, in that order. */
     jamoma::HeaderPart dragged_ = jamoma::HeaderPart::Nothing; /**< The dial being dragged. */
     double drag_value_ = 0.0;                          /**< Its value at the last step. */
     double drag_y_ = 0.0;                              /**< The mouse there. */
@@ -188,6 +188,7 @@ public:
         case jamoma::HeaderPart::Panel: toggle_panel(); break;
         case jamoma::HeaderPart::Mute: set_control("mute", -1.0); break;
         case jamoma::HeaderPart::Bypass: set_control("bypass", -1.0); break;
+        case jamoma::HeaderPart::Freeze: set_control("freeze", -1.0); break;
         case jamoma::HeaderPart::Mix: break;  // a dial is dragged, see mousedown
         case jamoma::HeaderPart::Gain: break;
         case jamoma::HeaderPart::Nothing: break;
@@ -264,6 +265,11 @@ public:
     /** `mute [0|1]`: sets audio/mute (no argument: the other way round). */
     message<> m_mute{this, "mute", MIN_FUNCTION {
         set_control("mute", args.empty() ? -1.0 : (static_cast<double>(args[0]) != 0.0 ? 1.0 : 0.0));
+        return {};
+    }};
+    /** `freeze [0|1]`: sets video/freeze (no argument: the other way round). */
+    message<> m_freeze{this, "freeze", MIN_FUNCTION {
+        set_control("freeze", args.empty() ? -1.0 : (static_cast<double>(args[0]) != 0.0 ? 1.0 : 0.0));
         return {};
     }};
     /** `bypass [0|1]`: sets audio/bypass (no argument: the other way round). */
@@ -358,7 +364,9 @@ private:
     static constexpr double kHeader = jamoma::kHeaderHeight; /**< The height of the header. */
     static constexpr double kButtonsFrom = 40.0; /**< A panel narrower than this shows nothing in its header. */
     static constexpr double kActiveRadius = 6.5; /**< The radius of the active button. */
-    static constexpr const char* kAudio[4] = {"gain", "mix", "mute", "bypass"}; /**< The audio controls. */
+    static constexpr const char* kAudio[5] = {"gain", "mix", "mute", "freeze", "bypass"}; /**< The controls of audio and video. */
+    /** The parameters the header follows. */
+    static constexpr const char* kWatched[7] = {"audio/gain", "audio/mix", "audio/mute", "audio/bypass", "video/mute", "video/freeze", "video/bypass"};
 
     /** Asks for a redraw once the new value of an attribute is stored (Max itself redraws only for some colour attributes). */
     void refresh()
@@ -440,7 +448,7 @@ private:
             }
             for (std::size_t i = 0; i < audio_watches_.size(); ++i) {
                 if (audio_watches_[i]) {
-                    audio_watches_[i]->set_address(address.empty() ? jamoma::Address() : jamoma::Address::parse(address + "/audio/" + kAudio[i]));
+                    audio_watches_[i]->set_address(address.empty() ? jamoma::Address() : jamoma::Address::parse(address + "/" + kWatched[i]));
                 }
             }
         }
@@ -463,16 +471,21 @@ private:
         return data != nullptr && data->service() == jamoma::Service::Parameter ? data : nullptr;
     }
 
-    /** @param name A control: gain, mix, mute or bypass. @return The parameter `audio/<name>` of the model, or null. */
+    /** @param name A control: gain, mix, mute, freeze or bypass. @return The parameter `audio/<name>` of the model, else `video/<name>`, or null. */
     jamoma::Data* audio_data(const char* name) const
     {
         if (model_.empty()) {
             return nullptr;
         }
-        jamoma::Node* node = jamoma::Registry::instance().names().lookup(jamoma::Address::parse(model_ + "/audio/" + name));
-        auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
-        // A model may have a message or return of the same name (output~ has audio/active): only the parameters are controls.
-        return data != nullptr && data->service() == jamoma::Service::Parameter ? data : nullptr;
+        for (const char* medium : {"/audio/", "/video/"}) {
+            jamoma::Node* node = jamoma::Registry::instance().names().lookup(jamoma::Address::parse(model_ + medium + name));
+            auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
+            // A model may have a message or return of the same name (output~ has audio/active): only the parameters are controls.
+            if (data != nullptr && data->service() == jamoma::Service::Parameter) {
+                return data;
+            }
+        }
+        return nullptr;
     }
 
     /** @param name A control. @return Its value as a number, 0 without it. */
@@ -491,7 +504,7 @@ private:
             return;
         }
         jamoma::Value v;
-        if (name == "mute" || name == "bypass") {
+        if (name == "mute" || name == "freeze" || name == "bypass") {
             v.emplace_back(static_cast<std::int64_t>(value < 0.0 ? (control_value(name.c_str()) != 0.0 ? 0 : 1) : (value != 0.0 ? 1 : 0)));
         } else {
             v.emplace_back(value);
@@ -504,7 +517,7 @@ private:
     jamoma::HeaderControls shown_controls() const
     {
         return {audio_data("gain") != nullptr, audio_data("mix") != nullptr, audio_data("mute") != nullptr, audio_data("bypass") != nullptr,
-                active_data() != nullptr, panel_patcher() != nullptr};
+                active_data() != nullptr, panel_patcher() != nullptr, audio_data("freeze") != nullptr};
     }
 
     /** Draws the dials and buttons of the audio controls. @param g The graphics context. @param w The width. @param colours The colours of the panel. */
@@ -559,6 +572,9 @@ private:
         if (shown.mute) {
             // a strong red with a white letter: the old dark red was faint on a dark header, and its letter dark in a light theme
             button(jamoma::HeaderPart::Mute, control_value("mute") != 0.0, {0.85, 0.2, 0.18, 1.0}, {1.0, 1.0, 1.0, 1.0}, "m", 3.8);
+        }
+        if (shown.freeze) {
+            button(jamoma::HeaderPart::Freeze, control_value("freeze") != 0.0, {0.2, 0.5, 0.9, 1.0}, {1.0, 1.0, 1.0, 1.0}, "f", 1.6);
         }
         if (shown.bypass) {
             // amber with a black letter: the old dark blue could hardly be told from a dark header
@@ -1075,7 +1091,7 @@ private:
         for (const char* name : kAudio) {
             if (audio_data(name) != nullptr) {
                 c74::max::t_atom value;
-                if (std::string(name) == "mute" || std::string(name) == "bypass") {
+                if (std::string(name) == "mute" || std::string(name) == "freeze" || std::string(name) == "bypass") {
                     c74::max::atom_setlong(&value, control_value(name) != 0.0 ? 1 : 0);
                 } else {
                     c74::max::atom_setfloat(&value, control_value(name));

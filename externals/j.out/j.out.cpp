@@ -20,6 +20,7 @@
 #include "jamoma/data.hpp"
 #include "jamoma/registry.hpp"
 #include "max_address.hpp"
+#include "max_context.hpp"
 #include "max_queries.hpp"
 
 using namespace c74::min;
@@ -32,6 +33,9 @@ class j_out : public c74::min::object<j_out> {
     std::string instance_ = "1";                   /**< The instance (the creation argument). */
     mutable std::mutex mutex_;                     /**< Guards `last_`. */
     jamoma::Value last_;                           /**< The last value that was not frozen out. */
+    jamoma_max::ContextWatch watch_;               /**< Finds the model again when it takes its name, is replaced or goes. */
+    bool joined_ = false;                          /**< True once the model has been looked for. */
+    std::string prefix_;                           /**< The address of the model the node is registered below. */
     jamoma_max::Alive alive_;                      /**< Lets deferred calls see that the object is gone. */
     std::atomic<int> mute_{0};                     /**< Copy of the mute attribute that pass() reads (values arrive on any thread). */
     std::atomic<int> freeze_{0};                   /**< Copy of the freeze attribute that pass() reads. */
@@ -53,7 +57,11 @@ public:
     }
 
     /** Unsubscribes before the members go. */
-    ~j_out() override { subscription_ = jamoma::Subscription(); }
+    ~j_out() override
+    {
+        watch_.stop();
+        subscription_ = jamoma::Subscription();
+    }
 
     inlet<> input{this, "(anything) data to send out of the model"};   /**< The inlet. */
     jamoma_max::dump_outlet data_out{this, "(anything) the data"};     /**< Outlet 0. */
@@ -139,6 +147,13 @@ private:
     {
         const jamoma::Model* model = jamoma_max::find_model(maxobj());
         const std::string prefix = model != nullptr ? model->address().str() : std::string();
+        if (!joined_) {
+            joined_ = true;
+            watch_.start([this] { join_model(); }); // a model takes its own name after the objects in it exist
+        } else if (prefix == prefix_) {
+            return;
+        }
+        prefix_ = prefix;
         subscription_ = jamoma::Subscription();
         const std::string tag = static_cast<symbol>(tags.get()).c_str();
         node_.set_tags(tag.empty() ? std::vector<std::string>{} : std::vector<std::string>{tag}); // `video` gives the model its video/* controls

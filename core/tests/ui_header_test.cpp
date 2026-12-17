@@ -69,3 +69,18 @@ TEST_CASE("the audio controls of the header")
     REQUIRE(jamoma::header_part(288.0, 25.0, w, all) == HeaderPart::Nothing);
     REQUIRE(jamoma::header_part(10.0, 9.0, 60.0, all) == HeaderPart::PresetMenu); // a narrow panel: the menu at the left wins
 }
+
+/** The freeze button of a video model stands between bypass and mute. */
+TEST_CASE("the video controls of the header")
+{
+    HeaderControls video;
+    video.mute = video.freeze = video.bypass = true;
+    const double w = 300.0;
+    REQUIRE(jamoma::control_x(w, video, HeaderPart::Bypass) == 288.0);
+    REQUIRE(jamoma::control_x(w, video, HeaderPart::Freeze) == 272.0);
+    REQUIRE(jamoma::control_x(w, video, HeaderPart::Mute) == 256.0);
+    REQUIRE(jamoma::header_part(288.0, 9.0, w, video) == HeaderPart::Bypass);
+    REQUIRE(jamoma::header_part(272.0, 9.0, w, video) == HeaderPart::Freeze);
+    REQUIRE(jamoma::header_part(256.0, 9.0, w, video) == HeaderPart::Mute);
+    REQUIRE(jamoma::header_part(240.0, 9.0, w, video) == HeaderPart::Nothing);
+}

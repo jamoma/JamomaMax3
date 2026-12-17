@@ -20,7 +20,7 @@ inline constexpr double kUnsavedMarkY = 4.0;       /**< The same from the top. *
 inline constexpr double kUnsavedMarkRadius = 3.0;  /**< Its radius. */
 
 /** What a click on the header reaches. */
-enum class HeaderPart { Nothing, PresetMenu, ModelMenu, Active, Panel, Bypass, Mute, Mix, Gain };
+enum class HeaderPart { Nothing, PresetMenu, ModelMenu, Active, Panel, Bypass, Freeze, Mute, Mix, Gain };
 
 /** Which of the controls at the right end of the header are shown. */
 struct HeaderControls {
@@ -30,18 +30,19 @@ struct HeaderControls {
     bool bypass = false;  /**< The button of audio/bypass. */
     bool active = false;  /**< The button of data/active. */
     bool panel = false;   /**< The button of the second panel. */
+    bool freeze = false;  /**< The button of video/freeze. */
 };
 
 /**
  * @param width The width of the panel. @param shown The controls shown. @param part A control among them.
- * @return The x position of its middle. From the right end: active, panel, bypass, mute, mix, gain, one step for each that is shown.
+ * @return The x position of its middle. From the right end: active, panel, bypass, freeze, mute, mix, gain, one step for each that is shown.
  */
 inline double control_x(double width, const HeaderControls& shown, HeaderPart part) noexcept
 {
-    const HeaderPart order[] = {HeaderPart::Active, HeaderPart::Panel, HeaderPart::Bypass, HeaderPart::Mute, HeaderPart::Mix, HeaderPart::Gain};
-    const bool present[] = {shown.active, shown.panel, shown.bypass, shown.mute, shown.mix, shown.gain};
+    const HeaderPart order[] = {HeaderPart::Active, HeaderPart::Panel, HeaderPart::Bypass, HeaderPart::Freeze, HeaderPart::Mute, HeaderPart::Mix, HeaderPart::Gain};
+    const bool present[] = {shown.active, shown.panel, shown.bypass, shown.freeze, shown.mute, shown.mix, shown.gain};
     double x = width - 12.0;
-    for (int i = 0; i < 6 && order[i] != part; ++i) {
+    for (int i = 0; i < 7 && order[i] != part; ++i) {
         if (present[i]) {
             x -= kHeaderButtonStep;
         }
@@ -63,9 +64,9 @@ inline HeaderPart header_part(double x, double y, double width, const HeaderCont
         return HeaderPart::PresetMenu;
     }
     const double half = kHeaderButtonStep / 2.0;
-    const HeaderPart parts[] = {HeaderPart::Active, HeaderPart::Panel, HeaderPart::Bypass, HeaderPart::Mute, HeaderPart::Mix, HeaderPart::Gain};
-    const bool present[] = {shown.active, shown.panel, shown.bypass, shown.mute, shown.mix, shown.gain};
-    for (int i = 0; i < 6; ++i) {
+    const HeaderPart parts[] = {HeaderPart::Active, HeaderPart::Panel, HeaderPart::Bypass, HeaderPart::Freeze, HeaderPart::Mute, HeaderPart::Mix, HeaderPart::Gain};
+    const bool present[] = {shown.active, shown.panel, shown.bypass, shown.freeze, shown.mute, shown.mix, shown.gain};
+    for (int i = 0; i < 7; ++i) {
         const double middle = control_x(width, shown, parts[i]);
         if (present[i] && x >= middle - half && x < middle + half) {
             return parts[i];
