@@ -80,6 +80,13 @@ python3 tools/maxtest/add_toggles.py <path>/<name>.maxtest.maxpat
 
 and are then laid out as above (adding toggles twice changes nothing).
 
+## Video
+
+Jitter's GPU objects output nothing until Max has an OpenGL context: a test of them has a `jit.world @visible 0 @enable 1` of its own, and its first
+step waits with a `delay` while the context is made. After that no waiting is needed: a texture that goes into `jit.matrix @adapt 1` is read back at
+once. An effect's own attributes (`brightness` on `jit.fx.brcosa`) exist only after it has processed a first frame, so send one before setting them. Pictures are made and checked with `javascript/video_pixels.js` (its messages are at the top of the file);
+`Modular/video_pixels/video_pixels_harness` shows how it is patched.
+
 ## Tests that change themselves
 
 Patchers that script-create or script-delete objects (`j_model_late`, `j_model_nested`, `j_parameter_free_while_ramping`, `j_ui_state`, `j_ui_grid`, `j_view_argument`, `j_view_late_model`, `j_receive_dieze`, `j_receive_other_models`, `j_namespace_changing`, `j_cue_missing_models`) change

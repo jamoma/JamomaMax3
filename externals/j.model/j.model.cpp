@@ -817,6 +817,7 @@ private:
      * Provides what the amenities promise: the `data` (or `all`) amenity gives the parameter `data/active` (1 = the model is on; presets store it),
      * the `audio` (or `all`) amenity the controls `audio/mute|bypass|mix|gain` for the audio ports of the model.
      * @param kept The values the audio controls start with, when they are made anew for a model that is placed again.
+     * @param kept_video The same for the video controls.
      */
     void make_amenities(const jamoma::audio::AudioAmenities::Levels& kept = {}, const jamoma::video::VideoAmenities::Levels& kept_video = {})
     {

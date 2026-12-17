@@ -30,6 +30,7 @@ struct Rig {
     Data out{jamoma::Service::Return};         /**< A video output. */
     VideoAmenities amenities{ns, Address::parse("/m")}; /**< The controls under test. */
 
+    /** Tags the two ports as video. */
     Rig()
     {
         in.set_tags({"video"});
@@ -47,6 +48,7 @@ struct Rig {
 
 } // namespace
 
+/** Video amenities follow the ports. */
 TEST_CASE("video_amenities_follow_the_ports", "[video]")
 {
     Rig r;
@@ -64,6 +66,7 @@ TEST_CASE("video_amenities_follow_the_ports", "[video]")
     CHECK(r.has() == std::vector<bool>{false, false, false});
 }
 
+/** Video amenities a source has no bypass. */
 TEST_CASE("video_amenities_a_source_has_no_bypass", "[video]")
 {
     Rig r;
@@ -71,6 +74,7 @@ TEST_CASE("video_amenities_a_source_has_no_bypass", "[video]")
     CHECK(r.has() == std::vector<bool>{true, true, false});
 }
 
+/** Video amenities an input alone has all three. */
 TEST_CASE("video_amenities_an_input_alone_has_all_three", "[video]")
 {
     Rig r;
@@ -78,6 +82,7 @@ TEST_CASE("video_amenities_an_input_alone_has_all_three", "[video]")
     CHECK(r.has() == std::vector<bool>{true, true, true});
 }
 
+/** Video amenities untagged ports make nothing. */
 TEST_CASE("video_amenities_untagged_ports_make_nothing", "[video]")
 {
     Rig r;
@@ -87,6 +92,7 @@ TEST_CASE("video_amenities_untagged_ports_make_nothing", "[video]")
     CHECK(r.has() == std::vector<bool>{false, false, false});
 }
 
+/** Video amenities ports there already. */
 TEST_CASE("video_amenities_ports_there_already", "[video]")
 {
     jamoma::Namespace ns;
@@ -97,6 +103,7 @@ TEST_CASE("video_amenities_ports_there_already", "[video]")
     CHECK(ns.lookup(Address::parse("/m/video/mute")) != nullptr);
 }
 
+/** Video amenities presets store and recall. */
 TEST_CASE("video_amenities_presets_store_and_recall", "[video]")
 {
     Rig r;
@@ -113,6 +120,7 @@ TEST_CASE("video_amenities_presets_store_and_recall", "[video]")
     CHECK(r.parameter("freeze")->value().at(0).as_double() == 1.0);
 }
 
+/** Video amenities keep values when made again. */
 TEST_CASE("video_amenities_keep_values_when_made_again", "[video]")
 {
     jamoma::Namespace ns;
@@ -130,6 +138,7 @@ TEST_CASE("video_amenities_keep_values_when_made_again", "[video]")
     CHECK(dynamic_cast<Data*>(ns.lookup(Address::parse("/n/video/freeze"))->object())->value().at(0).as_double() == 1.0);
 }
 
+/** Video amenities reach their model only. */
 TEST_CASE("video_amenities_reach_their_model_only", "[video]")
 {
     Rig r;
