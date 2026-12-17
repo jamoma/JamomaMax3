@@ -13,12 +13,12 @@ the externals built at the commit you test (`git log -1`), and Max restarted. Wr
 - [ ] Max quits at the end of the session without a crash dialog and without a Max process left in Task Manager. (It has stayed running without a
       window after some of the runs of the runner; if it does here too, note how you quit and what was open.)
 
-## 2. Help patchers (43 of them, in `package/Jamoma/help`)
+## 2. Help patchers (39 of the externals in `package/Jamoma/help`, and those of the components, which are next to them in `package/Jamoma/patchers/components`)
 
 Open each one from the Max Help menu or the object's right-click menu. For each: it opens, **no object is dashed**, the console stays free of errors,
 and the example in it does what its comments say.
 
-An automated first pass finds the dashed objects: `python tools/maxtest/open_help.py package/Jamoma/help/*.maxhelp`. By hand, look at those where
+An automated first pass finds the dashed objects: `python tools/maxtest/open_help.py package/Jamoma/help/*.maxhelp package/Jamoma/patchers/components/*/*/*.maxhelp`. By hand, look at those where
 something is drawn or played:
 
 - [ ] `j.ui`: all of it is drawn (no blank areas, text readable), the menus open, and a value changes when you drag a control.
