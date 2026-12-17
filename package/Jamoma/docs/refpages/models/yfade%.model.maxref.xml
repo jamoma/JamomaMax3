@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="yfade%.model" module="" category="Jamoma">
+	<digest>Fades one video source between two outputs.</digest>
+	<description>yfade% divides one texture between its two outputs: with yfade 0 it is all at the first output, with 1 all at the second.</description>
+	<metadatalist>
+		<metadata name="author">Jamoma</metadata>
+		<metadata name="tag">Jamoma</metadata>
+	</metadatalist>
+</c74object>
