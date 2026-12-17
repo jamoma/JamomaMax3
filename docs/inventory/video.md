@@ -41,6 +41,25 @@ Presets: `default`, `chateau de preset`, `top`, `contrast`; the first two have a
 
 New: `jit.fx.brcosa`, `jit.fx.rgb2luma`. The attributes of a `jit.fx` object exist only after its first picture: `j.fx_ready` sends the parameters again at that moment.
 
+## xfade%
+
+Old: `fx/xfade%/xfade%.model.maxpat`. Parameter `xfade` (decimal, 0-1). Two inputs into `jit.xfade`; at exactly 0 and 1 the input in question was passed on as it was. Preset `default`: `xfade 0`.
+
+New: `jit.fx.tr.xfade`. With nothing at input 2, that side is black.
+
+## yfade%
+
+Old: `fx/yfade%/yfade%.model.maxpat`. Parameter `yfade` (decimal, 0-1). Output 1 is the input times `1 - yfade`, output 2 the input times `yfade`, by two `jit.op`; at 0 and at 1 only the output that had the picture got a frame. Preset `default`: `yfade 0.`.
+
+New: two `jit.fx.brcosa`, by their brightness. Both outputs give a frame for every frame in, so at 0 and at 1 the other output is black.
+
+## alphablend%
+
+Old: `fx/alphablend%/alphablend%.model.maxpat`. Parameter `alpha/mode` (string): `inverse` sets `jit.alphablend` to mode 1, anything else to mode 0. Preset `default`: `alpha/mode inverse`. Measured: with `a` the alpha of input 1,
+mode 0 gives `input1 * a + input2 * (1 - a)`, mode 1 gives `input1 * (1 - a) + input2 * a`, and the output is opaque.
+
+New: the same formula in a `jit.gl.pix`. Note that `jit.gl.pix` does not pass alpha on (its output is opaque, whatever its settings), while `jit.fx` objects, `jit.gl.slab` and `jit.gl.texture` do: models that must keep transparency use those.
+
 ## window%
 
 Old: `output/window%/window%.model.maxpat`. `j.in 1` straight into a `jit.window @visible 0`, shown at `j.init`. Parameters `name` (default `my_context`; a second argument of the

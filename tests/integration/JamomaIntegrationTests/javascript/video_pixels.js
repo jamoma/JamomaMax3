@@ -6,6 +6,7 @@
 //   halves r g b r2 g2 b2      the same with a left and a right half
 //   stacked r g b r2 g2 b2     the same with a top and a bottom half
 //   sized w h r g b            a picture of one colour and another size
+//   alpha a r g b              a 16 x 16 picture of one colour with that alpha
 //   jit_matrix <name>          keeps a copy of the picture that comes in (put `jit.matrix @adapt 1` before, to read a texture back)
 //   expect x y r g b           outlet 1: 1 if the kept picture has that colour at (x, y), within 3, else 0
 //   near x y r g b             the same within 60, for pictures that have been through a video codec
@@ -27,6 +28,12 @@ function solid(r, g, b) {
 function sized(w, h, r, g, b) {
     source.dim = [w, h];
     source.setall(255, r, g, b);
+    outlet(0, "jit_matrix", source.name);
+}
+
+function alpha(a, r, g, b) {
+    source.dim = [16, 16];
+    source.setall(a, r, g, b);
     outlet(0, "jit_matrix", source.name);
 }
 
