@@ -45,6 +45,8 @@ must match this table) and every rule and check follows. Rules and checks use th
 | `WINDOW_MARGIN` | 20 px | space between the content and the window edge |
 | `STRAIGHT_TOLERANCE` | 20 px | a cord this close to vertical, but not vertical, is reported |
 | `LONGEST_CORD_ROWS` | 4 | longest cord, in rows |
+| `CHAIN_GAP` | 16 px | vertical gap between the elements of a single parameter chain (14 to 18 in `alphablend%.model`) |
+| `FAN_IN_ROWS` | 2 | rows of free space above an object that several cords run into diagonally |
 | `LONG_ATTRIBUTE_WIDTH` | 300 px | fixed width of `j.parameter`, `j.message`, `j.return` and `j.model` boxes with long attribute lists (they wrap) |
 | `ENCAPSULATE_ABOVE` | 25 | objects in a patcher before encapsulation is suggested |
 | `MAX_CROSSINGS` | 3 | most cord crossings in one patcher |
@@ -69,6 +71,9 @@ one; until then in a comment above the port.
 - **`j.in` and `j.out` always sit in fixed bands**: the `j.in` objects in one row at
   the top, the `j.out` objects in one row at the bottom, in the order of their
   numbers, left to right.
+- **`j.model` sits directly above its own `outlet`** (the info outlet), with the same left edge,
+  and its cord is a straight vertical line. It stands to the right of the input columns
+  (rule 9c), never parked anywhere else. *(From the hand-made layout of `alphablend%.model`.)*
 - **`j.parameter`, `j.message` and `j.return` have no band.** They sit with the
   objects they set or report, like any other object (rows and columns, rule 12 for
   parameter chains).
@@ -76,6 +81,12 @@ one; until then in a comment above the port.
 **Rule 4.** **No cord runs upward**, except real feedback. A feedback cord is a **segmented
 patch cord**, routed to the right of (or, if there is no room, to the left of) the
 objects in between, so that it never runs over another object.
+
+**Rule 4b.** **No forward cord runs over a box.** A cord that skips one or more rows is either
+straight (rule 10), a diagonal into a fan-in (rule 10b) or a staircase (rule 12b), or it is
+**segmented**: it leaves its outlet downward, turns into a vertical **lane** beside the rows it
+spans, at least `MIN_GAP_H` from any box, and turns back at its target. Lanes of different
+cords do not share the same x. A diagonal that would pass over a box is not allowed.
 
 **Rule 5.** **Two-way pairs.** When a `j.list2parameter` is connected in both directions with a
 `j.parameter @type array` (or similar), it sits to the left of the `j.parameter`.
@@ -99,12 +110,30 @@ from (keeps crossings low).
 
 **Rule 9.** A single child sits directly under its parent. A fan-out is centred under its source.
 
+**Rule 9b.** **The spine.** The objects of the main chain that ends in `j.out` (and the first
+`outlet`) stand in **one column on the left of the patcher**, aligned on their **left edge**,
+with straight cords. Align on the left edge, not on the centre: the widths differ. Chains of
+rule 12c join this column from above.
+
+**Rule 9c.** **One column per input.** Each `inlet`, its `j.in` and the first object after it
+share one left edge, and the columns run left to right in the order of the inputs. The inputs
+stand to the right of the spine and their cords run down and to the left into it (rule 10b).
+
+**Rule 9d.** **The first row.** The first objects of all the columns (the `j.in` objects and
+the top of a chain, for instance `j.parameter`) are top-aligned in one row, below the row of
+`inlet` objects.
+
 **Rule 10.** **Straight cords.** Within a row, if an outlet other than the first connects to a
 downstream object, or an object connects to an inlet other than the first, consider
 placing the objects so that the cord becomes a straight vertical line (the inlet
 directly below the outlet). A cord from the first outlet to the first inlet follows
 rule 9. A wide object can be moved sideways to make this possible; a narrow `t` or
 `route` can be widened so that its outlets are as far apart as their targets.
+
+**Rule 10b.** **Fan-in.** Several cords that run into one object from different columns come
+in diagonally from the side. Leave a vertical gap above that object of at least `FAN_IN_ROWS`
+rows, so that no diagonal runs over a box (rule 4b). *(In `alphablend%.model` the gap above
+`jit.gl.pix` is about 94 px for three cords.)*
 
 **Rule 11.** Positions snap to a **`GRID`**.
 
@@ -126,6 +155,13 @@ of two ways, and the whole parameter part is also a candidate for encapsulation
   be **mirrored**: each step to the left of the previous one, with the object they feed below and to the right of the last step. Choose the
   side the object they feed is on, so that no cord runs over a box.
 
+- **c. A single chain** (one parameter, its helpers such as `zl compare` and
+  `prepend param ...`, and one object it feeds) stands **directly above the object it feeds,
+  in that object's column** (rule 9b), each element under the previous one with the same left
+  edge. The gaps inside the chain are tight, `CHAIN_GAP`; the gap from the last element to the
+  fed object is as long as the fan-in of that object needs (rule 10b). It is never a diagonal
+  from the top of the patcher. *(From `alphablend%.model`.)*
+
 **Rule 13.** A comment sits directly above or to the left of what it describes, at `COMMENT_GAP`. A comment never shares a row with an unrelated object.
 
 **Rule 13b.** **Sections are marked with heading comments**: in a
@@ -141,7 +177,9 @@ Exception: **boxes with long attribute lists** (`j.parameter`, `j.message`, `j.r
 attribute cannot be forced onto a new line; choose the width so that attributes mostly
 start a line). The existing patchers mostly use 120 to 160 px (4 to 10 lines). A one-line box of such an
 object would be up to 960 px wide (`j.parameter saturation ...` in `brcosa%.model`).
-The fixed width is `LONG_ATTRIBUTE_WIDTH` = 300 px.
+The fixed width is `LONG_ATTRIBUTE_WIDTH` = 300 px, as a minimum: **choose the width so that the
+box wraps to at most 2 or 3 lines** (in `alphablend%.model` the `j.model` is 396 px wide, 2 lines,
+and the `j.parameter` 270 px, 3 lines).
 
 ### Size and encapsulation
 
@@ -264,6 +302,9 @@ following names. A holder, a check or a reset is not sent to another place.
 | Overlap | no two boxes overlap |
 | Window | every box lies inside the window; window at most `WINDOW_MAX_W` x `WINDOW_MAX_H` |
 | Upward cords | none, except cords marked as feedback and the pairs of rule 5 |
+| Cord over a box | no cord runs over a box that is not its source or target (rule 4b) |
+| `j.model` | directly above its `outlet`, same left edge, straight cord (rule 3) |
+| Columns | spine, input columns and chains share their left edges (rules 9b, 9c, 12c); first objects top-aligned (rule 9d) |
 | Crossings | not more than before the change, and at most `MAX_CROSSINGS` per patcher |
 | Longest cord | at most `LONGEST_CORD_ROWS` rows, unless it is a send to the top or a cord of a staircase (rule 12b) |
 | Staircase | steps all the same size and direction, no cord crosses another or runs over a box |
@@ -278,6 +319,24 @@ following names. A holder, a check or a reset is not sent to another place.
 | Grid | all added objects on the `GRID` |
 
 Beyond the script, I look at a Max screenshot of one patcher of each kind.
+
+### What the layout tool does and what is done by hand
+
+`tools/package/layout_style.py` only moves boxes and bends cords (`patching_rect`,
+`midpoints`, window `rect`). It never changes cords, boxes or their order. A patcher is
+called "in style" only when both parts are done.
+
+| By the tool | By hand (the tool does not do these) |
+|---|---|
+| Rules 1, 2, 3 (the rows of ports), 4, 5, 7 to 11, 15 (window); 14 only for the fixed width of long attribute lists | Rule 3 (comments, `@description`), 6 and 10 (widening `t` and `route`), 12 (parameter chains: columns, staircase and single chains), 13 and 13b (comments, headings), 16 to 19 (encapsulation and names), 22 to 31 (tests) |
+
+A patcher the tool keeps as it was (it does not improve on it) is reported as kept, not as
+done.
+
+*Not yet in the tool (18 December 2026):* the place of `j.model` (rule 3), the spine and the input columns
+(rules 9b to 9d), the fan-in gap (10b), single chains (12c), widths that wrap to 2 or 3 lines (14) and bends for every
+forward cord that would run over a box (4b; it bends only some). Until they are, these are done by hand. The tool
+still places by rows and barycentres, which is why it put `alphablend%.model` as it did.
 
 ## Open questions
 
