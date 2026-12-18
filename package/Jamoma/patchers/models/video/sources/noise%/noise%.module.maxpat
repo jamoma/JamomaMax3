@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 159.0, 529.0, 425.0, 214.0 ],
+        "rect": [ 159.0, 529.0, 439.0, 205.0 ],
         "openinpresentation": 1,
         "gridsize": [ 5.0, 5.0 ],
         "boxes": [
@@ -21,7 +21,7 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 204.0, 166.0, 25.0, 25.0 ]
+                    "patching_rect": [ 394.0, 160.0, 25.0, 25.0 ]
                 }
             },
             {
@@ -42,7 +42,7 @@
                     "numoutlets": 1,
                     "offset": [ 0.0, 0.0 ],
                     "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 150.0, 70.0 ],
+                    "patching_rect": [ 20.0, 68.0, 150.0, 70.0 ],
                     "presentation": 1,
                     "presentation_rect": [ 0.0, 0.0, 150.0, 70.0 ],
                     "viewvisibility": 1
@@ -58,7 +58,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 6.0, 129.0, 217.0, 22.0 ],
+                    "patching_rect": [ 184.0, 68.0, 217.0, 22.0 ],
                     "text": "noise%.model #1"
                 }
             },
@@ -70,7 +70,7 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 6.0, 166.0, 25.0, 25.0 ]
+                    "patching_rect": [ 184.0, 160.0, 25.0, 25.0 ]
                 }
             },
             {
@@ -82,7 +82,7 @@
                     "numinlets": 0,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 6.0, 92.0, 25.0, 25.0 ]
+                    "patching_rect": [ 184.0, 20.0, 25.0, 25.0 ]
                 }
             }
         ],

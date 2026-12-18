@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 41.0, 111.0, 594.0, 363.0 ],
+        "rect": [ 41.0, 111.0, 565.0, 273.0 ],
         "openinpresentation": 1,
         "gridsize": [ 5.0, 5.0 ],
         "boxes": [
@@ -21,7 +21,7 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 197.0, 261.0, 25.0, 25.0 ]
+                    "patching_rect": [ 520.0, 228.0, 25.0, 25.0 ]
                 }
             },
             {
@@ -42,7 +42,7 @@
                     "numoutlets": 1,
                     "offset": [ 0.0, 0.0 ],
                     "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 140.0 ],
+                    "patching_rect": [ 20.0, 68.0, 300.0, 140.0 ],
                     "presentation": 1,
                     "presentation_rect": [ 0.0, -1.0, 300.0, 140.0 ],
                     "viewvisibility": 1
@@ -58,7 +58,7 @@
                     "numinlets": 2,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 22.0, 218.0, 194.0, 22.0 ],
+                    "patching_rect": [ 334.0, 68.0, 194.0, 22.0 ],
                     "text": "movie%.model #1"
                 }
             },
@@ -70,7 +70,7 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 22.0, 261.0, 25.0, 25.0 ]
+                    "patching_rect": [ 334.0, 228.0, 25.0, 25.0 ]
                 }
             },
             {
@@ -82,7 +82,7 @@
                     "numinlets": 0,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 22.0, 173.0, 25.0, 25.0 ]
+                    "patching_rect": [ 334.0, 20.0, 25.0, 25.0 ]
                 }
             }
         ],

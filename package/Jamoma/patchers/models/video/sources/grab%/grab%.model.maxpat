@@ -84,7 +84,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 59.0, 104.0, 692.0, 353.0 ],
+                        "rect": [ 59.0, 104.0, 595.0, 214.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -105,7 +105,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 964.0, 88.0, 365.0, 405.0 ],
+                                        "rect": [ 964.0, 88.0, 305.0, 377.0 ],
                                         "boxes": [
                                             {
                                                 "box": {
@@ -116,7 +116,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 209.0, 99.0, 69.0, 22.0 ],
+                                                    "patching_rect": [ 142.0, 68.0, 69.0, 22.0 ],
                                                     "text": "j.savebang"
                                                 }
                                             },
@@ -129,7 +129,7 @@
                                                     "numinlets": 2,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 209.0, 130.0, 61.0, 22.0 ],
+                                                    "patching_rect": [ 108.0, 112.0, 61.0, 22.0 ],
                                                     "text": "clear"
                                                 }
                                             },
@@ -142,7 +142,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 2,
                                                     "outlettype": [ "bang", "" ],
-                                                    "patching_rect": [ 160.0, 252.0, 105.25, 22.0 ],
+                                                    "patching_rect": [ 126.0, 244.0, 105.25, 22.0 ],
                                                     "text": "t b s"
                                                 }
                                             },
@@ -155,7 +155,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 47.0, 108.0, 106.5, 22.0 ],
+                                                    "patching_rect": [ 20.0, 68.0, 106.5, 22.0 ],
                                                     "text": "prepend symbol"
                                                 }
                                             },
@@ -168,7 +168,7 @@
                                                     "numinlets": 2,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 160.0, 219.0, 70.0, 22.0 ],
+                                                    "patching_rect": [ 126.0, 200.0, 70.0, 22.0 ],
                                                     "text": "vdevice $1"
                                                 }
                                             },
@@ -182,7 +182,7 @@
                                                     "numoutlets": 3,
                                                     "outlettype": [ "int", "", "" ],
                                                     "parameter_enable": 0,
-                                                    "patching_rect": [ 160.0, 184.0, 159.0, 22.0 ]
+                                                    "patching_rect": [ 126.0, 156.0, 159.0, 22.0 ]
                                                 }
                                             },
                                             {
@@ -194,7 +194,7 @@
                                                     "numinlets": 0,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "clear" ],
-                                                    "patching_rect": [ 160.0, 43.0, 25.0, 25.0 ]
+                                                    "patching_rect": [ 220.0, 20.0, 25.0, 25.0 ]
                                                 }
                                             },
                                             {
@@ -206,7 +206,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 160.0, 301.0, 56.0, 22.0 ],
+                                                    "patching_rect": [ 124.0, 288.0, 56.0, 22.0 ],
                                                     "text": "deferlow"
                                                 }
                                             },
@@ -219,7 +219,7 @@
                                                     "numinlets": 0,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 47.0, 43.0, 25.0, 25.0 ]
+                                                    "patching_rect": [ 20.0, 20.0, 25.0, 25.0 ]
                                                 }
                                             },
                                             {
@@ -230,7 +230,7 @@
                                                     "maxclass": "outlet",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 160.0, 332.0, 25.0, 25.0 ]
+                                                    "patching_rect": [ 124.0, 332.0, 25.0, 25.0 ]
                                                 }
                                             },
                                             {
@@ -241,7 +241,7 @@
                                                     "maxclass": "outlet",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 246.25, 332.0, 25.0, 25.0 ]
+                                                    "patching_rect": [ 224.0, 332.0, 25.0, 25.0 ]
                                                 }
                                             }
                                         ],
@@ -249,7 +249,8 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-2", 0 ],
-                                                    "source": [ "obj-1", 0 ]
+                                                    "source": [ "obj-1", 0 ],
+                                                    "midpoints": [ 228.0, 56.0, 228.0, 100.0, 184.0, 100.0, 184.0, 144.0 ]
                                                 }
                                             },
                                             {
@@ -308,7 +309,7 @@
                                             }
                                         ]
                                     },
-                                    "patching_rect": [ 372.5, 126.0, 213.0, 22.0 ],
+                                    "patching_rect": [ 282.0, 76.0, 213.0, 22.0 ],
                                     "text": "p"
                                 }
                             },
@@ -321,7 +322,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 233.0, 180.5, 68.0, 22.0 ],
+                                    "patching_rect": [ 186.0, 120.0, 68.0, 22.0 ],
                                     "text": "getinputlist"
                                 }
                             },
@@ -334,7 +335,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 233.0, 63.0, 130.0, 22.0 ],
+                                    "patching_rect": [ 138.0, 76.0, 130.0, 22.0 ],
                                     "text": "j.message getinputlist",
                                     "varname": "j.parameter[3]"
                                 }
@@ -349,7 +350,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 118.0, 63.0, 77.0, 35.0 ],
+                                    "patching_rect": [ 68.0, 20.0, 77.0, 35.0 ],
                                     "text": "j.message getdevicelist",
                                     "varname": "j.parameter[2]"
                                 }
@@ -373,7 +374,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 350.0, 88.0, 687.0, 235.0 ],
+                                        "rect": [ 350.0, 88.0, 896.0, 285.0 ],
                                         "boxes": [
                                             {
                                                 "box": {
@@ -383,7 +384,7 @@
                                                     "maxclass": "outlet",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 284.0, 195.5, 25.0, 25.0 ]
+                                                    "patching_rect": [ 688.0, 240.0, 25.0, 25.0 ]
                                                 }
                                             },
                                             {
@@ -394,7 +395,7 @@
                                                     "maxclass": "outlet",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 81.0, 195.5, 25.0, 25.0 ]
+                                                    "patching_rect": [ 74.0, 240.0, 25.0, 25.0 ]
                                                 }
                                             },
                                             {
@@ -406,7 +407,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 3,
                                                     "outlettype": [ "", "", "" ],
-                                                    "patching_rect": [ 119.0, 68.5, 138.0, 22.0 ],
+                                                    "patching_rect": [ 364.0, 20.0, 138.0, 22.0 ],
                                                     "text": "j.receive model:address"
                                                 }
                                             },
@@ -419,7 +420,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 3,
                                                     "outlettype": [ "", "", "" ],
-                                                    "patching_rect": [ 8.0, 16.0, 108.0, 22.0 ],
+                                                    "patching_rect": [ 70.0, 20.0, 108.0, 22.0 ],
                                                     "text": "j.receive devicelist",
                                                     "varname": "thru2[1]"
                                                 }
@@ -433,7 +434,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 3,
                                                     "outlettype": [ "", "", "" ],
-                                                    "patching_rect": [ 352.0, 22.5, 108.0, 22.0 ],
+                                                    "patching_rect": [ 768.0, 20.0, 108.0, 22.0 ],
                                                     "text": "j.receive inputlist",
                                                     "varname": "thru2[2]"
                                                 }
@@ -447,7 +448,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 352.0, 127.0, 98.0, 22.0 ],
+                                                    "patching_rect": [ 586.0, 152.0, 98.0, 22.0 ],
                                                     "text": "prepend append"
                                                 }
                                             },
@@ -460,7 +461,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 352.0, 89.0, 27.0, 22.0 ],
+                                                    "patching_rect": [ 586.0, 108.0, 27.0, 22.0 ],
                                                     "text": "iter"
                                                 }
                                             },
@@ -473,7 +474,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 2,
                                                     "outlettype": [ "", "clear" ],
-                                                    "patching_rect": [ 352.0, 56.0, 53.0, 22.0 ],
+                                                    "patching_rect": [ 768.0, 64.0, 53.0, 22.0 ],
                                                     "text": "t l clear"
                                                 }
                                             },
@@ -486,7 +487,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 463.0, 156.0, 84.0, 22.0 ],
+                                                    "patching_rect": [ 646.0, 108.0, 84.0, 22.0 ],
                                                     "text": "prepend send"
                                                 }
                                             },
@@ -499,7 +500,7 @@
                                                     "numinlets": 2,
                                                     "numoutlets": 2,
                                                     "outlettype": [ "", "" ],
-                                                    "patching_rect": [ 463.0, 127.0, 209.0, 22.0 ],
+                                                    "patching_rect": [ 544.0, 64.0, 209.0, 22.0 ],
                                                     "text": "combine ModuleName /toinputmenu"
                                                 }
                                             },
@@ -511,7 +512,7 @@
                                                     "maxclass": "newobj",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 352.0, 200.0, 51.0, 22.0 ],
+                                                    "patching_rect": [ 670.0, 196.0, 51.0, 22.0 ],
                                                     "text": "forward",
                                                     "varname": "thru2[4]"
                                                 }
@@ -525,7 +526,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 8.0, 122.5, 98.0, 22.0 ],
+                                                    "patching_rect": [ 20.0, 152.0, 98.0, 22.0 ],
                                                     "text": "prepend append"
                                                 }
                                             },
@@ -538,7 +539,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 8.0, 84.5, 27.0, 22.0 ],
+                                                    "patching_rect": [ 20.0, 108.0, 27.0, 22.0 ],
                                                     "text": "iter"
                                                 }
                                             },
@@ -551,7 +552,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 2,
                                                     "outlettype": [ "", "clear" ],
-                                                    "patching_rect": [ 8.0, 51.5, 53.0, 22.0 ],
+                                                    "patching_rect": [ 70.0, 64.0, 53.0, 22.0 ],
                                                     "text": "t l clear"
                                                 }
                                             },
@@ -564,7 +565,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 119.0, 151.5, 84.0, 22.0 ],
+                                                    "patching_rect": [ 170.0, 108.0, 84.0, 22.0 ],
                                                     "text": "prepend send"
                                                 }
                                             },
@@ -577,7 +578,7 @@
                                                     "numinlets": 2,
                                                     "numoutlets": 2,
                                                     "outlettype": [ "", "" ],
-                                                    "patching_rect": [ 119.0, 122.5, 218.0, 22.0 ],
+                                                    "patching_rect": [ 170.0, 64.0, 218.0, 22.0 ],
                                                     "text": "combine ModuleName /todevicemenu"
                                                 }
                                             },
@@ -589,7 +590,7 @@
                                                     "maxclass": "newobj",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 8.0, 195.5, 51.0, 22.0 ],
+                                                    "patching_rect": [ 138.0, 196.0, 51.0, 22.0 ],
                                                     "text": "forward",
                                                     "varname": "thru2[3]"
                                                 }
@@ -626,7 +627,8 @@
                                                 "patchline": {
                                                     "destination": [ "obj-1", 0 ],
                                                     "order": 0,
-                                                    "source": [ "obj-55", 1 ]
+                                                    "source": [ "obj-55", 1 ],
+                                                    "midpoints": [ 136.0, 96.0, 136.0, 140.0, 132.0, 140.0, 132.0, 184.0, 88.0, 184.0, 88.0, 228.0 ]
                                                 }
                                             },
                                             {
@@ -686,7 +688,8 @@
                                                 "patchline": {
                                                     "destination": [ "obj-2", 0 ],
                                                     "order": 1,
-                                                    "source": [ "obj-61", 1 ]
+                                                    "source": [ "obj-61", 1 ],
+                                                    "midpoints": [ 764.0, 96.0, 764.0, 140.0, 740.0, 140.0, 740.0, 184.0, 736.0, 184.0, 736.0, 228.0 ]
                                                 }
                                             },
                                             {
@@ -705,7 +708,8 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-65", 0 ],
-                                                    "source": [ "obj-62", 0 ]
+                                                    "source": [ "obj-62", 0 ],
+                                                    "midpoints": [ 700.0, 140.0, 700.0, 184.0 ]
                                                 }
                                             },
                                             {
@@ -728,7 +732,7 @@
                                             }
                                         ]
                                     },
-                                    "patching_rect": [ 566.5, 63.0, 87.0, 22.0 ],
+                                    "patching_rect": [ 488.0, 20.0, 87.0, 22.0 ],
                                     "text": "p makemenus"
                                 }
                             },
@@ -742,7 +746,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 372.5, 63.0, 181.0, 35.0 ],
+                                    "patching_rect": [ 282.0, 20.0, 181.0, 35.0 ],
                                     "text": "j.parameter device @type string @description \"Video device\"",
                                     "varname": "camera/device"
                                 }
@@ -756,7 +760,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 118.0, 180.5, 68.0, 22.0 ],
+                                    "patching_rect": [ 56.0, 76.0, 68.0, 22.0 ],
                                     "text": "getvdevlist"
                                 }
                             },
@@ -769,7 +773,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 75.0, 63.0, 33.0, 22.0 ],
+                                    "patching_rect": [ 20.0, 20.0, 33.0, 22.0 ],
                                     "text": "j.init"
                                 }
                             },
@@ -781,7 +785,7 @@
                                     "maxclass": "outlet",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 118.0, 265.0, 30.0, 30.0 ]
+                                    "patching_rect": [ 206.0, 164.0, 30.0, 30.0 ]
                                 }
                             }
                         ],
@@ -865,7 +869,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 34.0, 79.0, 531.0, 281.0 ],
+                        "rect": [ 34.0, 79.0, 606.0, 225.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -876,7 +880,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "float" ],
-                                    "patching_rect": [ 100.0, 86.0, 52.0, 21.0 ],
+                                    "patching_rect": [ 286.0, 92.0, 52.0, 21.0 ],
                                     "text": "!/ 1000."
                                 }
                             },
@@ -889,7 +893,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 26.0, 118.0, 93.0, 22.0 ],
+                                    "patching_rect": [ 110.0, 136.0, 93.0, 22.0 ],
                                     "text": "qmetro 30"
                                 }
                             },
@@ -902,7 +906,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 26.0, 20.0, 252.0, 22.0 ],
+                                    "patching_rect": [ 20.0, 92.0, 252.0, 22.0 ],
                                     "text": "j.parameter framemotor @type boolean",
                                     "varname": "synth/noise/on[2]"
                                 }
@@ -918,7 +922,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 100.0, 46.0, 408.0, 35.0 ],
+                                    "patching_rect": [ 286.0, 20.0, 300.0, 49.0 ],
                                     "text": "j.parameter framemotor/fps @type integer @range 0 120 @clipmode low @description \"frame rate desired\" @dataspace time @unit ms @default 25",
                                     "varname": "camera/camera[2]"
                                 }
@@ -931,7 +935,7 @@
                                     "maxclass": "outlet",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 26.0, 198.0, 25.0, 25.0 ]
+                                    "patching_rect": [ 110.0, 180.0, 25.0, 25.0 ]
                                 }
                             }
                         ],

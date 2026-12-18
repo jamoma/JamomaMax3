@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 134.0, 168.0, 578.0, 367.0 ],
+        "rect": [ 134.0, 168.0, 665.0, 205.0 ],
         "openinpresentation": 1,
         "gridsize": [ 5.0, 5.0 ],
         "boxes": [
@@ -21,7 +21,7 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 293.0, 177.0, 25.0, 25.0 ]
+                    "patching_rect": [ 620.0, 160.0, 25.0, 25.0 ]
                 }
             },
             {
@@ -33,7 +33,7 @@
                     "numinlets": 0,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 18.0, 94.0, 25.0, 25.0 ]
+                    "patching_rect": [ 334.0, 20.0, 25.0, 25.0 ]
                 }
             },
             {
@@ -54,7 +54,7 @@
                     "numoutlets": 1,
                     "offset": [ 0.0, 0.0 ],
                     "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
+                    "patching_rect": [ 20.0, 68.0, 300.0, 70.0 ],
                     "presentation": 1,
                     "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ],
                     "viewvisibility": 1
@@ -70,7 +70,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 18.0, 133.0, 294.0, 22.0 ],
+                    "patching_rect": [ 334.0, 68.0, 294.0, 22.0 ],
                     "text": "input%.model #1"
                 }
             },
@@ -82,7 +82,7 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 18.0, 177.0, 25.0, 25.0 ]
+                    "patching_rect": [ 334.0, 160.0, 25.0, 25.0 ]
                 }
             }
         ],
