@@ -389,7 +389,7 @@ model's own namespace.
 
 **Rule 35.** **Assertion in one place.** What makes a value and what checks it stand
 together in the same patcher, with cords from the value through the check to the
-the assertion object (or to the step's outlet), so that a reader sees an assertion without
+assertion object (or to the step's outlet), so that a reader sees an assertion without
 following names. A holder, a check or a reset is not sent to another place.
 
 ### Views
