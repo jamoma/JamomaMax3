@@ -85,19 +85,23 @@ def _box(box_id, text, inlets, outlets, x, y, maxclass="newobj"):
 
 
 def make_driver(names, quit_port=QUIT_PORT) -> dict:
-    """Builds the driver patcher: runs the named tests after launch and quits Max when it receives /quit by UDP."""
+    """Builds the driver patcher: runs the named tests as soon as test.master exists (polled every 50 ms by
+    wait_for_master.js, not after a fixed delay) and quits Max when it receives /quit by UDP."""
     boxes = [
         _box("obj-1", "loadbang", 1, 1, 20.0, 20.0),
-        _box("obj-2", "delay 2000", 2, 1, 20.0, 50.0),
-        _box("obj-3", ";test.master run " + " ".join(names), 2, 1, 20.0, 80.0, "message"),
+        _box("obj-2", "metro 50", 2, 1, 20.0, 50.0),
+        _box("obj-7", "js wait_for_master.js test.master 400", 1, 2, 20.0, 80.0),
+        _box("obj-3", ";test.master run " + " ".join(names), 2, 1, 20.0, 110.0, "message"),
         _box("obj-4", f"udpreceive {quit_port}", 1, 1, 320.0, 20.0),
         _box("obj-5", "route /quit", 1, 2, 320.0, 50.0),
         _box("obj-6", ";max quit", 2, 1, 320.0, 80.0, "message"),
     ]
-    lines = [(1, 2), (2, 3), (4, 5), (5, 6)]
+    lines = [(1, 2), (2, 7), (7, 3)]
+    lines += [(4, 5), (5, 6)]
+    stop = {"patchline": {"source": ["obj-7", 1], "destination": ["obj-2", 0]}}  # the js stops the metro when it has found test.master
     return {"patcher": {"fileversion": 1, "appversion": {"major": 9, "minor": 0, "revision": 0, "architecture": "x64", "modernui": 1},
                         "classnamespace": "box", "rect": [100.0, 100.0, 640.0, 200.0], "boxes": boxes,
-                        "lines": [{"patchline": {"source": [f"obj-{a}", 0], "destination": [f"obj-{b}", 0]}} for a, b in lines]}}
+                        "lines": [{"patchline": {"source": [f"obj-{a}", 0], "destination": [f"obj-{b}", 0]}} for a, b in lines] + [stop]}}
 
 
 def summarize(db_path, after_test_id, wanted) -> dict:

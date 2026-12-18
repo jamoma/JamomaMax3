@@ -42,6 +42,11 @@ class DriverPatchTests(unittest.TestCase):
         self.assertIn("udpreceive 7390", texts)
         self.assertIn(";max quit", texts)
 
+    def test_driver_polls_for_the_framework_instead_of_a_fixed_delay(self):
+        texts = self.texts(rm.make_driver(["a.maxtest"], quit_port=7390))
+        self.assertFalse([t for t in texts if t.startswith("delay")])
+        self.assertTrue([t for t in texts if t.startswith("js wait_for_master.js")])
+
     def test_driver_patch_is_valid_json(self):
         json.dumps(rm.make_driver(["a.maxtest"], quit_port=7390))
 
