@@ -347,10 +347,10 @@
      "patching_rect": [
       30.0,
       30.0,
-      68.4,
+      150.0,
       22.0
      ],
-     "text": "loadbang"
+     "text": "j.initialized /bcs"
     }
    },
    {
@@ -486,40 +486,6 @@
           30.0,
           30.0
          ]
-        }
-       },
-       {
-        "box": {
-         "id": "w0",
-         "maxclass": "newobj",
-         "numinlets": 2,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          30.0,
-          70.0,
-          80.0,
-          22.0
-         ],
-         "text": "delay 1500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          70.0,
-          120.6,
-          20.0
-         ],
-         "text": "the model is made"
         }
        },
        {
@@ -743,30 +709,6 @@
        {
         "patchline": {
          "source": [
-          "in",
-          0
-         ],
-         "destination": [
-          "w0",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "w0",
-          0
-         ],
-         "destination": [
-          "t1",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
           "t1",
           1
          ],
@@ -892,6 +834,18 @@
          ],
          "destination": [
           "done",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "destination": [
+          "t1",
+          0
+         ],
+         "source": [
+          "in",
           0
          ]
         }
