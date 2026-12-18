@@ -10,8 +10,8 @@
 		"rect": [
 			61.0,
 			44.0,
-			682.0,
-			195.0
+			732.0,
+			261.0
 		],
 		"bglocked": 0,
 		"openinpresentation": 1,
@@ -50,10 +50,10 @@
 						""
 					],
 					"patching_rect": [
-						470.0,
-						108.0,
+						575.0,
+						212.0,
 						125.0,
-						19.0
+						22.0
 					],
 					"text": "j.remote monochrome",
 					"varname": "monochrome[1]"
@@ -69,10 +69,10 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						384.0,
-						68.0,
+						575.0,
+						134.0,
 						79.0,
-						19.0
+						20.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
@@ -95,8 +95,8 @@
 					],
 					"parameter_enable": 0,
 					"patching_rect": [
-						470.0,
-						68.0,
+						575.0,
+						178.0,
 						20.0,
 						20.0
 					],
@@ -124,10 +124,10 @@
 						""
 					],
 					"patching_rect": [
-						334.0,
+						431.0,
+						212.0,
 						108.0,
-						108.0,
-						19.0
+						22.0
 					],
 					"text": "j.remote saturation",
 					"varname": "saturation[1]"
@@ -147,10 +147,10 @@
 					],
 					"parameter_enable": 0,
 					"patching_rect": [
-						334.0,
-						68.0,
+						431.0,
+						178.0,
 						35.0,
-						19.0
+						22.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
@@ -178,10 +178,10 @@
 					],
 					"parameter_enable": 0,
 					"patching_rect": [
-						216.0,
-						68.0,
+						297.0,
+						178.0,
 						35.0,
-						19.0
+						22.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
@@ -210,10 +210,10 @@
 					],
 					"parameter_enable": 0,
 					"patching_rect": [
-						92.0,
-						68.0,
+						150.0,
+						178.0,
 						35.0,
-						19.0
+						22.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
@@ -237,10 +237,10 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						264.0,
-						68.0,
+						431.0,
+						134.0,
 						61.0,
-						19.0
+						20.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
@@ -262,10 +262,10 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						156.0,
-						68.0,
+						297.0,
+						134.0,
 						51.0,
-						19.0
+						20.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
@@ -287,10 +287,10 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						20.0,
-						68.0,
+						150.0,
+						134.0,
 						64.0,
-						19.0
+						20.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
@@ -317,10 +317,10 @@
 						""
 					],
 					"patching_rect": [
-						218.0,
-						108.0,
+						297.0,
+						212.0,
 						98.0,
-						19.0
+						22.0
 					],
 					"text": "j.remote contrast",
 					"varname": "contrast[1]"
@@ -341,10 +341,10 @@
 						""
 					],
 					"patching_rect": [
-						92.0,
-						108.0,
+						150.0,
+						212.0,
 						111.0,
-						19.0
+						22.0
 					],
 					"text": "j.remote brightness",
 					"varname": "brightness[1]"
@@ -363,10 +363,10 @@
 						""
 					],
 					"patching_rect": [
-						622.0,
-						68.0,
+						20.0,
+						178.0,
 						40.0,
-						19.0
+						22.0
 					],
 					"text": "j.view",
 					"varname": "j.model"
@@ -380,8 +380,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						622.0,
-						150.0,
+						20.0,
+						222.0,
 						25.0,
 						25.0
 					]
@@ -398,8 +398,8 @@
 						""
 					],
 					"patching_rect": [
-						622.0,
 						20.0,
+						134.0,
 						25.0,
 						25.0
 					]
@@ -422,7 +422,13 @@
 						300.0,
 						70.0
 					],
-					"text": "/noModelAddress"
+					"text": "/noModelAddress",
+					"patching_rect": [
+						0.0,
+						0.0,
+						300.0,
+						70.0
+					]
 				}
 			}
 		],
@@ -438,6 +444,16 @@
 					"source": [
 						"obj-12",
 						0
+					],
+					"midpoints": [
+						584.5,
+						241.0,
+						712.0,
+						241.0,
+						712.0,
+						168.0,
+						584.5,
+						168.0
 					]
 				}
 			},
@@ -466,6 +482,16 @@
 					"source": [
 						"obj-16",
 						0
+					],
+					"midpoints": [
+						440.5,
+						241.0,
+						551.0,
+						241.0,
+						551.0,
+						168.0,
+						440.5,
+						168.0
 					]
 				}
 			},
@@ -522,6 +548,16 @@
 					"source": [
 						"obj-25",
 						0
+					],
+					"midpoints": [
+						306.5,
+						241.0,
+						407.0,
+						241.0,
+						407.0,
+						168.0,
+						306.5,
+						168.0
 					]
 				}
 			},
@@ -536,6 +572,16 @@
 					"source": [
 						"obj-26",
 						0
+					],
+					"midpoints": [
+						159.5,
+						241.0,
+						273.0,
+						241.0,
+						273.0,
+						168.0,
+						159.5,
+						168.0
 					]
 				}
 			},

@@ -11,7 +11,7 @@
 		"rect": [
 			322.0,
 			327.0,
-			300.0,
+			1613.0,
 			140.0
 		],
 		"bglocked": 0,
@@ -503,7 +503,7 @@
 						""
 					],
 					"patching_rect": [
-						1448.227356,
+						1436.727356,
 						997.227264,
 						145.0,
 						22.0
@@ -1431,7 +1431,7 @@
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-53",
-					"linecount": 6,
+					"linecount": 3,
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -1442,8 +1442,8 @@
 					"patching_rect": [
 						18.0,
 						371.0,
-						137.0,
-						89.0
+						310.0,
+						49.0
 					],
 					"style": "",
 					"text": "j.model @description \"An oscilloscope emulator for viewing waverforms or analyzing phase relationships.\" @presets preview%.model.presets.txt",

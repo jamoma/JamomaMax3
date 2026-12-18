@@ -66,7 +66,7 @@ safe as long as they are only recalled and read from their files. Whether storin
 ## `@description` on the ports (decided 18 December 2026, not built)
 
 `j.in`, `j.in~`, `j.out` and `j.out~` get a `@description` attribute, like `j.parameter` and `j.model`, so that the ports of a model can be described
-(descriptive names are asked for in `docs/patching-style.md`, rule 3). To do after the style guide is finished: the four externals, tests, reference pages,
+(descriptive names are asked for in `docs/patching-style.md`, rule 8). To do after the style guide is finished: the four externals, tests, reference pages,
 CHANGELOG, and a look at what could use the text (auto-documentation of a model, tooltips).
 
 ## Review of all tests against the patching style guide (decided 18 December 2026, not started)
@@ -74,8 +74,8 @@ CHANGELOG, and a look at what could use the text (auto-documentation of a model,
 Every existing Max test (`tests/integration`, 398 patchers) is reviewed against `docs/patching-style.md`, after the guide is finished. The reason is
 that the tests take very long and break on slow computers because of timed waits. A count on 18 December 2026: 1301 `delay` boxes in 143 test files
 (about 561 s of fixed waiting; the largest are `cue_script`, `soundfile~`, `input%`, `spectral_gate~`, `risset_glissando~` and the `recreate` tests), 76 of them
-`delay 1500` at the start of a step. Each delay is replaced by a ready signal (rules 22 to 26) or kept, with a comment and a derived time, when it asserts a process over time (rule 25).
-Also reviewed: `patcherargs` (rule 27), layout, subpatcher names. Whether `test.script` is built depends on the pilot below (see the guide's test section). Run with Max closed; measure the run time before and after.
+`delay 1500` at the start of a step. Each delay is replaced by a ready signal (rules 26 to 30) or kept, with a comment and a derived time, when it asserts a process over time (rule 29).
+Also reviewed: `patcherargs` (rule 31), layout, subpatcher names. Whether `test.script` is built depends on the pilot below (see the guide's test section). Run with Max closed; measure the run time before and after.
 
 ## `test.script` pilot (decided 18 December 2026, in progress)
 

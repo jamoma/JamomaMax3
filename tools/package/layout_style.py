@@ -11,16 +11,27 @@ they are. `--check` changes nothing and prints what the rules find; `--svg DIR` 
 
 What it does (rule numbers of the guide):
 * rows by the longest path from the inlets, `inlet` and `j.in` in one row at the top and `outlet` and `j.out` in one row at
-  the bottom, in the order of their numbers (3, 7); a box without cords to its inputs sits just above its first target;
-* flow top to bottom, parallel chains left to right, boxes of a row ordered to keep the cords from crossing (1, 2, 8);
-* a box under the objects that feed it, a single child directly under its parent (9, 10), snapped to the grid (11);
-* a cord that goes up (a loop) is a segmented cord to the right of the objects between (4); a long cord that would run over a
-  box gets bends in free lanes;
-* a comment directly above or to the left of what it describes, `COMMENT_GAP` away (13);
-* the gaps `MIN_GAP_V` and `MIN_GAP_H` (21); the window is the content plus `WINDOW_MARGIN`, at most `WINDOW_MAX_W` wide (15);
+  the bottom, in the order of their numbers (8, 14); an `inlet` that feeds a `j.in` stands above it and a `j.out` that feeds an
+  `outlet` above that (two rows each, left-aligned as every chain, 3); a box without cords to its inputs sits just above its first target;
+* flow top to bottom, parallel chains left to right, boxes of a row ordered to keep the cords from crossing (1, 2, 15);
+* a box under the objects that feed it, a single child directly under its parent (3, 5), snapped to the grid (16); a box that collects several
+  branches, and the one that fans out to them, line up with the first (leftmost) branch, the spine on the left (4);
+* a cord that goes up (a loop) is a segmented cord to the right of the objects between (9, 11); a long cord that would run over a
+  box gets bends in free lanes; no other cord is bent (11: bends are for crossings and boxes in the way, never decoration), and a
+  diagonal that runs over no box is left as it is, a compromise the guide accepts in a complex patcher ("How to read them");
+* a comment directly above or to the left of what it describes, `COMMENT_GAP` away (17);
+* the gaps `MIN_GAP_V` and `MIN_GAP_H` (26); the window is the content plus `WINDOW_MARGIN`, at most `WINDOW_MAX_W` wide (20);
+* `j.model` one row above its own `outlet` (8); the box that collects a long branch (3 rows or more) in the branch's column, the direct cord a Z
+  cord just above it, the runs of Z cords in one gap kept `LANE_STEP` apart (4); a `t`/`route` with 3+ outlets widened so its last outlet is over
+  its target, and a box widened to stand under the outlet that feeds its last inlet, where the column is free (5); a long attribute box that
+  straight cords pass through narrowed beside them (19, exception);
+* a `j.ui` at (0, 0) at its presentation size, the rest of the patch below it (`UI_GAP`), the window large enough for all of it (36);
 * the inside of every subpatcher and bpatcher by the same rules.
-Not done by the tool (reported by `--check`): encapsulation (16-19), widening of `t` and `route` for straight cords (6, 10),
-port comments (3), heading comments (13b).
+Not done by the tool, because they depend on what an object is for or on judgement (by hand, rules 4, 5, 14): the same row for objects
+with the same purpose, extra vertical space, a branch beside the main chain, widening and narrowing for straight cords.
+Reported by `--check`: overlaps, crossings, upward cords, overlapping cord segments (11), the window size.
+Not done by the tool: encapsulation (21-24), widening of `t` and `route` for straight cords (13, 5),
+port comments (8), heading comments (18).
 """
 
 import json
@@ -36,9 +47,15 @@ COMMENT_GAP = 8.0
 WINDOW_MAX_W = 1200.0
 WINDOW_MAX_H = 800.0
 WINDOW_MARGIN = 20.0
+UI_GAP = 64.0          # a j.ui at (0, 0): the first row of the patch is this far below its lower edge
 LONGEST_CORD_ROWS = 4
+LONG_DIRECT_CORD = 3   # rule 4: a direct cord past this many rows is a Z cord, and the collecting box follows the branch beside it
+FAN_OUT = ("t", "trigger", "route", "unpack", "zl", "gate", "select", "sel")
+MIN_LONG_WIDTH = 100.0
+MODEL_LOW = True       # rule 8: j.model stands low over its outlet; layout_one tries without it if that makes the layout worse or too wide
+LANE_STEP = 10.0       # rule 4: two Z cords in one gap keep their horizontal runs this far apart
 ENCAPSULATE_ABOVE = 25
-WRAP_ROWS = False     # rule 15 wrap of a row that is too wide: off, it needs the staircase of rule 12b or encapsulation (rules 16-18)
+WRAP_ROWS = False     # rule 20 wrap of a row that is too wide: off, it needs the staircase of rule 7 or encapsulation (rules 21-23)
 DUMMY_W = 10.0
 SWEEPS = 24
 
@@ -83,6 +100,7 @@ def port_number(box, fallback):
 LONG_ATTRIBUTE_WIDTH = 300.0
 LONG_BOXES = ("j.parameter", "j.message", "j.return", "j.model")
 LINE_HEIGHT = 13.5
+PORT_INSET = 9.5      # centre of the outermost inlet or outlet from the box edge (measured in Max 9 at 100 %, not the 3.5 of the port's half width)
 
 
 def char_width(ch):
@@ -114,14 +132,27 @@ def wrapped_lines(text, width):
 
 
 def apply_long_attribute_width(box, width=LONG_ATTRIBUTE_WIDTH):
-    """Rule 14: a box of j.parameter, j.message, j.return or j.model that is wider than LONG_ATTRIBUTE_WIDTH is that wide and wraps."""
+    """Rule 19: a box of j.parameter, j.message, j.return or j.model wraps at LONG_ATTRIBUTE_WIDTH (at most 3 lines: wider only as far
+    as that needs); shorter ones keep one line. Max sizes such a box from its `linecount`, not from the width in the file, so the
+    stored width and linecount must agree or the box sticks out of the window."""
     if box.get("maxclass") != "newobj" or (box.get("text") or "").split(" ")[0] not in LONG_BOXES:
         return
     r = box["patching_rect"]
-    if r[2] <= width:
-        return
-    lines = wrapped_lines(box["text"], width)
-    box["patching_rect"] = [r[0], r[1], width, float(round(22.0 + LINE_HEIGHT * (lines - 1)))]
+    text = box["text"]
+    one_line = float(math.ceil(sum(char_width(c) for c in text)) + 8)
+    if one_line <= width:
+        w, lines = one_line, 1
+    else:
+        w = width
+        lines = wrapped_lines(text, w)
+        while lines > 3:
+            w += 10.0
+            lines = wrapped_lines(text, w)
+    box["patching_rect"] = [r[0], r[1], w, float(round(22.0 + LINE_HEIGHT * (lines - 1)))]
+    if lines > 1:
+        box["linecount"] = lines
+    else:
+        box.pop("linecount", None)
 
 
 class Node:
@@ -150,13 +181,13 @@ class Node:
 
     def inlet_x(self, k):
         if self.inlets <= 1:
-            return self.x + 3.5
-        return self.x + (self.w - 7.0) * k / (self.inlets - 1) + 3.5
+            return self.x + PORT_INSET
+        return self.x + (self.w - 2 * PORT_INSET) * k / (self.inlets - 1) + PORT_INSET
 
     def outlet_x(self, k):
         if self.outlets <= 1:
-            return self.x + 3.5
-        return self.x + (self.w - 7.0) * k / (self.outlets - 1) + 3.5
+            return self.x + PORT_INSET
+        return self.x + (self.w - 2 * PORT_INSET) * k / (self.outlets - 1) + PORT_INSET
 
 
 class Dummy(Node):
@@ -295,9 +326,12 @@ def layout_one(patcher, log=None, name=""):
     old_width = max([b["patching_rect"][0] + b["patching_rect"][2] for b in boxes if "patching_rect" in b] or [0])
     score = lambda m: 10 * m[0] + 3 * m[2] + m[1]
     chosen = None
-    for long_width in (LONG_ATTRIBUTE_WIDTH, 220.0, 160.0):
+    global MODEL_LOW
+    for low, long_width in ((True, LONG_ATTRIBUTE_WIDTH), (True, 220.0), (True, 160.0), (False, LONG_ATTRIBUTE_WIDTH), (False, 220.0), (False, 160.0)):
+        MODEL_LOW = low
         restore(patcher, snap)
         place(patcher, long_width)
+        put_ui_in_corner(patcher)
         after = metrics(patcher)
         new_width = max([b["patching_rect"][0] + b["patching_rect"][2] for b in boxes if "patching_rect" in b] or [0])
         too_wide = new_width > WINDOW_MAX_W - WINDOW_MARGIN and new_width > old_width
@@ -305,6 +339,7 @@ def layout_one(patcher, log=None, name=""):
         if not too_wide and not worse:
             chosen = after
             break
+    MODEL_LOW = True
     if chosen is None:
         restore(patcher, snap)
         if log is not None:
@@ -315,9 +350,42 @@ def layout_one(patcher, log=None, name=""):
     return
 
 
+def put_ui_in_corner(patcher):
+    """Rule 36: a `j.ui` stands at the very top left of the patching view, (0, 0), at the size of its presentation, and the rest of the patch
+    starts below it (`UI_GAP`; all other boxes and cord bends move down together). Presentation rectangles are not touched. The window
+    holds the whole patch in edit mode (20)."""
+    boxes = [e["box"] for e in patcher.get("boxes", [])]
+    uis = [b for b in boxes if b.get("maxclass") == "j.ui"]
+    if not uis:
+        return
+    others = [b for b in boxes if b.get("maxclass") != "j.ui" and "patching_rect" in b]
+    y = 0.0
+    for ui in uis:
+        pr = ui.get("presentation_rect") or ui.get("patching_rect") or [0, 0, 300.0, 70.0]
+        ui["patching_rect"] = [0.0, float(y), float(pr[2]), float(pr[3])]
+        y += pr[3]
+    shift = 0.0
+    if others:
+        top = min(b["patching_rect"][1] for b in others)
+        shift = snap(y + UI_GAP - top)
+        for b in others:
+            r = b["patching_rect"]
+            b["patching_rect"] = [r[0], r[1] + shift, r[2], r[3]]
+        for ln in patcher.get("lines", []):
+            m = ln["patchline"].get("midpoints")
+            if m:
+                ln["patchline"]["midpoints"] = [v + shift if i % 2 else v for i, v in enumerate(m)]
+    rect = patcher.get("rect")
+    if rect:
+        every = [b["patching_rect"] for b in boxes if "patching_rect" in b]
+        wide = max(r[0] + r[2] for r in every) + WINDOW_MARGIN
+        tall = max(r[1] + r[3] for r in every) + WINDOW_MARGIN
+        patcher["rect"] = [rect[0], rect[1], float(round(max(rect[2], wide))), float(round(max(rect[3], tall)))]
+
+
 def place(patcher, long_width=LONG_ATTRIBUTE_WIDTH):
     boxes = [e["box"] for e in patcher.get("boxes", [])]
-    real = [b for b in boxes if b.get("maxclass") != "comment" and "patching_rect" in b]
+    real = [b for b in boxes if b.get("maxclass") not in ("comment", "j.ui") and "patching_rect" in b]
     for b in real:
         apply_long_attribute_width(b, long_width)
     comments = [b for b in boxes if b.get("maxclass") == "comment" and "patching_rect" in b]
@@ -339,13 +407,19 @@ def place(patcher, long_width=LONG_ATTRIBUTE_WIDTH):
             out[s].append(e)
             inc[d].append(e)
     back = find_back_edges(nodes, out)
-    pairs = {(e[0], e[1], e[2], e[3]) for e in back if any(f[0] == e[2] and f[2] == e[0] for f in edges)}
+    pairs = set()      # rule 12: a two-way pair is an ordinary cord down (straight) and a feedback cord up (four break points)
     fwd = [e for e in edges if e not in back]
     attach_comments(nodes, comments)
 
     # ---- ranks
     has_in = any(n.kind == "in" for n in nodes)
     base = 1 if has_in else 0
+    # rule 8: an inlet that feeds a j.in / j.in~ stands above it (the j.in row is the second row), a j.out / j.out~ that
+    # feeds an outlet stands above it (the outlet row is the last)
+    in_pair = any(by_id[s_].kind == "in" and by_id[d_].kind == "in" for s_, _so, d_, _di in fwd)
+    out_pair = any(by_id[s_].kind == "out" and by_id[d_].kind == "out" for s_, _so, d_, _di in fwd)
+    if in_pair:
+        base = 2
     parents = {n.id: [] for n in nodes}
     children = {n.id: [] for n in nodes}
     for s, so, d, di in fwd:
@@ -368,7 +442,7 @@ def place(patcher, long_width=LONG_ATTRIBUTE_WIDTH):
         for v in topo:
             n = by_id[v]
             if n.kind == "in":
-                rank[v] = 0
+                rank[v] = max([rank[p_] + 1 for p_ in parents[v] if by_id[p_].kind == "in"] or [0])
             elif not parents[v]:
                 rank[v] = max(base, minrank.get(v, 0))
             else:
@@ -381,9 +455,15 @@ def place(patcher, long_width=LONG_ATTRIBUTE_WIDTH):
         deepest = max([rank[v] for v in topo if by_id[v].kind != "out"] or [0])
         for n in nodes:
             if n.kind == "out":
-                rank[n.id] = deepest + 1 if any(m.kind != "out" for m in nodes) else 0
+                feeds_port = any(by_id[c].kind == "out" for c in children[n.id])
+                first = deepest + 1 if any(m.kind != "out" for m in nodes) else 0
+                from_free = MODEL_LOW and any(first_word(by_id[p_].box) == "j.model" and not parents[p_] for p_ in parents[n.id])      # rule 8: a j.model over its outlet
+                rank[n.id] = first + (0 if feeds_port or not any(by_id[p_].kind == "out" for p_ in parents[n.id]) else 1) + (1 if from_free and first > 0 else 0)
             n.rank = rank[n.id]
-        # rule 15: a row that is wider than the window wraps: the boxes that do not fit go to the rows below
+        for n in nodes:
+            if MODEL_LOW and first_word(n.box) == "j.model" and not parents[n.id] and children[n.id] and all(by_id[c].kind == "out" for c in children[n.id]):
+                n.rank = rank[n.id] = min(by_id[c].rank for c in children[n.id]) - 1
+        # rule 20: a row that is wider than the window wraps: the boxes that do not fit go to the rows below
         by_rank = {}
         for n in sorted(nodes, key=lambda n: (n.ox, n.oy)):
             by_rank.setdefault(n.rank, []).append(n)
@@ -446,7 +526,7 @@ def place(patcher, long_width=LONG_ATTRIBUTE_WIDTH):
     for r in range(nrows):
         kinds = {n.kind for n in rows[r] if not n.dummy}
         if kinds == {"in"} or kinds == {"out"}:
-            rows[r].sort(key=lambda n: port_number(n.box, 1000 + n.ox))
+            rows[r].sort(key=lambda n: 1e6 if n.dummy else port_number(n.box, 1000 + n.ox))
 
     def row_crossings():
         total = 0
@@ -504,14 +584,51 @@ def place(patcher, long_width=LONG_ATTRIBUTE_WIDTH):
             x += it.left_ext()
             it.x = x
             x += it.width_for_packing() + (DUMMY_W if it.dummy else MIN_GAP_H)
+    from_port = {}
+
+    def comes_from_port(it):
+        """True if the box is fed, directly or through others, by an `inlet` (the main chain; not a parameter chain of its own)."""
+        if it.id not in from_port:
+            from_port[it.id] = False
+            from_port[it.id] = (not it.dummy and it.box.get("maxclass") == "inlet") or any(comes_from_port(e[0]) for e in up[it.id])
+        return from_port[it.id]
+
+    def dummy_len(o):
+        n_ = 0
+        while o.dummy and up[o.id]:
+            n_ += 1
+            o = up[o.id][0][0]
+        return n_
+
     def desire(it, down_pass):
         """Where a box wants to be: under what feeds it (down pass) or over what it feeds (up pass); the other way if it has only that."""
         def from_parents():
-            return [o.outlet_x(oo) - (3.5 if it.dummy else (it.inlet_x(ii) - it.x)) for (o, oo, ii) in up[it.id]]
+            # rule 3: what feeds the first inlet from the first outlet decides, so the chain shares one left edge
+            es = [e for e in up[it.id] if e[1] == 0 and e[2] == 0 and comes_from_port(e[0])] or [e for e in up[it.id] if e[1] == 0 and e[2] == 0 and not e[0].dummy] or up[it.id]
+            real = [e for e in es if not e[0].dummy]
+            if len(es) > len(real) > 0 and max(dummy_len(e[0]) for e in es) >= LONG_DIRECT_CORD:
+                es = real         # rule 4: the branch is a long chain: what follows stands in its column, the direct cord comes in as a Z
+            if len(es) > 1:       # rule 4: a section that fans out and is collected again has its spine on the left: the first branch decides
+                es = [min(es, key=lambda e: e[0].x)]
+            return [o.outlet_x(oo) - (PORT_INSET if it.dummy else (it.inlet_x(ii) - it.x)) for (o, oo, ii) in es]
 
         def from_children():
-            return [o.inlet_x(ii) - (3.5 if it.dummy else (it.outlet_x(oo) - it.x)) for (o, oo, ii) in down[it.id]]
-        vals = (from_parents() or from_children()) if down_pass else (from_children() or from_parents())
+            es = [e for e in down[it.id] if e[1] == 0 and e[2] == 0 and not e[0].dummy] or down[it.id]
+            if len(es) > 1:
+                es = [min(es, key=lambda e: e[0].x)]
+            return [o.inlet_x(ii) - (PORT_INSET if it.dummy else (it.outlet_x(oo) - it.x)) for (o, oo, ii) in es]
+        def not_first_branch():
+            """True for a branch that is collected with others by one box but is not the first (leftmost) of them: it keeps its place
+            under what feeds it and does not follow the collector (rule 4)."""
+            for (c, oo, ii) in down[it.id]:
+                sibs = [e[0] for e in up[c.id] if e[1] == 0 and e[2] == 0]
+                if len(sibs) > 1 and it in sibs and it is not min(sibs, key=lambda o: o.x):
+                    return True
+            return False
+        if not down_pass and up[it.id] and not_first_branch():
+            vals = from_parents()
+        else:
+            vals = (from_parents() or from_children()) if down_pass else (from_children() or from_parents())
         return sum(vals) / len(vals) if vals else 0.0
 
     for row in rows:                      # a first packing from the left
@@ -565,6 +682,64 @@ def place(patcher, long_width=LONG_ATTRIBUTE_WIDTH):
             need = a.x + a.width_for_packing() + gap + b.left_ext()
             if b.x < need:
                 b.x = snap(need + GRID - 1e-9)
+
+    # ---- rule 5: widen so that ports line up. A fan-out box (t, route, ...) with three or more outlets reaches its last target; a box
+    # that receives its last inlet from such a box is widened to stand under the outlet. Only where the row has room.
+    def room_right(it, row):
+        i = row.index(it)
+        return (row[i + 1].x - row[i + 1].left_ext() - MIN_GAP_H) if i + 1 < len(row) else 1e9
+
+    def clear_column(cx, r1, r2):
+        """True if no box stands in the rows between r1 and r2 at x = cx (a straight cord there would run over it)."""
+        return not any(not o.dummy and o.x - 2 <= cx <= o.x + o.w + 2 for rr in range(r1 + 1, r2) for o in rows[rr])
+
+    for r, row in enumerate(rows):
+        for it in row:
+            if it.dummy or it.box is None or it.box.get("maxclass") != "newobj" or first_word(it.box) not in FAN_OUT or it.outlets < 3:
+                continue
+            last = [e for e in fwd if e[0] == it.id and e[1] == it.outlets - 1]
+            if not last:
+                continue
+            tx = by_id[last[0][2]].inlet_x(last[0][3])
+            w2 = tx - it.x + PORT_INSET
+            if it.w < w2 <= room_right(it, row) - it.x and it.x + w2 <= WINDOW_MAX_W - 2 * WINDOW_MARGIN and clear_column(tx, it.rank, by_id[last[0][2]].rank):
+                it.w = float(snap(w2))
+    for r, row in enumerate(rows):
+        for it in row:
+            if it.dummy or it.box is None or it.inlets < 2 or it.box.get("maxclass") != "newobj":
+                continue
+            fed = [e for e in fwd if e[2] == it.id and e[3] == it.inlets - 1 and first_word(by_id[e[0]].box) in FAN_OUT]
+            if not fed:
+                continue
+            sx = by_id[fed[0][0]].outlet_x(fed[0][1])
+            w2 = sx - it.x + PORT_INSET
+            if it.w < w2 <= room_right(it, row) - it.x and w2 - it.w <= 200 and it.x + w2 <= WINDOW_MAX_W - 2 * WINDOW_MARGIN and clear_column(sx, by_id[fed[0][0]].rank, it.rank):
+                it.w = float(snap(w2))
+
+    # ---- rule 19 (exception): a long box that straight cords of other chains pass through is narrowed to stand beside them
+    for r, row in enumerate(rows):
+        for it in row:
+            if it.dummy or it.box is None or it.box.get("maxclass") != "newobj" or first_word(it.box) not in LONG_BOXES:
+                continue
+            xs = []
+            for e in fwd:
+                sn, dn = by_id[e[0]], by_id[e[2]]
+                if sn is it or dn is it or not (sn.rank < r < dn.rank):
+                    continue
+                x1, x2 = sn.outlet_x(e[1]), dn.inlet_x(e[3])
+                if it.x - 2 <= x1 <= it.x + it.w + 2:      # a Z cord comes down at its source and only turns in the gap above its target
+                    xs.append(x1)
+            if not xs:
+                continue
+            w2 = float(snap(min(xs) - 8 - it.x))
+            if w2 >= MIN_LONG_WIDTH:
+                it.w = w2
+                lines = wrapped_lines(it.box["text"], w2)
+                it.h = float(round(22.0 + LINE_HEIGHT * (lines - 1)))
+                if lines > 1:
+                    it.box["linecount"] = lines
+                else:
+                    it.box.pop("linecount", None)
 
     # ---- y
     y = WINDOW_MARGIN
@@ -620,7 +795,7 @@ def place(patcher, long_width=LONG_ATTRIBUTE_WIDTH):
         s, so, d, di = e
         sn, dn = by_id[s], by_id[d]
         if e in pairs:
-            continue        # two-way pair (rule 5): a short cord, not a loop
+            continue        # two-way pair (rule 12): a short cord, not a loop
         lo, hi = sorted((sn.rank, dn.rank))
         lane = max([it.x + it.w for r in range(lo, hi + 1) for it in rows[r] if not it.dummy] + [sn.x + sn.w, dn.x + dn.w]) + MIN_GAP_H
         while any(abs(lane - used) < MIN_GAP_H and not (r_hi < lo or r_lo > hi) for used, r_lo, r_hi in lanes_used):
@@ -635,6 +810,7 @@ def place(patcher, long_width=LONG_ATTRIBUTE_WIDTH):
         by_line[e]["midpoints"] = [float(snap(v)) if i % 2 == 0 else float(snap(v)) for p in pts for i, v in enumerate(p)]
         maxx = max(maxx, lane)
     rects = [(it.x, it.y, it.w, it.h, it) for row in rows for it in row if not it.dummy]
+    z_used = []
     for e, path in chain.items():
         if len(path) <= 2:
             continue
@@ -649,12 +825,39 @@ def place(patcher, long_width=LONG_ATTRIBUTE_WIDTH):
             if segment_hits_rect(x1, y1, x2, y2, rx, ry, rw, rh):
                 hit = True
                 break
-        if hit:
-            pts = []
-            for dm in path[1:-1]:
-                top = row_top[dm.rank]
-                pts.append((dm.x + dm.w / 2, top - 11))
-                pts.append((dm.x + dm.w / 2, top + row_h[dm.rank] + 11))
+        if hit or (len(path) - 2 >= LONG_DIRECT_CORD and abs(x1 - x2) > GRID):
+            # rule 11: every segment horizontal or vertical. First a Z (two break points: down, across in the gap between two
+            # rows, down); if no gap is free, a lane beside the boxes (four break points).
+            others = [(rx, ry, rw, rh) for (rx, ry, rw, rh, it) in rects if it is not sn and it is not dn]
+
+            def free(xa, ya, xb, yb):
+                return not any(segment_hits_rect(xa, ya, xb, yb, rx - 2, ry - 2, rw + 4, rh + 4) for (rx, ry, rw, rh) in others)
+            pts = None
+            for r in range(dn.rank - 1, sn.rank - 1, -1):
+                ym = row_top[r] + row_h[r] + (row_top[r + 1] - row_top[r] - row_h[r]) / 2
+                top, bot = row_top[r] + row_h[r], row_top[r + 1]
+                fallback = None
+                for k in range(4):
+                    yk = ym + (k + 1) // 2 * LANE_STEP * (1 if k % 2 else -1) if k else ym
+                    if k and not (top + 3 <= yk <= bot - 3):
+                        continue
+                    if not (free(x1, y1, x1, yk) and free(x1, yk, x2, yk) and free(x2, yk, x2, y2)):
+                        continue
+                    if fallback is None:
+                        fallback = yk
+                    if not any(abs(yk - yu) < LANE_STEP - 1e-9 and min(max(x1, x2), hu) - max(min(x1, x2), lu) > 0 for (yu, lu, hu) in z_used):
+                        fallback = yk
+                        break
+                if fallback is not None:
+                    pts = [(x1, fallback), (x2, fallback)]
+                    z_used.append((fallback, min(x1, x2), max(x1, x2)))
+                if pts:
+                    break
+            if pts is None:
+                # rule 11: a downstream cord has exactly two break points. No free Z: keep the one in the gap above the target;
+                # `metrics` counts it as a cord over a box, so this layout loses against one that has none.
+                ym = row_top[dn.rank] - (row_top[dn.rank] - row_top[dn.rank - 1] - row_h[dn.rank - 1]) / 2
+                pts = [(x1, ym), (x2, ym)]
             by_line[e]["midpoints"] = [float(snap(v)) for p in pts for v in p]
     # ---- window
     rect = patcher.get("rect", [60.0, 80.0, 600.0, 400.0])
@@ -682,8 +885,8 @@ def cord_points(pl, by_id):
     sr, dr = s["patching_rect"], d["patching_rect"]
     so, no = pl["source"][1], max(1, s.get("numoutlets", 1))
     di, ni = pl["destination"][1], max(1, d.get("numinlets", 1))
-    sx = sr[0] + (3.5 if no <= 1 else (sr[2] - 7.0) * so / (no - 1) + 3.5)
-    dx = dr[0] + (3.5 if ni <= 1 else (dr[2] - 7.0) * di / (ni - 1) + 3.5)
+    sx = sr[0] + (PORT_INSET if no <= 1 else (sr[2] - 2 * PORT_INSET) * so / (no - 1) + PORT_INSET)
+    dx = dr[0] + (PORT_INSET if ni <= 1 else (dr[2] - 2 * PORT_INSET) * di / (ni - 1) + PORT_INSET)
     pts = [(sx, sr[1] + sr[3])]
     m = pl.get("midpoints")
     if m:
@@ -698,6 +901,21 @@ def seg_cross(a, b, c, d):
     d1, d2 = ccw(a, b, c), ccw(a, b, d)
     d3, d4 = ccw(c, d, a), ccw(c, d, b)
     return (d1 * d2 < 0) and (d3 * d4 < 0)
+
+
+def cords_over_boxes(patcher, by_id, lines):
+    """Cords with a segment that runs over a box other than their own two ends (rule 10)."""
+    n = 0
+    for pl in lines:
+        pts = cord_points(pl, by_id)
+        for i, b in by_id.items():
+            if i in (pl["source"][0], pl["destination"][0]) or "patching_rect" not in b:
+                continue
+            r = b["patching_rect"]
+            if any(segment_hits_rect(a[0], a[1], c[0], c[1], r[0], r[1], r[2], r[3]) for a, c in zip(pts, pts[1:])):
+                n += 1
+                break
+    return n
 
 
 def metrics(patcher):
@@ -721,7 +939,7 @@ def metrics(patcher):
         cords.append(pts)
         s_, d_ = by_id[pl["source"][0]], by_id[pl["destination"][0]]
         if d_["patching_rect"][1] < s_["patching_rect"][1] + s_["patching_rect"][3] and "midpoints" not in pl:
-            if (pl["destination"][0], pl["source"][0]) not in pairset and not (port_kind(s_) and port_kind(d_) and s_["patching_rect"][1] == d_["patching_rect"][1]):
+            if not (port_kind(s_) and port_kind(d_) and s_["patching_rect"][1] == d_["patching_rect"][1]):
                 upward += 1
     crossings = 0
     for i in range(len(cords)):
@@ -733,7 +951,41 @@ def metrics(patcher):
                         hit = True
             if hit:
                 crossings += 1
-    return overlaps, crossings, upward
+    return overlaps, crossings, upward + bad_bends(patcher) + cords_over_boxes(patcher, by_id, lines)
+
+
+def bad_bends(patcher):
+    """Cords with a bend that breaks rule 11: a segment that is neither horizontal nor vertical, or more than four break points."""
+    by_id = {e["box"]["id"]: e["box"] for e in patcher.get("boxes", []) if "patching_rect" in e["box"]}
+    n = 0
+    for ln in patcher.get("lines", []):
+        pl = ln["patchline"]
+        if "midpoints" not in pl or pl["source"][0] not in by_id or pl["destination"][0] not in by_id:
+            continue
+        pts = cord_points(pl, by_id)
+        if len(pts) - 2 > 4 or any(abs(a[0] - b[0]) > 1.0 and abs(a[1] - b[1]) > 1.0 for a, b in zip(pts, pts[1:])):
+            n += 1
+    return n
+
+
+def overlapping_segments(patcher):
+    """Pairs of cords with a horizontal or vertical segment on the same line that run along each other (rule 11)."""
+    by_id = {e["box"]["id"]: e["box"] for e in patcher.get("boxes", []) if "patching_rect" in e["box"]}
+    cords = [cord_points(ln["patchline"], by_id) for ln in patcher.get("lines", [])
+             if ln["patchline"]["source"][0] in by_id and ln["patchline"]["destination"][0] in by_id]
+    n = 0
+    for i in range(len(cords)):
+        for j in range(i + 1, len(cords)):
+            hit = False
+            for a in range(len(cords[i]) - 1):
+                for b in range(len(cords[j]) - 1):
+                    (x1, y1), (x2, y2), (x3, y3), (x4, y4) = cords[i][a], cords[i][a + 1], cords[j][b], cords[j][b + 1]
+                    if abs(x1 - x2) < 0.5 and abs(x3 - x4) < 0.5 and abs(x1 - x3) < 1.0:
+                        hit = hit or min(max(y1, y2), max(y3, y4)) - max(min(y1, y2), min(y3, y4)) > 1.0
+                    if abs(y1 - y2) < 0.5 and abs(y3 - y4) < 0.5 and abs(y1 - y3) < 1.0:
+                        hit = hit or min(max(x1, x2), max(x3, x4)) - max(min(x1, x2), min(x3, x4)) > 1.0
+            n += hit
+    return n
 
 
 def check_one(patcher, name, report):
@@ -742,8 +994,9 @@ def check_one(patcher, name, report):
         if "patcher" in b:
             check_one(b["patcher"], name + " > " + (b.get("text") or b.get("maxclass")), report)
     o, c, u = metrics(patcher)
+    o += 0
     rect = patcher.get("rect", [0, 0, 0, 0])
-    report.append((name, len(boxes), o, c, u, int(rect[2]), int(rect[3]), 0))
+    report.append((name, len(boxes), o, c, u, int(rect[2]), int(rect[3]), overlapping_segments(patcher)))
 
 
 def svg_one(patcher, path):
@@ -819,8 +1072,8 @@ def main(argv):
         after = []
         check_one(data["patcher"], os.path.basename(f), after)
         for b, a in zip(before, after):
-            print("%-60s boxes %3d  overlaps %3d>%3d  crossings %3d>%3d  upward %3d>%3d  window %dx%d > %dx%d" % (
-                b[0][:60], b[1], b[2], a[2], b[3], a[3], b[4], a[4], b[5], b[6], a[5], a[6]))
+            print("%-60s boxes %3d  overlaps %3d>%3d  crossings %3d>%3d  upward %3d>%3d  overlapping segments %d>%d  window %dx%d > %dx%d" % (
+                b[0][:60], b[1], b[2], a[2], b[3], a[3], b[4], a[4], b[7], a[7], b[5], b[6], a[5], a[6]))
         for name, what, b_, a_ in log:
             if what == "kept":
                 print("   KEPT   %-70s before %s  new would be %s" % (name[:70], b_, a_))

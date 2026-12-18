@@ -16,14 +16,16 @@ No published Max layout rule set for Claude Code was found.
 
 ## Scope
 
-- Applies to patchers I (Claude) create or insert objects into, and to imports.
+- Applies to every patcher I (Claude) create or insert objects into: new models, abstractions,
+  subpatchers and bpatchers, help patchers, integration test patchers and tools, as well as imports
+  from the previous version of Jamoma. Nothing in the rules is specific to imports.
 - **Author-edited patchers are never re-laid out.** Only objects I added are placed
   by these rules, next to what they connect to. Anything saved by hand in Max stays.
 - **The rules apply to every patcher, not only the top-level one**: the inside of every
   subpatcher (`p`), bpatcher and abstraction is laid out by the same rules (rows by
   longest path, aligned columns, straight cords, gaps, crossings). Encapsulating is
   never a way to hide a mess.
-- Presentation layouts are never touched; these rules are for patching mode.
+- Presentation layouts are never touched; these rules are for patching mode (views with a `j.ui`: rule 36).
 
 ## Constants
 
@@ -31,28 +33,49 @@ Every measure in these rules is a named constant. The values below are proposals
 fixed numbers: change a value here (or in the layout tool's one constants module, which
 must match this table) and every rule and check follows. Rules and checks use the names.
 
+**A distance defined by a constant is a recommendation, not the highest priority.** The gaps
+(`MIN_GAP_V`, `MIN_GAP_H`, `ROW_PITCH`, `CHAIN_GAP`, `FAN_IN_ROWS`, ...) give the normal spacing; they
+yield to what the layout needs, first of all alignment (rule 3) and straight cords (rule 5), and a gap
+may be larger where cords, comments or a staircase need the room.
+
 | Name | Value | Meaning |
 |---|---|---|
 | `GRID` | 2 px | all added objects snap to this grid |
 | `BOX_HEIGHT` | 22 px | height of an object box |
 | `BOX_PADDING` | 8 px | added to the text width of a box (Fix Width) |
 | `ROW_PITCH` | `BOX_HEIGHT` + `MIN_GAP_V` | distance from one row to the next (also the vertical step of a staircase) |
-| `MIN_GAP_V` | 22 px | vertical gap between rows; also the smallest vertical gap kept in an existing patch |
-| `MIN_GAP_H` | 14 px | smallest horizontal gap kept in an existing patch |
+| `MIN_GAP_V` | 22 px | vertical gap between rows; the normal vertical gap |
+| `PAIR_GAP_V` | 12 px | vertical gap between the two objects of a two-way pair, or a GUI object and the object that carries its value to the model (rule 12) |
+| `MIN_GAP_H` | 14 px | normal smallest horizontal gap |
 | `COMMENT_GAP` | 8 px | gap between a comment and what it describes |
 | `WINDOW_MAX_W` | 1200 px | widest patcher window |
 | `WINDOW_MAX_H` | 800 px | tallest patcher window |
+| `UI_GAP` | 64 px | space between a `j.ui` at (0, 0) and the first row of the patch below it (rule 36) |
+| `HELP_LEFT` | 25 px | left edge of the content of a help patcher, below its header at (10, 10) (rule 37) |
+| `FAN_OUT_DROP` | 50 px | least drop of a diagonal cord from outlet to inlet, however short its span (rule 37) |
+| `LONG_DIAGONAL_RATIO` | 10 | an unsegmented diagonal drops at least its horizontal distance divided by this (and `FAN_OUT_DROP`), so the curve Max draws does not bend up again (rule 37) |
 | `WINDOW_MARGIN` | 20 px | space between the content and the window edge |
+| `PORT_INSET` | 9.5 px | distance of the outermost inlet or outlet's centre from the box edge (measured in Max 9 at 100 %: 9.5 px, not the 3.5 of half a port). It decides which box position makes a cord straight when a left port meets a right port |
 | `STRAIGHT_TOLERANCE` | 20 px | a cord this close to vertical, but not vertical, is reported |
 | `LONGEST_CORD_ROWS` | 4 | longest cord, in rows |
-| `CHAIN_GAP` | 16 px | vertical gap between the elements of a single parameter chain (14 to 18 in `alphablend%.model`) |
+| `CHAIN_GAP` | 16 px | vertical gap between the elements of a single parameter chain (usually 14 to 18 px) |
 | `FAN_IN_ROWS` | 2 | rows of free space above an object that several cords run into diagonally |
-| `LONG_ATTRIBUTE_WIDTH` | 300 px | fixed width of `j.parameter`, `j.message`, `j.return` and `j.model` boxes with long attribute lists (they wrap) |
+| `LONG_ATTRIBUTE_WIDTH` | 300 px | width at which boxes with long attribute lists wrap (a box with shorter text stays as it is) |
 | `ENCAPSULATE_ABOVE` | 25 | objects in a patcher before encapsulation is suggested |
+| `ENCAPSULATE_GROUP` | 5 | objects in a group with one clearly defined task before it is a candidate for encapsulation (the forum rule of thumb; a proposal) |
 | `MAX_CROSSINGS` | 3 | most cord crossings in one patcher |
-| `MAX_SEND_RECEIVE` | 6 | most `s`, `r`, `send`, `receive` in one patcher |
+| `MAX_SEND_RECEIVE` | 6 | most named sends and receives in one patcher |
 
 ## Rules
+
+**How to read them.** The rules describe the ideal and many of them are fuzzy on purpose. What
+they serve is one thing: a reader sees at once how the flow runs. A simple patcher can meet every
+rule. A more complex one, where several independent signals or settings have to be coordinated,
+cannot, and then a compromise that keeps the flow readable is
+right: a long diagonal that is the best option, a branch that stands beside the main chain
+instead of in it, more vertical space than the minimum, or a crossing. Take the compromise
+that makes the flow easiest to follow, and prefer the rule that is listed first when two rules
+conflict (rule 3 before rule 10, for instance).
 
 ### Flow
 
@@ -60,8 +83,75 @@ must match this table) and every rule and check follows. Rules and checks use th
 
 **Rule 2.** Parallel chains run **left to right**, in the order of the inlets they serve.
 
-**Rule 3.** **Ports of a subpatcher.** A patch that is used as a subpatcher, abstraction or
-bpatcher has its `inlet` objects in one row at the top and its `outlet` objects in
+### Alignment and cords
+
+**Rule 3.** **The general principle, one of the most important rules: a sequence of objects
+where one feeds the next is left-aligned.** A straight vertical cord is the clearest way to show that a signal trickles down, so the whole guide aims at as many of them as possible. Each object shares its **left edge** with the object
+that feeds it, so the cord between them is a straight vertical line. This holds everywhere:
+the spine (rule 4), the input columns (rule 8), an `inlet` and the `j.in` it feeds, a `j.out` and
+the `outlet` it feeds. The only places to consider an exception are the two cases of rule 5: an
+outlet other than the first that connects to a downstream object, and the first outlet that
+connects to an inlet other than the first. A slanted cord there looks worse than a box moved
+sideways, so the exception is also a straight vertical cord (the outlet directly above the
+inlet), not a slant.
+
+**Rule 4.** **The spine.** Where one chain carries the flow, the objects of the main chain that ends in `j.out` (and the first
+`outlet`) stand in **one column on the left of the patcher**, aligned on their **left edge**,
+with straight cords. Align on the left edge, not on the centre: the widths differ. Chains of
+rule 6 join this column from above. A patcher does not always have such a chain: where several
+equal branches have to be coordinated (several independent signals or settings that together
+decide one result), they stand as parallel
+columns, and the chain that joins them stands beside them, not necessarily on the left. The inputs stand to the right of the spine and their cords
+run down and to the left into it (rule 6).
+A section that **fans out and is then collected again** has its spine on the left: the object that starts the
+fan-out, the first branch and the object that collects them stand in one column, and the collecting object goes at the foot of
+that spine, not centred under the fan. The other branches reach it as a fan-in (rule 6).
+When a branch hangs from the **right-hand output** of the object that starts it (for instance a chain that hangs from the second outlet of an object),
+the column of what follows is the one of that branch: the objects below the branch stand at its x, and the **direct cord**
+of the first outlet reaches the collecting object as a **Z cord** (rule 11) whose horizontal run lies just above it, in the gap between
+rows. Do not run a diagonal there. Where two chains share one parameter, each chain has its own column, and the objects of the second
+stand **staggered down** (about 10 px) from the first so that the horizontal runs of their cords lie in separate lanes and never overlap.
+
+**Rule 5.** **Straight cords: the exceptions to rule 3.** Within a row, if an outlet other than the first
+connects to a downstream object, or an object connects to an inlet other than the first, consider
+placing the objects so that the cord becomes a straight vertical line (the inlet
+directly below the outlet). A cord from the first outlet to the first inlet follows
+rule 3. A wide object can be moved sideways to make this possible. The width of an object can
+also be set (widened or narrowed) so that its ports line up with those it is connected to: a narrow object with several outlets
+is widened so that its outlets are as far apart as their targets, and the object that receives
+several cords from one source (for example an object with three inlets under an object with three outlets) is
+widened so that its inlets stand directly under the outlets. All the cords are then straight
+vertical lines.
+This works in both directions: the **receiving** object is widened too, so that its right-hand inlet stands under the outlet that
+feeds it (a receiver made 142 or 163 px wide so that its second inlet is directly under the outlet of a wide object).
+
+**Rule 6.** **Fan-in.** Several cords that run into one object from different columns come
+in diagonally from the side. Leave a vertical gap above that object of at least `FAN_IN_ROWS`
+rows, so that no diagonal runs over a box (rule 10). The more cords come in, the more room they
+need, so the gap grows with their number.
+
+A **single parameter chain** (one parameter and its helper objects,
+and the one object it feeds) is the simplest case: it stands directly above that object, in its
+column (rules 3, 4). The gaps inside the chain are tight, `CHAIN_GAP`, and the gap to the fed
+object is the fan-in gap. A chain is never a diagonal from the top of the patcher.
+
+**Rule 7.** **Staircase, for fan-in and for fan-out.** Where several cords meet at one object
+(**fan-in**) or leave one object for several (**fan-out**), the objects at the many end can stand
+as a **staircase**: each one a step lower and a step to the right of the one before, each step
+`MIN_GAP_H` to the side and `ROW_PITCH` lower. The cords then run down and to the left (fan-in:
+the sources step down to the right, the object they feed is below and to the left of the last
+step) or down and to the right (fan-out: the source is at the top left, the targets step up to
+the right, so the cords fan out without crossing). Without a staircase, the objects at the many end stand in a row centred under (or over) the single one. The cord of the first object to the single
+object is straight (rule 3); the others are diagonals, a deliberate exception to rule 5. A
+staircase never crosses a cord and never runs over a box, uses little width, and may be
+**mirrored** (each step to the left of the one before) when the single object is on the right.
+Choose the side the single object is on. The steps are all the same size and direction. The
+alternative for several parameter chains, which takes much more width, is aligned columns to the
+right of the main chain, each in the row of the object it feeds.
+*(Drawn by the author: a fan-out of five and a fan-in of five.)*
+
+**Rule 8.** **Ports.** Any patch that has ports (a model, abstraction, subpatcher, bpatcher, a help
+or test patcher that is used inside another) has its `inlet` objects in one row at the top and its `outlet` objects in
 one row at the bottom. The same goes for `j.in`, `j.in~`, `j.out` and `j.out~`.
 Every `inlet` and `outlet` has its **comment** attribute set.
 Every `j.in`, `j.in~`, `j.out` and `j.out~` has a **descriptive name** of what comes in
@@ -70,230 +160,270 @@ one; until then in a comment above the port.
 
 - **`j.in` and `j.out` always sit in fixed bands**: the `j.in` objects in one row at
   the top, the `j.out` objects in one row at the bottom, in the order of their
-  numbers, left to right.
-- **`j.model` sits directly above its own `outlet`** (the info outlet), with the same left edge,
-  and its cord is a straight vertical line. It stands to the right of the input columns
-  (rule 9c), never parked anywhere else. *(From the hand-made layout of `alphablend%.model`.)*
-- **`j.parameter`, `j.message` and `j.return` have no band.** They sit with the
-  objects they set or report, like any other object (rows and columns, rule 12 for
-  parameter chains).
+  numbers, left to right. The `j.in` row is directly below the `inlet` row (an `inlet` and the
+  `j.in` it feeds are aligned, rule 3), and the `j.out` row directly above the `outlet` row.
+  Each input is one column (the `inlet`, its `j.in` and the first object after it), the columns
+  run in the order of the inputs, and the first objects of all the columns (the `j.in` objects
+  and the top of a chain) are top-aligned in one row.
+  Other objects have no band: they follow the ordinary rules
+  (rows and columns, rules 6 and 7 for parameter chains).
+- **The object that describes the model sits directly above its own `outlet`** (the info outlet), with the same left edge,
+  and its cord is a straight vertical line. It stands to the right of the input columns,
+  never parked anywhere else. Its height is free: it stands low in the patch, in the free corner beside the chains, not in the top row
+  (in the lower right over its outlet reads best; the tool puts it at the top for now).
 
-**Rule 4.** **No cord runs upward**, except real feedback. A feedback cord is a **segmented
+**Rule 9.** **No cord runs upward**, except real feedback. A feedback cord is a **segmented
 patch cord**, routed to the right of (or, if there is no room, to the left of) the
 objects in between, so that it never runs over another object.
 
-**Rule 4b.** **No forward cord runs over a box.** A cord that skips one or more rows is either
-straight (rule 10), a diagonal into a fan-in (rule 10b) or a staircase (rule 12b), or it is
+**Rule 10.** **No forward cord runs over a box.** This is the preferred layout, but it can be hard to reach, so it has a lower priority than rule 3: where keeping the chain left-aligned means a cord has to run over a box, rule 3 wins. A cord that skips one or more rows is either
+straight (rule 5), a diagonal into a fan-in (rule 6) or a staircase (rule 7), or it is
 **segmented**: it leaves its outlet downward, turns into a vertical **lane** beside the rows it
-spans, at least `MIN_GAP_H` from any box, and turns back at its target. Lanes of different
+spans, at least `MIN_GAP_H` from any box, and turns back at its target. With the two break points of rule 11 that lane is the vertical run below the outlet or above the inlet. Lanes of different
 cords do not share the same x. A diagonal that would pass over a box is not allowed.
 
-**Rule 5.** **Two-way pairs.** When a `j.list2parameter` is connected in both directions with a
-`j.parameter @type array` (or similar), it sits to the left of the `j.parameter`.
-In the same way a GUI object that is connected in both directions with a `j.remote`
-(or similar) sits to the left of the `j.remote`. This is not feedback, so rule 4 does
-not apply to these cords.
+**Rule 11.** **Segmented cords: every segment is horizontal or vertical, never diagonal.** An
+odd number of break points would force a diagonal segment, so the number is always even.
+A cord is bent or segmented mainly where it has to cross other cords; where nothing is crossed it
+stays straight (rule 3). It is not a strict rule, but it is where a bend makes the patcher easier to read.
+Two segmented cords never overlap, and the position of each segment is chosen so that the cord is
+easy to follow, by eye.
+- A segmented cord to a **downstream** object has **exactly two break points**: down from the
+  outlet, across in the gap between two rows, down into the inlet (a Z). The vertical runs are
+  straight below the outlet and straight above the inlet, so those two columns must be free of
+  other boxes. Where they are not, move the boxes (rule 3) or encapsulate; do not add break points.
+- A **feedback** cord, which goes back up (rule 9), has **exactly four break points**: down from
+  the outlet, across to the lane beside the objects in between, up the lane, across, down into
+  the inlet.
+*(Drawn by the author: the Z of a downstream cord and the loop of a feedback cord.)*
 
-**Rule 6.** **Trigger fan-out.** The targets of a `t` stand in the order of its outlets, left to
+**Rule 12.** **Two-way pairs.** When two objects are connected in both directions (a GUI object and the object that carries its value to the model, a
+converter and the object it fills, or similar), the one that is acted on (the GUI object, the
+converter) stands first and the other directly below it, shifted sideways only so that the cord between them is a **straight
+vertical line** (rule 5; the boxes may overlap in width, they do not touch because they are in different rows). The cord back is
+a feedback cord with four break points (rule 11): down from the outlet, across to a lane beside the pair, up, across above the
+first object and down into its inlet. Do not give up the vertical cord to put one object beside the other.
+The cord between the two is short and says nothing more than "these belong together", so the vertical gap between them may shrink to
+`PAIR_GAP_V` (12 px) instead of `MIN_GAP_V`; this holds for a GUI object and the object that carries its value in a view.
+
+**Rule 13.** **Fan-out.** The targets of an object with several outlets stand in the order of its outlets, left to
 right, so the cords do not cross. The outlets fire right to left, so what must
-happen first is on the right. The `t` box is **made wide enough** that each outlet
-sits directly above its target, so the cords are straight (rule 10); a narrow
-`t b b b` is widened by setting its box width.
+happen first is on the right. The box is **made wide enough** that each outlet
+sits directly above its target, so the cords are straight (rule 5); a narrow
+box is widened by setting its width. Where the targets are the inlets of one object,
+that object can be widened instead (or as well) so that its inlets stand under the outlets.
 
 ### Rows and columns
 
-**Rule 7.** An object's **row** is the length of its longest path from an inlet.
-Row pitch = `ROW_PITCH`.
+**Rule 14.** An object's **row** is the length of its longest path from an inlet.
+Row pitch = `ROW_PITCH`. Objects with the same purpose (the same kind of object doing the same job in parallel
+branches) stand in the same row, even where the longest path puts them
+in different ones. `ROW_PITCH` is a minimum: add vertical space wherever it keeps a cord from
+running over or close to a box, or keeps crossing cords from clogging the patcher.
 
-**Rule 8.** Within a row, objects are ordered by the average x of the objects they receive
+**Rule 15.** Within a row, objects are ordered by the average x of the objects they receive
 from (keeps crossings low).
 
-**Rule 9.** A single child sits directly under its parent. A fan-out is centred under its source.
-
-**Rule 9b.** **The spine.** The objects of the main chain that ends in `j.out` (and the first
-`outlet`) stand in **one column on the left of the patcher**, aligned on their **left edge**,
-with straight cords. Align on the left edge, not on the centre: the widths differ. Chains of
-rule 12c join this column from above.
-
-**Rule 9c.** **One column per input.** Each `inlet`, its `j.in` and the first object after it
-share one left edge, and the columns run left to right in the order of the inputs. The inputs
-stand to the right of the spine and their cords run down and to the left into it (rule 10b).
-
-**Rule 9d.** **The first row.** The first objects of all the columns (the `j.in` objects and
-the top of a chain, for instance `j.parameter`) are top-aligned in one row, below the row of
-`inlet` objects.
-
-**Rule 10.** **Straight cords.** Within a row, if an outlet other than the first connects to a
-downstream object, or an object connects to an inlet other than the first, consider
-placing the objects so that the cord becomes a straight vertical line (the inlet
-directly below the outlet). A cord from the first outlet to the first inlet follows
-rule 9. A wide object can be moved sideways to make this possible; a narrow `t` or
-`route` can be widened so that its outlets are as far apart as their targets.
-
-**Rule 10b.** **Fan-in.** Several cords that run into one object from different columns come
-in diagonally from the side. Leave a vertical gap above that object of at least `FAN_IN_ROWS`
-rows, so that no diagonal runs over a box (rule 4b). *(In `alphablend%.model` the gap above
-`jit.gl.pix` is about 94 px for three cords.)*
-
-**Rule 11.** Positions snap to a **`GRID`**.
+**Rule 16.** Positions snap to a **`GRID`**.
 
 ### Side chains and labels
 
-**Rule 12.** **Parameter chains** (`prepend param ...`, `unpack`, and similar) are laid out in one
-of two ways, and the whole parameter part is also a candidate for encapsulation
-(rule 18).
+**Rule 17.** A comment sits directly above or to the left of what it describes, at `COMMENT_GAP`. A comment never shares a row with an unrelated object.
 
-- **a. Columns:** aligned columns to the right of the main chain, each in the same
-  row as the object it feeds. Takes much horizontal space.
-- **b. Staircase** (preferred when several chains feed the same object): the chains
-  are staggered diagonally, each one a step lower and a step to the right of the one
-  before, with the object they feed below and to the left of the last step. The
-  cords then run down and to the left, never cross each other and never run over a
-  box. Each step is `MIN_GAP_H` to the side and `ROW_PITCH` lower than the one before.
-  Example: six `p parameter` boxes, all feeding one `p` at the bottom left. It uses
-  little width. The diagonal cords are a deliberate exception to rule 10. The staircase may
-  be **mirrored**: each step to the left of the previous one, with the object they feed below and to the right of the last step. Choose the
-  side the object they feed is on, so that no cord runs over a box.
-
-- **c. A single chain** (one parameter, its helpers such as `zl compare` and
-  `prepend param ...`, and one object it feeds) stands **directly above the object it feeds,
-  in that object's column** (rule 9b), each element under the previous one with the same left
-  edge. The gaps inside the chain are tight, `CHAIN_GAP`; the gap from the last element to the
-  fed object is as long as the fan-in of that object needs (rule 10b). It is never a diagonal
-  from the top of the patcher. *(From `alphablend%.model`.)*
-
-**Rule 13.** A comment sits directly above or to the left of what it describes, at `COMMENT_GAP`. A comment never shares a row with an unrelated object.
-
-**Rule 13b.** **Sections are marked with heading comments**: in a
+**Rule 18.** **Sections are marked with heading comments**: in a
 patcher with more than one section (ports, parameters, processing, output, and so on) a short
-comment above the first object of each section names it, placed by rule 13. No colour
+comment above the first object of each section names it, placed by rule 17. No colour
 panels and no empty space as the only marker. A section that has been encapsulated is
 named by its `p` instead.
 
-**Rule 14.** Box widths follow Fix Width (see the box-width rule: ceil(Arial 12 text width) + `BOX_PADDING`).
+**Rule 19.** Box widths follow Fix Width (see the box-width rule: ceil(Arial 12 text width) + `BOX_PADDING`).
 
-Exception: **boxes with long attribute lists** (`j.parameter`, `j.message`, `j.return`,
-`j.model`) are given a fixed width and wrap (Max wraps only at the box width, so each
+Exception: **boxes with long attribute lists** are given a fixed width and wrap (Max wraps only at the box width, so each
 attribute cannot be forced onto a new line; choose the width so that attributes mostly
 start a line). The existing patchers mostly use 120 to 160 px (4 to 10 lines). A one-line box of such an
-object would be up to 960 px wide (`j.parameter saturation ...` in `brcosa%.model`).
-The fixed width is `LONG_ATTRIBUTE_WIDTH` = 300 px, as a minimum: **choose the width so that the
-box wraps to at most 2 or 3 lines** (in `alphablend%.model` the `j.model` is 396 px wide, 2 lines,
-and the `j.parameter` 270 px, 3 lines).
+object would be up to about 960 px wide.
+The width is `LONG_ATTRIBUTE_WIDTH` = 300 px: a box whose text on one line would be wider than that is set to 300 px
+and wraps; a box with shorter text keeps its own width. 300 px is the width such a box wraps at, not a minimum
+and not a target to widen to. **A box wraps to at most 3 lines**: if 300 px would give more, make it wider
+only as far as is needed to get to 3 lines. The tool does this, and writes the matching `linecount`: Max sizes a wrapping box from its `linecount`, not from the width
+stored in the file, so a stored width that is too narrow for the `linecount` makes the box wider than the file says.
+A box that stands **between parallel chains** may be made narrower than 300 px, and so wrap to more than 3 lines, where that is
+what keeps the ports of the chains in line (a box of 130 px between two columns). Straight cords come first.
 
 ### Size and encapsulation
 
-**Rule 15.** **The patch fits on the screen**: ideally the whole patcher is visible without
+**Rule 20.** **The patch fits on the screen**: ideally the whole patcher is visible without
 scrolling. Window at most `WINDOW_MAX_W` wide (as in the test patchers) and `WINDOW_MAX_H` tall.
-Nothing sits outside the window. A row too wide for the window wraps, or the
-patch is encapsulated (rules 16 to 18). The window is the content plus `WINDOW_MARGIN`.
+Nothing sits outside the visible patching area. A row too wide for the window wraps, or the
+patch is encapsulated (rules 21 to 23). The window is the content plus `WINDOW_MARGIN` on every side, (measured in Max 9: the toolbars lie outside the stored rectangle, which is the
+patching area). The size of every box counts, so the stored width and `linecount` of a wrapping box must agree (rule 19): Max
+sizes it from the `linecount`, and a box stored narrower than it is drawn sticks out of the window.
 
-**Rule 16.** **Consider encapsulation when a patcher has more than `ENCAPSULATE_ABOVE`
-objects** (not counting comments, ports and toggles). The value is 25;
+**Rule 21.** **Consider encapsulation when a patcher has more than `ENCAPSULATE_ABOVE`
+objects** (not counting comments, ports and toggles), **or when the other rules cannot fit it into the
+window** (`WINDOW_MAX_W` x `WINDOW_MAX_H`, rule 20). The value is 25;
 the check only reports, it does not block. *(The Max forum rule of thumb is "a group of five or more
 objects that do one task".)*
 
-**Rule 17.** **A group of objects that fulfils one specific task** is a candidate for a
-subpatcher, however few the objects are, if the task has a name worth reading.
+**Rule 22.** **A group of objects that jointly performs a clearly defined task within the patch**
+is a candidate for a subpatcher, provided the group has at least `ENCAPSULATE_GROUP` objects (not
+counting comments and ports) and the task has a name worth reading. This applies in any patcher,
+also one with fewer than `ENCAPSULATE_ABOVE` objects.
 
-**Rule 18.** **Parameter chains** are good candidates for encapsulation.
+**Encapsulation also makes a patch smaller, not only simpler.** A patcher that is too wide or too tall for the
+window when its boxes are laid out by the rules (for instance because several wide boxes, such as long
+boxes with attribute lists, have to stand side by side) is shortened by replacing the group that takes the most
+width or height with one `p` box. Pick the group by its size on the page, and by how few cords it has to the rest:
+ideally one inlet and one outlet. The cords that ran from many objects into one object then meet at the
+subpatcher's outlet. The subpatcher is laid out by the same rules, and its own window is held to the same limits
+(rule 20); encapsulating is never a way to hide a mess (Scope). Do not encapsulate to save space if the patch would
+fit anyway, and do not shrink a box below its rule 19 width instead.
 
-**Rule 19.** **Names of subpatchers use underscores, not camelCase**, and say what the task is:
+**Rule 23.** **Parameter chains** are good candidates for encapsulation.
+
+**Rule 24.** **Names of subpatchers use underscores, not camelCase**, and say what the task is:
 `p set_alpha_mode`, not `p setAlphaMode` or `p stuff`. *(Applies to `p`, bpatcher
 and abstraction names; the file names of abstractions too.)*
 
 ### Inserting into an existing patcher
 
-**Rule 20.** A new object goes **beside the object it connects to**, not appended at the bottom.
-The result must follow all these rules. This often means that the part of the patch
-after the insertion is **moved farther down** (or to the right) as one block, keeping
-its relative layout. Only for patchers that are mine; see Scope.
+**Rule 25.** A new object is placed where the rules above would put it, as if the patch were laid
+out from scratch. In a chain it goes directly below the object that feeds it, on the same left
+edge, and the part of the patch after the insertion moves down as one block, keeping its relative
+layout. A side branch goes to the next free column on the right. It is never appended at the
+bottom just because there is room. The existing gaps are only recommendations (see Constants), so
+they may change to fit the insertion. Only for patchers that are mine; see Scope.
 
-**Rule 21.** Keep the existing gaps (at least `MIN_GAP_V` vertical, `MIN_GAP_H` horizontal), unless the patch
-clearly improves by changing them.
+Inserting is a new layout of the part it touches, worked out with the rules and checked by eye, never
+a search for the positions with the fewest crossings. The general patterns:
+
+- **Straight verticals first.** Every cord that can be a straight vertical is one (rules 3 and 5). To
+  get there, make an object wider (an object with several outlets, or the receiver of several cords)
+  until each outlet stands over the inlet it feeds. Width is cheap; bends are not.
+- **A new object stands directly under the outlet that feeds its first inlet**, one row below the
+  object that feeds it. Further inputs come from their own columns, left to right in the order of
+  the inlets they feed, each object that splits a value standing directly under its source.
+- **Cords that must be diagonal get room.** A diagonal returns to the side of the chain it joins and
+  has a real drop (`FAN_OUT_DROP`, `LONG_DIAGONAL_RATIO`). More vertical space between rows is the
+  usual cure: it lets a cord cross another without touching a box, and makes each path easy to
+  follow with the eye. Crossing a cord is better than running over a box.
+- **Room is made, not found.** If an insertion needs another row, everything below it moves down
+  together, as one block, and the window grows. Other chains are not squeezed.
+- **Look before reporting.** Run the check, then look at the picture of the patcher and ask whether
+  every cord is easy to follow. A count of crossings is not that.
 
 ### Initialisation and waiting (important for tests)
 
-**Rule 22.** **No timed wait for initialisation, opening or closing.** A patcher gets its order from
-the flow of messages: triggers (right to left), a ready signal, or `deferlow`. A
-`delay` that makes a test pass only on a fast computer waits for the wrong event.
+**Rule 26.** **No timed wait for initialisation, opening or closing.** A patcher gets its order from
+the flow of messages: an object that fires its outlets in a fixed order, a ready signal, or a deferred step. A
+timed wait that makes a test pass only on a fast computer waits for the wrong event.
 
-**Rule 23.** **Ready signals**, to start something when the thing it needs is there:
+**Rule 27.** **Ready signals**, to start something when the thing it needs is there:
 
-- `j.initialized`: a model is initialised (the bang is deferlowed);
-- `j.init`: two bangs, when a model starts to initialise and when all `j.parameter`
-  and submodel defaults are recalled;
-- `loadbang`: the patcher itself is loaded, nothing more;
-- `dspstate~`: audio is running (only where audio matters).
+- **The model is initialised** (the signal is deferred);
+- **The model starts to initialise, and all its parameter and submodel defaults are recalled** (two signals);
+- **The patcher itself is loaded**, nothing more;
+- **Audio is running** (only where audio matters).
 
 Order of events when a patcher opens, from the Cycling '74
 [patcher lifecycle](https://docs.cycling74.com/userguide/patcher_lifecycle/) page:
 objects are created; cords are connected (only after every object exists, so output
-while objects are created may go nowhere); parameter-mode objects output; `pattr`
-`@autorestore` restores; `loadmess` and `loadbang`; `live.thisdevice` (the same as
-`loadbang` outside Max for Live); the window is made and active objects output;
-`patcherargs` output (deferred until the window is ready); `dspstate~` last. Within
-each phase a subpatcher comes before its parent. The page itself advises making no
-assumption about the order and using `trigger` to make it explicit.
+while objects are created may go nowhere); stored values are restored; the load signals fire;
+the window is made and active objects output; objects with deferred output speak once the window is ready;
+the audio signal comes last. Within each phase a subpatcher comes before its parent. The page itself
+advises making no assumption about the order and making it explicit with an object that fires its outlets in order.
 
-**Rule 24.** **Work that Max or an object has put off** (binding at load, the reaction to a new or
-deleted object) is waited for with `deferlow`, one for each time the work is put off.
-It is not waited for with a `delay`.
+**Rule 28.** **Work that Max or an object has put off** (binding at load, the reaction to a new or
+deleted object) is waited for with a deferred step, one for each time the work is put off.
+It is not waited for with a timed wait.
 
-**Rule 25.** **`delay`, `del` and `pipe` are only for an assertion about a process that unfolds
+**Rule 29.** **A timed wait is only for an assertion about a process that unfolds
 over time** (a ramp, the network, a message handed to the scheduler thread). The
 box has a comment next to it that says why, and the time is worked out from the
 process (the ramp time plus a stated margin), not a round number found by trying.
 
-**Rule 26.** **Opening and closing of patchers** (a test that loads, closes or recreates a patcher)
+**Rule 30.** **Opening and closing of patchers** (a test that loads, closes or recreates a patcher)
 waits for the event that says it is done, not for a time. Opening: the events of
-rule 23, the one that matches what the test needs (work that is deferred to the
-window phase, such as `patcherargs`, comes after `loadbang`). Closing: `closebang`
+rule 27, the one that matches what the test needs (work that is deferred to the
+window phase comes after the load signal). Closing: the close signal
 (children first; it does not fire for an open subpatcher whose parent window is
-closed) and then `freebang` (children first). The lifecycle page does not describe
+closed) and then the free signal (children first). The lifecycle page does not describe
 abstractions or bpatchers separately; **we assume they work as subpatchers** until a
 failing test proves otherwise. It also names no event for "everything is loaded", so such an event
-is a Jamoma one (`j.initialized`, `j.init`) or a `deferlow` after the last phase.
+is a Jamoma one (the model's ready signals) or a deferred step after the last phase.
 
 - **Objects made and deleted by script in a loop** (as in the recreate tests): the loop
   counts its own rounds and sends a bang after the last one, and the test waits for that
-  bang, not for a time. Each round that Max puts off gets a `deferlow` (rule 24).
-  A `delay` for the whole loop is not used (rule 25 needs a time worked out from the
+  bang, not for a time. Each round that Max puts off gets a deferred step (rule 28).
+  A timed wait for the whole loop is not used (rule 29 needs a time worked out from the
   process, and the number of rounds is the process). (To be confirmed by a short
   test in Max when the guide is applied.)
 
-**Rule 27.** **Avoid `patcherargs`.** Its attributes can arrive after the object that uses them has
-already acted: its output is deferred until the window is ready, after `loadbang` (and
-seen in `test.list.equals`, see `docs/windows-setup.md`). Use a
-ready signal from rule 23 to start, and set values with messages or object attributes.
+**Rule 31.** **Avoid patcher arguments read by an object.** They can arrive after the object that uses them has
+already acted: their output is deferred until the window is ready, after the load signal (seen
+in a test, see `docs/windows-setup.md`). Use a
+ready signal from rule 27 to start, and set values with messages or object attributes.
 
 ### Sends and receives (important for tests)
-**Rule 28.** **A cord first.** `s` / `r` (and `send` / `receive`) replace a cord only when
+**Rule 32.** **A cord first.** Named sends and receives replace a cord only when
 a cord cannot do the job:
 - the two ends are in places that cannot be wired (different windows, or a patcher that
   cannot have the inlet or outlet);
 - one value goes to many receivers (a real broadcast);
-- the cord would run upward or over other objects and cannot be routed around them (rule 4).
+- the cord would run upward or over other objects and cannot be routed around them (rule 9).
 
-A long cord is not a reason by itself: move the objects (rules 8 to 10) or encapsulate
-(rules 16 to 19). In a test, the object under test stands in the patcher that talks to
+A long cord is not a reason by itself: move the objects (rules 3 to 7) or encapsulate
+(rules 21 to 24). In a test, the object under test stands in the patcher that talks to
 it, and what a step needs from the test comes in through its inlets and goes out
-through its outlets (rule 3).
+through its outlets (rule 8).
 
-**Rule 29.** **Names.** A name says what is carried, in lower case with underscores
+**Rule 33.** **Names.** A name says what is carried, in lower case with underscores
 (`alpha_mode_set`, not `px` or `to_input`). One sender and one receiver for each name,
 unless it is a broadcast; a name with only one end is a mistake and is reported.
 
-**Rule 30.** **Few of them.** A patcher (a test, a step, a model) has at most
-`MAX_SEND_RECEIVE` of `s`, `r`, `send`, `receive`. More than that is reported and is a
+**Rule 34.** **Few of them.** A patcher (a test, a step, a model) has at most
+`MAX_SEND_RECEIVE` named sends and receives. More than that is reported and is a
 sign that the patcher needs another structure (cords, a subpatcher, or the script form
-below). `j.send` and `j.receive` are not counted: they are the objects under test, or the
+below). The sends and receives under test are not counted: they are the objects under test, or the
 model's own namespace.
 
-**Rule 31.** **Assertion in one place.** What makes a value and what checks it stand
+**Rule 35.** **Assertion in one place.** What makes a value and what checks it stand
 together in the same patcher, with cords from the value through the check to the
-`test.assert` (or to the step's outlet), so that a reader sees an assertion without
+the assertion object (or to the step's outlet), so that a reader sees an assertion without
 following names. A holder, a check or a reset is not sent to another place.
+
+### Views
+
+**Rule 36.** **A view with a `j.ui`.** The `j.ui` stands at the **very top left** of the patching view, at (0, 0), at the size of
+its presentation, and the rest of the patch starts below it (`UI_GAP` under its lower edge). The rules above apply to the patching
+view only: **presentation rectangles are never touched**. The window, however, is large enough to show every object in edit
+mode (rule 20), also when the patcher opens in presentation. A control and the object that carries its value follow rule 12; labels of controls are
+comments to their left (rule 17).
+
+### Help patchers
+
+**Rule 37.** **Help patchers.** The layout rules above apply. In addition, because comments are the documentation here:
+- **Header.** The first pane has the *js helppatch* header (`helpdetails.js`), every other tab `helpname.js`, at **(10, 10)**, which is where Max's own
+  help patchers put it (1037 of the 1106 headers in the help patchers of Max 9 are at (10, 10)). Its height follows its
+  description, about 88 + 17 px per wrapped line, 700 px wide. Nothing else starts before its lower edge plus `MIN_GAP_V`.
+- **One left edge.** The content of the help patch (everything below the header) is aligned on one left edge, **x = 25**, which is
+  where Max's own help patchers start their content, a little further in than the header. There is no second margin.
+- **Reading order.** The patch reads top to bottom as a procedure. Each step has a comment **directly above** the object or group it
+  explains (rule 17), as an instruction in the imperative ("Start the toggle to send pictures through."), one comment per step.
+- **Explanations.** A comment that explains an object rather than a step stands **to the right** of it, on its row, one `COMMENT_GAP`
+  away. A short label that names something ("picture 1") is a label (rule 17).
+- **Width.** Comments wrap at 640 px, narrower than the header, never wider than it. A shorter text keeps one line.
+- **Long shallow cords.** Max draws an unsegmented diagonal as a curve, and a cord that is long and nearly horizontal bends up again
+  at its end, which makes it hard to follow. The test is how it reads: it must be easy to see where it goes, with air around it, and
+  it must never bend upward. Measured in Max 9: a drop of 22 px over 281 px bends up; a drop of 49 px over 451 px does not. So the drop
+  from outlet to inlet is at least **a tenth of the horizontal distance** (`LONG_DIAGONAL_RATIO` 10) and not less than `FAN_OUT_DROP` (50 px, more than `ROW_PITCH`: a fan-out cord of 131 px sideways with a drop of 54 px reads well);
+  the objects below the cord move down to make room. This holds in every patcher, not only in help patchers.
+- **Window.** The window is the content plus `WINDOW_MARGIN` at the bottom and on the right, so nothing is cut off, also when that is
+  taller than `WINDOW_MAX_H` (a help patcher shows pictures and may need more); width stays at 760 px, the width of the header plus margins.
+- **No repetition.** A comment never repeats the description in the header.
+- **Embedded modules.** An embedded patcher (a module or view) is placed at its presentation size, on the left edge like any object.
+  What feeds each inlet of the embedded patcher stands directly above that inlet, so the cord is a straight vertical (rule 5); a chain for
+  the right inlet therefore stands further to the right, over the right inlet, not in the next free column.
 
 ## Checks (run by the tool; a failure blocks the commit)
 
@@ -301,20 +431,20 @@ following names. A holder, a check or a reset is not sent to another place.
 |---|---|
 | Overlap | no two boxes overlap |
 | Window | every box lies inside the window; window at most `WINDOW_MAX_W` x `WINDOW_MAX_H` |
-| Upward cords | none, except cords marked as feedback and the pairs of rule 5 |
-| Cord over a box | no cord runs over a box that is not its source or target (rule 4b) |
-| `j.model` | directly above its `outlet`, same left edge, straight cord (rule 3) |
-| Columns | spine, input columns and chains share their left edges (rules 9b, 9c, 12c); first objects top-aligned (rule 9d) |
+| Upward cords | none, except cords marked as feedback and the pairs of rule 12 |
+| Cord over a box | preferably no cord runs over a box that is not its source or target (rule 10; rule 3 has priority, so this is reported, not blocked) |
+| Model info object | directly above its `outlet`, same left edge, straight cord (rule 8) |
+| Columns | spine, input columns and chains share their left edges (rules 8, 4, 6); first objects of the columns top-aligned (rule 8) |
 | Crossings | not more than before the change, and at most `MAX_CROSSINGS` per patcher |
-| Longest cord | at most `LONGEST_CORD_ROWS` rows, unless it is a send to the top or a cord of a staircase (rule 12b) |
+| Longest cord | at most `LONGEST_CORD_ROWS` rows, unless it is a send to the top or a cord of a staircase (rule 7) |
 | Staircase | steps all the same size and direction, no cord crosses another or runs over a box |
 | Ports | all inlets in one row at the top, all outlets in one row at the bottom, comments set |
-| Trigger order | the targets of a `t` are in the order of its outlets and each outlet is above its target |
+| Fan-out order | the targets of an object with several outlets are in the order of its outlets and each outlet is above its target |
 | Names | subpatcher names are lower case with underscores |
 | Size | more than `ENCAPSULATE_ABOVE` objects: reported, not blocked (encapsulation is a judgement) |
 | Straight cords | cords from a non-first outlet or to a non-first inlet that are nearly, but not exactly, vertical (within `STRAIGHT_TOLERANCE`) are reported |
-| Delays | every `delay`, `del` and `pipe` has a comment that says why; none that follows a `loadbang`, `j.init` or `j.initialized` and waits for set-up (reported for old patchers, blocked for new ones) |
-| `patcherargs` | none in new patchers |
+| Delays | every timed wait has a comment that says why; none that follows a ready or load signal and waits for set-up (reported for old patchers, blocked for new ones) |
+| Patcher arguments read by an object | none in new patchers |
 | Send and receive | names with one end only: blocked; more than `MAX_SEND_RECEIVE` in a patcher: reported for old patchers, blocked for new ones |
 | Grid | all added objects on the `GRID` |
 
@@ -328,22 +458,30 @@ called "in style" only when both parts are done.
 
 | By the tool | By hand (the tool does not do these) |
 |---|---|
-| Rules 1, 2, 3 (the rows of ports), 4, 5, 7 to 11, 15 (window); 14 only for the fixed width of long attribute lists | Rule 3 (comments, `@description`), 6 and 10 (widening `t` and `route`), 12 (parameter chains: columns, staircase and single chains), 13 and 13b (comments, headings), 16 to 19 (encapsulation and names), 22 to 31 (tests) |
+| Rules 1, 2, 3, 5, 8 (the rows of ports), 9, 12, 14 to 16, 20 (window); 19 only for the fixed width of long attribute lists | Rule 8 (comments, `@description`), 13 and 5 (widening objects with several outlets), 6 and 7 (single chains, staircase and columns), 17 and 18 (comments, headings), 21 to 24 (encapsulation and names), 26 to 35 (tests) |
 
 A patcher the tool keeps as it was (it does not improve on it) is reported as kept, not as
 done.
 
-*Not yet in the tool (18 December 2026):* the place of `j.model` (rule 3), the spine and the input columns
-(rules 9b to 9d), the fan-in gap (10b), single chains (12c), widths that wrap to 2 or 3 lines (14) and bends for every
-forward cord that would run over a box (4b; it bends only some). Until they are, these are done by hand. The tool
-still places by rows and barycentres, which is why it put `alphablend%.model` as it did.
+*Done in the tool (18 December 2026, from a hand layout):* the model info object stands one row above its outlet (rule 8; tried
+first, dropped if the layout gets worse or too wide); a box that collects a long branch (three or more rows) stands in the column of the
+branch and the direct cord comes in as a Z cord just above it, two Z cords in one gap keep their runs 10 px apart (rule 4); an object
+with three or more outlets is widened so that its last outlet is over its target, and a box that receives its last inlet from
+one is widened to stand under that outlet, only where the column is free (rule 5); a long box that straight cords pass through is
+narrowed beside them (rule 19, exception).
+
+*Not yet in the tool:* the input columns (rule 8), the fan-in gap and single chains (rule 6), a general stagger of whole parallel chains
+(rule 4; the tool separates only the cord runs), widths that wrap to 2 or 3 lines (rule 19) and bends for every forward cord that would
+run over a box (rule 10; it bends only some). Until they are, these are done by hand. The tool still places by rows and barycentres, which
+is why its result for a model can differ from these rules: for one of the models it gives 3 crossings and 1 cord over a box against 7 and 0
+in the hand layout, and the Z cord of the second chain still runs over a box of its neighbour.
 
 ## Open questions
 
-- Rule 26: a test in Max that a loop counting its own rounds is enough.
+- Rule 30: a test in Max that a loop counting its own rounds is enough.
 
 Work that follows from these rules (reviewing all tests, `@description` on the ports, the
-`test.script` helper) is listed in `docs/later.md`.
+script helper) is listed in `docs/later.md`.
 
 ## Test patchers
 
@@ -351,9 +489,8 @@ Max test patchers (`tests/integration`) follow all these rules; the extra rules 
 are in `tests/integration/README.md`. The current shapes of test (the "blocks" and the
 "chain of steps") are the reason for the trouble with sends and receives.
 
-**What was counted on 18 December 2026** (351 tests): 10,835 `s` and `r` boxes, 30 % of all
-35,748 boxes in the tests. 163 tests have 20 or more. The most: `delay~_basic` 359,
-`j.xfade~_basic` 267, `hipnoscope_basic` 220, `keyscreen%_keys` 220, `echo~_basic` 206. Of
+**What was counted on 18 December 2026** (351 tests): 10,835 send and receive boxes, 30 % of all
+35,748 boxes in the tests. 163 tests have 20 or more. The most: the largest tests have 206 to 359. Of
 2,255 names, 1,219 have exactly one sender and one receiver; the others are broadcasts or
 have an end missing.
 
@@ -362,9 +499,9 @@ message to them, and every answer back, goes by a name; each step also has its o
 "begin" name for the holder reset.
 
 **Planned third shape, the script** (see `docs/later.md`). A step is one readable list
-of what is done, in order (a `test.script` object: one line for each command, a wait
-between the lines worked out from the flow, rules 22 to 25). The commands go by cords to
+of what is done, in order (a script object: one line for each command, a wait
+between the lines worked out from the flow, rules 26 to 29). The commands go by cords to
 the object under test, which stands in the step; the answer goes by cords through the
-check to the step's outlet. No `s` / `r` at all. The long tests keep one step for each
+check to the step's outlet. No named sends or receives at all. The long tests keep one step for each
 behaviour, so a failure still names the behaviour. To settle when it is built: how a step
 that needs the shared model (loaded once) is arranged.

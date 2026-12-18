@@ -21,7 +21,7 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 394.0, 160.0, 25.0, 25.0 ]
+                    "patching_rect": [ 382.0, 160.0, 25.0, 25.0 ]
                 }
             },
             {

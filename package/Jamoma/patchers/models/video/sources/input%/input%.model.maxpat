@@ -28,7 +28,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 0.0, 508.0, 378.0 ],
+                        "rect": [ 0.0, 0.0, 516.0, 378.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -37,7 +37,7 @@
                                     "numinlets": 4,
                                     "numoutlets": 4,
                                     "outlettype": [ "bang", "bang", "bang", "" ],
-                                    "patching_rect": [ 162.0, 72.0, 165.24999999999977, 22.0 ],
+                                    "patching_rect": [ 170.0, 72.0, 165.24999999999977, 22.0 ],
                                     "text": "sel cam file noise"
                                 }
                             },
@@ -91,7 +91,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "int" ],
-                                    "patching_rect": [ 212.0, 116.0, 35.5, 22.0 ],
+                                    "patching_rect": [ 210.0, 116.0, 35.5, 22.0 ],
                                     "text": "t 1"
                                 }
                             },
@@ -102,7 +102,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "int" ],
-                                    "patching_rect": [ 262.0, 116.0, 35.5, 22.0 ],
+                                    "patching_rect": [ 260.0, 116.0, 35.5, 22.0 ],
                                     "text": "t 0"
                                 }
                             },
@@ -135,7 +135,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 3,
                                     "outlettype": [ "", "", "" ],
-                                    "patching_rect": [ 342.0, 72.0, 146.0, 22.0 ],
+                                    "patching_rect": [ 350.0, 72.0, 146.0, 22.0 ],
                                     "text": "j.receive cam/status"
                                 }
                             },
@@ -146,7 +146,7 @@
                                     "numinlets": 3,
                                     "numoutlets": 3,
                                     "outlettype": [ "bang", "bang", "" ],
-                                    "patching_rect": [ 312.0, 116.0, 117.0, 22.0 ],
+                                    "patching_rect": [ 310.0, 116.0, 117.0, 22.0 ],
                                     "text": "sel open close"
                                 }
                             },
@@ -181,7 +181,7 @@
                                     "numinlets": 0,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 162.0, 20.0, 30.0, 30.0 ]
+                                    "patching_rect": [ 170.0, 20.0, 30.0, 30.0 ]
                                 }
                             }
                         ],
@@ -806,7 +806,7 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-7",
-                    "linecount": 2,
+                    "linecount": 3,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
@@ -878,7 +878,8 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 20.0, 68.0, 160.0, 49.0 ],
-                    "text": "j.model @description \"Multiple source video player\""
+                    "text": "j.model @description \"Multiple source video player\"",
+                    "linecount": 3
                 }
             },
             {
@@ -979,7 +980,8 @@
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 584.0, 192.0, 160.0, 36.0 ],
                     "text": "j.parameter framemotor @type boolean",
-                    "varname": "synth/noise/on[2]"
+                    "varname": "synth/noise/on[2]",
+                    "linecount": 2
                 }
             },
             {
@@ -987,7 +989,7 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-1096",
-                    "linecount": 2,
+                    "linecount": 3,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
@@ -1015,7 +1017,7 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-1005",
-                    "linecount": 2,
+                    "linecount": 3,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,

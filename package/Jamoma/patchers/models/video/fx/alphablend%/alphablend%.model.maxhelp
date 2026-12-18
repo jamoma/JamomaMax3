@@ -13,7 +13,7 @@
 			100.0,
 			100.0,
 			760.0,
-			748.0
+			770.0
 		],
 		"default_fontsize": 12.0,
 		"default_fontname": "Arial",
@@ -35,8 +35,8 @@
 					],
 					"parameter_enable": 0,
 					"patching_rect": [
-						2.0,
-						2.0,
+						10.0,
+						10.0,
 						700.0,
 						122.0
 					]
@@ -49,8 +49,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						30.0,
-						146.0,
+						25.0,
+						150.0,
 						640.0,
 						20.0
 					],
@@ -64,8 +64,8 @@
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						30.0,
-						192.0,
+						25.0,
+						196.0,
 						24.0,
 						22.0
 					],
@@ -81,8 +81,8 @@
 					"numinlets": 2,
 					"numoutlets": 1,
 					"patching_rect": [
-						30.0,
-						236.0,
+						25.0,
+						240.0,
 						63.0,
 						22.0
 					],
@@ -99,8 +99,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						30,
-						280.0,
+						25.0,
+						332.0,
 						119.0,
 						22.0
 					],
@@ -118,8 +118,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						30,
-						324.0,
+						25.0,
+						376.0,
 						49.0,
 						22.0
 					],
@@ -137,8 +137,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						90,
-						324,
+						82.0,
+						377.0,
 						70,
 						20
 					],
@@ -152,8 +152,8 @@
 					"numinlets": 2,
 					"numoutlets": 2,
 					"patching_rect": [
-						30.0,
-						374.0,
+						25.0,
+						426.0,
 						300.0,
 						70.0
 					],
@@ -174,8 +174,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						30.0,
-						474.0,
+						25.0,
+						526.0,
 						131.0,
 						22.0
 					],
@@ -193,8 +193,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						210.0,
-						474.0,
+						164.0,
+						527.0,
 						330.0,
 						20.0
 					],
@@ -208,8 +208,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						30.0,
-						518.0,
+						25.0,
+						570.0,
 						240.0,
 						180.0
 					],
@@ -226,8 +226,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						220,
-						280,
+						306.0,
+						332.0,
 						119.0,
 						22.0
 					],
@@ -245,8 +245,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						220,
-						324,
+						306.0,
+						376.0,
 						49.0,
 						22.0
 					],
@@ -264,8 +264,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						280,
-						324,
+						363.0,
+						377.0,
 						70,
 						20
 					],

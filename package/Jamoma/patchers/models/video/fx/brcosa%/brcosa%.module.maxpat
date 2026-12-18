@@ -10,8 +10,8 @@
 		"rect": [
 			60.0,
 			76.0,
-			549.0,
-			205.0
+			320.0,
+			267.0
 		],
 		"bglocked": 0,
 		"openinpresentation": 1,
@@ -37,14 +37,14 @@
 		"boxes": [
 			{
 				"box": {
-					"comment": "",
+					"comment": "Returned messages",
 					"id": "obj-1",
 					"maxclass": "outlet",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						504.0,
-						160.0,
+						179.0,
+						222.0,
 						25.0,
 						25.0
 					]
@@ -65,8 +65,8 @@
 						""
 					],
 					"patching_rect": [
-						20.0,
-						68.0,
+						0.0,
+						0.0,
 						300.0,
 						70.0
 					],
@@ -93,24 +93,24 @@
 						""
 					],
 					"patching_rect": [
-						334.0,
-						68.0,
+						20.0,
 						178.0,
-						19.0
+						178.0,
+						22.0
 					],
 					"text": "brcosa%.model #1"
 				}
 			},
 			{
 				"box": {
-					"comment": "",
+					"comment": "Video output",
 					"id": "obj-3",
 					"maxclass": "outlet",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						334.0,
-						160.0,
+						20.0,
+						222.0,
 						25.0,
 						25.0
 					]
@@ -118,7 +118,7 @@
 			},
 			{
 				"box": {
-					"comment": "",
+					"comment": "Video input",
 					"id": "obj-2",
 					"maxclass": "inlet",
 					"numinlets": 0,
@@ -127,8 +127,8 @@
 						""
 					],
 					"patching_rect": [
-						334.0,
 						20.0,
+						134.0,
 						25.0,
 						25.0
 					]

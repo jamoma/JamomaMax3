@@ -13,7 +13,7 @@
 			100.0,
 			100.0,
 			760.0,
-			731.0
+			705.0
 		],
 		"default_fontsize": 12.0,
 		"default_fontname": "Arial",
@@ -35,8 +35,8 @@
 					],
 					"parameter_enable": 0,
 					"patching_rect": [
-						2.0,
-						2.0,
+						10.0,
+						10.0,
 						700.0,
 						105.0
 					]
@@ -49,8 +49,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						30.0,
-						129.0,
+						25.0,
+						133.0,
 						640.0,
 						20.0
 					],
@@ -64,8 +64,8 @@
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						30.0,
-						175.0,
+						25.0,
+						179.0,
 						24.0,
 						22.0
 					],
@@ -81,8 +81,8 @@
 					"numinlets": 2,
 					"numoutlets": 1,
 					"patching_rect": [
-						30.0,
-						219.0,
+						25.0,
+						223.0,
 						63.0,
 						22.0
 					],
@@ -99,8 +99,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						30.0,
-						263.0,
+						25.0,
+						267.0,
 						119.0,
 						22.0
 					],
@@ -118,8 +118,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						30.0,
-						307.0,
+						25.0,
+						311.0,
 						49.0,
 						22.0
 					],
@@ -137,8 +137,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						110.0,
-						307.0,
+						82.0,
+						312.0,
 						220.0,
 						20.0
 					],
@@ -152,8 +152,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						30.0,
-						357.0,
+						25.0,
+						361.0,
 						300.0,
 						70.0
 					],
@@ -174,8 +174,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						30.0,
-						457.0,
+						25.0,
+						461.0,
 						131.0,
 						22.0
 					],
@@ -193,8 +193,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						210.0,
-						457.0,
+						164.0,
+						462.0,
 						330.0,
 						20.0
 					],
@@ -208,8 +208,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						30.0,
-						501.0,
+						25.0,
+						505.0,
 						240.0,
 						180.0
 					],

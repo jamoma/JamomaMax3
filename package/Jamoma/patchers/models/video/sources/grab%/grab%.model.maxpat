@@ -241,7 +241,7 @@
                                                     "maxclass": "outlet",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 224.0, 332.0, 25.0, 25.0 ]
+                                                    "patching_rect": [ 212.25, 332.0, 25.0, 25.0 ]
                                                 }
                                             }
                                         ],
@@ -732,7 +732,7 @@
                                             }
                                         ]
                                     },
-                                    "patching_rect": [ 488.0, 20.0, 87.0, 22.0 ],
+                                    "patching_rect": [ 476.0, 20.0, 87.0, 22.0 ],
                                     "text": "p makemenus"
                                 }
                             },

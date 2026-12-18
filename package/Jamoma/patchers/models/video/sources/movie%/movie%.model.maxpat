@@ -1855,7 +1855,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 214.0, 108.0, 692.0, 307.0 ],
+                        "rect": [ 214.0, 108.0, 692.0, 309.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -2149,7 +2149,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 134.0, 168.0, 1196.0, 467.0 ],
+                        "rect": [ 134.0, 168.0, 1356.0, 467.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -2160,7 +2160,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 234.0, 104.0, 66.0, 22.0 ],
+                                    "patching_rect": [ 247.0, 104.0, 66.0, 22.0 ],
                                     "text": "route none"
                                 }
                             },
@@ -2330,12 +2330,12 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-39",
-                                    "linecount": 2,
+                                    "linecount": 3,
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 956.0, 20.0, 220.0, 62.0 ],
+                                    "patching_rect": [ 1036.0, 20.0, 300.0, 49.0 ],
                                     "text": "j.message frame @type integer @range 0 100000 @clipmode low @repetitions/filter 0 @description \"Video frame direct access\"",
                                     "varname": "file/counter"
                                 }
@@ -2401,8 +2401,9 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 722.0, 20.0, 220.0, 49.0 ],
-                                    "text": "j.message file/eject @type none @description \"eject the current loaded file\""
+                                    "patching_rect": [ 722.0, 20.0, 300.0, 36.0 ],
+                                    "text": "j.message file/eject @type none @description \"eject the current loaded file\"",
+                                    "linecount": 2
                                 }
                             },
                             {

@@ -10,8 +10,8 @@
 		"rect": [
 			60.0,
 			76.0,
-			549.0,
-			273.0
+			320.0,
+			337.0
 		],
 		"bglocked": 0,
 		"openinpresentation": 1,
@@ -37,7 +37,7 @@
 		"boxes": [
 			{
 				"box": {
-					"comment": "",
+					"comment": "video input 3",
 					"id": "obj-7",
 					"maxclass": "inlet",
 					"numinlets": 0,
@@ -46,8 +46,8 @@
 						""
 					],
 					"patching_rect": [
-						504.0,
-						20.0,
+						179.0,
+						204.0,
 						25.0,
 						25.0
 					]
@@ -55,14 +55,14 @@
 			},
 			{
 				"box": {
-					"comment": "",
+					"comment": "model info",
 					"id": "obj-1",
 					"maxclass": "outlet",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						504.0,
-						228.0,
+						179.0,
+						292.0,
 						25.0,
 						25.0
 					]
@@ -70,7 +70,7 @@
 			},
 			{
 				"box": {
-					"comment": "",
+					"comment": "video input 2",
 					"id": "obj-6",
 					"maxclass": "inlet",
 					"numinlets": 0,
@@ -79,8 +79,8 @@
 						""
 					],
 					"patching_rect": [
-						420.0,
-						20.0,
+						100.0,
+						204.0,
 						25.0,
 						25.0
 					]
@@ -101,8 +101,8 @@
 						""
 					],
 					"patching_rect": [
-						20.0,
-						68.0,
+						0.0,
+						0.0,
 						300.0,
 						140.0
 					],
@@ -129,24 +129,24 @@
 						""
 					],
 					"patching_rect": [
-						334.0,
-						68.0,
+						20.0,
+						248.0,
 						178.0,
-						19.0
+						22.0
 					],
 					"text": "keyscreen%.model #1"
 				}
 			},
 			{
 				"box": {
-					"comment": "",
+					"comment": "video out: the keyed picture",
 					"id": "obj-3",
 					"maxclass": "outlet",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						334.0,
-						228.0,
+						20.0,
+						292.0,
 						25.0,
 						25.0
 					]
@@ -154,7 +154,7 @@
 			},
 			{
 				"box": {
-					"comment": "",
+					"comment": "video input 1",
 					"id": "obj-2",
 					"maxclass": "inlet",
 					"numinlets": 0,
@@ -163,8 +163,8 @@
 						""
 					],
 					"patching_rect": [
-						334.0,
 						20.0,
+						204.0,
 						25.0,
 						25.0
 					]

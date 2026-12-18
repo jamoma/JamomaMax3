@@ -1,263 +1,129 @@
 {
-	"patcher": {
-		"fileversion": 1,
-		"appversion": {
-			"major": 6,
-			"minor": 1,
-			"revision": 7,
-			"architecture": "x86"
-		},
-		"rect": [
-			60.0,
-			76.0,
-			401.0,
-			205.0
-		],
-		"bglocked": 0,
-		"openinpresentation": 1,
-		"default_fontsize": 12.0,
-		"default_fontface": 0,
-		"default_fontname": "Arial",
-		"gridonopen": 0,
-		"gridsize": [
-			5.0,
-			5.0
-		],
-		"gridsnaponopen": 0,
-		"statusbarvisible": 2,
-		"toolbarvisible": 1,
-		"boxanimatetime": 200,
-		"imprint": 0,
-		"enablehscroll": 1,
-		"enablevscroll": 1,
-		"devicewidth": 0.0,
-		"description": "",
-		"digest": "",
-		"tags": "",
-		"boxes": [
-			{
-				"box": {
-					"comment": "",
-					"id": "obj-1",
-					"maxclass": "outlet",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						354.0,
-						160.0,
-						25.0,
-						25.0
-					]
-				}
-			},
-			{
-				"box": {
-					"comment": "",
-					"id": "obj-6",
-					"maxclass": "inlet",
-					"numinlets": 0,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						356.0,
-						20.0,
-						25.0,
-						25.0
-					]
-				}
-			},
-			{
-				"box": {
-					"annotation": "none",
-					"args": [
-						"#1"
-					],
-					"id": "obj-5",
-					"maxclass": "bpatcher",
-					"name": "xfade%.view.maxpat",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						20.0,
-						68.0,
-						150.0,
-						70.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						150.0,
-						70.0
-					]
-				}
-			},
-			{
-				"box": {
-					"annotation": "Crossfade between two video sources.",
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"id": "obj-4",
-					"maxclass": "newobj",
-					"numinlets": 2,
-					"numoutlets": 2,
-					"outlettype": [
-						"",
-						""
-					],
-					"patching_rect": [
-						184.0,
-						68.0,
-						178.0,
-						19.0
-					],
-					"text": "xfade%.model"
-				}
-			},
-			{
-				"box": {
-					"comment": "",
-					"id": "obj-3",
-					"maxclass": "outlet",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						184.0,
-						160.0,
-						25.0,
-						25.0
-					]
-				}
-			},
-			{
-				"box": {
-					"comment": "",
-					"id": "obj-2",
-					"maxclass": "inlet",
-					"numinlets": 0,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						184.0,
-						20.0,
-						25.0,
-						25.0
-					]
-				}
-			}
-		],
-		"lines": [
-			{
-				"patchline": {
-					"destination": [
-						"obj-4",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-2",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-1",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-4",
-						1
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-3",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-4",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-4",
-						1
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-6",
-						0
-					]
-				}
-			}
-		],
-		"dependency_cache": [
-			{
-				"name": "xfade%.model.maxpat",
-				"bootpath": "/Users/reno/Documents/GITs/Jamoma/Implementations/Max/Jamoma/patchers/modules/video/xfade%",
-				"patcherrelativepath": ".",
-				"type": "JSON",
-				"implicit": 1
-			},
-			{
-				"name": "xfade%.view.maxpat",
-				"bootpath": "/Users/reno/Documents/GITs/Jamoma/Implementations/Max/Jamoma/patchers/modules/video/xfade%",
-				"patcherrelativepath": ".",
-				"type": "JSON",
-				"implicit": 1
-			},
-			{
-				"name": "j.parameter.mxo",
-				"type": "iLaX"
-			},
-			{
-				"name": "j.in.mxo",
-				"type": "iLaX"
-			},
-			{
-				"name": "j.out.mxo",
-				"type": "iLaX"
-			},
-			{
-				"name": "j.model.mxo",
-				"type": "iLaX"
-			},
-			{
-				"name": "j.ui.mxo",
-				"type": "iLaX"
-			},
-			{
-				"name": "j.view.mxo",
-				"type": "iLaX"
-			},
-			{
-				"name": "j.remote.mxo",
-				"type": "iLaX"
-			},
-			{
-				"name": "j.textslider.mxo",
-				"type": "iLaX"
-			}
-		]
-	}
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 2,
+            "revision": 2,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "box",
+        "rect": [ 134.0, 168.0, 224.0, 267.0 ],
+        "openinpresentation": 1,
+        "gridsize": [ 5.0, 5.0 ],
+        "boxes": [
+            {
+                "box": {
+                    "comment": "",
+                    "id": "obj-1",
+                    "index": 0,
+                    "maxclass": "outlet",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 179.0, 222.0, 25.0, 25.0 ]
+                }
+            },
+            {
+                "box": {
+                    "comment": "",
+                    "id": "obj-6",
+                    "index": 0,
+                    "maxclass": "inlet",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 179.0, 134.0, 25.0, 25.0 ]
+                }
+            },
+            {
+                "box": {
+                    "annotation": "none",
+                    "args": [ "#1" ],
+                    "bgmode": 0,
+                    "border": 0,
+                    "clickthrough": 0,
+                    "enablehscroll": 0,
+                    "enablevscroll": 0,
+                    "id": "obj-5",
+                    "lockeddragscroll": 0,
+                    "lockedsize": 0,
+                    "maxclass": "bpatcher",
+                    "name": "xfade%.view.maxpat",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "offset": [ 0.0, 0.0 ],
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 150.0, 70.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 150.0, 70.0 ],
+                    "viewvisibility": 1
+                }
+            },
+            {
+                "box": {
+                    "annotation": "Crossfade between two video sources.",
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 2,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 20.0, 178.0, 178.0, 22.0 ],
+                    "text": "xfade%.model #1"
+                }
+            },
+            {
+                "box": {
+                    "comment": "",
+                    "id": "obj-3",
+                    "index": 0,
+                    "maxclass": "outlet",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 20.0, 222.0, 25.0, 25.0 ]
+                }
+            },
+            {
+                "box": {
+                    "comment": "",
+                    "id": "obj-2",
+                    "index": 0,
+                    "maxclass": "inlet",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 20.0, 134.0, 25.0, 25.0 ]
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-2", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-1", 0 ],
+                    "source": [ "obj-4", 1 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-3", 0 ],
+                    "source": [ "obj-4", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 1 ],
+                    "source": [ "obj-6", 0 ]
+                }
+            }
+        ],
+        "autosave": 0
+    }
 }

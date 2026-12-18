@@ -9,9 +9,9 @@ Laid out by the rules as a sketch (no patcher was changed); the structure became
 grasp, with two crossings accepted. Before: 1643 x 743 px in a 1038 px window, 24 crossings, 8 cords running up or
 sideways, parameters spread over 1100 px, ports not in rows. After: 737 x 305 px, 2 crossings.
 What was done: `j.in` and inlets in a row at the top in number order, outlets and `j.out`
-in a row at the bottom (rule 3); `t l l` widened (rule 6); `jit.gl.pix` widened so the cords
-from `j.in 2` and `j.in 3` are straight (rule 10); the eight parameter chains in one
-`p parameters` (rules 12, 15, 18); the two crossings come from one cord, from the second
+in a row at the bottom (rule 8); `t l l` widened (rule 13); `jit.gl.pix` widened so the cords
+from `j.in 2` and `j.in 3` are straight (rule 5); the eight parameter chains in one
+`p parameters` (rules 6, 7, 20, 23); the two crossings come from one cord, from the second
 outlet of `t l l` to `j.video_controls`, drawn as a segmented cord around `jit.gl.pix`.
 Also found: the comment of the third inlet repeats "video input 2 (background)".
 

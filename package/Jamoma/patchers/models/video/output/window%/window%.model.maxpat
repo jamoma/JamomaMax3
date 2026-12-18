@@ -11,7 +11,7 @@
 		"rect": [
 			562.0,
 			229.0,
-			844.1,
+			1063.0,
 			691.15
 		],
 		"bglocked": 0,
@@ -251,7 +251,7 @@
 										"bang"
 									],
 									"patching_rect": [
-										172.0,
+										185.0,
 										20.0,
 										32.0,
 										22.0
@@ -510,7 +510,7 @@
 										""
 									],
 									"patching_rect": [
-										386.0,
+										375.0,
 										116.0,
 										50.0,
 										22.0
@@ -1027,7 +1027,7 @@
 						"rect": [
 							990.0,
 							199.0,
-							1196.0,
+							1430.0,
 							193.0
 						],
 						"bglocked": 0,
@@ -1153,7 +1153,7 @@
 									"fontname": "Arial",
 									"fontsize": 12.0,
 									"id": "obj-23",
-									"linecount": 2,
+									"linecount": 3,
 									"maxclass": "newobj",
 									"numinlets": 1,
 									"numoutlets": 2,
@@ -1162,10 +1162,10 @@
 										""
 									],
 									"patching_rect": [
-										488.0,
+										648.0,
 										20.0,
-										220.0,
-										62.0
+										300.0,
+										49.0
 									],
 									"style": "",
 									"text": "j.parameter sync @type boolean @default 1 @description \"window sync with screen\" @repetitions/filter 1"
@@ -1206,13 +1206,14 @@
 										""
 									],
 									"patching_rect": [
-										254.0,
+										334.0,
 										20.0,
-										220.0,
-										62.0
+										300.0,
+										49.0
 									],
 									"style": "",
-									"text": "j.parameter doublebuffer @type boolean @default 1 @description \"window double buffer\" @repetitions/filter 1"
+									"text": "j.parameter doublebuffer @type boolean @default 1 @description \"window double buffer\" @repetitions/filter 1",
+									"linecount": 3
 								}
 							},
 							{
@@ -1230,7 +1231,7 @@
 										""
 									],
 									"patching_rect": [
-										722.0,
+										1190.0,
 										20.0,
 										220.0,
 										49.0
@@ -1276,11 +1277,12 @@
 									"patching_rect": [
 										20.0,
 										20.0,
-										220.0,
+										300.0,
 										49.0
 									],
 									"style": "",
-									"text": "j.parameter fsaa @type boolean @description \"window fullscreen anti-aliasing\" @repetitions/filter 1"
+									"text": "j.parameter fsaa @type boolean @description \"window fullscreen anti-aliasing\" @repetitions/filter 1",
+									"linecount": 3
 								}
 							},
 							{
@@ -1483,7 +1485,7 @@
 						"rect": [
 							840.0,
 							184.0,
-							1010.0,
+							1025.0,
 							601.0
 						],
 						"bglocked": 0,
@@ -1529,7 +1531,7 @@
 									],
 									"patching_rect": [
 										411.0,
-										394.0,
+										448.0,
 										91.0,
 										21.0
 									],
@@ -1553,7 +1555,7 @@
 									],
 									"patching_rect": [
 										411.0,
-										369.5,
+										401.0,
 										594.0,
 										33.0
 									],
@@ -1574,7 +1576,7 @@
 									],
 									"patching_rect": [
 										306.0,
-										369.5,
+										390.5,
 										95.0,
 										21.0
 									],
@@ -1597,7 +1599,7 @@
 									],
 									"patching_rect": [
 										306.0,
-										345.0,
+										366.0,
 										692.0,
 										21.0
 									],
@@ -1618,7 +1620,7 @@
 									],
 									"patching_rect": [
 										516.0,
-										450.5,
+										482.0,
 										113.0,
 										21.0
 									],
@@ -1642,7 +1644,7 @@
 									],
 									"patching_rect": [
 										516.0,
-										413.0,
+										444.5,
 										436.0,
 										33.0
 									],
@@ -1663,7 +1665,7 @@
 									],
 									"patching_rect": [
 										287.0,
-										312.5,
+										333.5,
 										80.0,
 										21.0
 									],
@@ -1685,7 +1687,7 @@
 									],
 									"patching_rect": [
 										287.0,
-										287.0,
+										308.0,
 										287.0,
 										21.0
 									],
@@ -1706,7 +1708,7 @@
 									],
 									"patching_rect": [
 										263.5,
-										260.0,
+										281.0,
 										82.0,
 										21.0
 									],
@@ -3282,7 +3284,7 @@
 					],
 					"patching_rect": [
 						614.0,
-						418.55,
+						461.45,
 						61.5,
 						22.0
 					],
@@ -3301,7 +3303,7 @@
 					],
 					"patching_rect": [
 						556.5,
-						464.55,
+						507.45,
 						321.5,
 						22.0
 					],
@@ -3320,7 +3322,7 @@
 					],
 					"patching_rect": [
 						499.0,
-						522.05,
+						564.9499999999999,
 						308.5,
 						22.0
 					],

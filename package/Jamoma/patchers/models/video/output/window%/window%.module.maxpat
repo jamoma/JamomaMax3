@@ -43,7 +43,7 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						532.0,
+						521.0,
 						228.0,
 						25.0,
 						25.0

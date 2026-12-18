@@ -173,7 +173,7 @@
       20.0
      ],
      "id": "obj-10",
-     "text": "step second_of_another_size | to_input 2 | px clear | px sized 32 8 10 220 60 | to_input 1 | px clear | px solid 200 40 100 | px size 16 16"
+     "text": "step second_of_another_size | to_input 2 | px clear | px sized 32 8 10 220 60 | to_input 1 | px clear | px solid 200 40 100 | px size 32 16"
     }
    },
    {

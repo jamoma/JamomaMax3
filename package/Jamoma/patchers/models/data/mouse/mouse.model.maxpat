@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 357.0, 140.0, 1034.0, 891.0 ],
+        "rect": [ 357.0, 140.0, 1040.0, 891.0 ],
         "boxes": [
             {
                 "box": {
@@ -639,7 +639,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 350.0, 491.0, 630.0, 22.0 ],
+                    "patching_rect": [ 338.0, 491.0, 630.0, 22.0 ],
                     "text": "j.return delta/angle @type decimal @range -3.14 3.14 @description \"Angle (in radians) of relative position of mouse.\""
                 }
             },

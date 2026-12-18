@@ -142,14 +142,15 @@
 					"patching_rect": [
 						20.0,
 						72.0,
-						300.0,
-						62.0
+						310.0,
+						49.0
 					],
 					"outlettype": [
 						"",
 						""
 					],
-					"text": "j.parameter dim @type array @default 0 0 @repetitions/filter 0 @description \"Width and height of the matrix in pixels. 0 0 is the size of the texture.\""
+					"text": "j.parameter dim @type array @default 0 0 @repetitions/filter 0 @description \"Width and height of the matrix in pixels. 0 0 is the size of the texture.\"",
+					"linecount": 3
 				}
 			},
 			{
@@ -179,14 +180,15 @@
 					"patching_rect": [
 						334.0,
 						72.0,
-						300.0,
-						62.0
+						310.0,
+						49.0
 					],
 					"outlettype": [
 						"",
 						""
 					],
-					"text": "j.parameter async @type boolean @default 0 @description \"Read the texture back without waiting for the GPU. Frames come out a little later.\""
+					"text": "j.parameter async @type boolean @default 0 @description \"Read the texture back without waiting for the GPU. Frames come out a little later.\"",
+					"linecount": 3
 				}
 			},
 			{

@@ -10,8 +10,8 @@
 		"rect": [
 			26.0,
 			97.0,
-			549.0,
-			205.0
+			320.0,
+			267.0
 		],
 		"bglocked": 0,
 		"openinpresentation": 1,
@@ -50,8 +50,8 @@
 						""
 					],
 					"patching_rect": [
-						20.0,
-						68.0,
+						0.0,
+						0.0,
 						300.0,
 						70.0
 					],
@@ -66,14 +66,14 @@
 			},
 			{
 				"box": {
-					"comment": "",
+					"comment": "model info",
 					"id": "obj-14",
 					"maxclass": "outlet",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						504.0,
-						160.0,
+						178.0,
+						222.0,
 						25.0,
 						25.0
 					]
@@ -81,7 +81,7 @@
 			},
 			{
 				"box": {
-					"comment": "",
+					"comment": "second video: blended under the first",
 					"id": "obj-17",
 					"maxclass": "inlet",
 					"numinlets": 0,
@@ -90,8 +90,8 @@
 						""
 					],
 					"patching_rect": [
-						504.0,
-						20.0,
+						178.0,
+						134.0,
 						25.0,
 						25.0
 					]
@@ -111,24 +111,24 @@
 						""
 					],
 					"patching_rect": [
-						334.0,
-						68.0,
+						20.0,
+						178.0,
 						177.0,
-						20.0
+						22.0
 					],
 					"text": "alphablend%.model #1"
 				}
 			},
 			{
 				"box": {
-					"comment": "",
+					"comment": "video out: the blended picture",
 					"id": "obj-16",
 					"maxclass": "outlet",
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						334.0,
-						160.0,
+						20.0,
+						222.0,
 						25.0,
 						25.0
 					]
@@ -136,7 +136,7 @@
 			},
 			{
 				"box": {
-					"comment": "",
+					"comment": "first video: its alpha channel sets the blend weights",
 					"id": "obj-15",
 					"maxclass": "inlet",
 					"numinlets": 0,
@@ -145,8 +145,8 @@
 						""
 					],
 					"patching_rect": [
-						334.0,
 						20.0,
+						134.0,
 						25.0,
 						25.0
 					]
