@@ -54,7 +54,7 @@
 						640.0,
 						20.0
 					],
-					"text": "Start the toggle to send a picture through."
+					"text": "Start the toggle to send pictures through."
 				}
 			},
 			{
@@ -99,7 +99,7 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						30.0,
+						30,
 						280.0,
 						119.0,
 						22.0
@@ -118,7 +118,7 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						30.0,
+						30,
 						324.0,
 						49.0,
 						22.0
@@ -137,19 +137,19 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						110.0,
-						324.0,
-						220.0,
-						20.0
+						90,
+						324,
+						70,
+						20
 					],
-					"text": "a texture to try the model with"
+					"text": "picture 1"
 				}
 			},
 			{
 				"box": {
 					"id": "obj-7",
 					"maxclass": "bpatcher",
-					"numinlets": 1,
+					"numinlets": 3,
 					"numoutlets": 2,
 					"patching_rect": [
 						30.0,
@@ -218,6 +218,112 @@
 						""
 					]
 				}
+			},
+			{
+				"box": {
+					"id": "obj-21",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						190,
+						280,
+						119.0,
+						22.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "jit.noise 4 char 16 12"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-22",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						190,
+						324,
+						49.0,
+						22.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "jit.gl.pix"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-23",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						350,
+						280,
+						119.0,
+						22.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "jit.noise 4 char 16 12"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-24",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						350,
+						324,
+						49.0,
+						22.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "jit.gl.pix"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-25",
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						250,
+						324,
+						70,
+						20
+					],
+					"text": "picture 2"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-26",
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						410,
+						324,
+						70,
+						20
+					],
+					"text": "picture 3"
+				}
 			}
 		],
 		"lines": [
@@ -229,42 +335,6 @@
 					],
 					"destination": [
 						"obj-3",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-3",
-						0
-					],
-					"destination": [
-						"obj-4",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-4",
-						0
-					],
-					"destination": [
-						"obj-5",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						0
-					],
-					"destination": [
-						"obj-7",
 						0
 					]
 				}
@@ -290,6 +360,114 @@
 					"destination": [
 						"obj-10",
 						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-3",
+						0
+					],
+					"destination": [
+						"obj-4",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-4",
+						0
+					],
+					"destination": [
+						"obj-5",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						0
+					],
+					"destination": [
+						"obj-7",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-3",
+						0
+					],
+					"destination": [
+						"obj-21",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-21",
+						0
+					],
+					"destination": [
+						"obj-22",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-22",
+						0
+					],
+					"destination": [
+						"obj-7",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-3",
+						0
+					],
+					"destination": [
+						"obj-23",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-23",
+						0
+					],
+					"destination": [
+						"obj-24",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-24",
+						0
+					],
+					"destination": [
+						"obj-7",
+						2
 					]
 				}
 			}

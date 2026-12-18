@@ -12,7 +12,7 @@
 		"rect": [
 			100.0,
 			100.0,
-			760.0,
+			820.0,
 			748.0
 		],
 		"default_fontsize": 12.0,
@@ -150,7 +150,7 @@
 					"id": "obj-7",
 					"maxclass": "bpatcher",
 					"numinlets": 1,
-					"numoutlets": 2,
+					"numoutlets": 3,
 					"patching_rect": [
 						30.0,
 						374.0,
@@ -162,6 +162,7 @@
 						"yfadehelp"
 					],
 					"outlettype": [
+						"",
 						"",
 						""
 					]
@@ -193,9 +194,9 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						210.0,
+						450,
 						474.0,
-						330.0,
+						330,
 						20.0
 					],
 					"text": "reads the texture back, so that it can be shown here"
@@ -210,6 +211,43 @@
 					"patching_rect": [
 						30.0,
 						518.0,
+						240.0,
+						180.0
+					],
+					"outlettype": [
+						"",
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-21",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						290,
+						474,
+						131.0,
+						22.0
+					],
+					"outlettype": [
+						"",
+						""
+					],
+					"text": "texture2matrix%.model"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-22",
+					"maxclass": "jit.pwindow",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						290,
+						518,
 						240.0,
 						180.0
 					],
@@ -272,6 +310,18 @@
 			{
 				"patchline": {
 					"source": [
+						"obj-8",
+						0
+					],
+					"destination": [
+						"obj-10",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
 						"obj-7",
 						0
 					],
@@ -284,11 +334,23 @@
 			{
 				"patchline": {
 					"source": [
-						"obj-8",
+						"obj-7",
+						1
+					],
+					"destination": [
+						"obj-21",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-21",
 						0
 					],
 					"destination": [
-						"obj-10",
+						"obj-22",
 						0
 					]
 				}

@@ -62,3 +62,35 @@ Not part of milestone 9 (the builder's call, as the models do not need them): `j
 A preset can now contain a line `<model>/preset <name or position>` that recalls a preset of a model below (`amogwai~` and `brita~` use it for their `hipnoscope`).
 A preset that is stored again by `preset:new` or `preset:update` holds the values of the parameters only, so such a line is lost then: the 21 hipno presets are
 safe as long as they are only recalled and read from their files. Whether storing should keep the line (or store the preset of the model below that is current) is open.
+
+## `@description` on the ports (decided 18 December 2026, not built)
+
+`j.in`, `j.in~`, `j.out` and `j.out~` get a `@description` attribute, like `j.parameter` and `j.model`, so that the ports of a model can be described
+(descriptive names are asked for in `docs/patching-style.md`, rule 3). To do after the style guide is finished: the four externals, tests, reference pages,
+CHANGELOG, and a look at what could use the text (auto-documentation of a model, tooltips).
+
+## Review of all tests against the patching style guide (decided 18 December 2026, not started)
+
+Every existing Max test (`tests/integration`, 398 patchers) is reviewed against `docs/patching-style.md`, after the guide is finished. The reason is
+that the tests take very long and break on slow computers because of timed waits. A count on 18 December 2026: 1301 `delay` boxes in 143 test files
+(about 561 s of fixed waiting; the largest are `cue_script`, `soundfile~`, `input%`, `spectral_gate~`, `risset_glissando~` and the `recreate` tests), 76 of them
+`delay 1500` at the start of a step. Each delay is replaced by a ready signal (rules 22 to 26) or kept, with a comment and a derived time, when it asserts a process over time (rule 25).
+Also reviewed: `patcherargs` (rule 27), layout, subpatcher names. Whether `test.script` is built depends on the pilot below (see the guide's test section). Run with Max closed; measure the run time before and after.
+
+## `test.script` pilot (decided 18 December 2026, in progress)
+
+After the patching style guide is accepted: build a `test.script` helper (a readable list of
+steps that advances on ready signals, no `s`/`r`, no timed waits) and convert two or three tests as a
+pilot: `alphablend%_blends` and one audio test. Run old and new versions (Max closed) and compare
+run time and object count. Convert the rest, during the review of all tests against the
+guide, only if the pilot shows a clear gain.
+
+Status (18 December 2026): the guide is accepted. Baseline of the old `alphablend%` tests (all 5 pass): 1 min 14 s
+for the folder (`scripts/run-maxtests.sh --dir 'alphablend%' --out build/maxtests-baseline`). Written, not yet run in Max:
+`tests/integration/JamomaIntegrationTests/javascript/test_script.js` (reads comments `step <name> | <target> <message> | ...`
+from its own patcher, plays one command per round of a two-`deferlow` loop, reports `<step> <0|1>` from the last number
+it receives). Next: generate the converted `alphablend%_blends.maxtest.maxpat` (device under test in the same patcher,
+cords instead of `s`/`r`, `loadbang` > `deferlow` > script, `route done` for `test.terminate`, `route 0 1 ...` > toggles >
+`test.assert`; the old patcher is in git), run it, then pick one audio test, and compare run time and object count.
+Open: whether the OpenGL context is ready without the old `delay 1500`; how to lay out nine wide `test.assert` boxes
+without crossings.
