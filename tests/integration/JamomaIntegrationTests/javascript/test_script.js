@@ -3,7 +3,7 @@
 //
 // test_script.js: plays a test that is written as a script (the "script" shape of a Max test, tests/integration/README.md).
 //
-// The script is made of comments in the patcher, one comment for each step, read from top to bottom:
+// The script is made of comments in the patcher (read from the saved file of the patcher), one comment for each step, read from top to bottom:
 //     step alpha_64 | to_input 2 | px clear | px solid 10 220 60 | to_input 1 | px alpha 64 200 40 100 | px expect 8 8 152 85 90
 // The first part names the step, every other part is one command: the name of a target, then the message that is sent to it.
 // The targets are the arguments of this object, in the order of its outlets:  [js test_script.js to_input px set_alpha_mode]  
@@ -41,31 +41,33 @@ function numberOrWord(token) {
     return (token !== "" && !isNaN(n)) ? n : token;
 }
 
-function textOf(box) {
-    var t = null;
-    try { t = box.getattr("text"); } catch (e) { t = null; }
-    if (t === null || t === undefined) {
-        try { t = box.getboxattr("text"); } catch (e2) { t = null; }
+// The text of the comments of this patcher. A js object cannot read the text of a comment from its box (getattr and getboxattr
+// of "text" give null, measured in Max 9.2), so the saved file of the patcher is read: its boxes are the same as the open ones,
+// because a test patcher is not changed before it is run.
+function commentsFromFile() {
+    var found = [];
+    var path = this.patcher.filepath;
+    if (!path) { return found; }
+    var f = new File(path, "read");
+    if (!f.isopen) { return found; }
+    var text = "";
+    while (f.position < f.eof) {
+        text += f.readstring(32768);
     }
-    if (t === null || t === undefined) { return ""; }
-    if (typeof t !== "string") { t = t.toString(); }
-    return t;
+    f.close();
+    var boxes = JSON.parse(text).patcher.boxes;
+    for (var i = 0; i < boxes.length; i++) {
+        var b = boxes[i].box;
+        if (b.maxclass === "comment" && /^\s*step\s/.test(b.text)) {
+            found.push({ top: b.patching_rect[1], left: b.patching_rect[0], text: b.text });
+        }
+    }
+    return found;
 }
 
 // The steps of the patcher: the comments that start with the word "step", from top to bottom (then left to right).
 function collect() {
-    var found = [];
-    var box = this.patcher.firstobject;
-    while (box) {
-        if (box.maxclass === "comment") {
-            var text = textOf(box);
-            if (/^\s*step\s/.test(text)) {
-                var r = box.rect;
-                found.push({ top: r[1], left: r[0], text: text });
-            }
-        }
-        box = box.nextobject;
-    }
+    var found = commentsFromFile();
     found.sort(function (p, q) { return (p.top - q.top) || (p.left - q.left); });
     var list = [];
     for (var i = 0; i < found.length; i++) {
