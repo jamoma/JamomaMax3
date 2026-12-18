@@ -411,10 +411,10 @@
      "patching_rect": [
       30.0,
       30.0,
-      68.4,
+      150.0,
       22.0
      ],
-     "text": "loadbang"
+     "text": "j.initialized /pv"
     }
    },
    {
@@ -621,40 +621,6 @@
           22.0
          ],
          "text": "s preview%_monitors_shows_the_monitored_model_begin"
-        }
-       },
-       {
-        "box": {
-         "id": "w0",
-         "maxclass": "newobj",
-         "numinlets": 2,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          30.0,
-          150.0,
-          80.0,
-          22.0
-         ],
-         "text": "delay 2000"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          265.6,
-          20.0
-         ],
-         "text": "the OpenGL context and the models are made"
         }
        },
        {
@@ -1229,30 +1195,6 @@
        {
         "patchline": {
          "source": [
-          "t0",
-          0
-         ],
-         "destination": [
-          "w0",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "w0",
-          0
-         ],
-         "destination": [
-          "t1",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
           "t1",
           1
          ],
@@ -1582,6 +1524,18 @@
          ],
          "destination": [
           "done",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "destination": [
+          "t1",
+          0
+         ],
+         "source": [
+          "t0",
           0
          ]
         }
