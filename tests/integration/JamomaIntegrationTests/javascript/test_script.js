@@ -46,7 +46,15 @@ function numberOrWord(token) {
 // because a test patcher is not changed before it is run.
 function commentsFromFile() {
     var found = [];
-    var path = this.patcher.filepath;
+    // The js object may sit in a subpatcher (`p script`): go up to the patcher that has the file and keep the names of the
+    // subpatchers on the way, to find the boxes of this one in the saved file.
+    var names = [];
+    var owner = this.patcher;
+    while (owner && !owner.filepath && owner.parentpatcher) {
+        names.unshift(owner.name);
+        owner = owner.parentpatcher;
+    }
+    var path = owner ? owner.filepath : "";
     if (!path) { return found; }
     var f = new File(path, "read");
     if (!f.isopen) { return found; }
@@ -55,7 +63,17 @@ function commentsFromFile() {
         text += f.readstring(32768);
     }
     f.close();
-    var boxes = JSON.parse(text).patcher.boxes;
+    var inner = JSON.parse(text).patcher;
+    for (var k = 0; k < names.length; k++) {
+        var next = null;
+        for (var j = 0; j < inner.boxes.length && !next; j++) {
+            var cand = inner.boxes[j].box;
+            if (cand.patcher && /^p\s/.test(cand.text || "") && cand.text.replace(/^p\s+/, "").split(/\s+/)[0] === names[k]) { next = cand.patcher; }
+        }
+        if (!next) { return found; }
+        inner = next;
+    }
+    var boxes = inner.boxes;
     for (var i = 0; i < boxes.length; i++) {
         var b = boxes[i].box;
         if (b.maxclass === "comment" && /^\s*step\s/.test(b.text)) {

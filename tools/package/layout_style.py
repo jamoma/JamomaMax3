@@ -97,6 +97,7 @@ def port_number(box, fallback):
     return fallback
 
 
+FIT_ALLOWANCE = 2  # upward cords a layout may add to a patcher it makes fit its window (rule 20)
 LONG_ATTRIBUTE_WIDTH = 300.0
 LONG_BOXES = ("j.parameter", "j.message", "j.return", "j.model")
 LINE_HEIGHT = 13.5
@@ -336,6 +337,9 @@ def layout_one(patcher, log=None, name=""):
         new_width = max([b["patching_rect"][0] + b["patching_rect"][2] for b in boxes if "patching_rect" in b] or [0])
         too_wide = new_width > WINDOW_MAX_W - WINDOW_MARGIN and new_width > old_width
         worse = score(after) > score(before) or (score(after) == score(before) and (after[0] > before[0] or after[1] > before[1] or after[2] > before[2]))
+        saves = old_width > WINDOW_MAX_W - WINDOW_MARGIN and not too_wide  # rule 20: a layout that makes the patcher fit beats a few upward cords
+        if saves and after[0] <= before[0] and after[1] <= before[1] and after[2] <= before[2] + FIT_ALLOWANCE:
+            worse = False
         if not too_wide and not worse:
             chosen = after
             break

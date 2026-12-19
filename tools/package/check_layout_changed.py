@@ -19,6 +19,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import tidy_test
 import layout_style  # noqa: E402
 
 SUFFIXES = (".maxpat", ".maxhelp")
@@ -28,17 +29,72 @@ def git(*args):
     return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
 
 
-def totals(patcher):
-    """(overlaps, crossings, upward cords) summed over a patcher and all its subpatchers."""
+NAMES = ("overlaps", "crossings", "upward cords", "scrolling", "assertion width", "windows exceeded")  # the last only decides the allowance of rule 20, it is not a check of its own
+
+
+def extent(patcher):
+    """(right edge, bottom edge) of the boxes of one patcher, or None if it has none."""
+    rects = [e["box"]["patching_rect"] for e in patcher.get("boxes", []) if "patching_rect" in e["box"] and e["box"].get("id") != "scroll_padding"]
+    if not rects:
+        return None
+    return max(r[0] + r[2] for r in rects), max(r[1] + r[3] for r in rects)
+
+
+def scrolling(patcher, top):
+    """Rule 39: the top level of a test must not extend beyond its window to the right, a subpatcher must not extend in both directions. Counts the violations."""
+    n = 0
+    for e in patcher.get("boxes", []):
+        if "patcher" in e["box"]:
+            n += scrolling(e["box"]["patcher"], False)
+    ext = extent(patcher)
+    rect = patcher.get("rect")
+    if ext and rect:
+        right, down = ext[0] > rect[2] + 1, ext[1] > rect[3] + 1
+        n += int(right) if top else int(right and down)
+        has_pad = any(e["box"].get("id") == "scroll_padding" for e in patcher.get("boxes", []))
+        n += int((right or down) and not has_pad)  # rule 41: a scrolling patcher ends with blank space
+    return n
+
+
+def assertion_widths(patcher):
+    """Rule 43: the number of test.assert boxes, in a patcher and the patchers inside it, that are narrower than their longest word needs or whose linecount does not match."""
+    n = 0
+    for e in patcher.get("boxes", []):
+        b = e["box"]
+        if "patcher" in b:
+            n += assertion_widths(b["patcher"])
+        if b.get("text", "").startswith("test.assert ") and "patching_rect" in b:
+            width, lines = tidy_test.assertion_size(b["text"])
+            if b["patching_rect"][2] < width - 1.0 or b.get("linecount", 1) != lines:
+                n += 1
+    return n
+
+
+def exceeded(patcher):
+    """Rule 20: the number of patchers, this one and those inside it, whose boxes reach beyond their window (in any direction; a window is clamped to the maximum size)."""
+    n = 0
+    for e in patcher.get("boxes", []):
+        if "patcher" in e["box"]:
+            n += exceeded(e["box"]["patcher"])
+    ext, rect = extent(patcher), patcher.get("rect")
+    if ext and rect:
+        n += int(ext[0] > min(rect[2], layout_style.WINDOW_MAX_W) + 1 or ext[1] > min(rect[3], layout_style.WINDOW_MAX_H) + 1)
+    return n
+
+
+def totals(patcher, is_test=False, grid_exempt=True):
+    """(overlaps, crossings, upward cords, scrolling violations) summed over a patcher and all its subpatchers (scrolling only for tests)."""
     report = []
     layout_style.check_one(patcher, "", report)
-    return tuple(sum(r[i] for r in report) for i in (2, 3, 4))
+    # the top level of a test is a grid of assertions fed by a step or a router: its cords cross and run over boxes (rule 40), so only overlaps count there
+    rows = [(r[2], 0, 0) if (is_test and grid_exempt and r[0] == "") else (r[2], r[3], r[4]) for r in report]
+    return tuple(sum(r[i] for r in rows) for i in (0, 1, 2)) + ((scrolling(patcher, True), assertion_widths(patcher)) if is_test else (0, 0)) + (exceeded(patcher),)
 
 
-def totals_of_text(text):
+def totals_of_text(text, is_test=False, grid_exempt=True):
     """The totals of the JSON text of a patcher file, or None if it is not a patcher."""
     try:
-        return totals(json.loads(text)["patcher"])
+        return totals(json.loads(text)["patcher"], is_test, grid_exempt)
     except (ValueError, KeyError, TypeError):
         return None
 
@@ -48,9 +104,11 @@ def verdict(before, after):
     if after is None:
         return "not a readable patcher"
     if before is None:
-        return None if after == (0, 0, 0) else "new file with overlaps %d, crossings %d, upward cords %d (must be 0, 0, 0)" % after
-    worse = [n for n, b, a in zip(("overlaps", "crossings", "upward cords"), before, after) if a > b]
-    return None if not worse else "worse than before: " + ", ".join("%s %d to %d" % (n, b, a) for n, b, a in zip(("overlaps", "crossings", "upward cords"), before, after) if a > b)
+        return None if not any(after[:5]) else "new file with " + ", ".join("%s %d" % (n, a) for n, a in zip(NAMES[:5], after[:5]) if a) + " (must be 0)"
+    # rule 20 (fit beats straight): each patcher that no longer exceeds its window buys up to FIT_ALLOWANCE more upward cords, never more overlaps or crossings
+    allowance = layout_style.FIT_ALLOWANCE * max(0, before[5] - after[5])
+    worse = [(n, b, a) for n, b, a in zip(NAMES[:5], before, after) if a > b + (allowance if n == "upward cords" else 0)]
+    return None if not worse else "worse than before: " + ", ".join("%s %d to %d" % w for w in worse)
 
 
 def changed(argv):
@@ -83,7 +141,8 @@ def main(argv):
     failures = 0
     items = [i for i in changed(argv[1:]) if i[0].endswith(SUFFIXES)]
     for rel, now, old in items:
-        problem = verdict(None if old is None else totals_of_text(old), totals_of_text(now))
+        is_test = rel.endswith(".maxtest.maxpat")
+        problem = verdict(None if old is None else totals_of_text(old, is_test, False), totals_of_text(now, is_test))
         if problem:
             failures += 1
             print("%s: %s" % (rel, problem))

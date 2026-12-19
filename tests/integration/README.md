@@ -47,12 +47,14 @@ A test patcher is built so that it reads at a glance. It has one of two shapes.
 **A chain of steps**, for every other test: something has to wait, or a block would hold much logic (`j.view/j_view_late_model` is the model):
 
 1. One column from top to bottom: a comment that says what the test is about, `loadbang` or `j.init`, one subpatcher `p <step>` for each step, `test.terminate`.
-2. The left outlet of a step starts the next step when the step is done. Every other outlet is the result of one assertion, with its toggle and `test.assert` below it **on the top level** (rule 35b of `docs/patching-style.md`): all assertions of a test are visible there.
-3. The objects under test stand to the right of the column, each with an `r` above it and an `s` below it, so that no cord goes to a step from them. They are packed in rows within the width of the window (at most 1200 points), in the order they had; no row is wider than the window unless one object is.
+2. The left outlet of a step starts the next step when the step is done. Every other outlet is the result of one assertion, with its toggle and `test.assert` below it **on the top level** (rule 38 of `docs/patching-style.md`): all assertions of a test are visible there.
+3. The objects under test, with the `r` above and the `s` below each of them, are embedded in one subpatcher `p fixture` below `test.terminate` (rule 42 of `docs/patching-style.md`), so that no cord goes to a step from them and the top level shows only the outcome.
 4. Inside a step, what it **does** is a column on the left (triggers, messages, `deferlow`), and what it **watches** is one column for each value to the right:
    `r`, the objects that pick the value out, a holder, the check, the outlet. At the start of the step every holder is given a value that fails the check
    (`r <test>_<step>_begin`), so an assertion is always made, and fails if what it waits for never happens. A value that arrives before the step keeps its holder.
 5. An assertion that something does **not** happen passes also when the step watches the wrong thing: check by hand that the watched path is right.
+
+**Size, scrolling and the fixture.** The layout rules for tests (what the top level shows, scrolling and padding, the order and size of the assertions) are rules 38 to 43 in the section "Test patchers" of `docs/patching-style.md`; the tools that apply them are `tools/package/encapsulate_fixture.py` and `tidy_test.py`, checked on every commit by `check_layout_changed.py`. They are not repeated here.
 
 Use no timed `delay` to order steps. Work that Max or an object has put off (binding at load, the reaction to a new or deleted object) is waited for with
 `deferlow`, one for each time the work is put off in a row. A `delay` is only for what takes real time (a ramp, the network, handing a message to the
