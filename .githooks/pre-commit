@@ -1,0 +1,7 @@
+#!/bin/sh
+# SPDX-License-Identifier: BSD-3-Clause
+# SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
+#
+# Blocks a commit of a patcher (.maxpat, .maxhelp) that breaks docs/patching-style.md: a new one must have no overlap, crossing or upward cord,
+# a changed one must not get worse. Turn it on once per clone with:  git config core.hooksPath .githooks
+exec python3 "$(git rev-parse --show-toplevel)/tools/package/check_layout_changed.py" --staged

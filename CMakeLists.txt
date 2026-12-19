@@ -38,6 +38,9 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME package_references COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/package/check_references.py ${CMAKE_CURRENT_SOURCE_DIR}/package/Jamoma)
     # The Max tests follow the layout of tests/integration (a folder for each external, unique names, assertion names that start with the folder).
     add_test(NAME test_layout COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/maxtest/check_test_layout.py ${CMAKE_CURRENT_SOURCE_DIR}/tests/integration)
+    # Patchers that a change touches (.maxpat, .maxhelp) follow docs/patching-style.md: a new one has no overlap, crossing or upward cord, a changed one is not worse.
+    add_test(NAME patcher_layout_changed COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tools/package/check_layout_changed.py)
+    add_test(NAME patcher_layout_check COMMAND ${Python3_EXECUTABLE} -m unittest ${CMAKE_CURRENT_SOURCE_DIR}/tools/package/test_check_layout_changed.py)
 endif()
 
 add_subdirectory(core)

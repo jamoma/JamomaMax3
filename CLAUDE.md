@@ -18,6 +18,15 @@ session keeps locally do not travel. Put anything a later session must know here
 - Warn the author before a run that crashes Max on purpose: the crash dialog stays on screen and later runs report "did not start".
 - Work on both machines through Git: pull before starting, push (when asked) before switching. Keep untested platform fixes on a branch.
 
+## Patchers follow the style guide
+
+Every patcher file you create or change follows `docs/patching-style.md`: a `.maxpat` (this includes every test, helper and abstraction) or a `.maxhelp`,
+whether you edit it by hand, with a script or with a generator. Before the first edit, read the rules that apply (help patchers: rule 37; flow and cords:
+rules 1 to 13; the constants table); never place objects at coordinates you made up. When you are done, run
+`python3 tools/package/check_layout_changed.py` and fix what it reports, and say in your report that you ran it. The pre-commit hook
+(`git config core.hooksPath .githooks`, once per clone) and the `patcher_layout_changed` test run the same check: a new patcher must have no overlap, crossing or
+upward cord, a changed one must not get worse.
+
 ## Priorities and settled decisions
 
 - Priorities: (1) give Jamoma to other users with at least the most critical features restored; (2) get the author's own older patches running.
