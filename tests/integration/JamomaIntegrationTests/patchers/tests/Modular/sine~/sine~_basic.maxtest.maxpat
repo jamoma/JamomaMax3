@@ -5611,26 +5611,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          80.0,
+          608,
           22.0
          ],
-         "text": "delay 1500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          126.4,
-          20.0
-         ],
-         "text": "the filters settle"
+         "text": "test.settle a m880_min 0.05 0.004 m880_max 0.05 0.004 m440_min 0.0 0.004 m440_max 0.0 0.004"
         }
        },
        {
@@ -7302,26 +7286,10 @@
          "patching_rect": [
           30.0,
           190.0,
-          80.0,
+          674,
           22.0
          ],
-         "text": "delay 1500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          190.0,
-          126.4,
-          20.0
-         ],
-         "text": "the filters settle"
+         "text": "test.settle a m440_min 0.0159 0.003 m440_max 0.0159 0.003 r440_min 0.0159 0.003 r440_max 0.0159 0.003"
         }
        },
        {
@@ -8817,26 +8785,10 @@
          "patching_rect": [
           30.0,
           190.0,
-          80.0,
+          674,
           22.0
          ],
-         "text": "delay 1500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          190.0,
-          126.4,
-          20.0
-         ],
-         "text": "the filters settle"
+         "text": "test.settle a m440_min 0.0159 0.003 m440_max 0.0159 0.003 r440_min 0.0159 0.003 r440_max 0.0159 0.003"
         }
        },
        {
@@ -10332,26 +10284,10 @@
          "patching_rect": [
           30.0,
           190.0,
-          80.0,
+          674,
           22.0
          ],
-         "text": "delay 1500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          190.0,
-          126.4,
-          20.0
-         ],
-         "text": "the filters settle"
+         "text": "test.settle a m440_min 0.0203 0.003 m440_max 0.0203 0.003 r440_min 0.0203 0.003 r440_max 0.0203 0.003"
         }
        },
        {
@@ -11847,26 +11783,10 @@
          "patching_rect": [
           30.0,
           190.0,
-          80.0,
+          674,
           22.0
          ],
-         "text": "delay 1500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          190.0,
-          126.4,
-          20.0
-         ],
-         "text": "the filters settle"
+         "text": "test.settle a m440_min 0.0318 0.003 m440_max 0.0318 0.003 r440_min 0.0318 0.003 r440_max 0.0318 0.003"
         }
        },
        {
@@ -14096,26 +14016,10 @@
          "patching_rect": [
           30.0,
           190.0,
-          80.0,
+          793,
           22.0
          ],
-         "text": "delay 1500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          190.0,
-          126.4,
-          20.0
-         ],
-         "text": "the filters settle"
+         "text": "test.settle a m440_min 0.025059361681363614 0.004 m440_max 0.025059361681363614 0.004 unused 0 1000000 unused 0 1000000"
         }
        },
        {
@@ -15108,26 +15012,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          74.2,
+          569,
           22.0
          ],
-         "text": "delay 300"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          132.2,
-          20.0
-         ],
-         "text": "the mute takes over"
+         "text": "test.settle a left_min 0.0 0.001 left_max 0.0 0.001 unused 0 1000000 unused 0 1000000"
         }
        },
        {

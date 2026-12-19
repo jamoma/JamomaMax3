@@ -1516,26 +1516,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          74.2,
+          701,
           22.0
          ],
-         "text": "delay 300"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          120.6,
-          20.0
-         ],
-         "text": "the ramps run out"
+         "text": "test.settle a out_min 0.532055 0.001 out_max 0.532055 0.001 second_min 0.875 0.001 second_max 0.875 0.001"
         }
        },
        {
@@ -2762,26 +2746,10 @@
          "patching_rect": [
           30.0,
           190.0,
-          68.4,
+          569,
           22.0
          ],
-         "text": "delay 80"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          190.0,
-          120.6,
-          20.0
-         ],
-         "text": "the ramps run out"
+         "text": "test.settle a out_min 0.75 0.001 out_max 0.75 0.001 unused 0 1000000 unused 0 1000000"
         }
        },
        {
@@ -3824,26 +3792,10 @@
          "patching_rect": [
           30.0,
           190.0,
-          68.4,
+          569,
           22.0
          ],
-         "text": "delay 80"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          190.0,
-          120.6,
-          20.0
-         ],
-         "text": "the ramps run out"
+         "text": "test.settle a out_min 0.25 0.001 out_max 0.25 0.001 unused 0 1000000 unused 0 1000000"
         }
        },
        {
@@ -4851,26 +4803,10 @@
          "patching_rect": [
           30.0,
           190.0,
-          68.4,
+          555,
           22.0
          ],
-         "text": "delay 80"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          190.0,
-          120.6,
-          20.0
-         ],
-         "text": "the ramps run out"
+         "text": "test.settle a out_min 0.5 0.001 out_max 0.5 0.001 unused 0 1000000 unused 0 1000000"
         }
        },
        {
@@ -5924,26 +5860,10 @@
          "patching_rect": [
           30.0,
           190.0,
-          80.0,
+          555,
           22.0
          ],
-         "text": "delay 2000"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          190.0,
-          120.6,
-          20.0
-         ],
-         "text": "the ramps run out"
+         "text": "test.settle a out_min 0.0 0.001 out_max 0.0 0.001 unused 0 1000000 unused 0 1000000"
         }
        },
        {

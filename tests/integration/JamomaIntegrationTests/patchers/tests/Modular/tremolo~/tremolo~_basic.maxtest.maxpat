@@ -3395,26 +3395,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          74.2,
+          555,
           22.0
          ],
-         "text": "delay 300"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          120.6,
-          20.0
-         ],
-         "text": "the ramps run out"
+         "text": "test.settle a left_min 0.4 0.03 left_max 0.8 0.03 unused 0 1000000 unused 0 1000000"
         }
        },
        {
@@ -4650,26 +4634,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          74.2,
+          608,
           22.0
          ],
-         "text": "delay 300"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          120.6,
-          20.0
-         ],
-         "text": "the ramps run out"
+         "text": "test.settle a left_min 0.8 0.002 left_max 0.8 0.002 right_min 0.8 0.002 right_max 0.8 0.002"
         }
        },
        {
@@ -6534,26 +6502,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          74.2,
+          542,
           22.0
          ],
-         "text": "delay 300"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          120.6,
-          20.0
-         ],
-         "text": "the ramps run out"
+         "text": "test.settle a sum_min 0.8 0.02 sum_max 0.8 0.02 unused 0 1000000 unused 0 1000000"
         }
        },
        {
@@ -9102,26 +9054,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          74.2,
+          569,
           22.0
          ],
-         "text": "delay 300"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          143.8,
-          20.0
-         ],
-         "text": "the bypass takes over"
+         "text": "test.settle a left_min 0.8 0.002 left_max 0.8 0.002 unused 0 1000000 unused 0 1000000"
         }
        },
        {

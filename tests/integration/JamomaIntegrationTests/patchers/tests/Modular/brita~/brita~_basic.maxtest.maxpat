@@ -17532,26 +17532,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          80.0,
+          635,
           22.0
          ],
-         "text": "delay 4000"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          114.8,
-          20.0
-         ],
-         "text": "the gate settles"
+         "text": "test.settle a m1000_min 0.25 0.01 m1000_max 0.25 0.01 m2000_min 0.0 0.0006 m2000_max 0.0 0.0006"
         }
        },
        {

@@ -4085,26 +4085,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          74.2,
+          542,
           22.0
          ],
-         "text": "delay 300"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          120.6,
-          20.0
-         ],
-         "text": "the ramps run out"
+         "text": "test.settle a sL_min 0.0 0.001 sL_max 0.0 0.001 sR_min 0.0 0.001 sR_max 0.0 0.001"
         }
        },
        {

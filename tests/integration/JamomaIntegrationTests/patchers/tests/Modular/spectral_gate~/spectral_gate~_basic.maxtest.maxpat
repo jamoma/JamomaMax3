@@ -3942,26 +3942,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          80.0,
+          635,
           22.0
          ],
-         "text": "delay 2500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          114.8,
-          20.0
-         ],
-         "text": "the gate settles"
+         "text": "test.settle a m1000_min 0.25 0.01 m1000_max 0.25 0.01 m2000_min 0.0 0.0006 m2000_max 0.0 0.0006"
         }
        },
        {
@@ -5456,26 +5440,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          80.0,
+          674,
           22.0
          ],
-         "text": "delay 2500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          114.8,
-          20.0
-         ],
-         "text": "the gate settles"
+         "text": "test.settle a m1000_min 0.25 0.01 m1000_max 0.25 0.01 m2000_min 0.0025 0.0006 m2000_max 0.0025 0.0006"
         }
        },
        {
@@ -6970,26 +6938,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          80.0,
+          661,
           22.0
          ],
-         "text": "delay 2500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          114.8,
-          20.0
-         ],
-         "text": "the gate settles"
+         "text": "test.settle a m1000_min 0.0 0.01 m1000_max 0.0 0.01 m2000_min 0.0025 0.0006 m2000_max 0.0025 0.0006"
         }
        },
        {
@@ -8484,26 +8436,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          80.0,
+          621,
           22.0
          ],
-         "text": "delay 2500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          114.8,
-          20.0
-         ],
-         "text": "the gate settles"
+         "text": "test.settle a m1000_min 0.0 0.01 m1000_max 0.0 0.01 m2000_min 0.0 0.0006 m2000_max 0.0 0.0006"
         }
        },
        {
@@ -9897,26 +9833,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          74.2,
+          621,
           22.0
          ],
-         "text": "delay 500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          120.6,
-          20.0
-         ],
-         "text": "the ramps run out"
+         "text": "test.settle a delay_min 3072.0 0.001 delay_max 3072.0 0.001 unused 0 1000000 unused 0 1000000"
         }
        },
        {
@@ -12218,26 +12138,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          74.2,
+          569,
           22.0
          ],
-         "text": "delay 500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          132.2,
-          20.0
-         ],
-         "text": "the mute takes over"
+         "text": "test.settle a left_min 0.0 0.001 left_max 0.0 0.001 unused 0 1000000 unused 0 1000000"
         }
        },
        {
@@ -13240,26 +13144,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          80.0,
+          780,
           22.0
          ],
-         "text": "delay 2500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          114.8,
-          20.0
-         ],
-         "text": "the gate settles"
+         "text": "test.settle a m1000_min 0.12529680840681806 0.01 m1000_max 0.12529680840681806 0.01 unused 0 1000000 unused 0 1000000"
         }
        },
        {
@@ -14548,26 +14436,10 @@
          "patching_rect": [
           30.0,
           150.0,
-          80.0,
+          674,
           22.0
          ],
-         "text": "delay 1500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          150.0,
-          150.0,
-          143.8,
-          20.0
-         ],
-         "text": "the bypass takes over"
+         "text": "test.settle a m1000_min 0.25 0.01 m1000_max 0.25 0.01 m2000_min 0.0025 0.0006 m2000_max 0.0025 0.0006"
         }
        },
        {
