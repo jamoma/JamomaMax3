@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   690.0,
+   522.0
   ],
   "boxes": [
    {
@@ -25,8 +25,8 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
-      712.2,
+      20.0,
+      640.0,
       20.0
      ],
      "text": "The preset file items of the panel's menu act on the model, also when nothing is connected to the panel (as in a view)."
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1174.6,
-      94.0,
+      30.0,
+      406.0,
       80.0,
       22.0
      ],
@@ -61,8 +61,8 @@
       ""
      ],
      "patching_rect": [
-      1174.6,
       30.0,
+      342.0,
       97.4,
       22.0
      ],
@@ -77,8 +77,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1174.6,
-      158.0,
+      30.0,
+      470.0,
       103.2,
       22.0
      ],
@@ -96,8 +96,8 @@
       ""
      ],
      "patching_rect": [
-      1296.0,
-      30.0,
+      163.2,
+      342.0,
       254.0,
       22.0
      ],
@@ -114,8 +114,8 @@
       ""
      ],
      "patching_rect": [
-      1574.0,
-      94.0,
+      447.2,
+      406.0,
       45.2,
       22.0
      ],
@@ -132,8 +132,8 @@
       ""
      ],
      "patching_rect": [
-      1574.0,
-      30.0,
+      447.2,
+      342.0,
       80.0,
       22.0
      ],
@@ -151,7 +151,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -170,8 +170,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      564.8,
+      108.0,
+      48.0,
       22.0
      ],
      "text": "p save",
@@ -1294,12 +1294,13 @@
       ""
      ],
      "patching_rect": [
-      575.8,
-      194.0,
-      520.8,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/menu_files/save_presets_file_writes_the_models_presets"
+     "text": "test.assert Jamoma/Modular/j.ui/menu_files/save_presets_file_writes_the_models_presets",
+     "linecount": 3
     }
    },
    {
@@ -1311,7 +1312,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -1329,8 +1330,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      575.8,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]

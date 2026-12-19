@@ -392,6 +392,12 @@ together in the same patcher, with cords from the value through the check to the
 assertion object (or to the step's outlet), so that a reader sees an assertion without
 following names. A holder, a check or a reset is not sent to another place.
 
+**Rule 35b.** **Assertions on the top level.** In a test patcher the toggle and the
+assertion object of **every** assertion are visible on the top level of the test,
+never hidden inside a subpatcher: a reader opens the test and sees all that it
+asserts, and a toggle that is on tells at a glance which checks pass. A step that is
+a subpatcher has an outlet for each of its results, and these outlets go to the toggles and assertions on the top level.
+
 ### Views
 
 **Rule 36.** **A view with a `j.ui`.** The `j.ui` stands at the **very top left** of the patching view, at (0, 0), at the size of

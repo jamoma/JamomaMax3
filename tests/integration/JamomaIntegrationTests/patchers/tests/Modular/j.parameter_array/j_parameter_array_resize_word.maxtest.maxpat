@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   500.0,
+   586.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       387.4,
       20.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1093.2,
-      94.0,
+      76.2,
+      406.0,
       335.2,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1047.0,
       30.0,
+      342.0,
       68.4,
       22.0
      ],
@@ -80,8 +80,8 @@
       ""
      ],
      "patching_rect": [
-      1139.4,
-      30.0,
+      122.4,
+      342.0,
       74.2,
       22.0
      ],
@@ -98,8 +98,8 @@
       ""
      ],
      "patching_rect": [
-      1093.2,
-      158.0,
+      76.2,
+      470.0,
       68.4,
       22.0
      ],
@@ -114,8 +114,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1093.2,
-      222.0,
+      76.2,
+      534.0,
       80.0,
       22.0
      ],
@@ -133,7 +133,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -152,8 +152,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      501.0,
+      108.0,
+      48.0,
       22.0
      ],
      "text": "p word",
@@ -979,12 +979,13 @@
       ""
      ],
      "patching_rect": [
-      512.0,
-      194.0,
-      457.0,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter_array/resize_word/the_instances_stay"
+     "text": "test.assert Jamoma/Modular/j.parameter_array/resize_word/the_instances_stay",
+     "linecount": 3
     }
    },
    {
@@ -996,7 +997,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -1014,8 +1015,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      512.0,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]

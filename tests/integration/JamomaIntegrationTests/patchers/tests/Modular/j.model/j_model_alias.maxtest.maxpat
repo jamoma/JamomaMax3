@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   698.0
+   900.6,
+   912.0
   ],
   "boxes": [
    {
@@ -25,8 +25,8 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
-      654.2,
+      20.0,
+      640.0,
       20.0
      ],
      "text": "A model with an alias is reached under the alias and under its own address (the help patcher's Aliases pane)."
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1522.2,
-      94.0,
+      30.0,
+      860.0,
       80.0,
       22.0
      ],
@@ -61,8 +61,8 @@
       ""
      ],
      "patching_rect": [
-      1522.2,
       30.0,
+      796.0,
       97.4,
       22.0
      ],
@@ -80,8 +80,8 @@
       ""
      ],
      "patching_rect": [
-      1643.6,
-      30.0,
+      157.4,
+      796.0,
       178.6,
       22.0
      ],
@@ -96,8 +96,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1643.6,
-      94.0,
+      157.4,
+      860.0,
       109.0,
       22.0
      ],
@@ -115,8 +115,8 @@
       ""
      ],
      "patching_rect": [
-      1846.2,
-      94.0,
+      366.0,
+      860.0,
       143.8,
       22.0
      ],
@@ -133,8 +133,8 @@
       ""
      ],
      "patching_rect": [
-      1846.2,
-      30.0,
+      366.0,
+      796.0,
       97.4,
       22.0
      ],
@@ -152,8 +152,8 @@
       ""
      ],
      "patching_rect": [
-      2014.0,
-      94.0,
+      586.2,
+      860.0,
       91.6,
       22.0
      ],
@@ -170,8 +170,8 @@
       ""
      ],
      "patching_rect": [
-      1967.6,
-      30.0,
+      539.8,
+      796.0,
       85.8,
       22.0
      ],
@@ -189,8 +189,8 @@
       ""
      ],
      "patching_rect": [
-      2077.4,
-      30.0,
+      707.8,
+      796.0,
       161.2,
       22.0
      ],
@@ -205,8 +205,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2129.6,
-      94.0,
+      760.0,
+      860.0,
       120.6,
       22.0
      ],
@@ -224,7 +224,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -244,8 +244,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      1016.8,
+      108.0,
+      62.0,
       22.0
      ],
      "text": "p alias",
@@ -1070,12 +1070,13 @@
       ""
      ],
      "patching_rect": [
-      528.9,
-      194.0,
-      474.4,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.model/alias/a_send_reaches_the_model_by_its_alias"
+     "text": "test.assert Jamoma/Modular/j.model/alias/a_send_reaches_the_model_by_its_alias",
+     "linecount": 3
     }
    },
    {
@@ -1088,12 +1089,13 @@
       ""
      ],
      "patching_rect": [
-      1027.8,
-      194.0,
-      416.4,
-      22.0
+      447.2,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.model/alias/a_receive_follows_the_alias"
+     "text": "test.assert Jamoma/Modular/j.model/alias/a_receive_follows_the_alias",
+     "linecount": 2
     }
    },
    {
@@ -1108,8 +1110,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      425.6,
+      268.0,
+      93.8,
       22.0
      ],
      "text": "p own_address",
@@ -1456,12 +1458,13 @@
       ""
      ],
      "patching_rect": [
-      436.6,
-      314.0,
-      381.6,
-      22.0
+      193.2,
+      356.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.model/alias/the_own_address_stays"
+     "text": "test.assert Jamoma/Modular/j.model/alias/the_own_address_stays",
+     "linecount": 2
     }
    },
    {
@@ -1476,8 +1479,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      483.6,
+      415.0,
+      65.8,
       22.0
      ],
      "text": "p removed",
@@ -1973,12 +1976,13 @@
       ""
      ],
      "patching_rect": [
-      494.6,
-      434.0,
-      439.6,
-      22.0
+      193.2,
+      503.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.model/alias/a_removed_alias_reaches_nothing"
+     "text": "test.assert Jamoma/Modular/j.model/alias/a_removed_alias_reaches_nothing",
+     "linecount": 3
     }
    },
    {
@@ -1993,8 +1997,8 @@
      ],
      "patching_rect": [
       30.0,
-      484.0,
-      460.4,
+      575.0,
+      48.4,
       22.0
      ],
      "text": "p again",
@@ -2639,12 +2643,13 @@
       ""
      ],
      "patching_rect": [
-      471.4,
-      554.0,
-      416.4,
-      22.0
+      193.2,
+      663.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.model/alias/an_alias_can_be_given_again"
+     "text": "test.assert Jamoma/Modular/j.model/alias/an_alias_can_be_given_again",
+     "linecount": 2
     }
    },
    {
@@ -2656,7 +2661,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      604.0,
+      722.0,
       103.2,
       22.0
      ],
@@ -2674,8 +2679,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      528.9,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -2692,8 +2697,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1027.8,
-      160.0,
+      447.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -2710,8 +2715,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      436.6,
-      280.0,
+      193.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -2728,8 +2733,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      494.6,
-      400.0,
+      193.2,
+      459.0,
       24.0,
       24.0
      ]
@@ -2746,8 +2751,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      471.4,
-      520.0,
+      193.2,
+      619.0,
       24.0,
       24.0
      ]

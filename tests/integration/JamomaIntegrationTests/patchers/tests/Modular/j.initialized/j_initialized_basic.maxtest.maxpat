@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   402.0
+   588.2,
+   765.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       538.2,
       20.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      592.2,
-      94.0,
+      30.0,
+      713.0,
       91.6,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      592.2,
       30.0,
+      649.0,
       85.8,
       22.0
      ],
@@ -80,8 +80,8 @@
       ""
      ],
      "patching_rect": [
-      702.0,
-      30.0,
+      151.6,
+      649.0,
       132.2,
       22.0
      ],
@@ -96,8 +96,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      707.8,
-      94.0,
+      157.4,
+      713.0,
       85.8,
       22.0
      ],
@@ -115,8 +115,8 @@
       ""
      ],
      "patching_rect": [
-      858.2,
-      94.0,
+      313.8,
+      713.0,
       85.8,
       22.0
      ],
@@ -133,8 +133,8 @@
       ""
      ],
      "patching_rect": [
-      858.2,
-      30.0,
+      313.8,
+      649.0,
       97.4,
       22.0
      ],
@@ -151,8 +151,8 @@
       ""
      ],
      "patching_rect": [
-      979.6,
       30.0,
+      64.0,
       56.8,
       22.0
      ],
@@ -170,9 +170,9 @@
       ""
      ],
      "patching_rect": [
-      979.6,
-      94.0,
-      74.2,
+      30.0,
+      108.0,
+      61.2,
       22.0
      ],
      "text": "p at_load",
@@ -521,12 +521,13 @@
       ""
      ],
      "patching_rect": [
-      1154.8,
-      222.0,
-      503.4,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.initialized/basic/bangs_when_the_model_has_initialised"
+     "text": "test.assert Jamoma/Modular/j.initialized/basic/bangs_when_the_model_has_initialised",
+     "linecount": 3
     }
    },
    {
@@ -540,9 +541,9 @@
       ""
      ],
      "patching_rect": [
-      979.6,
-      158.0,
-      62.6,
+      30.0,
+      268.0,
+      48.4,
       22.0
      ],
      "text": "p again",
@@ -1039,12 +1040,13 @@
       ""
      ],
      "patching_rect": [
-      1154.8,
-      286.0,
-      410.6,
-      22.0
+      193.2,
+      356.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.initialized/basic/bangs_for_every_init"
+     "text": "test.assert Jamoma/Modular/j.initialized/basic/bangs_for_every_init",
+     "linecount": 2
     }
    },
    {
@@ -1058,9 +1060,9 @@
       ""
      ],
      "patching_rect": [
-      979.6,
-      222.0,
-      103.2,
+      30.0,
+      415.0,
+      89.4,
       22.0
      ],
      "text": "p loaded_later",
@@ -1765,12 +1767,13 @@
       ""
      ],
      "patching_rect": [
-      1106.8,
-      350.0,
-      491.8,
-      22.0
+      193.2,
+      503.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.initialized/basic/bangs_when_it_comes_after_the_init"
+     "text": "test.assert Jamoma/Modular/j.initialized/basic/bangs_when_it_comes_after_the_init",
+     "linecount": 3
     }
    },
    {
@@ -1781,8 +1784,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      979.6,
-      286.0,
+      30.0,
+      575.0,
       103.2,
       22.0
      ],
@@ -1800,8 +1803,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1154.8,
-      158.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -1818,8 +1821,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1682.2,
-      222.0,
+      193.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -1836,8 +1839,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1106.8,
-      286.0,
+      193.2,
+      459.0,
       24.0,
       24.0
      ]

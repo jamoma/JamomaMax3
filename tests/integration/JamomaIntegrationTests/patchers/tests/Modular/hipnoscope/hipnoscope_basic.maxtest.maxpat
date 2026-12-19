@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   7500.0
+   1160.4,
+   9762.0
   ],
   "boxes": [
    {
@@ -26,8 +26,8 @@
       ""
      ],
      "patching_rect": [
-      2362.0,
       30.0,
+      9350.0,
       132.2,
       22.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      2518.2,
-      30.0,
+      192.2,
+      9350.0,
       149.6,
       22.0
      ],
@@ -65,8 +65,8 @@
       ""
      ],
      "patching_rect": [
-      2691.8,
-      30.0,
+      371.8,
+      9350.0,
       178.6,
       22.0
      ],
@@ -85,8 +85,8 @@
       ""
      ],
      "patching_rect": [
-      2691.8,
-      94.0,
+      371.8,
+      9414.0,
       132.2,
       22.0
      ],
@@ -101,8 +101,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2848.0,
-      94.0,
+      528.0,
+      9414.0,
       85.8,
       22.0
      ],
@@ -117,8 +117,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2691.8,
-      158.0,
+      371.8,
+      9478.0,
       80.0,
       22.0
      ],
@@ -133,8 +133,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2795.8,
-      158.0,
+      475.8,
+      9478.0,
       91.6,
       22.0
      ],
@@ -151,8 +151,8 @@
       ""
      ],
      "patching_rect": [
-      2957.8,
-      94.0,
+      707.2,
+      9414.0,
       161.2,
       22.0
      ],
@@ -169,8 +169,8 @@
       ""
      ],
      "patching_rect": [
-      2894.4,
-      30.0,
+      643.8,
+      9350.0,
       68.4,
       22.0
      ],
@@ -189,8 +189,8 @@
       ""
      ],
      "patching_rect": [
-      2986.8,
-      30.0,
+      898.4,
+      9350.0,
       178.6,
       22.0
      ],
@@ -205,8 +205,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3143.0,
-      94.0,
+      1054.6,
+      9414.0,
       85.8,
       22.0
      ],
@@ -223,8 +223,8 @@
       ""
      ],
      "patching_rect": [
-      3252.8,
-      94.0,
+      93.4,
+      9594.0,
       172.8,
       22.0
      ],
@@ -241,8 +241,8 @@
       ""
      ],
      "patching_rect": [
-      3189.4,
       30.0,
+      9530.0,
       62.6,
       22.0
      ],
@@ -261,8 +261,8 @@
       ""
      ],
      "patching_rect": [
-      3276.0,
-      30.0,
+      296.2,
+      9530.0,
       190.2,
       22.0
      ],
@@ -277,8 +277,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3449.6,
-      94.0,
+      469.8,
+      9594.0,
       80.0,
       22.0
      ],
@@ -295,8 +295,8 @@
       ""
      ],
      "patching_rect": [
-      3553.6,
-      94.0,
+      643.2,
+      9594.0,
       167.0,
       22.0
      ],
@@ -313,8 +313,8 @@
       ""
      ],
      "patching_rect": [
-      3490.2,
-      30.0,
+      579.8,
+      9530.0,
       62.6,
       22.0
      ],
@@ -333,8 +333,8 @@
       ""
      ],
      "patching_rect": [
-      3576.8,
-      30.0,
+      840.2,
+      9530.0,
       184.4,
       22.0
      ],
@@ -349,8 +349,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3744.6,
-      94.0,
+      1008.0,
+      9594.0,
       80.0,
       22.0
      ],
@@ -367,8 +367,8 @@
       ""
      ],
      "patching_rect": [
-      3848.6,
-      94.0,
+      93.4,
+      9710.0,
       172.8,
       22.0
      ],
@@ -385,8 +385,8 @@
       ""
      ],
      "patching_rect": [
-      3785.2,
       30.0,
+      9646.0,
       62.6,
       22.0
      ],
@@ -405,8 +405,8 @@
       ""
      ],
      "patching_rect": [
-      3871.8,
-      30.0,
+      296.2,
+      9646.0,
       190.2,
       22.0
      ],
@@ -421,8 +421,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      4045.4,
-      94.0,
+      469.8,
+      9710.0,
       80.0,
       22.0
      ],
@@ -439,8 +439,8 @@
       ""
      ],
      "patching_rect": [
-      4086.0,
-      30.0,
+      579.8,
+      9646.0,
       68.4,
       22.0
      ],
@@ -455,8 +455,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      4149.4,
-      94.0,
+      643.2,
+      9710.0,
       56.8,
       22.0
      ],
@@ -553,7 +553,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       150.0,
       22.0
      ],
@@ -571,8 +571,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      62.6,
+      64.0,
+      45.2,
       22.0
      ],
      "text": "p start",
@@ -657,8 +657,8 @@
      ],
      "patching_rect": [
       30.0,
-      158.0,
-      1619.6,
+      108.0,
+      154.4,
       22.0
      ],
      "text": "p default_preset_weights",
@@ -1029,7 +1029,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -1040,7 +1040,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 600"
+         "text": "deferlow"
         }
        },
        {
@@ -1348,12 +1348,13 @@
       ""
      ],
      "patching_rect": [
-      563.5,
-      228.0,
-      509.2,
-      22.0
+      338.0,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/default_preset_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/default_preset_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -1366,12 +1367,13 @@
       ""
      ],
      "patching_rect": [
-      1097.1,
-      228.0,
-      422.2,
-      22.0
+      592.0,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/default_preset_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/default_preset_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -1384,12 +1386,13 @@
       ""
      ],
      "patching_rect": [
-      1630.6,
-      228.0,
-      352.6,
-      22.0
+      846.0,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/eight_weights",
+     "linecount": 2
     }
    },
    {
@@ -1405,8 +1408,8 @@
      ],
      "patching_rect": [
       30.0,
-      278.0,
-      1248.8,
+      268.0,
+      199.8,
       22.0
      ],
      "text": "p puck_at_the_centre_of_blob_1",
@@ -1978,12 +1981,13 @@
       ""
      ],
      "patching_rect": [
-      644.9,
-      348.0,
-      590.4,
-      22.0
+      338.0,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_at_the_centre_of_blob_1_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_at_the_centre_of_blob_1_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -1996,12 +2000,13 @@
       ""
      ],
      "patching_rect": [
-      1259.8,
-      348.0,
-      503.4,
-      22.0
+      592.0,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_at_the_centre_of_blob_1_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_at_the_centre_of_blob_1_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -2017,8 +2022,8 @@
      ],
      "patching_rect": [
       30.0,
-      398.0,
-      1248.8,
+      428.0,
+      199.8,
       22.0
      ],
      "text": "p puck_at_the_centre_of_blob_5",
@@ -2590,12 +2595,13 @@
       ""
      ],
      "patching_rect": [
-      644.9,
-      468.0,
-      590.4,
-      22.0
+      338.0,
+      516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_at_the_centre_of_blob_5_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_at_the_centre_of_blob_5_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -2608,12 +2614,13 @@
       ""
      ],
      "patching_rect": [
-      1259.8,
-      468.0,
-      503.4,
-      22.0
+      592.0,
+      516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_at_the_centre_of_blob_5_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_at_the_centre_of_blob_5_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -2629,8 +2636,8 @@
      ],
      "patching_rect": [
       30.0,
-      518.0,
-      1190.8,
+      588.0,
+      248.0,
       22.0
      ],
      "text": "p puck_outside_the_circle_is_brought_in",
@@ -3202,12 +3209,13 @@
       ""
      ],
      "patching_rect": [
-      615.9,
-      588.0,
-      561.4,
-      22.0
+      338.0,
+      676.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_outside_the_circle_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_outside_the_circle_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -3220,12 +3228,13 @@
       ""
      ],
      "patching_rect": [
-      1201.8,
-      588.0,
-      474.4,
-      22.0
+      592.0,
+      676.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_outside_the_circle_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_outside_the_circle_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -3244,8 +3253,8 @@
      ],
      "patching_rect": [
       30.0,
-      638.0,
-      1961.0,
+      748.0,
+      104.0,
       22.0
      ],
      "text": "p namespace",
@@ -4166,7 +4175,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -4177,7 +4186,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 300"
+         "text": "deferlow"
         }
        },
        {
@@ -4859,12 +4868,13 @@
       ""
      ],
      "patching_rect": [
-      418.4,
-      708.0,
-      364.2,
-      22.0
+      338.0,
+      836.0,
+      140.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/blob_1_center_x"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/blob_1_center_x",
+     "linecount": 3
     }
    },
    {
@@ -4877,12 +4887,13 @@
       ""
      ],
      "patching_rect": [
-      806.8,
-      708.0,
-      358.4,
-      22.0
+      502.0,
+      836.0,
+      140.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/blob_3_width_y"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/blob_3_width_y",
+     "linecount": 3
     }
    },
    {
@@ -4895,12 +4906,13 @@
       ""
      ],
      "patching_rect": [
-      1195.2,
-      708.0,
-      364.2,
-      22.0
+      666.0,
+      836.0,
+      140.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/blob_8_center_y"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/blob_8_center_y",
+     "linecount": 3
     }
    },
    {
@@ -4913,12 +4925,13 @@
       ""
      ],
      "patching_rect": [
-      1583.6,
-      708.0,
-      312.0,
-      22.0
+      830.0,
+      836.0,
+      140.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_x"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_x",
+     "linecount": 3
     }
    },
    {
@@ -4931,12 +4944,13 @@
       ""
      ],
      "patching_rect": [
-      1972.0,
-      708.0,
-      312.0,
-      22.0
+      994.0,
+      836.0,
+      140.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_y"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/puck_y",
+     "linecount": 3
     }
    },
    {
@@ -4952,8 +4966,8 @@
      ],
      "patching_rect": [
       30.0,
-      758.0,
-      1086.4,
+      908.0,
+      101.4,
       22.0
      ],
      "text": "p preset_default",
@@ -5255,7 +5269,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -5266,7 +5280,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -5525,12 +5539,13 @@
       ""
      ],
      "patching_rect": [
-      563.7,
-      828.0,
-      509.2,
-      22.0
+      338.0,
+      996.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_default_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_default_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -5543,12 +5558,13 @@
       ""
      ],
      "patching_rect": [
-      1097.4,
-      828.0,
-      422.2,
-      22.0
+      592.0,
+      996.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_default_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_default_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -5564,8 +5580,8 @@
      ],
      "patching_rect": [
       30.0,
-      878.0,
-      1179.2,
+      1068.0,
+      162.8,
       22.0
      ],
      "text": "p preset_4_color_compass",
@@ -5867,7 +5883,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -5878,7 +5894,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -6137,12 +6153,13 @@
       ""
      ],
      "patching_rect": [
-      610.1,
-      948.0,
-      555.6,
-      22.0
+      338.0,
+      1156.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_4_color_compass_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_4_color_compass_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -6155,12 +6172,13 @@
       ""
      ],
      "patching_rect": [
-      1190.2,
-      948.0,
-      468.6,
-      22.0
+      592.0,
+      1156.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_4_color_compass_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_4_color_compass_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -6176,8 +6194,8 @@
      ],
      "patching_rect": [
       30.0,
-      998.0,
-      1179.2,
+      1228.0,
+      162.8,
       22.0
      ],
      "text": "p preset_5_color_compass",
@@ -6479,7 +6497,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -6490,7 +6508,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -6749,12 +6767,13 @@
       ""
      ],
      "patching_rect": [
-      610.1,
-      1068.0,
-      555.6,
-      22.0
+      338.0,
+      1316.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_5_color_compass_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_5_color_compass_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -6767,12 +6786,13 @@
       ""
      ],
      "patching_rect": [
-      1190.2,
-      1068.0,
-      468.6,
-      22.0
+      592.0,
+      1316.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_5_color_compass_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_5_color_compass_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -6788,8 +6808,8 @@
      ],
      "patching_rect": [
       30.0,
-      1118.0,
-      1121.2,
+      1388.0,
+      122.4,
       22.0
      ],
      "text": "p preset_alianscape",
@@ -7091,7 +7111,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -7102,7 +7122,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -7361,12 +7381,13 @@
       ""
      ],
      "patching_rect": [
-      581.1,
-      1188.0,
-      526.6,
-      22.0
+      338.0,
+      1476.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_alianscape_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_alianscape_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -7379,12 +7400,13 @@
       ""
      ],
      "patching_rect": [
-      1132.2,
-      1188.0,
-      439.6,
-      22.0
+      592.0,
+      1476.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_alianscape_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_alianscape_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -7400,8 +7422,8 @@
      ],
      "patching_rect": [
       30.0,
-      1238.0,
-      1156.0,
+      1548.0,
+      146.6,
       22.0
      ],
      "text": "p preset_aluminum_tree",
@@ -7703,7 +7725,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -7714,7 +7736,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -7973,12 +7995,13 @@
       ""
      ],
      "patching_rect": [
-      598.5,
-      1308.0,
-      544.0,
-      22.0
+      338.0,
+      1636.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_aluminum_tree_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_aluminum_tree_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -7991,12 +8014,13 @@
       ""
      ],
      "patching_rect": [
-      1167.0,
-      1308.0,
-      457.0,
-      22.0
+      592.0,
+      1636.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_aluminum_tree_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_aluminum_tree_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -8012,8 +8036,8 @@
      ],
      "patching_rect": [
       30.0,
-      1358.0,
-      1156.0,
+      1708.0,
+      146.6,
       22.0
      ],
      "text": "p preset_aqua_epiphany",
@@ -8315,7 +8339,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -8326,7 +8350,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -8585,12 +8609,13 @@
       ""
      ],
      "patching_rect": [
-      598.5,
-      1428.0,
-      544.0,
-      22.0
+      338.0,
+      1796.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_aqua_epiphany_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_aqua_epiphany_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -8603,12 +8628,13 @@
       ""
      ],
      "patching_rect": [
-      1167.0,
-      1428.0,
-      457.0,
-      22.0
+      592.0,
+      1796.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_aqua_epiphany_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_aqua_epiphany_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -8624,8 +8650,8 @@
      ],
      "patching_rect": [
       30.0,
-      1478.0,
-      1179.2,
+      1868.0,
+      148.2,
       22.0
      ],
      "text": "p preset_blurry_nautilus",
@@ -8927,7 +8953,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -8938,7 +8964,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -9197,12 +9223,13 @@
       ""
      ],
      "patching_rect": [
-      610.1,
-      1548.0,
-      555.6,
-      22.0
+      338.0,
+      1956.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_nautilus_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_nautilus_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -9215,12 +9242,13 @@
       ""
      ],
      "patching_rect": [
-      1190.2,
-      1548.0,
-      468.6,
-      22.0
+      592.0,
+      1956.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_nautilus_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_nautilus_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -9236,8 +9264,8 @@
      ],
      "patching_rect": [
       30.0,
-      1598.0,
-      1179.2,
+      2028.0,
+      148.6,
       22.0
      ],
      "text": "p preset_blurry_red_left",
@@ -9539,7 +9567,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -9550,7 +9578,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -9809,12 +9837,13 @@
       ""
      ],
      "patching_rect": [
-      610.1,
-      1668.0,
-      555.6,
-      22.0
+      338.0,
+      2116.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_red_left_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_red_left_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -9827,12 +9856,13 @@
       ""
      ],
      "patching_rect": [
-      1190.2,
-      1668.0,
-      468.6,
-      22.0
+      592.0,
+      2116.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_red_left_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_red_left_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -9848,8 +9878,8 @@
      ],
      "patching_rect": [
       30.0,
-      1718.0,
-      1190.8,
+      2188.0,
+      157.2,
       22.0
      ],
      "text": "p preset_blurry_red_stalk",
@@ -10151,7 +10181,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -10162,7 +10192,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -10421,12 +10451,13 @@
       ""
      ],
      "patching_rect": [
-      615.9,
-      1788.0,
-      561.4,
-      22.0
+      338.0,
+      2276.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_red_stalk_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_red_stalk_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -10439,12 +10470,13 @@
       ""
      ],
      "patching_rect": [
-      1201.8,
-      1788.0,
-      474.4,
-      22.0
+      592.0,
+      2276.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_red_stalk_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_blurry_red_stalk_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -10460,8 +10492,8 @@
      ],
      "patching_rect": [
       30.0,
-      1838.0,
-      1179.2,
+      2348.0,
+      163.4,
       22.0
      ],
      "text": "p preset_chromosome_test",
@@ -10763,7 +10795,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -10774,7 +10806,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -11033,12 +11065,13 @@
       ""
      ],
      "patching_rect": [
-      610.1,
-      1908.0,
-      555.6,
-      22.0
+      338.0,
+      2436.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_chromosome_test_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_chromosome_test_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -11051,12 +11084,13 @@
       ""
      ],
      "patching_rect": [
-      1190.2,
-      1908.0,
-      468.6,
-      22.0
+      592.0,
+      2436.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_chromosome_test_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_chromosome_test_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -11072,8 +11106,8 @@
      ],
      "patching_rect": [
       30.0,
-      1958.0,
-      1260.4,
+      2508.0,
+      204.0,
       22.0
      ],
      "text": "p preset_clockwise_colour_wheel",
@@ -11375,7 +11409,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -11386,7 +11420,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -11645,12 +11679,13 @@
       ""
      ],
      "patching_rect": [
-      650.7,
-      2028.0,
-      596.2,
-      22.0
+      338.0,
+      2596.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_colour_wheel_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_colour_wheel_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -11663,12 +11698,13 @@
       ""
      ],
      "patching_rect": [
-      1271.4,
-      2028.0,
-      509.2,
-      22.0
+      592.0,
+      2596.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_colour_wheel_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_colour_wheel_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -11684,8 +11720,8 @@
      ],
      "patching_rect": [
       30.0,
-      2078.0,
-      1272.0,
+      2668.0,
+      211.4,
       22.0
      ],
      "text": "p preset_clockwise_rainbow_donut",
@@ -11987,7 +12023,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -11998,7 +12034,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -12257,12 +12293,13 @@
       ""
      ],
      "patching_rect": [
-      656.5,
-      2148.0,
-      602.0,
-      22.0
+      338.0,
+      2756.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_rainbow_donut_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_rainbow_donut_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -12275,12 +12312,13 @@
       ""
      ],
      "patching_rect": [
-      1283.0,
-      2148.0,
-      515.0,
-      22.0
+      592.0,
+      2756.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_rainbow_donut_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_rainbow_donut_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -12296,8 +12334,8 @@
      ],
      "patching_rect": [
       30.0,
-      2198.0,
-      1190.8,
+      2828.0,
+      165.0,
       22.0
      ],
      "text": "p preset_clockwise_square",
@@ -12599,7 +12637,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -12610,7 +12648,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -12869,12 +12907,13 @@
       ""
      ],
      "patching_rect": [
-      615.9,
-      2268.0,
-      561.4,
-      22.0
+      338.0,
+      2916.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_square_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_square_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -12887,12 +12926,13 @@
       ""
      ],
      "patching_rect": [
-      1201.8,
-      2268.0,
-      474.4,
-      22.0
+      592.0,
+      2916.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_square_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_clockwise_square_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -12908,8 +12948,8 @@
      ],
      "patching_rect": [
       30.0,
-      2318.0,
-      1167.6,
+      2988.0,
+      153.4,
       22.0
      ],
      "text": "p preset_colour_wheel_2",
@@ -13211,7 +13251,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -13222,7 +13262,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -13481,12 +13521,13 @@
       ""
      ],
      "patching_rect": [
-      604.3,
-      2388.0,
-      549.8,
-      22.0
+      338.0,
+      3076.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_colour_wheel_2_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_colour_wheel_2_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -13499,12 +13540,13 @@
       ""
      ],
      "patching_rect": [
-      1178.6,
-      2388.0,
-      462.8,
-      22.0
+      592.0,
+      3076.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_colour_wheel_2_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_colour_wheel_2_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -13520,8 +13562,8 @@
      ],
      "patching_rect": [
       30.0,
-      2438.0,
-      1121.2,
+      3148.0,
+      122.0,
       22.0
      ],
      "text": "p preset_disco_blur",
@@ -13823,7 +13865,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -13834,7 +13876,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -14093,12 +14135,13 @@
       ""
      ],
      "patching_rect": [
-      581.1,
-      2508.0,
-      526.6,
-      22.0
+      338.0,
+      3236.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_disco_blur_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_disco_blur_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -14111,12 +14154,13 @@
       ""
      ],
      "patching_rect": [
-      1132.2,
-      2508.0,
-      439.6,
-      22.0
+      592.0,
+      3236.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_disco_blur_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_disco_blur_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -14132,8 +14176,8 @@
      ],
      "patching_rect": [
       30.0,
-      2558.0,
-      1144.4,
+      3308.0,
+      140.6,
       22.0
      ],
      "text": "p preset_disco_myopia",
@@ -14435,7 +14479,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -14446,7 +14490,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -14705,12 +14749,13 @@
       ""
      ],
      "patching_rect": [
-      592.7,
-      2628.0,
-      538.2,
-      22.0
+      338.0,
+      3396.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_disco_myopia_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_disco_myopia_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -14723,12 +14768,13 @@
       ""
      ],
      "patching_rect": [
-      1155.4,
-      2628.0,
-      451.2,
-      22.0
+      592.0,
+      3396.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_disco_myopia_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_disco_myopia_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -14744,8 +14790,8 @@
      ],
      "patching_rect": [
       30.0,
-      2678.0,
-      1225.6,
+      3468.0,
+      181.8,
       22.0
      ],
      "text": "p preset_donut_snapshot_ring",
@@ -15047,7 +15093,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -15058,7 +15104,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -15317,12 +15363,13 @@
       ""
      ],
      "patching_rect": [
-      633.3,
-      2748.0,
-      578.8,
-      22.0
+      338.0,
+      3556.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_donut_snapshot_ring_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_donut_snapshot_ring_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -15335,12 +15382,13 @@
       ""
      ],
      "patching_rect": [
-      1236.6,
-      2748.0,
-      491.8,
-      22.0
+      592.0,
+      3556.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_donut_snapshot_ring_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_donut_snapshot_ring_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -15356,8 +15404,8 @@
      ],
      "patching_rect": [
       30.0,
-      2798.0,
-      1225.6,
+      3628.0,
+      183.8,
       22.0
      ],
      "text": "p preset_double_sphere_cross",
@@ -15659,7 +15707,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -15670,7 +15718,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -15929,12 +15977,13 @@
       ""
      ],
      "patching_rect": [
-      633.3,
-      2868.0,
-      578.8,
-      22.0
+      338.0,
+      3716.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_double_sphere_cross_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_double_sphere_cross_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -15947,12 +15996,13 @@
       ""
      ],
      "patching_rect": [
-      1236.6,
-      2868.0,
-      491.8,
-      22.0
+      592.0,
+      3716.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_double_sphere_cross_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_double_sphere_cross_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -15968,8 +16018,8 @@
      ],
      "patching_rect": [
       30.0,
-      2918.0,
-      1260.4,
+      3788.0,
+      201.6,
       22.0
      ],
      "text": "p preset_double_sphere_reversed",
@@ -16271,7 +16321,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -16282,7 +16332,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -16541,12 +16591,13 @@
       ""
      ],
      "patching_rect": [
-      650.7,
-      2988.0,
-      596.2,
-      22.0
+      338.0,
+      3876.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_double_sphere_reversed_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_double_sphere_reversed_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -16559,12 +16610,13 @@
       ""
      ],
      "patching_rect": [
-      1271.4,
-      2988.0,
-      509.2,
-      22.0
+      592.0,
+      3876.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_double_sphere_reversed_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_double_sphere_reversed_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -16580,8 +16632,8 @@
      ],
      "patching_rect": [
       30.0,
-      3038.0,
-      1156.0,
+      3948.0,
+      141.8,
       22.0
      ],
      "text": "p preset_eight_packing",
@@ -16883,7 +16935,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -16894,7 +16946,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -17153,12 +17205,13 @@
       ""
      ],
      "patching_rect": [
-      598.5,
-      3108.0,
-      544.0,
-      22.0
+      338.0,
+      4036.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_eight_packing_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_eight_packing_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -17171,12 +17224,13 @@
       ""
      ],
      "patching_rect": [
-      1167.0,
-      3108.0,
-      457.0,
-      22.0
+      592.0,
+      4036.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_eight_packing_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_eight_packing_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -17192,8 +17246,8 @@
      ],
      "patching_rect": [
       30.0,
-      3158.0,
-      1132.8,
+      4108.0,
+      125.4,
       22.0
      ],
      "text": "p preset_figure_four",
@@ -17495,7 +17549,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -17506,7 +17560,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -17765,12 +17819,13 @@
       ""
      ],
      "patching_rect": [
-      586.9,
-      3228.0,
-      532.4,
-      22.0
+      338.0,
+      4196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_figure_four_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_figure_four_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -17783,12 +17838,13 @@
       ""
      ],
      "patching_rect": [
-      1143.8,
-      3228.0,
-      445.4,
-      22.0
+      592.0,
+      4196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_figure_four_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_figure_four_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -17804,8 +17860,8 @@
      ],
      "patching_rect": [
       30.0,
-      3278.0,
-      1179.2,
+      4268.0,
+      151.0,
       22.0
      ],
      "text": "p preset_floating_square",
@@ -18107,7 +18163,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -18118,7 +18174,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -18377,12 +18433,13 @@
       ""
      ],
      "patching_rect": [
-      610.1,
-      3348.0,
-      555.6,
-      22.0
+      338.0,
+      4356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_floating_square_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_floating_square_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -18395,12 +18452,13 @@
       ""
      ],
      "patching_rect": [
-      1190.2,
-      3348.0,
-      468.6,
-      22.0
+      592.0,
+      4356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_floating_square_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_floating_square_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -18416,8 +18474,8 @@
      ],
      "patching_rect": [
       30.0,
-      3398.0,
-      1098.0,
+      4428.0,
+      108.8,
       22.0
      ],
      "text": "p preset_fog_ball",
@@ -18719,7 +18777,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -18730,7 +18788,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -18989,12 +19047,13 @@
       ""
      ],
      "patching_rect": [
-      569.5,
-      3468.0,
-      515.0,
-      22.0
+      338.0,
+      4516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_fog_ball_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_fog_ball_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -19007,12 +19066,13 @@
       ""
      ],
      "patching_rect": [
-      1109.0,
-      3468.0,
-      428.0,
-      22.0
+      592.0,
+      4516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_fog_ball_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_fog_ball_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -19028,8 +19088,8 @@
      ],
      "patching_rect": [
       30.0,
-      3518.0,
-      1214.0,
+      4588.0,
+      174.0,
       22.0
      ],
      "text": "p preset_four_square_corner",
@@ -19331,7 +19391,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -19342,7 +19402,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -19601,12 +19661,13 @@
       ""
      ],
      "patching_rect": [
-      627.5,
-      3588.0,
-      573.0,
-      22.0
+      338.0,
+      4676.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_four_square_corner_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_four_square_corner_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -19619,12 +19680,13 @@
       ""
      ],
      "patching_rect": [
-      1225.0,
-      3588.0,
-      486.0,
-      22.0
+      592.0,
+      4676.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_four_square_corner_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_four_square_corner_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -19640,8 +19702,8 @@
      ],
      "patching_rect": [
       30.0,
-      3638.0,
-      1248.8,
+      4748.0,
+      185.2,
       22.0
      ],
      "text": "p preset_full_vertical_rainbow",
@@ -19943,7 +20005,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -19954,7 +20016,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -20213,12 +20275,13 @@
       ""
      ],
      "patching_rect": [
-      644.9,
-      3708.0,
-      590.4,
-      22.0
+      338.0,
+      4836.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_full_vertical_rainbow_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_full_vertical_rainbow_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -20231,12 +20294,13 @@
       ""
      ],
      "patching_rect": [
-      1259.8,
-      3708.0,
-      503.4,
-      22.0
+      592.0,
+      4836.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_full_vertical_rainbow_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_full_vertical_rainbow_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -20252,8 +20316,8 @@
      ],
      "patching_rect": [
       30.0,
-      3758.0,
-      1202.4,
+      4908.0,
+      165.0,
       22.0
      ],
      "text": "p preset_colfcourse_aurora",
@@ -20555,7 +20619,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -20566,7 +20630,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -20825,12 +20889,13 @@
       ""
      ],
      "patching_rect": [
-      621.7,
-      3828.0,
-      567.2,
-      22.0
+      338.0,
+      4996.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_colfcourse_aurora_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_colfcourse_aurora_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -20843,12 +20908,13 @@
       ""
      ],
      "patching_rect": [
-      1213.4,
-      3828.0,
-      480.2,
-      22.0
+      592.0,
+      4996.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_colfcourse_aurora_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_colfcourse_aurora_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -20864,8 +20930,8 @@
      ],
      "patching_rect": [
       30.0,
-      3878.0,
-      1225.6,
+      5068.0,
+      186.2,
       22.0
      ],
      "text": "p preset_green_sea_at_sunset",
@@ -21167,7 +21233,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -21178,7 +21244,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -21437,12 +21503,13 @@
       ""
      ],
      "patching_rect": [
-      633.3,
-      3948.0,
-      578.8,
-      22.0
+      338.0,
+      5156.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_green_sea_at_sunset_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_green_sea_at_sunset_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -21455,12 +21522,13 @@
       ""
      ],
      "patching_rect": [
-      1236.6,
-      3948.0,
-      491.8,
-      22.0
+      592.0,
+      5156.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_green_sea_at_sunset_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_green_sea_at_sunset_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -21476,8 +21544,8 @@
      ],
      "patching_rect": [
       30.0,
-      3998.0,
-      1144.4,
+      5228.0,
+      136.6,
       22.0
      ],
      "text": "p preset_half_rainbow",
@@ -21779,7 +21847,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -21790,7 +21858,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -22049,12 +22117,13 @@
       ""
      ],
      "patching_rect": [
-      592.7,
-      4068.0,
-      538.2,
-      22.0
+      338.0,
+      5316.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_half_rainbow_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_half_rainbow_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -22067,12 +22136,13 @@
       ""
      ],
      "patching_rect": [
-      1155.4,
-      4068.0,
-      451.2,
-      22.0
+      592.0,
+      5316.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_half_rainbow_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_half_rainbow_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -22088,8 +22158,8 @@
      ],
      "patching_rect": [
       30.0,
-      4118.0,
-      1237.2,
+      5388.0,
+      192.2,
       22.0
      ],
      "text": "p preset_harmonic_convergence",
@@ -22391,7 +22461,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -22402,7 +22472,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -22661,12 +22731,13 @@
       ""
      ],
      "patching_rect": [
-      639.1,
-      4188.0,
-      584.6,
-      22.0
+      338.0,
+      5476.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_harmonic_convergence_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_harmonic_convergence_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -22679,12 +22750,13 @@
       ""
      ],
      "patching_rect": [
-      1248.2,
-      4188.0,
-      497.6,
-      22.0
+      592.0,
+      5476.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_harmonic_convergence_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_harmonic_convergence_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -22700,8 +22772,8 @@
      ],
      "patching_rect": [
       30.0,
-      4238.0,
-      1098.0,
+      5548.0,
+      111.6,
       22.0
      ],
      "text": "p preset_hex_ring",
@@ -23003,7 +23075,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -23014,7 +23086,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -23273,12 +23345,13 @@
       ""
      ],
      "patching_rect": [
-      569.5,
-      4308.0,
-      515.0,
-      22.0
+      338.0,
+      5636.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_hex_ring_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_hex_ring_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -23291,12 +23364,13 @@
       ""
      ],
      "patching_rect": [
-      1109.0,
-      4308.0,
-      428.0,
-      22.0
+      592.0,
+      5636.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_hex_ring_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_hex_ring_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -23312,8 +23386,8 @@
      ],
      "patching_rect": [
       30.0,
-      4358.0,
-      1179.2,
+      5708.0,
+      156.6,
       22.0
      ],
      "text": "p preset_jovian_cats_eye",
@@ -23615,7 +23689,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -23626,7 +23700,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -23885,12 +23959,13 @@
       ""
      ],
      "patching_rect": [
-      610.1,
-      4428.0,
-      555.6,
-      22.0
+      338.0,
+      5796.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_jovian_cats_eye_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_jovian_cats_eye_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -23903,12 +23978,13 @@
       ""
      ],
      "patching_rect": [
-      1190.2,
-      4428.0,
-      468.6,
-      22.0
+      592.0,
+      5796.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_jovian_cats_eye_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_jovian_cats_eye_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -23924,8 +24000,8 @@
      ],
      "patching_rect": [
       30.0,
-      4478.0,
-      1190.8,
+      5868.0,
+      157.6,
       22.0
      ],
      "text": "p preset_lattice_snapshot",
@@ -24227,7 +24303,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -24238,7 +24314,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -24497,12 +24573,13 @@
       ""
      ],
      "patching_rect": [
-      615.9,
-      4548.0,
-      561.4,
-      22.0
+      338.0,
+      5956.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_lattice_snapshot_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_lattice_snapshot_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -24515,12 +24592,13 @@
       ""
      ],
      "patching_rect": [
-      1201.8,
-      4548.0,
-      474.4,
-      22.0
+      592.0,
+      5956.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_lattice_snapshot_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_lattice_snapshot_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -24536,8 +24614,8 @@
      ],
      "patching_rect": [
       30.0,
-      4598.0,
-      1156.0,
+      6028.0,
+      146.0,
       22.0
      ],
      "text": "p preset_maltese_cross",
@@ -24839,7 +24917,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -24850,7 +24928,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -25109,12 +25187,13 @@
       ""
      ],
      "patching_rect": [
-      598.5,
-      4668.0,
-      544.0,
-      22.0
+      338.0,
+      6116.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_maltese_cross_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_maltese_cross_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -25127,12 +25206,13 @@
       ""
      ],
      "patching_rect": [
-      1167.0,
-      4668.0,
-      457.0,
-      22.0
+      592.0,
+      6116.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_maltese_cross_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_maltese_cross_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -25148,8 +25228,8 @@
      ],
      "patching_rect": [
       30.0,
-      4718.0,
-      1156.0,
+      6188.0,
+      137.6,
       22.0
      ],
      "text": "p preset_martini_olive",
@@ -25451,7 +25531,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -25462,7 +25542,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -25721,12 +25801,13 @@
       ""
      ],
      "patching_rect": [
-      598.5,
-      4788.0,
-      544.0,
-      22.0
+      338.0,
+      6276.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_martini_olive_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_martini_olive_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -25739,12 +25820,13 @@
       ""
      ],
      "patching_rect": [
-      1167.0,
-      4788.0,
-      457.0,
-      22.0
+      592.0,
+      6276.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_martini_olive_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_martini_olive_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -25760,8 +25842,8 @@
      ],
      "patching_rect": [
       30.0,
-      4838.0,
-      1190.8,
+      6348.0,
+      155.4,
       22.0
      ],
      "text": "p preset_mitosis_vertical",
@@ -26063,7 +26145,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -26074,7 +26156,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -26333,12 +26415,13 @@
       ""
      ],
      "patching_rect": [
-      615.9,
-      4908.0,
-      561.4,
-      22.0
+      338.0,
+      6436.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_mitosis_vertical_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_mitosis_vertical_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -26351,12 +26434,13 @@
       ""
      ],
      "patching_rect": [
-      1201.8,
-      4908.0,
-      474.4,
-      22.0
+      592.0,
+      6436.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_mitosis_vertical_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_mitosis_vertical_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -26372,8 +26456,8 @@
      ],
      "patching_rect": [
       30.0,
-      4958.0,
-      1086.4,
+      6508.0,
+      106.2,
       22.0
      ],
      "text": "p preset_neptune",
@@ -26675,7 +26759,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -26686,7 +26770,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -26945,12 +27029,13 @@
       ""
      ],
      "patching_rect": [
-      563.7,
-      5028.0,
-      509.2,
-      22.0
+      338.0,
+      6596.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_neptune_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_neptune_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -26963,12 +27048,13 @@
       ""
      ],
      "patching_rect": [
-      1097.4,
-      5028.0,
-      422.2,
-      22.0
+      592.0,
+      6596.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_neptune_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_neptune_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -26984,8 +27070,8 @@
      ],
      "patching_rect": [
       30.0,
-      5078.0,
-      1190.8,
+      6668.0,
+      150.0,
       22.0
      ],
      "text": "p preset_original_refault",
@@ -27287,7 +27373,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -27298,7 +27384,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -27557,12 +27643,13 @@
       ""
      ],
      "patching_rect": [
-      615.9,
-      5148.0,
-      561.4,
-      22.0
+      338.0,
+      6756.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_original_refault_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_original_refault_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -27575,12 +27662,13 @@
       ""
      ],
      "patching_rect": [
-      1201.8,
-      5148.0,
-      474.4,
-      22.0
+      592.0,
+      6756.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_original_refault_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_original_refault_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -27596,8 +27684,8 @@
      ],
      "patching_rect": [
       30.0,
-      5198.0,
-      1167.6,
+      6828.0,
+      140.4,
       22.0
      ],
      "text": "p preset_pillar_of_salt",
@@ -27899,7 +27987,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -27910,7 +27998,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -28169,12 +28257,13 @@
       ""
      ],
      "patching_rect": [
-      604.3,
-      5268.0,
-      549.8,
-      22.0
+      338.0,
+      6916.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_pillar_of_salt_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_pillar_of_salt_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -28187,12 +28276,13 @@
       ""
      ],
      "patching_rect": [
-      1178.6,
-      5268.0,
-      462.8,
-      22.0
+      592.0,
+      6916.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_pillar_of_salt_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_pillar_of_salt_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -28208,8 +28298,8 @@
      ],
      "patching_rect": [
       30.0,
-      5318.0,
-      1202.4,
+      6988.0,
+      164.8,
       22.0
      ],
      "text": "p preset_rainbow_propellor",
@@ -28511,7 +28601,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -28522,7 +28612,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -28781,12 +28871,13 @@
       ""
      ],
      "patching_rect": [
-      621.7,
-      5388.0,
-      567.2,
-      22.0
+      338.0,
+      7076.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_rainbow_propellor_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_rainbow_propellor_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -28799,12 +28890,13 @@
       ""
      ],
      "patching_rect": [
-      1213.4,
-      5388.0,
-      480.2,
-      22.0
+      592.0,
+      7076.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_rainbow_propellor_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_rainbow_propellor_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -28820,8 +28912,8 @@
      ],
      "patching_rect": [
       30.0,
-      5438.0,
-      1237.2,
+      7148.0,
+      183.6,
       22.0
      ],
      "text": "p preset_red_green_horisontal",
@@ -29123,7 +29215,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -29134,7 +29226,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -29393,12 +29485,13 @@
       ""
      ],
      "patching_rect": [
-      639.1,
-      5508.0,
-      584.6,
-      22.0
+      338.0,
+      7236.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_red_green_horisontal_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_red_green_horisontal_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -29411,12 +29504,13 @@
       ""
      ],
      "patching_rect": [
-      1248.2,
-      5508.0,
-      497.6,
-      22.0
+      592.0,
+      7236.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_red_green_horisontal_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_red_green_horisontal_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -29432,8 +29526,8 @@
      ],
      "patching_rect": [
       30.0,
-      5558.0,
-      1214.0,
+      7308.0,
+      170.4,
       22.0
      ],
      "text": "p preset_red_green_vertical",
@@ -29735,7 +29829,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -29746,7 +29840,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -30005,12 +30099,13 @@
       ""
      ],
      "patching_rect": [
-      627.5,
-      5628.0,
-      573.0,
-      22.0
+      338.0,
+      7396.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_red_green_vertical_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_red_green_vertical_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -30023,12 +30118,13 @@
       ""
      ],
      "patching_rect": [
-      1225.0,
-      5628.0,
-      486.0,
-      22.0
+      592.0,
+      7396.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_red_green_vertical_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_red_green_vertical_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -30044,8 +30140,8 @@
      ],
      "patching_rect": [
       30.0,
-      5678.0,
-      1202.4,
+      7468.0,
+      166.6,
       22.0
      ],
      "text": "p preset_shuttle_red_green",
@@ -30347,7 +30443,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -30358,7 +30454,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -30617,12 +30713,13 @@
       ""
      ],
      "patching_rect": [
-      621.7,
-      5748.0,
-      567.2,
-      22.0
+      338.0,
+      7556.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_shuttle_red_green_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_shuttle_red_green_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -30635,12 +30732,13 @@
       ""
      ],
      "patching_rect": [
-      1213.4,
-      5748.0,
-      480.2,
-      22.0
+      592.0,
+      7556.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_shuttle_red_green_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_shuttle_red_green_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -30656,8 +30754,8 @@
      ],
      "patching_rect": [
       30.0,
-      5798.0,
-      1109.6,
+      7628.0,
+      120.2,
       22.0
      ],
      "text": "p preset_six_beads",
@@ -30959,7 +31057,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -30970,7 +31068,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -31229,12 +31327,13 @@
       ""
      ],
      "patching_rect": [
-      575.3,
-      5868.0,
-      520.8,
-      22.0
+      338.0,
+      7716.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_six_beads_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_six_beads_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -31247,12 +31346,13 @@
       ""
      ],
      "patching_rect": [
-      1120.6,
-      5868.0,
-      433.8,
-      22.0
+      592.0,
+      7716.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_six_beads_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_six_beads_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -31268,8 +31368,8 @@
      ],
      "patching_rect": [
       30.0,
-      5918.0,
-      1237.2,
+      7788.0,
+      187.4,
       22.0
      ],
      "text": "p preset_stained_glass_mobile",
@@ -31571,7 +31671,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -31582,7 +31682,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -31841,12 +31941,13 @@
       ""
      ],
      "patching_rect": [
-      639.1,
-      5988.0,
-      584.6,
-      22.0
+      338.0,
+      7876.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_stained_glass_mobile_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_stained_glass_mobile_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -31859,12 +31960,13 @@
       ""
      ],
      "patching_rect": [
-      1248.2,
-      5988.0,
-      497.6,
-      22.0
+      592.0,
+      7876.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_stained_glass_mobile_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_stained_glass_mobile_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -31880,8 +31982,8 @@
      ],
      "patching_rect": [
       30.0,
-      6038.0,
-      1167.6,
+      7948.0,
+      153.4,
       22.0
      ],
      "text": "p preset_stored_maracas",
@@ -32183,7 +32285,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -32194,7 +32296,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -32453,12 +32555,13 @@
       ""
      ],
      "patching_rect": [
-      604.3,
-      6108.0,
-      549.8,
-      22.0
+      338.0,
+      8036.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_stored_maracas_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_stored_maracas_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -32471,12 +32574,13 @@
       ""
      ],
      "patching_rect": [
-      1178.6,
-      6108.0,
-      462.8,
-      22.0
+      592.0,
+      8036.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_stored_maracas_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_stored_maracas_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -32492,8 +32596,8 @@
      ],
      "patching_rect": [
       30.0,
-      6158.0,
-      1144.4,
+      8108.0,
+      138.2,
       22.0
      ],
      "text": "p preset_twist_lock_1",
@@ -32795,7 +32899,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -32806,7 +32910,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -33065,12 +33169,13 @@
       ""
      ],
      "patching_rect": [
-      592.7,
-      6228.0,
-      538.2,
-      22.0
+      338.0,
+      8196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_twist_lock_1_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_twist_lock_1_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -33083,12 +33188,13 @@
       ""
      ],
      "patching_rect": [
-      1155.4,
-      6228.0,
-      451.2,
-      22.0
+      592.0,
+      8196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_twist_lock_1_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_twist_lock_1_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -33104,8 +33210,8 @@
      ],
      "patching_rect": [
       30.0,
-      6278.0,
-      1144.4,
+      8268.0,
+      138.2,
       22.0
      ],
      "text": "p preset_twist_lock_2",
@@ -33407,7 +33513,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -33418,7 +33524,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -33677,12 +33783,13 @@
       ""
      ],
      "patching_rect": [
-      592.7,
-      6348.0,
-      538.2,
-      22.0
+      338.0,
+      8356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_twist_lock_2_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_twist_lock_2_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -33695,12 +33802,13 @@
       ""
      ],
      "patching_rect": [
-      1155.4,
-      6348.0,
-      451.2,
-      22.0
+      592.0,
+      8356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_twist_lock_2_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_twist_lock_2_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -33716,8 +33824,8 @@
      ],
      "patching_rect": [
       30.0,
-      6398.0,
-      1109.6,
+      8428.0,
+      123.8,
       22.0
      ],
      "text": "p preset_warp_weft",
@@ -34019,7 +34127,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -34030,7 +34138,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 250"
+         "text": "deferlow"
         }
        },
        {
@@ -34289,12 +34397,13 @@
       ""
      ],
      "patching_rect": [
-      575.3,
-      6468.0,
-      520.8,
-      22.0
+      338.0,
+      8516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_warp_weft_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_warp_weft_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -34307,12 +34416,13 @@
       ""
      ],
      "patching_rect": [
-      1120.6,
-      6468.0,
-      433.8,
-      22.0
+      592.0,
+      8516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_warp_weft_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/preset_warp_weft_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -34326,8 +34436,8 @@
      ],
      "patching_rect": [
       30.0,
-      6518.0,
-      68.4,
+      8588.0,
+      62.8,
       22.0
      ],
      "text": "p move_0",
@@ -34472,7 +34582,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -34483,7 +34593,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -34603,8 +34713,8 @@
      ],
      "patching_rect": [
       30.0,
-      6582.0,
-      68.4,
+      8632.0,
+      62.8,
       22.0
      ],
      "text": "p move_1",
@@ -34749,7 +34859,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -34760,7 +34870,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -34880,8 +34990,8 @@
      ],
      "patching_rect": [
       30.0,
-      6646.0,
-      68.4,
+      8676.0,
+      62.8,
       22.0
      ],
      "text": "p move_2",
@@ -35026,7 +35136,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -35037,7 +35147,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -35157,8 +35267,8 @@
      ],
      "patching_rect": [
       30.0,
-      6710.0,
-      68.4,
+      8720.0,
+      62.8,
       22.0
      ],
      "text": "p move_3",
@@ -35303,7 +35413,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -35314,7 +35424,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -35434,8 +35544,8 @@
      ],
      "patching_rect": [
       30.0,
-      6774.0,
-      68.4,
+      8764.0,
+      62.8,
       22.0
      ],
      "text": "p move_4",
@@ -35580,7 +35690,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -35591,7 +35701,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -35711,8 +35821,8 @@
      ],
      "patching_rect": [
       30.0,
-      6838.0,
-      68.4,
+      8808.0,
+      62.8,
       22.0
      ],
      "text": "p move_5",
@@ -35857,7 +35967,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -35868,7 +35978,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -35988,8 +36098,8 @@
      ],
      "patching_rect": [
       30.0,
-      6902.0,
-      68.4,
+      8852.0,
+      62.8,
       22.0
      ],
      "text": "p move_6",
@@ -36134,7 +36244,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -36145,7 +36255,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -36265,8 +36375,8 @@
      ],
      "patching_rect": [
       30.0,
-      6966.0,
-      68.4,
+      8896.0,
+      62.8,
       22.0
      ],
      "text": "p move_7",
@@ -36411,7 +36521,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -36422,7 +36532,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -36542,8 +36652,8 @@
      ],
      "patching_rect": [
       30.0,
-      7030.0,
-      68.4,
+      8940.0,
+      62.8,
       22.0
      ],
      "text": "p move_8",
@@ -36688,7 +36798,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -36699,7 +36809,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -36819,8 +36929,8 @@
      ],
      "patching_rect": [
       30.0,
-      7094.0,
-      68.4,
+      8984.0,
+      62.8,
       22.0
      ],
      "text": "p move_9",
@@ -36965,7 +37075,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -36976,7 +37086,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -37096,8 +37206,8 @@
      ],
      "patching_rect": [
       30.0,
-      7158.0,
-      74.2,
+      9028.0,
+      69.4,
       22.0
      ],
      "text": "p move_10",
@@ -37242,7 +37352,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -37253,7 +37363,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -37373,8 +37483,8 @@
      ],
      "patching_rect": [
       30.0,
-      7222.0,
-      74.2,
+      9072.0,
+      69.4,
       22.0
      ],
      "text": "p move_11",
@@ -37519,7 +37629,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -37530,7 +37640,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 60"
+         "text": "deferlow"
         }
        },
        {
@@ -37652,8 +37762,8 @@
      ],
      "patching_rect": [
       30.0,
-      7286.0,
-      1132.8,
+      9116.0,
+      132.2,
       22.0
      ],
      "text": "p after_the_sequence",
@@ -37955,7 +38065,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -37966,7 +38076,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 400"
+         "text": "deferlow"
         }
        },
        {
@@ -38225,12 +38335,13 @@
       ""
      ],
      "patching_rect": [
-      586.9,
-      7356.0,
-      532.4,
-      22.0
+      338.0,
+      9204.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/after_the_sequence_each_of_the_eight_weights"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/after_the_sequence_each_of_the_eight_weights",
+     "linecount": 3
     }
    },
    {
@@ -38243,12 +38354,13 @@
       ""
      ],
      "patching_rect": [
-      1143.8,
-      7356.0,
-      445.4,
-      22.0
+      592.0,
+      9204.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/hipnoscope/basic/after_the_sequence_sum_to_one"
+     "text": "test.assert Jamoma/Modular/hipnoscope/basic/after_the_sequence_sum_to_one",
+     "linecount": 3
     }
    },
    {
@@ -38260,7 +38372,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      7406.0,
+      9276.0,
       103.2,
       22.0
      ],
@@ -38278,8 +38390,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      563.5,
-      194.0,
+      338.0,
+      152.0,
       24.0,
       24.0
      ]
@@ -38296,8 +38408,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1097.1,
-      194.0,
+      592.0,
+      152.0,
       24.0,
       24.0
      ]
@@ -38314,8 +38426,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1630.6,
-      194.0,
+      846.0,
+      152.0,
       24.0,
       24.0
      ]
@@ -38332,8 +38444,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      644.9,
-      314.0,
+      338.0,
+      312.0,
       24.0,
       24.0
      ]
@@ -38350,8 +38462,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1259.8,
-      314.0,
+      592.0,
+      312.0,
       24.0,
       24.0
      ]
@@ -38368,8 +38480,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      644.9,
-      434.0,
+      338.0,
+      472.0,
       24.0,
       24.0
      ]
@@ -38386,8 +38498,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1259.8,
-      434.0,
+      592.0,
+      472.0,
       24.0,
       24.0
      ]
@@ -38404,8 +38516,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      615.9,
-      554.0,
+      338.0,
+      632.0,
       24.0,
       24.0
      ]
@@ -38422,8 +38534,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1201.8,
-      554.0,
+      592.0,
+      632.0,
       24.0,
       24.0
      ]
@@ -38440,8 +38552,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      418.4,
-      674.0,
+      338.0,
+      792.0,
       24.0,
       24.0
      ]
@@ -38458,8 +38570,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      806.8,
-      674.0,
+      502.0,
+      792.0,
       24.0,
       24.0
      ]
@@ -38476,8 +38588,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1195.2,
-      674.0,
+      666.0,
+      792.0,
       24.0,
       24.0
      ]
@@ -38494,8 +38606,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1583.6,
-      674.0,
+      830.0,
+      792.0,
       24.0,
       24.0
      ]
@@ -38512,8 +38624,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1972.0,
-      674.0,
+      994.0,
+      792.0,
       24.0,
       24.0
      ]
@@ -38530,8 +38642,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      563.7,
-      794.0,
+      338.0,
+      952.0,
       24.0,
       24.0
      ]
@@ -38548,8 +38660,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1097.4,
-      794.0,
+      592.0,
+      952.0,
       24.0,
       24.0
      ]
@@ -38566,8 +38678,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      610.1,
-      914.0,
+      338.0,
+      1112.0,
       24.0,
       24.0
      ]
@@ -38584,8 +38696,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1190.2,
-      914.0,
+      592.0,
+      1112.0,
       24.0,
       24.0
      ]
@@ -38602,8 +38714,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      610.1,
-      1034.0,
+      338.0,
+      1272.0,
       24.0,
       24.0
      ]
@@ -38620,8 +38732,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1190.2,
-      1034.0,
+      592.0,
+      1272.0,
       24.0,
       24.0
      ]
@@ -38638,8 +38750,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      581.1,
-      1154.0,
+      338.0,
+      1432.0,
       24.0,
       24.0
      ]
@@ -38656,8 +38768,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1132.2,
-      1154.0,
+      592.0,
+      1432.0,
       24.0,
       24.0
      ]
@@ -38674,8 +38786,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      598.5,
-      1274.0,
+      338.0,
+      1592.0,
       24.0,
       24.0
      ]
@@ -38692,8 +38804,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1167.0,
-      1274.0,
+      592.0,
+      1592.0,
       24.0,
       24.0
      ]
@@ -38710,8 +38822,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      598.5,
-      1394.0,
+      338.0,
+      1752.0,
       24.0,
       24.0
      ]
@@ -38728,8 +38840,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1167.0,
-      1394.0,
+      592.0,
+      1752.0,
       24.0,
       24.0
      ]
@@ -38746,8 +38858,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      610.1,
-      1514.0,
+      338.0,
+      1912.0,
       24.0,
       24.0
      ]
@@ -38764,8 +38876,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1190.2,
-      1514.0,
+      592.0,
+      1912.0,
       24.0,
       24.0
      ]
@@ -38782,8 +38894,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      610.1,
-      1634.0,
+      338.0,
+      2072.0,
       24.0,
       24.0
      ]
@@ -38800,8 +38912,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1190.2,
-      1634.0,
+      592.0,
+      2072.0,
       24.0,
       24.0
      ]
@@ -38818,8 +38930,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      615.9,
-      1754.0,
+      338.0,
+      2232.0,
       24.0,
       24.0
      ]
@@ -38836,8 +38948,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1201.8,
-      1754.0,
+      592.0,
+      2232.0,
       24.0,
       24.0
      ]
@@ -38854,8 +38966,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      610.1,
-      1874.0,
+      338.0,
+      2392.0,
       24.0,
       24.0
      ]
@@ -38872,8 +38984,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1190.2,
-      1874.0,
+      592.0,
+      2392.0,
       24.0,
       24.0
      ]
@@ -38890,8 +39002,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      650.7,
-      1994.0,
+      338.0,
+      2552.0,
       24.0,
       24.0
      ]
@@ -38908,8 +39020,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1271.4,
-      1994.0,
+      592.0,
+      2552.0,
       24.0,
       24.0
      ]
@@ -38926,8 +39038,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      656.5,
-      2114.0,
+      338.0,
+      2712.0,
       24.0,
       24.0
      ]
@@ -38944,8 +39056,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1283.0,
-      2114.0,
+      592.0,
+      2712.0,
       24.0,
       24.0
      ]
@@ -38962,8 +39074,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      615.9,
-      2234.0,
+      338.0,
+      2872.0,
       24.0,
       24.0
      ]
@@ -38980,8 +39092,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1201.8,
-      2234.0,
+      592.0,
+      2872.0,
       24.0,
       24.0
      ]
@@ -38998,8 +39110,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      604.3,
-      2354.0,
+      338.0,
+      3032.0,
       24.0,
       24.0
      ]
@@ -39016,8 +39128,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1178.6,
-      2354.0,
+      592.0,
+      3032.0,
       24.0,
       24.0
      ]
@@ -39034,8 +39146,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      581.1,
-      2474.0,
+      338.0,
+      3192.0,
       24.0,
       24.0
      ]
@@ -39052,8 +39164,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1132.2,
-      2474.0,
+      592.0,
+      3192.0,
       24.0,
       24.0
      ]
@@ -39070,8 +39182,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      592.7,
-      2594.0,
+      338.0,
+      3352.0,
       24.0,
       24.0
      ]
@@ -39088,8 +39200,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1155.4,
-      2594.0,
+      592.0,
+      3352.0,
       24.0,
       24.0
      ]
@@ -39106,8 +39218,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      633.3,
-      2714.0,
+      338.0,
+      3512.0,
       24.0,
       24.0
      ]
@@ -39124,8 +39236,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1236.6,
-      2714.0,
+      592.0,
+      3512.0,
       24.0,
       24.0
      ]
@@ -39142,8 +39254,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      633.3,
-      2834.0,
+      338.0,
+      3672.0,
       24.0,
       24.0
      ]
@@ -39160,8 +39272,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1236.6,
-      2834.0,
+      592.0,
+      3672.0,
       24.0,
       24.0
      ]
@@ -39178,8 +39290,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      650.7,
-      2954.0,
+      338.0,
+      3832.0,
       24.0,
       24.0
      ]
@@ -39196,8 +39308,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1271.4,
-      2954.0,
+      592.0,
+      3832.0,
       24.0,
       24.0
      ]
@@ -39214,8 +39326,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      598.5,
-      3074.0,
+      338.0,
+      3992.0,
       24.0,
       24.0
      ]
@@ -39232,8 +39344,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1167.0,
-      3074.0,
+      592.0,
+      3992.0,
       24.0,
       24.0
      ]
@@ -39250,8 +39362,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      586.9,
-      3194.0,
+      338.0,
+      4152.0,
       24.0,
       24.0
      ]
@@ -39268,8 +39380,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1143.8,
-      3194.0,
+      592.0,
+      4152.0,
       24.0,
       24.0
      ]
@@ -39286,8 +39398,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      610.1,
-      3314.0,
+      338.0,
+      4312.0,
       24.0,
       24.0
      ]
@@ -39304,8 +39416,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1190.2,
-      3314.0,
+      592.0,
+      4312.0,
       24.0,
       24.0
      ]
@@ -39322,8 +39434,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      569.5,
-      3434.0,
+      338.0,
+      4472.0,
       24.0,
       24.0
      ]
@@ -39340,8 +39452,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1109.0,
-      3434.0,
+      592.0,
+      4472.0,
       24.0,
       24.0
      ]
@@ -39358,8 +39470,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      627.5,
-      3554.0,
+      338.0,
+      4632.0,
       24.0,
       24.0
      ]
@@ -39376,8 +39488,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1225.0,
-      3554.0,
+      592.0,
+      4632.0,
       24.0,
       24.0
      ]
@@ -39394,8 +39506,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      644.9,
-      3674.0,
+      338.0,
+      4792.0,
       24.0,
       24.0
      ]
@@ -39412,8 +39524,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1259.8,
-      3674.0,
+      592.0,
+      4792.0,
       24.0,
       24.0
      ]
@@ -39430,8 +39542,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      621.7,
-      3794.0,
+      338.0,
+      4952.0,
       24.0,
       24.0
      ]
@@ -39448,8 +39560,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1213.4,
-      3794.0,
+      592.0,
+      4952.0,
       24.0,
       24.0
      ]
@@ -39466,8 +39578,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      633.3,
-      3914.0,
+      338.0,
+      5112.0,
       24.0,
       24.0
      ]
@@ -39484,8 +39596,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1236.6,
-      3914.0,
+      592.0,
+      5112.0,
       24.0,
       24.0
      ]
@@ -39502,8 +39614,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      592.7,
-      4034.0,
+      338.0,
+      5272.0,
       24.0,
       24.0
      ]
@@ -39520,8 +39632,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1155.4,
-      4034.0,
+      592.0,
+      5272.0,
       24.0,
       24.0
      ]
@@ -39538,8 +39650,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      639.1,
-      4154.0,
+      338.0,
+      5432.0,
       24.0,
       24.0
      ]
@@ -39556,8 +39668,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1248.2,
-      4154.0,
+      592.0,
+      5432.0,
       24.0,
       24.0
      ]
@@ -39574,8 +39686,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      569.5,
-      4274.0,
+      338.0,
+      5592.0,
       24.0,
       24.0
      ]
@@ -39592,8 +39704,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1109.0,
-      4274.0,
+      592.0,
+      5592.0,
       24.0,
       24.0
      ]
@@ -39610,8 +39722,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      610.1,
-      4394.0,
+      338.0,
+      5752.0,
       24.0,
       24.0
      ]
@@ -39628,8 +39740,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1190.2,
-      4394.0,
+      592.0,
+      5752.0,
       24.0,
       24.0
      ]
@@ -39646,8 +39758,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      615.9,
-      4514.0,
+      338.0,
+      5912.0,
       24.0,
       24.0
      ]
@@ -39664,8 +39776,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1201.8,
-      4514.0,
+      592.0,
+      5912.0,
       24.0,
       24.0
      ]
@@ -39682,8 +39794,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      598.5,
-      4634.0,
+      338.0,
+      6072.0,
       24.0,
       24.0
      ]
@@ -39700,8 +39812,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1167.0,
-      4634.0,
+      592.0,
+      6072.0,
       24.0,
       24.0
      ]
@@ -39718,8 +39830,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      598.5,
-      4754.0,
+      338.0,
+      6232.0,
       24.0,
       24.0
      ]
@@ -39736,8 +39848,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1167.0,
-      4754.0,
+      592.0,
+      6232.0,
       24.0,
       24.0
      ]
@@ -39754,8 +39866,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      615.9,
-      4874.0,
+      338.0,
+      6392.0,
       24.0,
       24.0
      ]
@@ -39772,8 +39884,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1201.8,
-      4874.0,
+      592.0,
+      6392.0,
       24.0,
       24.0
      ]
@@ -39790,8 +39902,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      563.7,
-      4994.0,
+      338.0,
+      6552.0,
       24.0,
       24.0
      ]
@@ -39808,8 +39920,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1097.4,
-      4994.0,
+      592.0,
+      6552.0,
       24.0,
       24.0
      ]
@@ -39826,8 +39938,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      615.9,
-      5114.0,
+      338.0,
+      6712.0,
       24.0,
       24.0
      ]
@@ -39844,8 +39956,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1201.8,
-      5114.0,
+      592.0,
+      6712.0,
       24.0,
       24.0
      ]
@@ -39862,8 +39974,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      604.3,
-      5234.0,
+      338.0,
+      6872.0,
       24.0,
       24.0
      ]
@@ -39880,8 +39992,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1178.6,
-      5234.0,
+      592.0,
+      6872.0,
       24.0,
       24.0
      ]
@@ -39898,8 +40010,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      621.7,
-      5354.0,
+      338.0,
+      7032.0,
       24.0,
       24.0
      ]
@@ -39916,8 +40028,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1213.4,
-      5354.0,
+      592.0,
+      7032.0,
       24.0,
       24.0
      ]
@@ -39934,8 +40046,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      639.1,
-      5474.0,
+      338.0,
+      7192.0,
       24.0,
       24.0
      ]
@@ -39952,8 +40064,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1248.2,
-      5474.0,
+      592.0,
+      7192.0,
       24.0,
       24.0
      ]
@@ -39970,8 +40082,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      627.5,
-      5594.0,
+      338.0,
+      7352.0,
       24.0,
       24.0
      ]
@@ -39988,8 +40100,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1225.0,
-      5594.0,
+      592.0,
+      7352.0,
       24.0,
       24.0
      ]
@@ -40006,8 +40118,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      621.7,
-      5714.0,
+      338.0,
+      7512.0,
       24.0,
       24.0
      ]
@@ -40024,8 +40136,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1213.4,
-      5714.0,
+      592.0,
+      7512.0,
       24.0,
       24.0
      ]
@@ -40042,8 +40154,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      575.3,
-      5834.0,
+      338.0,
+      7672.0,
       24.0,
       24.0
      ]
@@ -40060,8 +40172,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1120.6,
-      5834.0,
+      592.0,
+      7672.0,
       24.0,
       24.0
      ]
@@ -40078,8 +40190,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      639.1,
-      5954.0,
+      338.0,
+      7832.0,
       24.0,
       24.0
      ]
@@ -40096,8 +40208,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1248.2,
-      5954.0,
+      592.0,
+      7832.0,
       24.0,
       24.0
      ]
@@ -40114,8 +40226,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      604.3,
-      6074.0,
+      338.0,
+      7992.0,
       24.0,
       24.0
      ]
@@ -40132,8 +40244,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1178.6,
-      6074.0,
+      592.0,
+      7992.0,
       24.0,
       24.0
      ]
@@ -40150,8 +40262,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      592.7,
-      6194.0,
+      338.0,
+      8152.0,
       24.0,
       24.0
      ]
@@ -40168,8 +40280,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1155.4,
-      6194.0,
+      592.0,
+      8152.0,
       24.0,
       24.0
      ]
@@ -40186,8 +40298,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      592.7,
-      6314.0,
+      338.0,
+      8312.0,
       24.0,
       24.0
      ]
@@ -40204,8 +40316,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1155.4,
-      6314.0,
+      592.0,
+      8312.0,
       24.0,
       24.0
      ]
@@ -40222,8 +40334,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      575.3,
-      6434.0,
+      338.0,
+      8472.0,
       24.0,
       24.0
      ]
@@ -40240,8 +40352,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1120.6,
-      6434.0,
+      592.0,
+      8472.0,
       24.0,
       24.0
      ]
@@ -40258,8 +40370,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      586.9,
-      7322.0,
+      338.0,
+      9160.0,
       24.0,
       24.0
      ]
@@ -40276,8 +40388,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1143.8,
-      7322.0,
+      592.0,
+      9160.0,
       24.0,
       24.0
      ]

@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   697.2,
+   509.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       393.2,
       20.0
      ],
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1180.0,
       30.0,
+      329.0,
       80.0,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1284.0,
-      30.0,
+      140.0,
+      329.0,
       178.6,
       22.0
      ],
@@ -82,8 +82,8 @@
       ""
      ],
      "patching_rect": [
-      1486.6,
-      30.0,
+      348.6,
+      329.0,
       85.8,
       22.0
      ],
@@ -98,8 +98,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1486.6,
-      94.0,
+      348.6,
+      393.0,
       126.4,
       22.0
      ],
@@ -116,8 +116,8 @@
       ""
      ],
      "patching_rect": [
-      1637.0,
-      94.0,
+      545.6,
+      393.0,
       68.4,
       22.0
      ],
@@ -134,8 +134,8 @@
       ""
      ],
      "patching_rect": [
-      1596.4,
-      30.0,
+      505.0,
+      329.0,
       97.4,
       22.0
      ],
@@ -150,8 +150,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1637.0,
-      158.0,
+      545.6,
+      457.0,
       126.4,
       22.0
      ],
@@ -170,7 +170,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       56.8,
       22.0
      ],
@@ -190,8 +190,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      750.0,
+      108.0,
+      62.0,
       22.0
      ],
      "text": "p send",
@@ -722,12 +722,13 @@
       ""
      ],
      "patching_rect": [
-      395.5,
-      194.0,
-      329.4,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.send/basic/value_arrives"
+     "text": "test.assert Jamoma/Modular/j.send/basic/value_arrives",
+     "linecount": 2
     }
    },
    {
@@ -740,12 +741,13 @@
       ""
      ],
      "patching_rect": [
-      761.0,
-      194.0,
-      341.0,
-      22.0
+      447.2,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.send/basic/reports_address"
+     "text": "test.assert Jamoma/Modular/j.send/basic/reports_address",
+     "linecount": 2
     }
    },
    {
@@ -757,7 +759,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -775,8 +777,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      395.5,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -793,8 +795,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      761.0,
-      160.0,
+      447.2,
+      152.0,
       24.0,
       24.0
      ]

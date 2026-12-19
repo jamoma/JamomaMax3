@@ -47,8 +47,8 @@ A test patcher is built so that it reads at a glance. It has one of two shapes.
 **A chain of steps**, for every other test: something has to wait, or a block would hold much logic (`j.view/j_view_late_model` is the model):
 
 1. One column from top to bottom: a comment that says what the test is about, `loadbang` or `j.init`, one subpatcher `p <step>` for each step, `test.terminate`.
-2. The left outlet of a step starts the next step when the step is done. Every other outlet is the result of one assertion, with its toggle and `test.assert` below it.
-3. The objects under test stand to the right, each with an `r` above it and an `s` below it, so that no cord goes to a step from them.
+2. The left outlet of a step starts the next step when the step is done. Every other outlet is the result of one assertion, with its toggle and `test.assert` below it **on the top level** (rule 35b of `docs/patching-style.md`): all assertions of a test are visible there.
+3. The objects under test stand to the right of the column, each with an `r` above it and an `s` below it, so that no cord goes to a step from them. They are packed in rows within the width of the window (at most 1200 points), in the order they had; no row is wider than the window unless one object is.
 4. Inside a step, what it **does** is a column on the left (triggers, messages, `deferlow`), and what it **watches** is one column for each value to the right:
    `r`, the objects that pick the value out, a holder, the check, the outlet. At the start of the step every holder is given a value that fails the check
    (`r <test>_<step>_begin`), so an assertion is always made, and fails if what it waits for never happens. A value that arrives before the step keeps its holder.

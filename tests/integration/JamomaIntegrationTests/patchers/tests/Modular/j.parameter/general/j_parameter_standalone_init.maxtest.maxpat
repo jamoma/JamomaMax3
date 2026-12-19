@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   500.0,
+   458.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       433.8,
       20.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1081.8,
       30.0,
+      342.0,
       196.0,
       22.0
      ]
@@ -59,8 +59,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1081.8,
-      94.0,
+      30.0,
+      406.0,
       114.8,
       22.0
      ],
@@ -78,7 +78,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -97,8 +97,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      518.4,
+      108.0,
+      94.0,
       22.0
      ],
      "text": "p after_loading",
@@ -387,12 +387,13 @@
       ""
      ],
      "patching_rect": [
-      529.4,
-      194.0,
-      474.4,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter/general/standalone_init/outputs_default"
+     "text": "test.assert Jamoma/Modular/j.parameter/general/standalone_init/outputs_default",
+     "linecount": 3
     }
    },
    {
@@ -404,7 +405,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -422,8 +423,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      529.4,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]

@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   959.6,
+   509.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       520.8,
       20.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1661.0,
-      94.0,
+      30.0,
+      393.0,
       80.0,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1661.0,
       30.0,
+      329.0,
       97.4,
       22.0
      ],
@@ -78,8 +78,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1661.0,
-      158.0,
+      30.0,
+      457.0,
       91.6,
       22.0
      ],
@@ -94,8 +94,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1776.6,
-      158.0,
+      145.6,
+      457.0,
       91.6,
       22.0
      ],
@@ -110,8 +110,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1892.2,
-      158.0,
+      261.2,
+      457.0,
       109.0,
       22.0
      ],
@@ -129,7 +129,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -150,8 +150,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      1271.6,
+      108.0,
+      111.6,
       22.0
      ],
      "text": "p three_messages",
@@ -1095,12 +1095,13 @@
       ""
      ],
      "patching_rect": [
-      447.5,
-      194.0,
-      393.2,
-      22.0
+      201.6,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.pass/basic/strips_slash_and_matches"
+     "text": "test.assert Jamoma/Modular/j.pass/basic/strips_slash_and_matches",
+     "linecount": 2
     }
    },
    {
@@ -1113,12 +1114,13 @@
       ""
      ],
      "patching_rect": [
-      865.1,
-      194.0,
-      329.4,
-      22.0
+      455.6,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.pass/basic/second_outlet"
+     "text": "test.assert Jamoma/Modular/j.pass/basic/second_outlet",
+     "linecount": 2
     }
    },
    {
@@ -1131,12 +1133,13 @@
       ""
      ],
      "patching_rect": [
-      1282.6,
-      194.0,
-      300.4,
-      22.0
+      709.6,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.pass/basic/overflow"
+     "text": "test.assert Jamoma/Modular/j.pass/basic/overflow",
+     "linecount": 2
     }
    },
    {
@@ -1148,7 +1151,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -1166,8 +1169,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      447.5,
-      160.0,
+      201.6,
+      152.0,
       24.0,
       24.0
      ]
@@ -1184,8 +1187,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      865.1,
-      160.0,
+      455.6,
+      152.0,
       24.0,
       24.0
      ]
@@ -1202,8 +1205,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1282.6,
-      160.0,
+      709.6,
+      152.0,
       24.0,
       24.0
      ]

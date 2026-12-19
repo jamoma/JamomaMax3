@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   578.0
+   690.0,
+   778.0
   ],
   "boxes": [
    {
@@ -25,8 +25,8 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
-      828.2,
+      20.0,
+      640.0,
       20.0
      ],
      "text": "j.in~ passes the messages in its signal inlet on to the model: the names of its parameters and the messages of j.model, such as preset:new."
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1302.2,
       30.0,
+      662.0,
       109.0,
       22.0
      ],
@@ -61,8 +61,8 @@
       ""
      ],
      "patching_rect": [
-      1435.2,
-      94.0,
+      169.0,
+      726.0,
       138.0,
       22.0
      ],
@@ -79,8 +79,8 @@
       ""
      ],
      "patching_rect": [
-      1435.2,
-      30.0,
+      169.0,
+      662.0,
       62.6,
       22.0
      ],
@@ -98,8 +98,8 @@
       ""
      ],
      "patching_rect": [
-      1521.8,
-      30.0,
+      337.0,
+      662.0,
       138.0,
       22.0
      ],
@@ -114,8 +114,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1597.2,
-      94.0,
+      412.4,
+      726.0,
       85.8,
       22.0
      ],
@@ -134,7 +134,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       56.8,
       22.0
      ],
@@ -153,8 +153,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      564.8,
+      108.0,
+      75.0,
       22.0
      ],
      "text": "p parameter",
@@ -651,12 +651,13 @@
       ""
      ],
      "patching_rect": [
-      575.8,
-      194.0,
-      520.8,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.in~/model_messages/a_parameter_name_reaches_the_parameter"
+     "text": "test.assert Jamoma/Modular/j.in~/model_messages/a_parameter_name_reaches_the_parameter",
+     "linecount": 3
     }
    },
    {
@@ -671,8 +672,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      599.6,
+      268.0,
+      48.0,
       22.0
      ],
      "text": "p store",
@@ -1288,12 +1289,13 @@
       ""
      ],
      "patching_rect": [
-      610.6,
-      314.0,
-      555.6,
-      22.0
+      193.2,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.in~/model_messages/the_value_changes_after_the_preset_is_stored"
+     "text": "test.assert Jamoma/Modular/j.in~/model_messages/the_value_changes_after_the_preset_is_stored",
+     "linecount": 3
     }
    },
    {
@@ -1308,8 +1310,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      628.6,
+      428.0,
+      50.2,
       22.0
      ],
      "text": "p recall",
@@ -1806,12 +1808,13 @@
       ""
      ],
      "patching_rect": [
-      639.6,
-      434.0,
-      584.6,
-      22.0
+      193.2,
+      516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.in~/model_messages/a_preset_is_stored_and_recalled_through_the_inlet"
+     "text": "test.assert Jamoma/Modular/j.in~/model_messages/a_preset_is_stored_and_recalled_through_the_inlet",
+     "linecount": 3
     }
    },
    {
@@ -1823,7 +1826,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      484.0,
+      588.0,
       103.2,
       22.0
      ],
@@ -1841,8 +1844,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      575.8,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -1859,8 +1862,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      610.6,
-      280.0,
+      193.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -1877,8 +1880,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      639.6,
-      400.0,
+      193.2,
+      472.0,
       24.0,
       24.0
      ]

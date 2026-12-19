@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   1628.0
+   1184.4,
+   2390.0
   ],
   "boxes": [
    {
@@ -28,8 +28,8 @@
       ""
      ],
      "patching_rect": [
-      931.0,
       30.0,
+      1902.0,
       196.0,
       22.0
      ],
@@ -47,8 +47,8 @@
       ""
      ],
      "patching_rect": [
-      1220.2,
-      158.0,
+      325.2,
+      2030.0,
       120.6,
       22.0
      ],
@@ -66,8 +66,8 @@
       ""
      ],
      "patching_rect": [
-      1185.6,
-      286.0,
+      290.6,
+      2158.0,
       126.4,
       22.0
      ],
@@ -84,8 +84,8 @@
       ""
      ],
      "patching_rect": [
-      1151.0,
-      30.0,
+      256.0,
+      1902.0,
       45.2,
       22.0
      ],
@@ -100,8 +100,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1185.6,
-      350.0,
+      290.6,
+      2222.0,
       62.6,
       22.0
      ],
@@ -116,8 +116,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1272.2,
-      350.0,
+      377.2,
+      2222.0,
       56.8,
       22.0
      ],
@@ -135,8 +135,8 @@
       ""
      ],
      "patching_rect": [
-      1220.2,
-      94.0,
+      325.2,
+      1966.0,
       80.0,
       22.0
      ],
@@ -153,8 +153,8 @@
       ""
      ],
      "patching_rect": [
-      1220.2,
-      30.0,
+      325.2,
+      1902.0,
       62.6,
       22.0
      ],
@@ -172,8 +172,8 @@
       ""
      ],
      "patching_rect": [
-      1220.2,
-      222.0,
+      325.2,
+      2094.0,
       132.2,
       22.0
      ],
@@ -190,8 +190,8 @@
       ""
      ],
      "patching_rect": [
-      1306.8,
-      30.0,
+      487.4,
+      1902.0,
       114.8,
       22.0
      ],
@@ -208,8 +208,8 @@
       ""
      ],
      "patching_rect": [
-      1324.2,
-      94.0,
+      504.8,
+      1966.0,
       149.6,
       22.0
      ],
@@ -226,8 +226,8 @@
       ""
      ],
      "patching_rect": [
-      1445.6,
-      30.0,
+      684.4,
+      1902.0,
       114.8,
       22.0
      ],
@@ -244,8 +244,8 @@
       ""
      ],
      "patching_rect": [
-      1497.8,
-      94.0,
+      736.6,
+      1966.0,
       149.6,
       22.0
      ],
@@ -262,8 +262,8 @@
       ""
      ],
      "patching_rect": [
-      1584.4,
-      30.0,
+      916.2,
+      1902.0,
       126.4,
       22.0
      ],
@@ -280,8 +280,8 @@
       ""
      ],
      "patching_rect": [
-      1671.4,
-      94.0,
+      1003.2,
+      1966.0,
       161.2,
       22.0
      ],
@@ -298,8 +298,8 @@
       ""
      ],
      "patching_rect": [
-      1734.8,
       30.0,
+      2274.0,
       126.4,
       22.0
      ],
@@ -316,8 +316,8 @@
       ""
      ],
      "patching_rect": [
-      1856.6,
-      94.0,
+      151.8,
+      2338.0,
       161.2,
       22.0
      ],
@@ -335,7 +335,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -354,8 +354,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      356.0,
+      64.0,
+      57.8,
       22.0
      ],
      "text": "p passes",
@@ -1196,12 +1196,13 @@
       ""
      ],
      "patching_rect": [
-      367.0,
-      164.0,
-      312.0,
-      22.0
+      247.6,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/passes"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/passes",
+     "linecount": 2
     }
    },
    {
@@ -1216,8 +1217,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      356.0,
+      211.0,
+      57.8,
       22.0
      ],
      "text": "p bypass",
@@ -2280,12 +2281,13 @@
       ""
      ],
      "patching_rect": [
-      367.0,
-      284.0,
-      312.0,
-      22.0
+      247.6,
+      299.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/bypass"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/bypass",
+     "linecount": 2
     }
    },
    {
@@ -2300,8 +2302,8 @@
      ],
      "patching_rect": [
       30.0,
-      334.0,
-      379.2,
+      358.0,
+      81.8,
       22.0
      ],
      "text": "p bypass_off",
@@ -3215,12 +3217,13 @@
       ""
      ],
      "patching_rect": [
-      390.2,
-      404.0,
-      335.2,
-      22.0
+      247.6,
+      446.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/bypass_off"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/bypass_off",
+     "linecount": 2
     }
    },
    {
@@ -3235,8 +3238,8 @@
      ],
      "patching_rect": [
       30.0,
-      454.0,
-      414.0,
+      505.0,
+      122.8,
       22.0
      ],
      "text": "p mute_gives_black",
@@ -4418,12 +4421,13 @@
       ""
      ],
      "patching_rect": [
-      425.0,
-      524.0,
-      370.0,
-      22.0
+      247.6,
+      593.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/mute_gives_black"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/mute_gives_black",
+     "linecount": 2
     }
    },
    {
@@ -4438,8 +4442,8 @@
      ],
      "patching_rect": [
       30.0,
-      574.0,
-      402.4,
+      652.0,
+      112.4,
       22.0
      ],
      "text": "p mute_only_once",
@@ -5204,12 +5208,13 @@
       ""
      ],
      "patching_rect": [
-      413.4,
-      644.0,
-      358.4,
-      22.0
+      247.6,
+      740.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/mute_only_once"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/mute_only_once",
+     "linecount": 2
     }
    },
    {
@@ -5224,8 +5229,8 @@
      ],
      "patching_rect": [
       30.0,
-      694.0,
-      367.6,
+      799.0,
+      70.0,
       22.0
      ],
      "text": "p mute_off",
@@ -6139,12 +6144,13 @@
       ""
      ],
      "patching_rect": [
-      378.6,
-      764.0,
-      323.6,
-      22.0
+      247.6,
+      887.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/mute_off"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/mute_off",
+     "linecount": 2
     }
    },
    {
@@ -6159,8 +6165,8 @@
      ],
      "patching_rect": [
       30.0,
-      814.0,
-      390.8,
+      946.0,
+      92.2,
       22.0
      ],
      "text": "p freeze_holds",
@@ -7074,12 +7080,13 @@
       ""
      ],
      "patching_rect": [
-      401.8,
-      884.0,
-      346.8,
-      22.0
+      247.6,
+      1034.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/freeze_holds"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/freeze_holds",
+     "linecount": 2
     }
    },
    {
@@ -7094,8 +7101,8 @@
      ],
      "patching_rect": [
       30.0,
-      934.0,
-      443.0,
+      1093.0,
+      150.0,
       22.0
      ],
      "text": "p freeze_holds_the_size",
@@ -7860,12 +7867,13 @@
       ""
      ],
      "patching_rect": [
-      454.0,
-      1004.0,
-      399.0,
-      22.0
+      247.6,
+      1181.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/freeze_holds_the_size"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/freeze_holds_the_size",
+     "linecount": 2
     }
    },
    {
@@ -7880,8 +7888,8 @@
      ],
      "patching_rect": [
       30.0,
-      1054.0,
-      443.0,
+      1240.0,
+      157.6,
       22.0
      ],
      "text": "p mute_wins_over_freeze",
@@ -8706,12 +8714,13 @@
       ""
      ],
      "patching_rect": [
-      454.0,
-      1124.0,
-      399.0,
-      22.0
+      247.6,
+      1328.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/mute_wins_over_freeze"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/mute_wins_over_freeze",
+     "linecount": 2
     }
    },
    {
@@ -8726,8 +8735,8 @@
      ],
      "patching_rect": [
       30.0,
-      1174.0,
-      390.8,
+      1387.0,
+      92.2,
       22.0
      ],
      "text": "p freeze_again",
@@ -9641,12 +9650,13 @@
       ""
      ],
      "patching_rect": [
-      401.8,
-      1244.0,
-      346.8,
-      22.0
+      247.6,
+      1475.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/freeze_again"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/freeze_again",
+     "linecount": 2
     }
    },
    {
@@ -9661,8 +9671,8 @@
      ],
      "patching_rect": [
       30.0,
-      1294.0,
-      379.2,
+      1534.0,
+      77.8,
       22.0
      ],
      "text": "p freeze_off",
@@ -10576,12 +10586,13 @@
       ""
      ],
      "patching_rect": [
-      390.2,
-      1364.0,
-      335.2,
-      22.0
+      247.6,
+      1622.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/freeze_off"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/freeze_off",
+     "linecount": 2
     }
    },
    {
@@ -10596,8 +10607,8 @@
      ],
      "patching_rect": [
       30.0,
-      1414.0,
-      431.4,
+      1681.0,
+      141.0,
       22.0
      ],
      "text": "p freeze_off_new_size",
@@ -11362,12 +11373,13 @@
       ""
      ],
      "patching_rect": [
-      442.4,
-      1484.0,
-      387.4,
-      22.0
+      247.6,
+      1769.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/controls/freeze_off_new_size"
+     "text": "test.assert Jamoma/Modular/brcosa%/controls/freeze_off_new_size",
+     "linecount": 2
     }
    },
    {
@@ -11379,7 +11391,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      1534.0,
+      1828.0,
       103.2,
       22.0
      ],
@@ -11397,8 +11409,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      367.0,
-      130.0,
+      247.6,
+      108.0,
       24.0,
       24.0
      ]
@@ -11415,8 +11427,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      367.0,
-      250.0,
+      247.6,
+      255.0,
       24.0,
       24.0
      ]
@@ -11433,8 +11445,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      390.2,
-      370.0,
+      247.6,
+      402.0,
       24.0,
       24.0
      ]
@@ -11451,8 +11463,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      425.0,
-      490.0,
+      247.6,
+      549.0,
       24.0,
       24.0
      ]
@@ -11469,8 +11481,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      413.4,
-      610.0,
+      247.6,
+      696.0,
       24.0,
       24.0
      ]
@@ -11487,8 +11499,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      378.6,
-      730.0,
+      247.6,
+      843.0,
       24.0,
       24.0
      ]
@@ -11505,8 +11517,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      401.8,
-      850.0,
+      247.6,
+      990.0,
       24.0,
       24.0
      ]
@@ -11523,8 +11535,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      454.0,
-      970.0,
+      247.6,
+      1137.0,
       24.0,
       24.0
      ]
@@ -11541,8 +11553,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      454.0,
-      1090.0,
+      247.6,
+      1284.0,
       24.0,
       24.0
      ]
@@ -11559,8 +11571,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      401.8,
-      1210.0,
+      247.6,
+      1431.0,
       24.0,
       24.0
      ]
@@ -11577,8 +11589,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      390.2,
-      1330.0,
+      247.6,
+      1578.0,
       24.0,
       24.0
      ]
@@ -11595,8 +11607,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      442.4,
-      1450.0,
+      247.6,
+      1725.0,
       24.0,
       24.0
      ]

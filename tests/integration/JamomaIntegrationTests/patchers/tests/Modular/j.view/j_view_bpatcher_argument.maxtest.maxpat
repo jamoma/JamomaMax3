@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   960.4,
+   522.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       486.0,
       20.0
      ],
@@ -40,8 +40,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2496.2,
       30.0,
+      342.0,
       40.0,
       22.0
      ],
@@ -98,8 +98,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2560.2,
-      30.0,
+      100.0,
+      342.0,
       40.0,
       22.0
      ],
@@ -158,8 +158,8 @@
       ""
      ],
      "patching_rect": [
-      2624.2,
-      94.0,
+      170.0,
+      406.0,
       40.0,
       22.0
      ],
@@ -277,8 +277,8 @@
       ""
      ],
      "patching_rect": [
-      2624.2,
-      30.0,
+      170.0,
+      342.0,
       109.0,
       22.0
      ],
@@ -293,8 +293,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2624.2,
-      158.0,
+      170.0,
+      470.0,
       120.6,
       22.0
      ],
@@ -311,8 +311,8 @@
       ""
      ],
      "patching_rect": [
-      2757.2,
-      94.0,
+      320.6,
+      406.0,
       40.0,
       22.0
      ],
@@ -432,8 +432,8 @@
       ""
      ],
      "patching_rect": [
-      2757.2,
-      30.0,
+      320.6,
+      342.0,
       109.0,
       22.0
      ],
@@ -448,8 +448,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2768.8,
-      158.0,
+      332.2,
+      470.0,
       120.6,
       22.0
      ],
@@ -466,8 +466,8 @@
       ""
      ],
      "patching_rect": [
-      2890.2,
-      94.0,
+      482.8,
+      406.0,
       40.0,
       22.0
      ],
@@ -587,8 +587,8 @@
       ""
      ],
      "patching_rect": [
-      2890.2,
-      30.0,
+      482.8,
+      342.0,
       120.6,
       22.0
      ],
@@ -603,8 +603,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2913.4,
-      158.0,
+      506.0,
+      470.0,
       132.2,
       22.0
      ],
@@ -622,7 +622,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -643,8 +643,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      1828.4,
+      108.0,
+      112.4,
       22.0
      ],
      "text": "p ask_every_view",
@@ -1801,12 +1801,13 @@
       ""
      ],
      "patching_rect": [
-      633.1,
-      194.0,
-      549.8,
-      22.0
+      202.4,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/bpatcher_argument/model_is_named_by_the_bpatcher_argument"
+     "text": "test.assert Jamoma/Modular/j.view/bpatcher_argument/model_is_named_by_the_bpatcher_argument",
+     "linecount": 3
     }
    },
    {
@@ -1819,12 +1820,13 @@
       ""
      ],
      "patching_rect": [
-      1236.3,
-      194.0,
-      526.6,
-      22.0
+      456.4,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/bpatcher_argument/view_binds_by_the_bpatcher_argument"
+     "text": "test.assert Jamoma/Modular/j.view/bpatcher_argument/view_binds_by_the_bpatcher_argument",
+     "linecount": 3
     }
    },
    {
@@ -1837,12 +1839,13 @@
       ""
      ],
      "patching_rect": [
-      1839.4,
-      194.0,
-      578.8,
-      22.0
+      710.4,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/bpatcher_argument/own_argument_wins_over_the_bpatcher_argument"
+     "text": "test.assert Jamoma/Modular/j.view/bpatcher_argument/own_argument_wins_over_the_bpatcher_argument",
+     "linecount": 3
     }
    },
    {
@@ -1854,7 +1857,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -1872,8 +1875,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      633.1,
-      160.0,
+      202.4,
+      152.0,
       24.0,
       24.0
      ]
@@ -1890,8 +1893,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1236.3,
-      160.0,
+      456.4,
+      152.0,
       24.0,
       24.0
      ]
@@ -1908,8 +1911,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1839.4,
-      160.0,
+      710.4,
+      152.0,
       24.0,
       24.0
      ]

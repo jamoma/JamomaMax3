@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   1508.0
+   1052.0,
+   2244.0
   ],
   "boxes": [
    {
@@ -27,8 +27,8 @@
       ""
      ],
      "patching_rect": [
-      2426.2,
       30.0,
+      1820.0,
       91.6,
       22.0
      ],
@@ -46,8 +46,8 @@
       ""
      ],
      "patching_rect": [
-      2541.8,
-      30.0,
+      151.6,
+      1820.0,
       178.6,
       22.0
      ],
@@ -65,8 +65,8 @@
       ""
      ],
      "patching_rect": [
-      2744.4,
-      30.0,
+      360.2,
+      1820.0,
       341.0,
       22.0
      ],
@@ -84,8 +84,8 @@
       ""
      ],
      "patching_rect": [
-      3109.4,
-      30.0,
+      731.2,
+      1820.0,
       184.4,
       22.0
      ],
@@ -103,8 +103,8 @@
       ""
      ],
      "patching_rect": [
-      3317.8,
       30.0,
+      1936.0,
       167.0,
       22.0
      ],
@@ -121,8 +121,8 @@
       ""
      ],
      "patching_rect": [
-      3508.8,
-      30.0,
+      221.0,
+      1936.0,
       74.2,
       22.0
      ],
@@ -139,8 +139,8 @@
       ""
      ],
      "patching_rect": [
-      3477.9,
-      222.0,
+      190.1,
+      2128.0,
       91.6,
       22.0
      ],
@@ -155,8 +155,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3477.9,
-      286.0,
+      190.1,
+      2192.0,
       85.8,
       22.0
      ],
@@ -173,8 +173,8 @@
       ""
      ],
      "patching_rect": [
-      3317.8,
-      94.0,
+      30.0,
+      2000.0,
       85.8,
       22.0
      ],
@@ -189,8 +189,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3109.4,
-      94.0,
+      731.2,
+      1884.0,
       85.8,
       22.0
      ],
@@ -207,8 +207,8 @@
       ""
      ],
      "patching_rect": [
-      3607.0,
-      30.0,
+      319.2,
+      1936.0,
       91.6,
       22.0
      ],
@@ -225,8 +225,8 @@
       ""
      ],
      "patching_rect": [
-      3607.0,
-      94.0,
+      319.2,
+      2000.0,
       68.4,
       22.0
      ],
@@ -243,8 +243,8 @@
       ""
      ],
      "patching_rect": [
-      3607.0,
-      158.0,
+      319.2,
+      2064.0,
       51.0,
       22.0
      ],
@@ -262,8 +262,8 @@
       ""
      ],
      "patching_rect": [
-      3722.6,
-      30.0,
+      440.8,
+      1936.0,
       120.6,
       22.0
      ],
@@ -278,8 +278,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3722.6,
-      94.0,
+      440.8,
+      2000.0,
       68.4,
       22.0
      ],
@@ -297,8 +297,8 @@
       ""
      ],
      "patching_rect": [
-      3867.2,
-      30.0,
+      591.4,
+      1936.0,
       138.0,
       22.0
      ],
@@ -313,8 +313,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3867.2,
-      94.0,
+      591.4,
+      2000.0,
       85.8,
       22.0
      ],
@@ -332,7 +332,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       150.0,
       22.0
      ],
@@ -351,8 +351,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      414.0,
+      64.0,
+      48.0,
       22.0
      ],
      "text": "p read",
@@ -881,12 +881,13 @@
       ""
      ],
      "patching_rect": [
-      425.0,
-      164.0,
-      370.0,
-      22.0
+      240.0,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/the_names_are_told"
+     "text": "test.assert Jamoma/Modular/cue_script/run/the_names_are_told",
+     "linecount": 2
     }
    },
    {
@@ -904,8 +905,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      1967.2,
+      211.0,
+      90.0,
       22.0
      ],
      "text": "p start",
@@ -1925,12 +1926,13 @@
       ""
      ],
      "patching_rect": [
-      517.0,
-      284.0,
-      416.4,
-      22.0
+      240.0,
+      299.0,
+      180.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/it_says_that_a_cue_started"
+     "text": "test.assert Jamoma/Modular/cue_script/run/it_says_that_a_cue_started",
+     "linecount": 3
     }
    },
    {
@@ -1943,12 +1945,13 @@
       ""
      ],
      "patching_rect": [
-      1004.1,
-      284.0,
-      462.8,
-      22.0
+      444.0,
+      299.0,
+      180.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/the_lines_before_the_wait_are_sent"
+     "text": "test.assert Jamoma/Modular/cue_script/run/the_lines_before_the_wait_are_sent",
+     "linecount": 3
     }
    },
    {
@@ -1961,12 +1964,13 @@
       ""
      ],
      "patching_rect": [
-      1491.2,
-      284.0,
-      370.0,
-      22.0
+      648.0,
+      299.0,
+      180.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/a_unit_with_a_ramp"
+     "text": "test.assert Jamoma/Modular/cue_script/run/a_unit_with_a_ramp",
+     "linecount": 3
     }
    },
    {
@@ -1979,12 +1983,13 @@
       ""
      ],
      "patching_rect": [
-      1978.2,
-      284.0,
-      370.0,
-      22.0
+      852.0,
+      299.0,
+      180.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/it_is_not_done_yet"
+     "text": "test.assert Jamoma/Modular/cue_script/run/it_is_not_done_yet",
+     "linecount": 3
     }
    },
    {
@@ -2000,8 +2005,8 @@
      ],
      "patching_rect": [
       30.0,
-      334.0,
-      924.0,
+      371.0,
+      62.0,
       22.0
      ],
      "text": "p after",
@@ -2605,12 +2610,13 @@
       ""
      ],
      "patching_rect": [
-      482.5,
-      404.0,
-      358.4,
-      22.0
+      240.0,
+      459.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/the_rest_follows"
+     "text": "test.assert Jamoma/Modular/cue_script/run/the_rest_follows",
+     "linecount": 2
     }
    },
    {
@@ -2623,12 +2629,13 @@
       ""
      ],
      "patching_rect": [
-      935.0,
-      404.0,
-      428.0,
-      22.0
+      494.0,
+      459.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/it_says_that_the_cue_is_done"
+     "text": "test.assert Jamoma/Modular/cue_script/run/it_says_that_the_cue_is_done",
+     "linecount": 3
     }
    },
    {
@@ -2643,8 +2650,8 @@
      ],
      "patching_rect": [
       30.0,
-      454.0,
-      518.4,
+      531.0,
+      72.8,
       22.0
      ],
      "text": "p scheduler",
@@ -2978,12 +2985,13 @@
       ""
      ],
      "patching_rect": [
-      529.4,
-      524.0,
-      474.4,
-      22.0
+      240.0,
+      619.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/a_cue_from_the_scheduler_thread_runs"
+     "text": "test.assert Jamoma/Modular/cue_script/run/a_cue_from_the_scheduler_thread_runs",
+     "linecount": 3
     }
    },
    {
@@ -2998,8 +3006,8 @@
      ],
      "patching_rect": [
       30.0,
-      574.0,
-      483.6,
+      691.0,
+      55.0,
       22.0
      ],
      "text": "p cancel",
@@ -3498,12 +3506,13 @@
       ""
      ],
      "patching_rect": [
-      494.6,
-      644.0,
-      439.6,
-      22.0
+      240.0,
+      779.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/a_new_cue_ends_the_waiting_one"
+     "text": "test.assert Jamoma/Modular/cue_script/run/a_new_cue_ends_the_waiting_one",
+     "linecount": 3
     }
    },
    {
@@ -3518,8 +3527,8 @@
      ],
      "patching_rect": [
       30.0,
-      694.0,
-      530.0,
+      851.0,
+      67.8,
       22.0
      ],
      "text": "p unknown",
@@ -4018,12 +4027,13 @@
       ""
      ],
      "patching_rect": [
-      541.0,
-      764.0,
-      486.0,
-      22.0
+      240.0,
+      939.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/an_unknown_name_leaves_the_cue_running"
+     "text": "test.assert Jamoma/Modular/cue_script/run/an_unknown_name_leaves_the_cue_running",
+     "linecount": 3
     }
    },
    {
@@ -4038,8 +4048,8 @@
      ],
      "patching_rect": [
       30.0,
-      814.0,
-      460.4,
+      1011.0,
+      62.2,
       22.0
      ],
      "text": "p missing",
@@ -4537,12 +4547,13 @@
       ""
      ],
      "patching_rect": [
-      471.4,
-      884.0,
-      416.4,
-      22.0
+      240.0,
+      1099.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/a_missing_file_is_an_error"
+     "text": "test.assert Jamoma/Modular/cue_script/run/a_missing_file_is_an_error",
+     "linecount": 2
     }
    },
    {
@@ -4557,8 +4568,8 @@
      ],
      "patching_rect": [
       30.0,
-      934.0,
-      425.6,
+      1158.0,
+      48.0,
       22.0
      ],
      "text": "p kept",
@@ -4936,12 +4947,13 @@
       ""
      ],
      "patching_rect": [
-      436.6,
-      1004.0,
-      381.6,
-      22.0
+      240.0,
+      1246.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/and_the_script_stays"
+     "text": "test.assert Jamoma/Modular/cue_script/run/and_the_script_stays",
+     "linecount": 2
     }
    },
    {
@@ -4956,8 +4968,8 @@
      ],
      "patching_rect": [
       30.0,
-      1054.0,
-      437.2,
+      1305.0,
+      48.0,
       22.0
      ],
      "text": "p loop",
@@ -5470,12 +5482,13 @@
       ""
      ],
      "patching_rect": [
-      448.2,
-      1124.0,
-      393.2,
-      22.0
+      240.0,
+      1393.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/a_cue_may_start_itself"
+     "text": "test.assert Jamoma/Modular/cue_script/run/a_cue_may_start_itself",
+     "linecount": 2
     }
    },
    {
@@ -5490,8 +5503,8 @@
      ],
      "patching_rect": [
       30.0,
-      1174.0,
-      454.6,
+      1452.0,
+      51.2,
       22.0
      ],
      "text": "p ended",
@@ -6004,12 +6017,13 @@
       ""
      ],
      "patching_rect": [
-      465.6,
-      1244.0,
-      410.6,
-      22.0
+      240.0,
+      1540.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/another_cue_ends_the_loop"
+     "text": "test.assert Jamoma/Modular/cue_script/run/another_cue_ends_the_loop",
+     "linecount": 2
     }
    },
    {
@@ -6024,8 +6038,8 @@
      ],
      "patching_rect": [
       30.0,
-      1294.0,
-      454.6,
+      1599.0,
+      48.0,
       22.0
      ],
      "text": "p quiet",
@@ -6449,12 +6463,13 @@
       ""
      ],
      "patching_rect": [
-      465.6,
-      1364.0,
-      410.6,
-      22.0
+      240.0,
+      1687.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/run/no_more_lines_of_the_loop"
+     "text": "test.assert Jamoma/Modular/cue_script/run/no_more_lines_of_the_loop",
+     "linecount": 2
     }
    },
    {
@@ -6466,7 +6481,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      1414.0,
+      1746.0,
       103.2,
       22.0
      ],
@@ -6484,8 +6499,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      425.0,
-      130.0,
+      240.0,
+      108.0,
       24.0,
       24.0
      ]
@@ -6502,8 +6517,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      517.0,
-      250.0,
+      240.0,
+      255.0,
       24.0,
       24.0
      ]
@@ -6520,8 +6535,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1004.1,
-      250.0,
+      444.0,
+      255.0,
       24.0,
       24.0
      ]
@@ -6538,8 +6553,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1491.2,
-      250.0,
+      648.0,
+      255.0,
       24.0,
       24.0
      ]
@@ -6556,8 +6571,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1978.2,
-      250.0,
+      852.0,
+      255.0,
       24.0,
       24.0
      ]
@@ -6574,8 +6589,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      482.5,
-      370.0,
+      240.0,
+      415.0,
       24.0,
       24.0
      ]
@@ -6592,8 +6607,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      935.0,
-      370.0,
+      494.0,
+      415.0,
       24.0,
       24.0
      ]
@@ -6610,8 +6625,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      529.4,
-      490.0,
+      240.0,
+      575.0,
       24.0,
       24.0
      ]
@@ -6628,8 +6643,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      494.6,
-      610.0,
+      240.0,
+      735.0,
       24.0,
       24.0
      ]
@@ -6646,8 +6661,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      541.0,
-      730.0,
+      240.0,
+      895.0,
       24.0,
       24.0
      ]
@@ -6664,8 +6679,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      471.4,
-      850.0,
+      240.0,
+      1055.0,
       24.0,
       24.0
      ]
@@ -6682,8 +6697,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      436.6,
-      970.0,
+      240.0,
+      1202.0,
       24.0,
       24.0
      ]
@@ -6700,8 +6715,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      448.2,
-      1090.0,
+      240.0,
+      1349.0,
       24.0,
       24.0
      ]
@@ -6718,8 +6733,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      465.6,
-      1210.0,
+      240.0,
+      1496.0,
       24.0,
       24.0
      ]
@@ -6736,8 +6751,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      465.6,
-      1330.0,
+      240.0,
+      1643.0,
       24.0,
       24.0
      ]

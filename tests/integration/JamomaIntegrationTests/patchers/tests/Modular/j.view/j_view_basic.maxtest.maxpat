@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   500.0,
+   458.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       341.0,
       20.0
      ],
@@ -42,8 +42,8 @@
       ""
      ],
      "patching_rect": [
-      1047.0,
       30.0,
+      342.0,
       68.4,
       22.0
      ],
@@ -58,8 +58,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1047.0,
-      94.0,
+      30.0,
+      406.0,
       109.0,
       22.0
      ],
@@ -77,8 +77,8 @@
       ""
      ],
      "patching_rect": [
-      1180.0,
-      94.0,
+      209.6,
+      406.0,
       62.6,
       22.0
      ],
@@ -95,8 +95,8 @@
       ""
      ],
      "patching_rect": [
-      1139.4,
-      30.0,
+      169.0,
+      342.0,
       91.6,
       22.0
      ],
@@ -114,7 +114,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -133,8 +133,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      501.0,
+      108.0,
+      156.2,
       22.0
      ],
      "text": "p send_through_the_view",
@@ -662,12 +662,13 @@
       ""
      ],
      "patching_rect": [
-      512.0,
-      194.0,
-      457.0,
-      22.0
+      246.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/basic/message_reaches_the_model_parameter"
+     "text": "test.assert Jamoma/Modular/j.view/basic/message_reaches_the_model_parameter",
+     "linecount": 3
     }
    },
    {
@@ -679,7 +680,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -697,8 +698,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      512.0,
-      160.0,
+      246.2,
+      152.0,
       24.0,
       24.0
      ]

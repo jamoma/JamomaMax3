@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   530.0
+   1028.4,
+   1162.0
   ],
   "boxes": [
    {
@@ -25,8 +25,8 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
-      654.2,
+      20.0,
+      640.0,
       20.0
      ],
      "text": "The old ready-made filters without anything to find list nothing, and changing a filter clears the selection."
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      708.2,
       30.0,
+      982.0,
       91.6,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      823.8,
-      30.0,
+      151.6,
+      982.0,
       201.8,
       22.0
      ],
@@ -81,8 +81,8 @@
       ""
      ],
      "patching_rect": [
-      1049.6,
-      30.0,
+      383.4,
+      982.0,
       201.8,
       22.0
      ],
@@ -101,8 +101,8 @@
       ""
      ],
      "patching_rect": [
-      1275.4,
-      94.0,
+      615.2,
+      1046.0,
       393.2,
       22.0
      ],
@@ -119,8 +119,8 @@
       ""
      ],
      "patching_rect": [
-      1275.4,
-      30.0,
+      615.2,
+      982.0,
       68.4,
       22.0
      ],
@@ -135,8 +135,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1275.4,
-      158.0,
+      615.2,
+      1110.0,
       85.8,
       22.0
      ],
@@ -151,8 +151,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1385.2,
-      158.0,
+      725.0,
+      1110.0,
       80.0,
       22.0
      ],
@@ -169,8 +169,8 @@
       ""
      ],
      "patching_rect": [
-      1367.8,
       30.0,
+      64.0,
       56.8,
       22.0
      ],
@@ -188,9 +188,9 @@
       ""
      ],
      "patching_rect": [
-      1692.6,
-      94.0,
-      97.4,
+      30.0,
+      108.0,
+      91.8,
       22.0
      ],
      "text": "p none_remote",
@@ -836,12 +836,13 @@
       ""
      ],
      "patching_rect": [
-      1869.4,
-      222.0,
-      462.8,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.namespace/filter_selection/remote_lists_nothing"
+     "text": "test.assert Jamoma/Modular/j.namespace/filter_selection/remote_lists_nothing",
+     "linecount": 3
     }
    },
    {
@@ -855,9 +856,9 @@
       ""
      ],
      "patching_rect": [
-      1692.6,
-      158.0,
-      74.2,
+      30.0,
+      268.0,
+      63.2,
       22.0
      ],
      "text": "p none_in",
@@ -1353,12 +1354,13 @@
       ""
      ],
      "patching_rect": [
-      1821.4,
-      286.0,
-      439.6,
-      22.0
+      193.2,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.namespace/filter_selection/in_lists_nothing"
+     "text": "test.assert Jamoma/Modular/j.namespace/filter_selection/in_lists_nothing",
+     "linecount": 3
     }
    },
    {
@@ -1372,9 +1374,9 @@
       ""
      ],
      "patching_rect": [
-      1692.6,
-      222.0,
-      80.0,
+      30.0,
+      428.0,
+      70.6,
       22.0
      ],
      "text": "p none_out",
@@ -1870,12 +1872,13 @@
       ""
      ],
      "patching_rect": [
-      1867.8,
-      350.0,
-      445.4,
-      22.0
+      193.2,
+      516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.namespace/filter_selection/out_lists_nothing"
+     "text": "test.assert Jamoma/Modular/j.namespace/filter_selection/out_lists_nothing",
+     "linecount": 3
     }
    },
    {
@@ -1889,9 +1892,9 @@
       ""
      ],
      "patching_rect": [
-      1692.6,
-      286.0,
-      56.8,
+      30.0,
+      588.0,
+      48.0,
       22.0
      ],
      "text": "p tick",
@@ -2628,12 +2631,13 @@
       ""
      ],
      "patching_rect": [
-      1867.8,
-      414.0,
-      457.0,
-      22.0
+      193.2,
+      676.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.namespace/filter_selection/items_can_be_ticked"
+     "text": "test.assert Jamoma/Modular/j.namespace/filter_selection/items_can_be_ticked",
+     "linecount": 3
     }
    },
    {
@@ -2647,9 +2651,9 @@
       ""
      ],
      "patching_rect": [
-      1692.6,
-      350.0,
-      103.2,
+      30.0,
+      748.0,
+      84.6,
       22.0
      ],
      "text": "p filter_again",
@@ -3237,12 +3241,13 @@
       ""
      ],
      "patching_rect": [
-      1819.8,
-      478.0,
-      561.4,
-      22.0
+      193.2,
+      836.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.namespace/filter_selection/a_changed_filter_clears_the_selection"
+     "text": "test.assert Jamoma/Modular/j.namespace/filter_selection/a_changed_filter_clears_the_selection",
+     "linecount": 3
     }
    },
    {
@@ -3253,8 +3258,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1692.6,
-      414.0,
+      30.0,
+      908.0,
       103.2,
       22.0
      ],
@@ -3272,8 +3277,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1869.4,
-      158.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -3290,8 +3295,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1821.4,
-      222.0,
+      193.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -3308,8 +3313,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      2285.0,
-      286.0,
+      193.2,
+      472.0,
       24.0,
       24.0
      ]
@@ -3326,8 +3331,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      2337.2,
-      350.0,
+      193.2,
+      632.0,
       24.0,
       24.0
      ]
@@ -3344,8 +3349,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1819.8,
-      414.0,
+      193.2,
+      792.0,
       24.0,
       24.0
      ]

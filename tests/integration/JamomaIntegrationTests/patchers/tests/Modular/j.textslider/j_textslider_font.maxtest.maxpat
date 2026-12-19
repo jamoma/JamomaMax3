@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   428.0
+   1110.0,
+   792.0
   ],
   "boxes": [
    {
@@ -26,8 +26,8 @@
       ""
      ],
      "patching_rect": [
-      2581.6,
-      158.0,
+      1004.2,
+      740.0,
       51.0,
       22.0
      ],
@@ -45,8 +45,8 @@
       ""
      ],
      "patching_rect": [
-      1748.0,
       30.0,
+      432.0,
       51.0,
       22.0
      ],
@@ -65,8 +65,8 @@
       ""
      ],
      "patching_rect": [
-      1823.0,
-      94.0,
+      111.0,
+      496.0,
       230.8,
       22.0
      ],
@@ -83,8 +83,8 @@
       ""
      ],
      "patching_rect": [
-      1823.0,
-      30.0,
+      111.0,
+      432.0,
       80.0,
       22.0
      ],
@@ -99,8 +99,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1823.0,
-      158.0,
+      111.0,
+      560.0,
       80.0,
       22.0
      ],
@@ -117,8 +117,8 @@
       ""
      ],
      "patching_rect": [
-      2077.8,
-      94.0,
+      522.6,
+      496.0,
       230.8,
       22.0
      ],
@@ -135,8 +135,8 @@
       ""
      ],
      "patching_rect": [
-      1927.0,
-      30.0,
+      371.8,
+      432.0,
       85.8,
       22.0
      ],
@@ -151,8 +151,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2077.8,
-      158.0,
+      522.6,
+      560.0,
       85.8,
       22.0
      ],
@@ -169,8 +169,8 @@
       ""
      ],
      "patching_rect": [
-      2332.6,
-      94.0,
+      325.8,
+      676.0,
       225.0,
       22.0
      ],
@@ -187,8 +187,8 @@
       ""
      ],
      "patching_rect": [
-      2036.8,
       30.0,
+      612.0,
       97.4,
       22.0
      ],
@@ -203,8 +203,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2332.6,
-      158.0,
+      325.8,
+      740.0,
       97.4,
       22.0
      ],
@@ -221,8 +221,8 @@
       ""
      ],
      "patching_rect": [
-      2158.2,
-      30.0,
+      580.8,
+      612.0,
       80.0,
       22.0
      ],
@@ -239,8 +239,8 @@
       ""
      ],
      "patching_rect": [
-      2581.6,
-      94.0,
+      1004.2,
+      676.0,
       85.8,
       22.0
      ],
@@ -258,7 +258,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -279,8 +279,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      1289.0,
+      64.0,
+      76.0,
       22.0
      ],
      "text": "p defaults",
@@ -1162,12 +1162,13 @@
       ""
      ],
      "patching_rect": [
-      453.3,
-      164.0,
-      358.4,
-      22.0
+      193.2,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.textslider/font/default_is_12"
+     "text": "test.assert Jamoma/Modular/j.textslider/font/default_is_12",
+     "linecount": 2
     }
    },
    {
@@ -1180,12 +1181,13 @@
       ""
      ],
      "patching_rect": [
-      876.7,
-      164.0,
-      399.0,
-      22.0
+      447.2,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.textslider/font/saved_size_is_loaded"
+     "text": "test.assert Jamoma/Modular/j.textslider/font/saved_size_is_loaded",
+     "linecount": 2
     }
    },
    {
@@ -1198,12 +1200,13 @@
       ""
      ],
      "patching_rect": [
-      1300.0,
-      164.0,
-      370.0,
-      22.0
+      701.2,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.textslider/font/textpos_is_gone"
+     "text": "test.assert Jamoma/Modular/j.textslider/font/textpos_is_gone",
+     "linecount": 2
     }
    },
    {
@@ -1218,8 +1221,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      414.0,
+      211.0,
+      48.0,
       22.0
      ],
      "text": "p set",
@@ -1655,12 +1658,13 @@
       ""
      ],
      "patching_rect": [
-      425.0,
-      284.0,
-      370.0,
-      22.0
+      193.2,
+      299.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.textslider/font/size_can_be_set"
+     "text": "test.assert Jamoma/Modular/j.textslider/font/size_can_be_set",
+     "linecount": 2
     }
    },
    {
@@ -1672,7 +1676,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      334.0,
+      358.0,
       103.2,
       22.0
      ],
@@ -1690,8 +1694,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      453.3,
-      130.0,
+      193.2,
+      108.0,
       24.0,
       24.0
      ]
@@ -1708,8 +1712,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      876.7,
-      130.0,
+      447.2,
+      108.0,
       24.0,
       24.0
      ]
@@ -1726,8 +1730,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1300.0,
-      130.0,
+      701.2,
+      108.0,
       24.0,
       24.0
      ]
@@ -1744,8 +1748,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      425.0,
-      250.0,
+      193.2,
+      255.0,
       24.0,
       24.0
      ]

@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   548.0
+   970.4,
+   695.0
   ],
   "boxes": [
    {
@@ -28,8 +28,8 @@
       ""
      ],
      "patching_rect": [
-      942.6,
       30.0,
+      579.0,
       196.0,
       22.0
      ],
@@ -47,8 +47,8 @@
       ""
      ],
      "patching_rect": [
-      1162.6,
-      94.0,
+      256.0,
+      643.0,
       167.0,
       22.0
      ],
@@ -65,8 +65,8 @@
       ""
      ],
      "patching_rect": [
-      1162.6,
-      30.0,
+      256.0,
+      579.0,
       51.0,
       22.0
      ],
@@ -83,8 +83,8 @@
       ""
      ],
      "patching_rect": [
-      1237.6,
-      30.0,
+      453.0,
+      579.0,
       85.8,
       22.0
      ],
@@ -101,8 +101,8 @@
       ""
      ],
      "patching_rect": [
-      1353.6,
-      94.0,
+      569.0,
+      643.0,
       120.6,
       22.0
      ],
@@ -119,8 +119,8 @@
       ""
      ],
      "patching_rect": [
-      1347.4,
-      30.0,
+      719.6,
+      579.0,
       138.0,
       22.0
      ],
@@ -135,8 +135,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1498.2,
-      94.0,
+      870.4,
+      643.0,
       80.0,
       22.0
      ],
@@ -154,7 +154,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -173,8 +173,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      431.4,
+      64.0,
+      95.8,
       22.0
      ],
      "text": "p async_is_set",
@@ -658,12 +658,13 @@
       ""
      ],
      "patching_rect": [
-      442.4,
-      164.0,
-      387.4,
-      22.0
+      194.4,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/presets/async_is_set"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/presets/async_is_set",
+     "linecount": 2
     }
    },
    {
@@ -678,8 +679,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      448.8,
+      211.0,
+      104.4,
       22.0
      ],
      "text": "p default_recalls",
@@ -1117,12 +1118,13 @@
       ""
      ],
      "patching_rect": [
-      459.8,
-      284.0,
-      404.8,
-      22.0
+      194.4,
+      299.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/presets/default_recalls"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/presets/default_recalls",
+     "linecount": 2
     }
    },
    {
@@ -1137,8 +1139,8 @@
      ],
      "patching_rect": [
       30.0,
-      334.0,
-      437.2,
+      358.0,
+      95.8,
       22.0
      ],
      "text": "p small_recalls",
@@ -1576,12 +1578,13 @@
       ""
      ],
      "patching_rect": [
-      448.2,
-      404.0,
-      393.2,
-      22.0
+      194.4,
+      446.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/presets/small_recalls"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/presets/small_recalls",
+     "linecount": 2
     }
    },
    {
@@ -1593,7 +1596,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      454.0,
+      505.0,
       103.2,
       22.0
      ],
@@ -1611,8 +1614,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      442.4,
-      130.0,
+      194.4,
+      108.0,
       24.0,
       24.0
      ]
@@ -1629,8 +1632,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      459.8,
-      250.0,
+      194.4,
+      255.0,
       24.0,
       24.0
      ]
@@ -1647,8 +1650,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      448.2,
-      370.0,
+      194.4,
+      402.0,
       24.0,
       24.0
      ]

@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   697.2,
+   458.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       619.4,
       20.0
      ],
@@ -42,8 +42,8 @@
       ""
      ],
      "patching_rect": [
-      1580.2,
       30.0,
+      342.0,
       68.4,
       22.0
      ],
@@ -144,8 +144,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1580.2,
-      94.0,
+      30.0,
+      406.0,
       85.8,
       22.0
      ],
@@ -162,8 +162,8 @@
       ""
      ],
      "patching_rect": [
-      1672.6,
-      30.0,
+      145.8,
+      342.0,
       62.6,
       22.0
      ],
@@ -264,8 +264,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1690.0,
-      94.0,
+      163.2,
+      406.0,
       85.8,
       22.0
      ],
@@ -283,8 +283,8 @@
       ""
      ],
      "patching_rect": [
-      1759.2,
-      30.0,
+      279.0,
+      342.0,
       80.0,
       22.0
      ],
@@ -302,7 +302,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -322,8 +322,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      1016.8,
+      108.0,
+      94.0,
       22.0
      ],
      "text": "p after_loading",
@@ -884,12 +884,13 @@
       ""
      ],
      "patching_rect": [
-      528.9,
-      194.0,
-      462.8,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.model/load_priority/the_lower_priority_is_first"
+     "text": "test.assert Jamoma/Modular/j.model/load_priority/the_lower_priority_is_first",
+     "linecount": 3
     }
    },
    {
@@ -902,12 +903,13 @@
       ""
      ],
      "patching_rect": [
-      1027.8,
-      194.0,
-      474.4,
-      22.0
+      447.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.model/load_priority/each_is_initialised_only_once"
+     "text": "test.assert Jamoma/Modular/j.model/load_priority/each_is_initialised_only_once",
+     "linecount": 3
     }
    },
    {
@@ -919,7 +921,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -937,8 +939,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      528.9,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -955,8 +957,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1027.8,
-      160.0,
+      447.2,
+      152.0,
       24.0,
       24.0
      ]

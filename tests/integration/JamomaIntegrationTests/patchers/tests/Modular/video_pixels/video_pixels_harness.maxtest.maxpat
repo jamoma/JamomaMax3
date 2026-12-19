@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   908.0
+   520.7,
+   1392.0
   ],
   "boxes": [
    {
@@ -28,8 +28,8 @@
       ""
      ],
      "patching_rect": [
-      873.0,
       30.0,
+      1020.0,
       196.0,
       22.0
      ],
@@ -47,8 +47,8 @@
       ""
      ],
      "patching_rect": [
-      1149.2,
-      286.0,
+      312.2,
+      1276.0,
       126.4,
       22.0
      ],
@@ -65,8 +65,8 @@
       ""
      ],
      "patching_rect": [
-      1093.0,
-      30.0,
+      256.0,
+      1020.0,
       45.2,
       22.0
      ],
@@ -81,8 +81,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1149.2,
-      350.0,
+      312.2,
+      1340.0,
       62.6,
       22.0
      ],
@@ -97,8 +97,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1235.9,
-      350.0,
+      398.9,
+      1340.0,
       56.8,
       22.0
      ],
@@ -116,8 +116,8 @@
       ""
      ],
      "patching_rect": [
-      1162.2,
-      94.0,
+      325.2,
+      1084.0,
       80.0,
       22.0
      ],
@@ -134,8 +134,8 @@
       ""
      ],
      "patching_rect": [
-      1162.2,
-      30.0,
+      325.2,
+      1020.0,
       62.6,
       22.0
      ],
@@ -153,8 +153,8 @@
       ""
      ],
      "patching_rect": [
-      1205.5,
-      158.0,
+      368.5,
+      1148.0,
       97.4,
       22.0
      ],
@@ -171,8 +171,8 @@
       ""
      ],
      "patching_rect": [
-      1248.8,
-      30.0,
+      411.8,
+      1020.0,
       45.2,
       22.0
      ],
@@ -190,8 +190,8 @@
       ""
      ],
      "patching_rect": [
-      1205.5,
-      222.0,
+      368.5,
+      1212.0,
       132.2,
       22.0
      ],
@@ -209,7 +209,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -228,8 +228,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      379.2,
+      64.0,
+      57.8,
       22.0
      ],
      "text": "p passes",
@@ -921,12 +921,13 @@
       ""
      ],
      "patching_rect": [
-      390.2,
-      164.0,
-      335.2,
-      22.0
+      193.2,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/video_pixels/harness/passes"
+     "text": "test.assert Jamoma/Modular/video_pixels/harness/passes",
+     "linecount": 2
     }
    },
    {
@@ -941,8 +942,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      373.4,
+      211.0,
+      48.4,
       22.0
      ],
      "text": "p black",
@@ -1617,12 +1618,13 @@
       ""
      ],
      "patching_rect": [
-      384.4,
-      284.0,
-      329.4,
-      22.0
+      193.2,
+      299.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/video_pixels/harness/black"
+     "text": "test.assert Jamoma/Modular/video_pixels/harness/black",
+     "linecount": 2
     }
    },
    {
@@ -1637,8 +1639,8 @@
      ],
      "patching_rect": [
       30.0,
-      334.0,
-      367.6,
+      358.0,
+      48.0,
       22.0
      ],
      "text": "p size",
@@ -2195,12 +2197,13 @@
       ""
      ],
      "patching_rect": [
-      378.6,
-      404.0,
-      323.6,
-      22.0
+      193.2,
+      446.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/video_pixels/harness/size"
+     "text": "test.assert Jamoma/Modular/video_pixels/harness/size",
+     "linecount": 2
     }
    },
    {
@@ -2215,8 +2218,8 @@
      ],
      "patching_rect": [
       30.0,
-      454.0,
-      408.2,
+      505.0,
+      82.8,
       22.0
      ],
      "text": "p halves_left",
@@ -2891,12 +2894,13 @@
       ""
      ],
      "patching_rect": [
-      419.2,
-      524.0,
-      364.2,
-      22.0
+      193.2,
+      593.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/video_pixels/harness/halves_left"
+     "text": "test.assert Jamoma/Modular/video_pixels/harness/halves_left",
+     "linecount": 2
     }
    },
    {
@@ -2911,8 +2915,8 @@
      ],
      "patching_rect": [
       30.0,
-      574.0,
-      414.0,
+      652.0,
+      89.4,
       22.0
      ],
      "text": "p halves_right",
@@ -3469,12 +3473,13 @@
       ""
      ],
      "patching_rect": [
-      425.0,
-      644.0,
-      370.0,
-      22.0
+      193.2,
+      740.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/video_pixels/harness/halves_right"
+     "text": "test.assert Jamoma/Modular/video_pixels/harness/halves_right",
+     "linecount": 2
     }
    },
    {
@@ -3489,8 +3494,8 @@
      ],
      "patching_rect": [
       30.0,
-      694.0,
-      385.0,
+      799.0,
+      59.6,
       22.0
      ],
      "text": "p cleared",
@@ -4106,12 +4111,13 @@
       ""
      ],
      "patching_rect": [
-      396.0,
-      764.0,
-      341.0,
-      22.0
+      193.2,
+      887.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/video_pixels/harness/cleared"
+     "text": "test.assert Jamoma/Modular/video_pixels/harness/cleared",
+     "linecount": 2
     }
    },
    {
@@ -4123,7 +4129,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      814.0,
+      946.0,
       103.2,
       22.0
      ],
@@ -4141,8 +4147,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      390.2,
-      130.0,
+      193.2,
+      108.0,
       24.0,
       24.0
      ]
@@ -4159,8 +4165,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      384.4,
-      250.0,
+      193.2,
+      255.0,
       24.0,
       24.0
      ]
@@ -4177,8 +4183,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      378.6,
-      370.0,
+      193.2,
+      402.0,
       24.0,
       24.0
      ]
@@ -4195,8 +4201,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      419.2,
-      490.0,
+      193.2,
+      549.0,
       24.0,
       24.0
      ]
@@ -4213,8 +4219,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      425.0,
-      610.0,
+      193.2,
+      696.0,
       24.0,
       24.0
      ]
@@ -4231,8 +4237,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      396.0,
-      730.0,
+      193.2,
+      843.0,
       24.0,
       24.0
      ]

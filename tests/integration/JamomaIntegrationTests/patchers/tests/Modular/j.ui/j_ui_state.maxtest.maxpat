@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1174.0,
-   578.0
+   623.0,
+   803.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       573.0,
       20.0
      ],
@@ -42,8 +42,8 @@
       ""
      ],
      "patching_rect": [
-      873.0,
-      94.0,
+      30.0,
+      687.0,
       62.6,
       22.0
      ],
@@ -60,8 +60,8 @@
       ""
      ],
      "patching_rect": [
-      873.0,
       30.0,
+      623.0,
       114.8,
       22.0
      ],
@@ -76,8 +76,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      873.0,
-      158.0,
+      30.0,
+      751.0,
       126.4,
       22.0
      ],
@@ -95,8 +95,8 @@
       ""
      ],
      "patching_rect": [
-      1011.8,
-      94.0,
+      186.4,
+      687.0,
       85.8,
       22.0
      ],
@@ -113,8 +113,8 @@
       ""
      ],
      "patching_rect": [
-      1011.8,
-      30.0,
+      186.4,
+      623.0,
       132.2,
       22.0
      ],
@@ -132,7 +132,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -151,8 +151,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      385.0,
+      108.0,
+      104.2,
       22.0
      ],
      "text": "p model_appears",
@@ -860,12 +860,13 @@
       ""
      ],
      "patching_rect": [
-      396.0,
-      194.0,
-      341.0,
-      22.0
+      194.2,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/state/reports_its_model"
+     "text": "test.assert Jamoma/Modular/j.ui/state/reports_its_model",
+     "linecount": 2
     }
    },
    {
@@ -880,8 +881,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      414.0,
+      255.0,
+      60.4,
       22.0
      ],
      "text": "p presets",
@@ -1558,12 +1559,13 @@
       ""
      ],
      "patching_rect": [
-      425.0,
-      314.0,
-      370.0,
-      22.0
+      194.2,
+      343.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/state/lists_the_preset_names"
+     "text": "test.assert Jamoma/Modular/j.ui/state/lists_the_preset_names",
+     "linecount": 2
     }
    },
    {
@@ -1578,8 +1580,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      373.4,
+      402.0,
+      86.4,
       22.0
      ],
      "text": "p model_goes",
@@ -2166,12 +2168,13 @@
       ""
      ],
      "patching_rect": [
-      384.4,
-      434.0,
-      329.4,
-      22.0
+      194.2,
+      490.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/state/reports_waiting"
+     "text": "test.assert Jamoma/Modular/j.ui/state/reports_waiting",
+     "linecount": 2
     }
    },
    {
@@ -2183,7 +2186,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      484.0,
+      549.0,
       103.2,
       22.0
      ],
@@ -2201,8 +2204,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      396.0,
-      160.0,
+      194.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -2219,8 +2222,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      425.0,
-      280.0,
+      194.2,
+      299.0,
       24.0,
       24.0
      ]
@@ -2237,8 +2240,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      384.4,
-      400.0,
+      194.2,
+      446.0,
       24.0,
       24.0
      ]

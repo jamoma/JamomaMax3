@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   947.6,
+   522.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       375.8,
       20.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1493.2,
-      94.0,
+      30.0,
+      406.0,
       323.6,
       22.0
      ]
@@ -61,8 +61,8 @@
       ""
      ],
      "patching_rect": [
-      1493.2,
       30.0,
+      342.0,
       103.2,
       22.0
      ],
@@ -77,8 +77,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1493.2,
-      158.0,
+      30.0,
+      470.0,
       114.8,
       22.0
      ],
@@ -97,8 +97,8 @@
       ""
      ],
      "patching_rect": [
-      1840.8,
-      94.0,
+      604.0,
+      406.0,
       323.6,
       22.0
      ]
@@ -114,8 +114,8 @@
       ""
      ],
      "patching_rect": [
-      1620.4,
-      30.0,
+      383.6,
+      342.0,
       103.2,
       22.0
      ],
@@ -130,8 +130,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1840.8,
-      158.0,
+      604.0,
+      470.0,
       114.8,
       22.0
      ],
@@ -149,7 +149,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -169,8 +169,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      958.8,
+      108.0,
+      68.6,
       22.0
      ],
      "text": "p set_both",
@@ -784,12 +784,13 @@
       ""
      ],
      "patching_rect": [
-      499.9,
-      194.0,
-      445.4,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter/general/attribute_order/unit_first"
+     "text": "test.assert Jamoma/Modular/j.parameter/general/attribute_order/unit_first",
+     "linecount": 2
     }
    },
    {
@@ -802,12 +803,13 @@
       ""
      ],
      "patching_rect": [
-      969.8,
-      194.0,
-      445.4,
-      22.0
+      447.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter/general/attribute_order/type_first"
+     "text": "test.assert Jamoma/Modular/j.parameter/general/attribute_order/type_first",
+     "linecount": 3
     }
    },
    {
@@ -819,7 +821,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -837,8 +839,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      499.9,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -855,8 +857,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      969.8,
-      160.0,
+      447.2,
+      152.0,
       24.0,
       24.0
      ]

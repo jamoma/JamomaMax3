@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   668.0
+   1068.8,
+   997.0
   ],
   "boxes": [
    {
@@ -26,8 +26,8 @@
       ""
      ],
      "patching_rect": [
-      1429.4,
       30.0,
+      765.0,
       91.6,
       22.0
      ],
@@ -45,8 +45,8 @@
       ""
      ],
      "patching_rect": [
-      1545.0,
-      30.0,
+      151.6,
+      765.0,
       306.2,
       22.0
      ],
@@ -64,8 +64,8 @@
       ""
      ],
      "patching_rect": [
-      1875.2,
-      30.0,
+      487.8,
+      765.0,
       306.2,
       22.0
      ],
@@ -82,8 +82,8 @@
       ""
      ],
      "patching_rect": [
-      2205.4,
-      30.0,
+      824.0,
+      765.0,
       74.2,
       22.0
      ],
@@ -100,8 +100,8 @@
       ""
      ],
      "patching_rect": [
-      2205.4,
-      94.0,
+      824.0,
+      829.0,
       56.8,
       22.0
      ],
@@ -119,8 +119,8 @@
       ""
      ],
      "patching_rect": [
-      2303.6,
-      30.0,
+      928.2,
+      765.0,
       120.6,
       22.0
      ],
@@ -135,8 +135,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2303.6,
-      94.0,
+      928.2,
+      829.0,
       68.4,
       22.0
      ],
@@ -154,8 +154,8 @@
       ""
      ],
      "patching_rect": [
-      2448.2,
       30.0,
+      881.0,
       120.6,
       22.0
      ],
@@ -170,8 +170,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2448.2,
-      94.0,
+      30.0,
+      945.0,
       68.4,
       22.0
      ],
@@ -189,7 +189,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       150.0,
       22.0
      ],
@@ -208,8 +208,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      541.6,
+      64.0,
+      48.0,
       22.0
      ],
      "text": "p first",
@@ -557,12 +557,13 @@
       ""
      ],
      "patching_rect": [
-      552.6,
-      164.0,
-      497.6,
-      22.0
+      240.0,
+      152.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.send/dynamic/the_message_goes_to_the_address_it_names"
+     "text": "test.assert Jamoma/Modular/j.send/dynamic/the_message_goes_to_the_address_it_names",
+     "linecount": 3
     }
    },
    {
@@ -578,8 +579,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      924.0,
+      224.0,
+      62.0,
       22.0
      ],
      "text": "p second",
@@ -1045,12 +1046,13 @@
       ""
      ],
      "patching_rect": [
-      482.5,
-      284.0,
-      428.0,
-      22.0
+      240.0,
+      312.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.send/dynamic/the_next_one_goes_to_its_own"
+     "text": "test.assert Jamoma/Modular/j.send/dynamic/the_next_one_goes_to_its_own",
+     "linecount": 3
     }
    },
    {
@@ -1063,12 +1065,13 @@
       ""
      ],
      "patching_rect": [
-      935.0,
-      284.0,
-      416.4,
-      22.0
+      494.0,
+      312.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.send/dynamic/and_leaves_the_first_alone"
+     "text": "test.assert Jamoma/Modular/j.send/dynamic/and_leaves_the_first_alone",
+     "linecount": 2
     }
    },
    {
@@ -1083,8 +1086,8 @@
      ],
      "patching_rect": [
       30.0,
-      334.0,
-      448.8,
+      384.0,
+      48.0,
       22.0
      ],
      "text": "p third",
@@ -1432,12 +1435,13 @@
       ""
      ],
      "patching_rect": [
-      459.8,
-      404.0,
-      404.8,
-      22.0
+      240.0,
+      472.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.send/dynamic/an_address_can_come_back"
+     "text": "test.assert Jamoma/Modular/j.send/dynamic/an_address_can_come_back",
+     "linecount": 2
     }
    },
    {
@@ -1452,8 +1456,8 @@
      ],
      "patching_rect": [
       30.0,
-      454.0,
-      547.4,
+      531.0,
+      48.0,
       22.0
      ],
      "text": "p plain",
@@ -1801,12 +1805,13 @@
       ""
      ],
      "patching_rect": [
-      558.4,
-      524.0,
-      503.4,
-      22.0
+      240.0,
+      619.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.send/dynamic/a_message_without_an_address_goes_nowhere"
+     "text": "test.assert Jamoma/Modular/j.send/dynamic/a_message_without_an_address_goes_nowhere",
+     "linecount": 3
     }
    },
    {
@@ -1818,7 +1823,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      574.0,
+      691.0,
       103.2,
       22.0
      ],
@@ -1836,8 +1841,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      552.6,
-      130.0,
+      240.0,
+      108.0,
       24.0,
       24.0
      ]
@@ -1854,8 +1859,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      482.5,
-      250.0,
+      240.0,
+      268.0,
       24.0,
       24.0
      ]
@@ -1872,8 +1877,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      935.0,
-      250.0,
+      494.0,
+      268.0,
       24.0,
       24.0
      ]
@@ -1890,8 +1895,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      459.8,
-      370.0,
+      240.0,
+      428.0,
       24.0,
       24.0
      ]
@@ -1908,8 +1913,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      558.4,
-      490.0,
+      240.0,
+      575.0,
       24.0,
       24.0
      ]

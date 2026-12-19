@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   642.0
+   518.6,
+   847.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       468.6,
       20.0
      ],
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      965.8,
-      94.0,
+      30.0,
+      731.0,
       85.8,
       22.0
      ],
@@ -61,8 +61,8 @@
       ""
      ],
      "patching_rect": [
-      965.8,
       30.0,
+      667.0,
       132.2,
       22.0
      ],
@@ -79,8 +79,8 @@
       ""
      ],
      "patching_rect": [
-      1122.0,
-      94.0,
+      192.2,
+      731.0,
       97.4,
       22.0
      ],
@@ -97,8 +97,8 @@
       ""
      ],
      "patching_rect": [
-      1122.0,
-      30.0,
+      192.2,
+      667.0,
       132.2,
       22.0
      ],
@@ -113,8 +113,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1122.0,
-      158.0,
+      192.2,
+      795.0,
       126.4,
       22.0
      ],
@@ -132,7 +132,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -150,8 +150,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      132.2,
+      108.0,
+      124.8,
       22.0
      ],
      "text": "p create_and_resize",
@@ -799,8 +799,8 @@
      ],
      "patching_rect": [
       30.0,
-      188.0,
-      396.6,
+      152.0,
+      87.2,
       22.0
      ],
      "text": "p measure_u1",
@@ -1179,12 +1179,13 @@
       ""
      ],
      "patching_rect": [
-      407.6,
-      258.0,
-      352.6,
-      22.0
+      214.8,
+      240.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/grid/snaps_a_created_size"
+     "text": "test.assert Jamoma/Modular/j.ui/grid/snaps_a_created_size",
+     "linecount": 2
     }
    },
    {
@@ -1199,8 +1200,8 @@
      ],
      "patching_rect": [
       30.0,
-      308.0,
-      460.4,
+      299.0,
+      87.2,
       22.0
      ],
      "text": "p measure_u2",
@@ -1579,12 +1580,13 @@
       ""
      ],
      "patching_rect": [
-      471.4,
-      378.0,
-      416.4,
-      22.0
+      214.8,
+      387.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/grid/keeps_the_size_when_snap_is_off"
+     "text": "test.assert Jamoma/Modular/j.ui/grid/keeps_the_size_when_snap_is_off",
+     "linecount": 2
     }
    },
    {
@@ -1599,8 +1601,8 @@
      ],
      "patching_rect": [
       30.0,
-      428.0,
-      361.8,
+      446.0,
+      87.2,
       22.0
      ],
      "text": "p measure_u3",
@@ -1979,12 +1981,13 @@
       ""
      ],
      "patching_rect": [
-      372.8,
-      498.0,
-      317.8,
-      22.0
+      214.8,
+      534.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/grid/snaps_a_resize"
+     "text": "test.assert Jamoma/Modular/j.ui/grid/snaps_a_resize",
+     "linecount": 2
     }
    },
    {
@@ -1996,7 +1999,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      548.0,
+      593.0,
       103.2,
       22.0
      ],
@@ -2014,8 +2017,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      407.6,
-      224.0,
+      214.8,
+      196.0,
       24.0,
       24.0
      ]
@@ -2032,8 +2035,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      471.4,
-      344.0,
+      214.8,
+      343.0,
       24.0,
       24.0
      ]
@@ -2050,8 +2053,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      372.8,
-      464.0,
+      214.8,
+      490.0,
       24.0,
       24.0
      ]

@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   668.0
+   500.0,
+   945.0
   ],
   "boxes": [
    {
@@ -26,8 +26,8 @@
       ""
      ],
      "patching_rect": [
-      1174.6,
       30.0,
+      765.0,
       120.6,
       22.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1319.2,
-      30.0,
+      180.6,
+      765.0,
       114.8,
       22.0
      ],
@@ -63,8 +63,8 @@
       ""
      ],
      "patching_rect": [
-      1458.0,
-      30.0,
+      325.4,
+      765.0,
       74.2,
       22.0
      ],
@@ -81,8 +81,8 @@
       ""
      ],
      "patching_rect": [
-      1458.0,
-      94.0,
+      325.4,
+      829.0,
       149.6,
       22.0
      ],
@@ -97,8 +97,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1458.0,
-      158.0,
+      325.4,
+      893.0,
       80.0,
       22.0
      ],
@@ -116,7 +116,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -135,8 +135,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      564.8,
+      64.0,
+      59.6,
       22.0
      ],
      "text": "p helpers",
@@ -649,12 +649,13 @@
       ""
      ],
      "patching_rect": [
-      575.8,
-      164.0,
-      520.8,
-      22.0
+      193.2,
+      152.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/mapper/large_view/the_view_has_no_helpers_for_the_large_one"
+     "text": "test.assert Jamoma/Modular/mapper/large_view/the_view_has_no_helpers_for_the_large_one",
+     "linecount": 3
     }
    },
    {
@@ -669,8 +670,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      518.4,
+      224.0,
+      55.0,
       22.0
      ],
      "text": "p closed",
@@ -1077,12 +1078,13 @@
       ""
      ],
      "patching_rect": [
-      529.4,
-      284.0,
-      474.4,
-      22.0
+      193.2,
+      312.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/mapper/large_view/the_large_view_is_closed_at_first"
+     "text": "test.assert Jamoma/Modular/mapper/large_view/the_large_view_is_closed_at_first",
+     "linecount": 3
     }
    },
    {
@@ -1097,8 +1099,8 @@
      ],
      "patching_rect": [
       30.0,
-      334.0,
-      472.0,
+      384.0,
+      48.0,
       22.0
      ],
      "text": "p open",
@@ -1640,12 +1642,13 @@
       ""
      ],
      "patching_rect": [
-      483.0,
-      404.0,
-      428.0,
-      22.0
+      193.2,
+      472.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/mapper/large_view/the_panel_button_opens_it"
+     "text": "test.assert Jamoma/Modular/mapper/large_view/the_panel_button_opens_it",
+     "linecount": 3
     }
    },
    {
@@ -1660,8 +1663,8 @@
      ],
      "patching_rect": [
       30.0,
-      454.0,
-      402.4,
+      544.0,
+      48.4,
       22.0
      ],
      "text": "p close",
@@ -2203,12 +2206,13 @@
       ""
      ],
      "patching_rect": [
-      413.4,
-      524.0,
-      358.4,
-      22.0
+      193.2,
+      632.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/mapper/large_view/and_closes_it"
+     "text": "test.assert Jamoma/Modular/mapper/large_view/and_closes_it",
+     "linecount": 2
     }
    },
    {
@@ -2220,7 +2224,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      574.0,
+      691.0,
       103.2,
       22.0
      ],
@@ -2238,8 +2242,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      575.8,
-      130.0,
+      193.2,
+      108.0,
       24.0,
       24.0
      ]
@@ -2256,8 +2260,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      529.4,
-      250.0,
+      193.2,
+      268.0,
       24.0,
       24.0
      ]
@@ -2274,8 +2278,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      483.0,
-      370.0,
+      193.2,
+      428.0,
       24.0,
       24.0
      ]
@@ -2292,8 +2296,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      413.4,
-      490.0,
+      193.2,
+      588.0,
       24.0,
       24.0
      ]

@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   938.0
+   754.6,
+   1450.0
   ],
   "boxes": [
    {
@@ -25,8 +25,8 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
-      660.0,
+      20.0,
+      640.0,
       20.0
      ],
      "text": "j.route passes a message on unchanged: left if the search text is at one of the positions, else in the middle."
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1586.0,
-      94.0,
+      30.0,
+      1154.0,
       62.6,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1586.0,
       30.0,
+      1090.0,
       56.8,
       22.0
      ],
@@ -78,8 +78,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1586.0,
-      158.0,
+      30.0,
+      1218.0,
       91.6,
       22.0
      ],
@@ -94,8 +94,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1701.6,
-      158.0,
+      145.6,
+      1218.0,
       91.6,
       22.0
      ],
@@ -114,8 +114,8 @@
       ""
      ],
      "patching_rect": [
-      1672.6,
-      94.0,
+      273.0,
+      1154.0,
       300.4,
       22.0
      ],
@@ -132,8 +132,8 @@
       ""
      ],
      "patching_rect": [
-      1666.8,
-      30.0,
+      267.2,
+      1090.0,
       56.8,
       22.0
      ],
@@ -148,8 +148,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1817.2,
-      158.0,
+      417.6,
+      1218.0,
       91.6,
       22.0
      ],
@@ -164,8 +164,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1932.8,
-      158.0,
+      533.2,
+      1218.0,
       91.6,
       22.0
      ],
@@ -180,8 +180,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2048.4,
-      158.0,
+      648.8,
+      1218.0,
       85.8,
       22.0
      ],
@@ -200,8 +200,8 @@
       ""
      ],
      "patching_rect": [
-      1997.0,
-      94.0,
+      279.4,
+      1334.0,
       259.8,
       22.0
      ],
@@ -218,8 +218,8 @@
       ""
      ],
      "patching_rect": [
-      1747.6,
       30.0,
+      1270.0,
       56.8,
       22.0
      ],
@@ -234,8 +234,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2158.2,
-      158.0,
+      440.6,
+      1398.0,
       91.6,
       22.0
      ],
@@ -250,8 +250,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2273.8,
-      158.0,
+      556.2,
+      1398.0,
       91.6,
       22.0
      ],
@@ -269,7 +269,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -289,8 +289,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      1098.0,
+      108.0,
+      64.2,
       22.0
      ],
      "text": "p defaults",
@@ -1146,12 +1146,13 @@
       ""
      ],
      "patching_rect": [
-      569.5,
-      194.0,
-      515.0,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.route/basic/the_default_word_at_position_1_matches_whole"
+     "text": "test.assert Jamoma/Modular/j.route/basic/the_default_word_at_position_1_matches_whole",
+     "linecount": 3
     }
    },
    {
@@ -1164,12 +1165,13 @@
       ""
      ],
      "patching_rect": [
-      1109.0,
-      194.0,
-      381.6,
-      22.0
+      447.2,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.route/basic/elsewhere_it_does_not"
+     "text": "test.assert Jamoma/Modular/j.route/basic/elsewhere_it_does_not",
+     "linecount": 2
     }
    },
    {
@@ -1185,8 +1187,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      889.2,
+      268.0,
+      62.0,
       22.0
      ],
      "text": "p second",
@@ -1981,12 +1983,13 @@
       ""
      ],
      "patching_rect": [
-      465.1,
-      314.0,
-      404.8,
-      22.0
+      193.2,
+      356.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.route/basic/a_second_position_matches"
+     "text": "test.assert Jamoma/Modular/j.route/basic/a_second_position_matches",
+     "linecount": 2
     }
    },
    {
@@ -1999,12 +2002,13 @@
       ""
      ],
      "patching_rect": [
-      900.2,
-      314.0,
-      410.6,
-      22.0
+      447.2,
+      356.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.route/basic/position_1_is_not_searched"
+     "text": "test.assert Jamoma/Modular/j.route/basic/position_1_is_not_searched",
+     "linecount": 2
     }
    },
    {
@@ -2020,8 +2024,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      1028.4,
+      415.0,
+      62.0,
       22.0
      ],
      "text": "p lists",
@@ -2697,12 +2701,13 @@
       ""
      ],
      "patching_rect": [
-      534.7,
-      434.0,
-      480.2,
-      22.0
+      193.2,
+      503.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.route/basic/in_a_list_the_first_item_is_position_1"
+     "text": "test.assert Jamoma/Modular/j.route/basic/in_a_list_the_first_item_is_position_1",
+     "linecount": 3
     }
    },
    {
@@ -2715,12 +2720,13 @@
       ""
      ],
      "patching_rect": [
-      1039.4,
-      434.0,
-      468.6,
-      22.0
+      447.2,
+      503.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.route/basic/a_number_that_does_not_match_goes_on"
+     "text": "test.assert Jamoma/Modular/j.route/basic/a_number_that_does_not_match_goes_on",
+     "linecount": 3
     }
    },
    {
@@ -2736,8 +2742,8 @@
      ],
      "patching_rect": [
       30.0,
-      484.0,
-      808.0,
+      575.0,
+      62.0,
       22.0
      ],
      "text": "p partial",
@@ -3473,12 +3479,13 @@
       ""
      ],
      "patching_rect": [
-      424.5,
-      554.0,
-      370.0,
-      22.0
+      193.2,
+      663.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.route/basic/the_start_is_enough"
+     "text": "test.assert Jamoma/Modular/j.route/basic/the_start_is_enough",
+     "linecount": 2
     }
    },
    {
@@ -3491,12 +3498,13 @@
       ""
      ],
      "patching_rect": [
-      819.0,
-      554.0,
-      358.4,
-      22.0
+      447.2,
+      663.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.route/basic/the_middle_is_not"
+     "text": "test.assert Jamoma/Modular/j.route/basic/the_middle_is_not",
+     "linecount": 2
     }
    },
    {
@@ -3511,8 +3519,8 @@
      ],
      "patching_rect": [
       30.0,
-      604.0,
-      448.8,
+      722.0,
+      64.4,
       22.0
      ],
      "text": "p changed",
@@ -4009,12 +4017,13 @@
       ""
      ],
      "patching_rect": [
-      459.8,
-      674.0,
-      404.8,
-      22.0
+      193.2,
+      810.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.route/basic/the_search_can_be_changed"
+     "text": "test.assert Jamoma/Modular/j.route/basic/the_search_can_be_changed",
+     "linecount": 2
     }
    },
    {
@@ -4029,8 +4038,8 @@
      ],
      "patching_rect": [
       30.0,
-      724.0,
-      419.8,
+      869.0,
+      49.2,
       22.0
      ],
      "text": "p query",
@@ -4499,12 +4508,13 @@
       ""
      ],
      "patching_rect": [
-      430.8,
-      794.0,
-      375.8,
-      22.0
+      193.2,
+      957.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.route/basic/an_attribute_answers"
+     "text": "test.assert Jamoma/Modular/j.route/basic/an_attribute_answers",
+     "linecount": 2
     }
    },
    {
@@ -4516,7 +4526,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      844.0,
+      1016.0,
       103.2,
       22.0
      ],
@@ -4534,8 +4544,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      569.5,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -4552,8 +4562,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1109.0,
-      160.0,
+      447.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -4570,8 +4580,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      465.1,
-      280.0,
+      193.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -4588,8 +4598,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      900.2,
-      280.0,
+      447.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -4606,8 +4616,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      534.7,
-      400.0,
+      193.2,
+      459.0,
       24.0,
       24.0
      ]
@@ -4624,8 +4634,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1039.4,
-      400.0,
+      447.2,
+      459.0,
       24.0,
       24.0
      ]
@@ -4642,8 +4652,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      424.5,
-      520.0,
+      193.2,
+      619.0,
       24.0,
       24.0
      ]
@@ -4660,8 +4670,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      819.0,
-      520.0,
+      447.2,
+      619.0,
       24.0,
       24.0
      ]
@@ -4678,8 +4688,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      459.8,
-      640.0,
+      193.2,
+      766.0,
       24.0,
       24.0
      ]
@@ -4696,8 +4706,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      430.8,
-      760.0,
+      193.2,
+      913.0,
       24.0,
       24.0
      ]

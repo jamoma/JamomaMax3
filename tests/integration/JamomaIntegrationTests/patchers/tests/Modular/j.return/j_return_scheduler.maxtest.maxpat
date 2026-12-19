@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   972.0
+   1046.2,
+   1490.0
   ],
   "boxes": [
    {
@@ -27,8 +27,8 @@
       ""
      ],
      "patching_rect": [
-      1887.6,
       30.0,
+      1142.0,
       91.6,
       22.0
      ],
@@ -46,8 +46,8 @@
       ""
      ],
      "patching_rect": [
-      2003.2,
-      94.0,
+      151.6,
+      1206.0,
       288.8,
       22.0
      ],
@@ -64,8 +64,8 @@
       ""
      ],
      "patching_rect": [
-      2003.2,
-      30.0,
+      151.6,
+      1142.0,
       80.0,
       22.0
      ],
@@ -83,8 +83,8 @@
       ""
      ],
      "patching_rect": [
-      2316.0,
-      94.0,
+      679.2,
+      1206.0,
       312.0,
       22.0
      ],
@@ -101,8 +101,8 @@
       ""
      ],
      "patching_rect": [
-      2107.2,
-      30.0,
+      470.4,
+      1142.0,
       80.0,
       22.0
      ],
@@ -121,8 +121,8 @@
       ""
      ],
      "patching_rect": [
-      2211.2,
       30.0,
+      1258.0,
       120.6,
       22.0
      ],
@@ -137,8 +137,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2652.0,
-      94.0,
+      470.8,
+      1322.0,
       68.4,
       22.0
      ],
@@ -157,8 +157,8 @@
       ""
      ],
      "patching_rect": [
-      2355.8,
-      30.0,
+      569.2,
+      1258.0,
       120.6,
       22.0
      ],
@@ -173,8 +173,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2744.4,
-      94.0,
+      957.8,
+      1322.0,
       68.4,
       22.0
      ],
@@ -193,8 +193,8 @@
       ""
      ],
      "patching_rect": [
-      2500.4,
       30.0,
+      1374.0,
       126.4,
       22.0
      ],
@@ -209,8 +209,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2836.8,
-      94.0,
+      366.4,
+      1438.0,
       74.2,
       22.0
      ],
@@ -229,8 +229,8 @@
       ""
      ],
      "patching_rect": [
-      2650.8,
-      30.0,
+      470.6,
+      1374.0,
       126.4,
       22.0
      ],
@@ -245,8 +245,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2935.0,
-      94.0,
+      754.8,
+      1438.0,
       74.2,
       22.0
      ],
@@ -264,7 +264,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -282,8 +282,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      62.6,
+      64.0,
+      45.2,
       22.0
      ],
      "text": "p start",
@@ -413,8 +413,8 @@
      ],
      "patching_rect": [
       30.0,
-      158.0,
-      1260.4,
+      108.0,
+      79.8,
       22.0
      ],
      "text": "p return_one",
@@ -716,7 +716,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -727,7 +727,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 100"
+         "text": "deferlow"
         }
        },
        {
@@ -820,7 +820,7 @@
         "box": {
          "id": "w1",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -831,7 +831,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 300"
+         "text": "deferlow"
         }
        },
        {
@@ -1150,12 +1150,13 @@
       ""
      ],
      "patching_rect": [
-      650.7,
-      228.0,
-      596.2,
-      22.0
+      203.0,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.return/scheduler/return_a_value_goes_to_the_address_set_just_before_it"
+     "text": "test.assert Jamoma/Modular/j.return/scheduler/return_a_value_goes_to_the_address_set_just_before_it",
+     "linecount": 3
     }
    },
    {
@@ -1168,12 +1169,13 @@
       ""
      ],
      "patching_rect": [
-      1271.4,
-      228.0,
-      486.0,
-      22.0
+      457.0,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.return/scheduler/return_and_not_to_the_previous_one"
+     "text": "test.assert Jamoma/Modular/j.return/scheduler/return_and_not_to_the_previous_one",
+     "linecount": 3
     }
    },
    {
@@ -1189,8 +1191,8 @@
      ],
      "patching_rect": [
       30.0,
-      278.0,
-      1156.0,
+      268.0,
+      89.8,
       22.0
      ],
      "text": "p return_many",
@@ -1492,7 +1494,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -1503,7 +1505,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 100"
+         "text": "deferlow"
         }
        },
        {
@@ -2102,12 +2104,13 @@
       ""
      ],
      "patching_rect": [
-      598.5,
-      348.0,
-      544.0,
-      22.0
+      203.0,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.return/scheduler/return_the_last_value_is_at_the_last_address"
+     "text": "test.assert Jamoma/Modular/j.return/scheduler/return_the_last_value_is_at_the_last_address",
+     "linecount": 3
     }
    },
    {
@@ -2120,12 +2123,13 @@
       ""
      ],
      "patching_rect": [
-      1167.0,
-      348.0,
-      497.6,
-      22.0
+      457.0,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.return/scheduler/return_the_one_between_is_at_its_own"
+     "text": "test.assert Jamoma/Modular/j.return/scheduler/return_the_one_between_is_at_its_own",
+     "linecount": 3
     }
    },
    {
@@ -2140,8 +2144,8 @@
      ],
      "patching_rect": [
       30.0,
-      398.0,
-      617.0,
+      428.0,
+      87.0,
       22.0
      ],
      "text": "p return_after",
@@ -2338,7 +2342,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -2349,7 +2353,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 100"
+         "text": "deferlow"
         }
        },
        {
@@ -2407,7 +2411,7 @@
         "box": {
          "id": "w1",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -2418,7 +2422,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 300"
+         "text": "deferlow"
         }
        },
        {
@@ -2640,12 +2644,13 @@
       ""
      ],
      "patching_rect": [
-      628.0,
-      468.0,
-      573.0,
-      22.0
+      203.0,
+      516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.return/scheduler/return_a_later_value_goes_to_the_address_in_force"
+     "text": "test.assert Jamoma/Modular/j.return/scheduler/return_a_later_value_goes_to_the_address_in_force",
+     "linecount": 3
     }
    },
    {
@@ -2661,8 +2666,8 @@
      ],
      "patching_rect": [
       30.0,
-      518.0,
-      1295.2,
+      588.0,
+      103.0,
       22.0
      ],
      "text": "p parameter_one",
@@ -2964,7 +2969,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -2975,7 +2980,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 100"
+         "text": "deferlow"
         }
        },
        {
@@ -3068,7 +3073,7 @@
         "box": {
          "id": "w1",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -3079,7 +3084,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 300"
+         "text": "deferlow"
         }
        },
        {
@@ -3398,12 +3403,13 @@
       ""
      ],
      "patching_rect": [
-      668.1,
-      588.0,
-      613.6,
-      22.0
+      203.0,
+      676.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.return/scheduler/parameter_a_value_goes_to_the_address_set_just_before_it"
+     "text": "test.assert Jamoma/Modular/j.return/scheduler/parameter_a_value_goes_to_the_address_set_just_before_it",
+     "linecount": 3
     }
    },
    {
@@ -3416,12 +3422,13 @@
       ""
      ],
      "patching_rect": [
-      1306.2,
-      588.0,
-      503.4,
-      22.0
+      457.0,
+      676.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.return/scheduler/parameter_and_not_to_the_previous_one"
+     "text": "test.assert Jamoma/Modular/j.return/scheduler/parameter_and_not_to_the_previous_one",
+     "linecount": 3
     }
    },
    {
@@ -3437,8 +3444,8 @@
      ],
      "patching_rect": [
       30.0,
-      638.0,
-      1190.8,
+      748.0,
+      113.0,
       22.0
      ],
      "text": "p parameter_many",
@@ -3740,7 +3747,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -3751,7 +3758,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 100"
+         "text": "deferlow"
         }
        },
        {
@@ -4350,12 +4357,13 @@
       ""
      ],
      "patching_rect": [
-      615.9,
-      708.0,
-      561.4,
-      22.0
+      203.0,
+      836.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.return/scheduler/parameter_the_last_value_is_at_the_last_address"
+     "text": "test.assert Jamoma/Modular/j.return/scheduler/parameter_the_last_value_is_at_the_last_address",
+     "linecount": 3
     }
    },
    {
@@ -4368,12 +4376,13 @@
       ""
      ],
      "patching_rect": [
-      1201.8,
-      708.0,
-      515.0,
-      22.0
+      457.0,
+      836.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.return/scheduler/parameter_the_one_between_is_at_its_own"
+     "text": "test.assert Jamoma/Modular/j.return/scheduler/parameter_the_one_between_is_at_its_own",
+     "linecount": 3
     }
    },
    {
@@ -4388,8 +4397,8 @@
      ],
      "patching_rect": [
       30.0,
-      758.0,
-      634.4,
+      908.0,
+      110.2,
       22.0
      ],
      "text": "p parameter_after",
@@ -4586,7 +4595,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -4597,7 +4606,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 100"
+         "text": "deferlow"
         }
        },
        {
@@ -4655,7 +4664,7 @@
         "box": {
          "id": "w1",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -4666,7 +4675,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 300"
+         "text": "deferlow"
         }
        },
        {
@@ -4888,12 +4897,13 @@
       ""
      ],
      "patching_rect": [
-      645.4,
-      828.0,
-      590.4,
-      22.0
+      203.0,
+      996.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.return/scheduler/parameter_a_later_value_goes_to_the_address_in_force"
+     "text": "test.assert Jamoma/Modular/j.return/scheduler/parameter_a_later_value_goes_to_the_address_in_force",
+     "linecount": 3
     }
    },
    {
@@ -4905,7 +4915,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      878.0,
+      1068.0,
       103.2,
       22.0
      ],
@@ -4923,8 +4933,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      650.7,
-      194.0,
+      203.0,
+      152.0,
       24.0,
       24.0
      ]
@@ -4941,8 +4951,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1271.4,
-      194.0,
+      457.0,
+      152.0,
       24.0,
       24.0
      ]
@@ -4959,8 +4969,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      598.5,
-      314.0,
+      203.0,
+      312.0,
       24.0,
       24.0
      ]
@@ -4977,8 +4987,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1167.0,
-      314.0,
+      457.0,
+      312.0,
       24.0,
       24.0
      ]
@@ -4995,8 +5005,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      628.0,
-      434.0,
+      203.0,
+      472.0,
       24.0,
       24.0
      ]
@@ -5013,8 +5023,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      668.1,
-      554.0,
+      203.0,
+      632.0,
       24.0,
       24.0
      ]
@@ -5031,8 +5041,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1306.2,
-      554.0,
+      457.0,
+      632.0,
       24.0,
       24.0
      ]
@@ -5049,8 +5059,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      615.9,
-      674.0,
+      203.0,
+      792.0,
       24.0,
       24.0
      ]
@@ -5067,8 +5077,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1201.8,
-      674.0,
+      457.0,
+      792.0,
       24.0,
       24.0
      ]
@@ -5085,8 +5095,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      645.4,
-      794.0,
+      203.0,
+      952.0,
       24.0,
       24.0
      ]

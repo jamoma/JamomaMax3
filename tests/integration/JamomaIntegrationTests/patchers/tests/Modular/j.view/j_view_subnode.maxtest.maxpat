@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   428.0
+   500.0,
+   574.0
   ],
   "boxes": [
    {
@@ -26,8 +26,8 @@
       ""
      ],
      "patching_rect": [
-      1163.0,
       30.0,
+      458.0,
       143.8,
       22.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1330.8,
-      30.0,
+      203.8,
+      458.0,
       40.0,
       22.0
      ],
@@ -65,8 +65,8 @@
       ""
      ],
      "patching_rect": [
-      1394.8,
-      94.0,
+      273.8,
+      522.0,
       161.2,
       22.0
      ],
@@ -83,8 +83,8 @@
       ""
      ],
      "patching_rect": [
-      1394.8,
-      30.0,
+      273.8,
+      458.0,
       80.0,
       22.0
      ],
@@ -102,7 +102,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -121,8 +121,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      559.0,
+      64.0,
+      51.2,
       22.0
      ],
      "text": "p bound",
@@ -697,12 +697,13 @@
       ""
      ],
      "patching_rect": [
-      570.0,
-      164.0,
-      515.0,
-      22.0
+      193.2,
+      152.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/subnode/the_inner_view_is_bound_below_the_outer_one"
+     "text": "test.assert Jamoma/Modular/j.view/subnode/the_inner_view_is_bound_below_the_outer_one",
+     "linecount": 3
     }
    },
    {
@@ -717,8 +718,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      506.8,
+      224.0,
+      57.2,
       22.0
      ],
      "text": "p remote",
@@ -1172,12 +1173,13 @@
       ""
      ],
      "patching_rect": [
-      517.8,
-      284.0,
-      462.8,
-      22.0
+      193.2,
+      312.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/subnode/its_remote_reaches_the_model_below"
+     "text": "test.assert Jamoma/Modular/j.view/subnode/its_remote_reaches_the_model_below",
+     "linecount": 3
     }
    },
    {
@@ -1189,7 +1191,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      334.0,
+      384.0,
       103.2,
       22.0
      ],
@@ -1207,8 +1209,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      570.0,
-      130.0,
+      193.2,
+      108.0,
       24.0,
       24.0
      ]
@@ -1225,8 +1227,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      517.8,
-      250.0,
+      193.2,
+      268.0,
       24.0,
       24.0
      ]

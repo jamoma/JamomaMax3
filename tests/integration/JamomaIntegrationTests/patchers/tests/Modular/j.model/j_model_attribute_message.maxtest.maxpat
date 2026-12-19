@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   428.0
+   500.0,
+   574.0
   ],
   "boxes": [
    {
@@ -26,8 +26,8 @@
       ""
      ],
      "patching_rect": [
-      1232.6,
-      94.0,
+      30.0,
+      522.0,
       120.6,
       22.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1232.6,
       30.0,
+      458.0,
       74.2,
       22.0
      ],
@@ -63,8 +63,8 @@
       ""
      ],
      "patching_rect": [
-      1330.8,
-      30.0,
+      180.6,
+      458.0,
       167.0,
       22.0
      ],
@@ -79,8 +79,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1377.2,
-      94.0,
+      227.0,
+      522.0,
       85.8,
       22.0
      ],
@@ -98,7 +98,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -117,8 +117,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      593.8,
+      64.0,
+      60.4,
       22.0
      ],
      "text": "p present",
@@ -633,12 +633,13 @@
       ""
      ],
      "patching_rect": [
-      604.8,
-      164.0,
-      549.8,
-      22.0
+      193.2,
+      152.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.model/attribute_message/a_parameter_and_attribute_at_the_inlet"
+     "text": "test.assert Jamoma/Modular/j.model/attribute_message/a_parameter_and_attribute_at_the_inlet",
+     "linecount": 3
     }
    },
    {
@@ -653,8 +654,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      530.0,
+      224.0,
+      80.2,
       22.0
      ],
      "text": "p deprecated",
@@ -1123,12 +1124,13 @@
       ""
      ],
      "patching_rect": [
-      541.0,
-      284.0,
-      486.0,
-      22.0
+      193.2,
+      312.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.model/attribute_message/and_the_deprecated_spelling"
+     "text": "test.assert Jamoma/Modular/j.model/attribute_message/and_the_deprecated_spelling",
+     "linecount": 3
     }
    },
    {
@@ -1140,7 +1142,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      334.0,
+      384.0,
       103.2,
       22.0
      ],
@@ -1158,8 +1160,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      604.8,
-      130.0,
+      193.2,
+      108.0,
       24.0,
       24.0
      ]
@@ -1176,8 +1178,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      541.0,
-      250.0,
+      193.2,
+      268.0,
       24.0,
       24.0
      ]

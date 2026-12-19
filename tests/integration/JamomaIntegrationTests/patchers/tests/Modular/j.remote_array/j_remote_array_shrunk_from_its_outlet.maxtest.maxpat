@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   402.0
+   814.2,
+   714.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       578.8,
       20.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1876.0,
-      94.0,
+      30.0,
+      406.0,
       335.2,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1876.0,
       30.0,
+      342.0,
       97.4,
       22.0
      ],
@@ -83,8 +83,8 @@
       ""
      ],
      "patching_rect": [
-      2235.2,
-      286.0,
+      633.0,
+      598.0,
       161.2,
       22.0
      ],
@@ -101,8 +101,8 @@
       ""
      ],
      "patching_rect": [
-      1997.4,
-      30.0,
+      395.2,
+      342.0,
       74.2,
       22.0
      ],
@@ -119,8 +119,8 @@
       ""
      ],
      "patching_rect": [
-      2235.2,
-      94.0,
+      633.0,
+      406.0,
       45.2,
       22.0
      ],
@@ -138,8 +138,8 @@
       ""
      ],
      "patching_rect": [
-      2235.2,
-      158.0,
+      633.0,
+      470.0,
       51.0,
       22.0
      ],
@@ -156,8 +156,8 @@
       ""
      ],
      "patching_rect": [
-      2235.2,
-      222.0,
+      633.0,
+      534.0,
       103.2,
       22.0
      ],
@@ -172,8 +172,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2235.2,
-      350.0,
+      633.0,
+      662.0,
       85.8,
       22.0
      ],
@@ -191,7 +191,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -211,8 +211,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      1237.2,
+      108.0,
+      62.0,
       22.0
      ],
      "text": "p shrink",
@@ -1128,12 +1128,13 @@
       ""
      ],
      "patching_rect": [
-      639.1,
-      194.0,
-      584.6,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.remote_array/shrunk_from_its_outlet/the_instances_that_stay_come_out"
+     "text": "test.assert Jamoma/Modular/j.remote_array/shrunk_from_its_outlet/the_instances_that_stay_come_out",
+     "linecount": 3
     }
    },
    {
@@ -1146,12 +1147,13 @@
       ""
      ],
      "patching_rect": [
-      1248.2,
-      194.0,
-      549.8,
-      22.0
+      447.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.remote_array/shrunk_from_its_outlet/the_one_that_went_does_not"
+     "text": "test.assert Jamoma/Modular/j.remote_array/shrunk_from_its_outlet/the_one_that_went_does_not",
+     "linecount": 3
     }
    },
    {
@@ -1163,7 +1165,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -1181,8 +1183,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      639.1,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -1199,8 +1201,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1248.2,
-      160.0,
+      447.2,
+      152.0,
       24.0,
       24.0
      ]

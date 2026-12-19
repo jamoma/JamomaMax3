@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   458.0
+   559.0,
+   682.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       451.2,
       20.0
      ],
@@ -42,8 +42,8 @@
       ""
      ],
      "patching_rect": [
-      1197.8,
       30.0,
+      502.0,
       40.0,
       22.0
      ],
@@ -155,8 +155,8 @@
       ""
      ],
      "patching_rect": [
-      1261.8,
-      30.0,
+      100.0,
+      502.0,
       40.0,
       22.0
      ],
@@ -282,8 +282,8 @@
       ""
      ],
      "patching_rect": [
-      1400.6,
-      94.0,
+      238.8,
+      566.0,
       45.2,
       22.0
      ],
@@ -300,8 +300,8 @@
       ""
      ],
      "patching_rect": [
-      1325.8,
-      30.0,
+      164.0,
+      502.0,
       120.6,
       22.0
      ],
@@ -316,8 +316,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1400.6,
-      158.0,
+      238.8,
+      630.0,
       132.2,
       22.0
      ],
@@ -332,8 +332,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1261.8,
-      94.0,
+      100.0,
+      566.0,
       114.8,
       22.0
      ],
@@ -351,8 +351,8 @@
       ""
      ],
      "patching_rect": [
-      1470.4,
-      94.0,
+      401.0,
+      566.0,
       85.8,
       22.0
      ],
@@ -369,8 +369,8 @@
       ""
      ],
      "patching_rect": [
-      1470.4,
-      30.0,
+      401.0,
+      502.0,
       138.0,
       22.0
      ],
@@ -388,7 +388,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -407,8 +407,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      576.4,
+      108.0,
+      118.0,
       22.0
      ],
      "text": "p while_both_exist",
@@ -771,12 +771,13 @@
       ""
      ],
      "patching_rect": [
-      587.4,
-      194.0,
-      532.4,
-      22.0
+      248.0,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.receive/other_models/never_outputs_a_value_of_another_model"
+     "text": "test.assert Jamoma/Modular/j.receive/other_models/never_outputs_a_value_of_another_model",
+     "linecount": 3
     }
    },
    {
@@ -791,8 +792,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      576.4,
+      268.0,
+      158.0,
       22.0
      ],
      "text": "p delete_the_other_model",
@@ -1318,12 +1319,13 @@
       ""
      ],
      "patching_rect": [
-      587.4,
-      314.0,
-      532.4,
-      22.0
+      248.0,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.receive/other_models/deleting_another_model_outputs_nothing"
+     "text": "test.assert Jamoma/Modular/j.receive/other_models/deleting_another_model_outputs_nothing",
+     "linecount": 3
     }
    },
    {
@@ -1335,7 +1337,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      364.0,
+      428.0,
       103.2,
       22.0
      ],
@@ -1353,8 +1355,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      587.4,
-      160.0,
+      248.0,
+      152.0,
       24.0,
       24.0
      ]
@@ -1371,8 +1373,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      587.4,
-      280.0,
+      248.0,
+      312.0,
       24.0,
       24.0
      ]

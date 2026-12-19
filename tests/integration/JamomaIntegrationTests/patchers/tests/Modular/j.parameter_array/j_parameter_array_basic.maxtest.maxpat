@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   1058.0
+   802.6,
+   1520.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       607.8,
       20.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1603.2,
-      94.0,
+      76.2,
+      1340.0,
       341.0,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1557.0,
       30.0,
+      1276.0,
       68.4,
       22.0
      ],
@@ -80,8 +80,8 @@
       ""
      ],
      "patching_rect": [
-      1649.4,
-      30.0,
+      122.4,
+      1276.0,
       74.2,
       22.0
      ],
@@ -98,8 +98,8 @@
       ""
      ],
      "patching_rect": [
-      1603.2,
-      158.0,
+      76.2,
+      1404.0,
       68.4,
       22.0
      ],
@@ -114,8 +114,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1603.2,
-      222.0,
+      76.2,
+      1468.0,
       80.0,
       22.0
      ],
@@ -132,8 +132,8 @@
       ""
      ],
      "patching_rect": [
-      1968.2,
-      94.0,
+      667.8,
+      1340.0,
       114.8,
       22.0
      ],
@@ -150,8 +150,8 @@
       ""
      ],
      "patching_rect": [
-      1747.6,
-      30.0,
+      447.2,
+      1276.0,
       97.4,
       22.0
      ],
@@ -169,7 +169,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -189,8 +189,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      912.4,
+      108.0,
+      62.0,
       22.0
      ],
      "text": "p all",
@@ -957,12 +957,13 @@
       ""
      ],
      "patching_rect": [
-      476.7,
-      194.0,
-      422.2,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/value_to_all_first"
+     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/value_to_all_first",
+     "linecount": 2
     }
    },
    {
@@ -975,12 +976,13 @@
       ""
      ],
      "patching_rect": [
-      923.4,
-      194.0,
-      416.4,
-      22.0
+      447.2,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/value_to_all_last"
+     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/value_to_all_last",
+     "linecount": 2
     }
    },
    {
@@ -996,8 +998,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      947.2,
+      255.0,
+      62.0,
       22.0
      ],
      "text": "p one",
@@ -1643,12 +1645,13 @@
       ""
      ],
      "patching_rect": [
-      494.1,
-      314.0,
-      428.0,
-      22.0
+      193.2,
+      343.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/right_inlet_selects"
+     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/right_inlet_selects",
+     "linecount": 2
     }
    },
    {
@@ -1661,12 +1664,13 @@
       ""
      ],
      "patching_rect": [
-      958.2,
-      314.0,
-      439.6,
-      22.0
+      447.2,
+      343.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/others_are_left_alone"
+     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/others_are_left_alone",
+     "linecount": 3
     }
    },
    {
@@ -1681,8 +1685,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      454.6,
+      415.0,
+      48.0,
       22.0
      ],
      "text": "p star",
@@ -2149,12 +2153,13 @@
       ""
      ],
      "patching_rect": [
-      465.6,
-      434.0,
-      410.6,
-      22.0
+      193.2,
+      503.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/star_selects_all"
+     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/star_selects_all",
+     "linecount": 2
     }
    },
    {
@@ -2169,8 +2174,8 @@
      ],
      "patching_rect": [
       30.0,
-      484.0,
-      506.8,
+      562.0,
+      48.0,
       22.0
      ],
      "text": "p bang",
@@ -2607,12 +2612,13 @@
       ""
      ],
      "patching_rect": [
-      517.8,
-      554.0,
-      462.8,
-      22.0
+      193.2,
+      650.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/bang_outputs_the_selected"
+     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/bang_outputs_the_selected",
+     "linecount": 3
     }
    },
    {
@@ -2628,8 +2634,8 @@
      ],
      "patching_rect": [
       30.0,
-      604.0,
-      1005.2,
+      722.0,
+      62.0,
       22.0
      ],
      "text": "p as_list",
@@ -3306,12 +3312,13 @@
       ""
      ],
      "patching_rect": [
-      523.1,
-      674.0,
-      468.6,
-      22.0
+      193.2,
+      810.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/array_gives_the_first_part"
+     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/array_gives_the_first_part",
+     "linecount": 3
     }
    },
    {
@@ -3324,12 +3331,13 @@
       ""
      ],
      "patching_rect": [
-      1016.2,
-      674.0,
-      462.8,
-      22.0
+      447.2,
+      810.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/array_gives_the_last_part"
+     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/array_gives_the_last_part",
+     "linecount": 3
     }
    },
    {
@@ -3344,8 +3352,8 @@
      ],
      "patching_rect": [
       30.0,
-      724.0,
-      472.0,
+      882.0,
+      83.8,
       22.0
      ],
      "text": "p by_address",
@@ -3753,12 +3761,13 @@
       ""
      ],
      "patching_rect": [
-      483.0,
-      794.0,
-      428.0,
-      22.0
+      193.2,
+      970.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/instances_are_nodes"
+     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/instances_are_nodes",
+     "linecount": 3
     }
    },
    {
@@ -3773,8 +3782,8 @@
      ],
      "patching_rect": [
       30.0,
-      844.0,
-      559.0,
+      1042.0,
+      82.8,
       22.0
      ],
      "text": "p float_index",
@@ -4211,12 +4220,13 @@
       ""
      ],
      "patching_rect": [
-      570.0,
-      914.0,
-      515.0,
-      22.0
+      193.2,
+      1130.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/a_float_in_the_right_inlet_selects"
+     "text": "test.assert Jamoma/Modular/j.parameter_array/basic/a_float_in_the_right_inlet_selects",
+     "linecount": 3
     }
    },
    {
@@ -4228,7 +4238,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      964.0,
+      1202.0,
       103.2,
       22.0
      ],
@@ -4246,8 +4256,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      476.7,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -4264,8 +4274,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      923.4,
-      160.0,
+      447.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -4282,8 +4292,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      494.1,
-      280.0,
+      193.2,
+      299.0,
       24.0,
       24.0
      ]
@@ -4300,8 +4310,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      958.2,
-      280.0,
+      447.2,
+      299.0,
       24.0,
       24.0
      ]
@@ -4318,8 +4328,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      465.6,
-      400.0,
+      193.2,
+      459.0,
       24.0,
       24.0
      ]
@@ -4336,8 +4346,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      517.8,
-      520.0,
+      193.2,
+      606.0,
       24.0,
       24.0
      ]
@@ -4354,8 +4364,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      523.1,
-      640.0,
+      193.2,
+      766.0,
       24.0,
       24.0
      ]
@@ -4372,8 +4382,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1016.2,
-      640.0,
+      447.2,
+      766.0,
       24.0,
       24.0
      ]
@@ -4390,8 +4400,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      483.0,
-      760.0,
+      193.2,
+      926.0,
       24.0,
       24.0
      ]
@@ -4408,8 +4418,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      570.0,
-      880.0,
+      193.2,
+      1086.0,
       24.0,
       24.0
      ]

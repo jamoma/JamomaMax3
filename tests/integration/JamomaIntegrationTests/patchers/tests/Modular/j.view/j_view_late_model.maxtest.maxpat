@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   578.0
+   500.8,
+   816.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       439.6,
       20.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1023.8,
-      94.0,
+      30.0,
+      700.0,
       62.6,
       22.0
      ]
@@ -61,8 +61,8 @@
       ""
      ],
      "patching_rect": [
-      1023.8,
       30.0,
+      636.0,
       114.8,
       22.0
      ],
@@ -77,8 +77,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1023.8,
-      158.0,
+      30.0,
+      764.0,
       126.4,
       22.0
      ],
@@ -98,8 +98,8 @@
       ""
      ],
      "patching_rect": [
-      1162.6,
-      30.0,
+      186.4,
+      636.0,
       109.0,
       22.0
      ]
@@ -113,8 +113,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1162.6,
-      94.0,
+      186.4,
+      700.0,
       132.2,
       22.0
      ],
@@ -132,8 +132,8 @@
       ""
      ],
      "patching_rect": [
-      1318.8,
-      94.0,
+      371.8,
+      700.0,
       85.8,
       22.0
      ],
@@ -150,8 +150,8 @@
       ""
      ],
      "patching_rect": [
-      1295.6,
-      30.0,
+      348.6,
+      636.0,
       132.2,
       22.0
      ],
@@ -169,7 +169,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -188,8 +188,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      489.4,
+      108.0,
+      104.2,
       22.0
      ],
      "text": "p model_appears",
@@ -866,12 +866,13 @@
       ""
      ],
      "patching_rect": [
-      500.4,
-      194.0,
-      445.4,
-      22.0
+      194.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/late_model/binds_when_the_model_appears"
+     "text": "test.assert Jamoma/Modular/j.view/late_model/binds_when_the_model_appears",
+     "linecount": 3
     }
    },
    {
@@ -886,8 +887,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      425.6,
+      268.0,
+      58.4,
       22.0
      ],
      "text": "p reports",
@@ -1326,12 +1327,13 @@
       ""
      ],
      "patching_rect": [
-      436.6,
-      314.0,
-      381.6,
-      22.0
+      194.2,
+      356.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.view/late_model/reports_its_model"
+     "text": "test.assert Jamoma/Modular/j.view/late_model/reports_its_model",
+     "linecount": 2
     }
    },
    {
@@ -1346,8 +1348,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      414.0,
+      415.0,
+      86.4,
       22.0
      ],
      "text": "p model_goes",
@@ -1935,12 +1937,13 @@
       ""
      ],
      "patching_rect": [
-      425.0,
-      434.0,
-      370.0,
-      22.0
+      194.2,
+      503.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.view/late_model/reports_waiting"
+     "text": "test.assert Jamoma/Modular/j.view/late_model/reports_waiting",
+     "linecount": 2
     }
    },
    {
@@ -1952,7 +1955,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      484.0,
+      562.0,
       103.2,
       22.0
      ],
@@ -1970,8 +1973,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      500.4,
-      160.0,
+      194.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -1988,8 +1991,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      436.6,
-      280.0,
+      194.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -2006,8 +2009,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      425.0,
-      400.0,
+      194.2,
+      459.0,
       24.0,
       24.0
      ]

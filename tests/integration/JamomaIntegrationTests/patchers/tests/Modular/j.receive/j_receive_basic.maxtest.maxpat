@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   744.0,
+   445.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       370.0,
       20.0
      ],
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1093.0,
       30.0,
+      329.0,
       80.0,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1197.0,
-      94.0,
+      140.0,
+      393.0,
       178.6,
       22.0
      ],
@@ -80,8 +80,8 @@
       ""
      ],
      "patching_rect": [
-      1197.0,
-      30.0,
+      140.0,
+      329.0,
       80.0,
       22.0
      ],
@@ -100,8 +100,8 @@
       ""
      ],
      "patching_rect": [
-      1301.0,
-      30.0,
+      348.6,
+      329.0,
       85.8,
       22.0
      ],
@@ -116,8 +116,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1399.6,
-      94.0,
+      447.2,
+      393.0,
       126.4,
       22.0
      ],
@@ -132,8 +132,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1550.0,
-      94.0,
+      597.6,
+      393.0,
       126.4,
       22.0
      ],
@@ -152,7 +152,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       56.8,
       22.0
      ],
@@ -172,8 +172,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      692.0,
+      108.0,
+      127.0,
       22.0
      ],
      "text": "p set_the_parameter",
@@ -673,12 +673,13 @@
       ""
      ],
      "patching_rect": [
-      366.5,
-      194.0,
-      306.2,
-      22.0
+      217.0,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.receive/basic/values"
+     "text": "test.assert Jamoma/Modular/j.receive/basic/values",
+     "linecount": 2
     }
    },
    {
@@ -691,12 +692,13 @@
       ""
      ],
      "patching_rect": [
-      703.0,
-      194.0,
-      312.0,
-      22.0
+      471.0,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.receive/basic/address"
+     "text": "test.assert Jamoma/Modular/j.receive/basic/address",
+     "linecount": 2
     }
    },
    {
@@ -708,7 +710,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -726,8 +728,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      366.5,
-      160.0,
+      217.0,
+      152.0,
       24.0,
       24.0
      ]
@@ -744,8 +746,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      703.0,
-      160.0,
+      471.0,
+      152.0,
       24.0,
       24.0
      ]

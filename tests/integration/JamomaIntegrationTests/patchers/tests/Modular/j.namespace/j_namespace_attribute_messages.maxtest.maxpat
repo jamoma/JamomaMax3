@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   906.6,
+   522.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       323.6,
       20.0
      ],
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1244.2,
       30.0,
+      342.0,
       80.0,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1348.2,
-      30.0,
+      140.0,
+      342.0,
       265.6,
       22.0
      ],
@@ -81,8 +81,8 @@
       ""
      ],
      "patching_rect": [
-      1637.8,
-      30.0,
+      435.6,
+      342.0,
       259.8,
       22.0
      ],
@@ -101,8 +101,8 @@
       ""
      ],
      "patching_rect": [
-      1921.6,
-      94.0,
+      725.4,
+      406.0,
       161.2,
       22.0
      ],
@@ -119,8 +119,8 @@
       ""
      ],
      "patching_rect": [
-      1921.6,
-      30.0,
+      725.4,
+      342.0,
       103.2,
       22.0
      ],
@@ -135,8 +135,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1921.6,
-      158.0,
+      725.4,
+      470.0,
       114.8,
       22.0
      ],
@@ -155,7 +155,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       56.8,
       22.0
      ],
@@ -174,8 +174,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      599.6,
+      108.0,
+      115.2,
       22.0
      ],
      "text": "p set_by_message",
@@ -731,12 +731,13 @@
       ""
      ],
      "patching_rect": [
-      610.6,
-      194.0,
-      555.6,
-      22.0
+      205.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.namespace/attribute_messages/an_attribute_can_be_set_by_message"
+     "text": "test.assert Jamoma/Modular/j.namespace/attribute_messages/an_attribute_can_be_set_by_message",
+     "linecount": 3
     }
    },
    {
@@ -748,7 +749,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -766,8 +767,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      610.6,
-      160.0,
+      205.2,
+      152.0,
       24.0,
       24.0
      ]

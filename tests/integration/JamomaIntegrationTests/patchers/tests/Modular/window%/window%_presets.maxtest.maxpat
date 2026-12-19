@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   428.0
+   558.8,
+   548.0
   ],
   "boxes": [
    {
@@ -27,8 +27,8 @@
       ""
      ],
      "patching_rect": [
-      849.8,
-      94.0,
+      30.0,
+      496.0,
       120.6,
       22.0
      ],
@@ -45,8 +45,8 @@
       ""
      ],
      "patching_rect": [
-      849.8,
       30.0,
+      432.0,
       51.0,
       22.0
      ],
@@ -63,8 +63,8 @@
       ""
      ],
      "patching_rect": [
-      924.8,
-      30.0,
+      180.6,
+      432.0,
       172.8,
       22.0
      ],
@@ -79,8 +79,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      994.4,
-      94.0,
+      250.2,
+      496.0,
       80.0,
       22.0
      ],
@@ -97,8 +97,8 @@
       ""
      ],
      "patching_rect": [
-      1121.6,
-      30.0,
+      383.4,
+      432.0,
       85.8,
       22.0
      ],
@@ -115,8 +115,8 @@
       ""
      ],
      "patching_rect": [
-      1121.6,
-      94.0,
+      383.4,
+      496.0,
       155.4,
       22.0
      ],
@@ -134,7 +134,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       150.0,
       22.0
      ],
@@ -153,8 +153,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      332.8,
+      64.0,
+      48.0,
       22.0
      ],
      "text": "p set",
@@ -592,12 +592,13 @@
       ""
      ],
      "patching_rect": [
-      343.8,
-      164.0,
-      288.8,
-      22.0
+      240.0,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/window%/presets/set"
+     "text": "test.assert Jamoma/Modular/window%/presets/set",
+     "linecount": 2
     }
    },
    {
@@ -612,8 +613,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      402.4,
+      211.0,
+      104.4,
       22.0
      ],
      "text": "p default_recalls",
@@ -1051,12 +1052,13 @@
       ""
      ],
      "patching_rect": [
-      413.4,
-      284.0,
-      358.4,
-      22.0
+      240.0,
+      299.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/window%/presets/default_recalls"
+     "text": "test.assert Jamoma/Modular/window%/presets/default_recalls",
+     "linecount": 2
     }
    },
    {
@@ -1068,7 +1070,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      334.0,
+      358.0,
       103.2,
       22.0
      ],
@@ -1086,8 +1088,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      343.8,
-      130.0,
+      240.0,
+      108.0,
       24.0,
       24.0
      ]
@@ -1104,8 +1106,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      413.4,
-      250.0,
+      240.0,
+      255.0,
       24.0,
       24.0
      ]

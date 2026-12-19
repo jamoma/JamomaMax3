@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   428.0
+   1103.4,
+   548.0
   ],
   "boxes": [
    {
@@ -28,8 +28,8 @@
       ""
      ],
      "patching_rect": [
-      884.6,
       30.0,
+      432.0,
       196.0,
       22.0
      ],
@@ -47,8 +47,8 @@
       ""
      ],
      "patching_rect": [
-      1104.6,
-      30.0,
+      256.0,
+      432.0,
       167.0,
       22.0
      ],
@@ -65,8 +65,8 @@
       ""
      ],
      "patching_rect": [
-      1295.6,
-      30.0,
+      453.0,
+      432.0,
       74.2,
       22.0
      ],
@@ -83,8 +83,8 @@
       ""
      ],
      "patching_rect": [
-      1295.6,
-      94.0,
+      453.0,
+      496.0,
       109.0,
       22.0
      ],
@@ -101,8 +101,8 @@
       ""
      ],
      "patching_rect": [
-      1393.8,
-      30.0,
+      592.0,
+      432.0,
       85.8,
       22.0
      ],
@@ -119,8 +119,8 @@
       ""
      ],
      "patching_rect": [
-      1428.6,
-      94.0,
+      626.8,
+      496.0,
       120.6,
       22.0
      ],
@@ -137,8 +137,8 @@
       ""
      ],
      "patching_rect": [
-      1503.6,
-      30.0,
+      777.4,
+      432.0,
       126.4,
       22.0
      ],
@@ -153,8 +153,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1573.2,
-      94.0,
+      847.0,
+      496.0,
       68.4,
       22.0
      ],
@@ -171,8 +171,8 @@
       ""
      ],
      "patching_rect": [
-      1654.0,
-      30.0,
+      945.4,
+      432.0,
       138.0,
       22.0
      ],
@@ -187,8 +187,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1665.6,
-      94.0,
+      957.0,
+      496.0,
       80.0,
       22.0
      ],
@@ -206,7 +206,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -225,8 +225,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      408.2,
+      64.0,
+      81.6,
       22.0
      ],
      "text": "p dim_exists",
@@ -741,12 +741,13 @@
       ""
      ],
      "patching_rect": [
-      419.2,
-      164.0,
-      364.2,
-      22.0
+      193.2,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/loads/dim_exists"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/loads/dim_exists",
+     "linecount": 2
     }
    },
    {
@@ -761,8 +762,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      419.8,
+      211.0,
+      94.2,
       22.0
      ],
      "text": "p async_exists",
@@ -1200,12 +1201,13 @@
       ""
      ],
      "patching_rect": [
-      430.8,
-      284.0,
-      375.8,
-      22.0
+      193.2,
+      299.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/loads/async_exists"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/loads/async_exists",
+     "linecount": 2
     }
    },
    {
@@ -1217,7 +1219,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      334.0,
+      358.0,
       103.2,
       22.0
      ],
@@ -1235,8 +1237,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      419.2,
-      130.0,
+      193.2,
+      108.0,
       24.0,
       24.0
      ]
@@ -1253,8 +1255,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      430.8,
-      250.0,
+      193.2,
+      255.0,
       24.0,
       24.0
      ]

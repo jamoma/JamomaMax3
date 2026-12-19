@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   640.2,
+   509.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       381.6,
       20.0
      ],
@@ -42,8 +42,8 @@
       ""
      ],
      "patching_rect": [
-      989.0,
       30.0,
+      329.0,
       45.2,
       22.0
      ],
@@ -61,8 +61,8 @@
       ""
      ],
      "patching_rect": [
-      1058.2,
-      94.0,
+      105.2,
+      393.0,
       515.0,
       22.0
      ],
@@ -79,8 +79,8 @@
       ""
      ],
      "patching_rect": [
-      1058.2,
-      30.0,
+      105.2,
+      329.0,
       103.2,
       22.0
      ],
@@ -95,8 +95,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1058.2,
-      158.0,
+      105.2,
+      457.0,
       114.8,
       22.0
      ],
@@ -114,7 +114,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -133,8 +133,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      472.0,
+      108.0,
+      138.6,
       22.0
      ],
      "text": "p read_every_attribute",
@@ -511,12 +511,13 @@
       ""
      ],
      "patching_rect": [
-      483.0,
-      194.0,
-      428.0,
-      22.0
+      228.6,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/attributes/every_attribute_can_be_read"
+     "text": "test.assert Jamoma/Modular/j.ui/attributes/every_attribute_can_be_read",
+     "linecount": 2
     }
    },
    {
@@ -528,7 +529,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -546,8 +547,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      483.0,
-      160.0,
+      228.6,
+      152.0,
       24.0,
       24.0
      ]

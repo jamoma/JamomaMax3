@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   676.0
+   1123.3,
+   1130.0
   ],
   "boxes": [
    {
@@ -26,8 +26,8 @@
       ""
      ],
      "patching_rect": [
-      2664.0,
       30.0,
+      706.0,
       62.6,
       22.0
      ],
@@ -46,8 +46,8 @@
       ""
      ],
      "patching_rect": [
-      2664.0,
-      94.0,
+      30.0,
+      770.0,
       62.6,
       22.0
      ],
@@ -64,8 +64,8 @@
       ""
      ],
      "patching_rect": [
-      2664.0,
-      158.0,
+      30.0,
+      834.0,
       80.0,
       22.0
      ],
@@ -82,8 +82,8 @@
       ""
      ],
      "patching_rect": [
-      2768.0,
-      158.0,
+      134.0,
+      834.0,
       85.8,
       22.0
      ],
@@ -103,8 +103,8 @@
       ""
      ],
      "patching_rect": [
-      2750.6,
-      30.0,
+      249.8,
+      706.0,
       74.2,
       22.0
      ],
@@ -121,8 +121,8 @@
       ""
      ],
      "patching_rect": [
-      2848.8,
-      30.0,
+      354.0,
+      706.0,
       74.2,
       22.0
      ],
@@ -139,8 +139,8 @@
       ""
      ],
      "patching_rect": [
-      2848.8,
-      94.0,
+      354.0,
+      770.0,
       56.8,
       22.0
      ],
@@ -157,8 +157,8 @@
       ""
      ],
      "patching_rect": [
-      2947.0,
-      30.0,
+      458.2,
+      706.0,
       74.2,
       22.0
      ],
@@ -175,8 +175,8 @@
       ""
      ],
      "patching_rect": [
-      2947.0,
-      94.0,
+      458.2,
+      770.0,
       56.8,
       22.0
      ],
@@ -193,8 +193,8 @@
       ""
      ],
      "patching_rect": [
-      3045.2,
-      30.0,
+      556.4,
+      706.0,
       68.4,
       22.0
      ],
@@ -213,8 +213,8 @@
       ""
      ],
      "patching_rect": [
-      3045.2,
-      94.0,
+      556.4,
+      770.0,
       143.8,
       22.0
      ],
@@ -234,8 +234,8 @@
       ""
      ],
      "patching_rect": [
-      2996.1,
-      158.0,
+      507.3,
+      834.0,
       62.6,
       22.0
      ],
@@ -252,8 +252,8 @@
       ""
      ],
      "patching_rect": [
-      3137.6,
-      30.0,
+      648.8,
+      706.0,
       68.4,
       22.0
      ],
@@ -270,8 +270,8 @@
       ""
      ],
      "patching_rect": [
-      3066.9,
-      222.0,
+      578.1,
+      898.0,
       74.2,
       22.0
      ],
@@ -286,8 +286,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3066.9,
-      286.0,
+      578.1,
+      962.0,
       62.6,
       22.0
      ],
@@ -304,8 +304,8 @@
       ""
      ],
      "patching_rect": [
-      3165.0,
-      222.0,
+      676.2,
+      898.0,
       74.2,
       22.0
      ],
@@ -320,8 +320,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3165.0,
-      286.0,
+      676.2,
+      962.0,
       62.6,
       22.0
      ],
@@ -341,8 +341,8 @@
       ""
      ],
      "patching_rect": [
-      3082.7,
-      158.0,
+      593.9,
+      834.0,
       62.6,
       22.0
      ],
@@ -359,8 +359,8 @@
       ""
      ],
      "patching_rect": [
-      3230.0,
-      30.0,
+      741.2,
+      706.0,
       68.4,
       22.0
      ],
@@ -377,8 +377,8 @@
       ""
      ],
      "patching_rect": [
-      3263.2,
-      222.0,
+      774.4,
+      898.0,
       74.2,
       22.0
      ],
@@ -393,8 +393,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3263.2,
-      286.0,
+      774.4,
+      962.0,
       62.6,
       22.0
      ],
@@ -411,8 +411,8 @@
       ""
      ],
      "patching_rect": [
-      3361.5,
-      222.0,
+      872.7,
+      898.0,
       74.2,
       22.0
      ],
@@ -427,8 +427,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3361.5,
-      286.0,
+      872.7,
+      962.0,
       62.6,
       22.0
      ],
@@ -445,8 +445,8 @@
       ""
      ],
      "patching_rect": [
-      3322.4,
-      94.0,
+      976.9,
+      770.0,
       126.4,
       22.0
      ],
@@ -463,8 +463,8 @@
       ""
      ],
      "patching_rect": [
-      3322.4,
-      30.0,
+      976.9,
+      706.0,
       45.2,
       22.0
      ],
@@ -481,8 +481,8 @@
       ""
      ],
      "patching_rect": [
-      3472.8,
-      94.0,
+      111.2,
+      1078.0,
       161.2,
       22.0
      ],
@@ -499,8 +499,8 @@
       ""
      ],
      "patching_rect": [
-      3391.6,
       30.0,
+      1014.0,
       45.2,
       22.0
      ],
@@ -518,7 +518,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -536,8 +536,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      62.6,
+      64.0,
+      45.2,
       22.0
      ],
      "text": "p start",
@@ -886,8 +886,8 @@
      ],
      "patching_rect": [
       30.0,
-      158.0,
-      1828.0,
+      108.0,
+      90.0,
       22.0
      ],
      "text": "p off",
@@ -1716,7 +1716,7 @@
         "box": {
          "id": "w2",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -1727,7 +1727,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 40"
+         "text": "deferlow"
         }
        },
        {
@@ -2324,12 +2324,13 @@
       ""
      ],
      "patching_rect": [
-      482.2,
-      228.0,
-      422.2,
-      22.0
+      193.2,
+      196.0,
+      180.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/saturation~/basic/inactive_passes_left_min"
+     "text": "test.assert Jamoma/Modular/saturation~/basic/inactive_passes_left_min",
+     "linecount": 3
     }
    },
    {
@@ -2342,12 +2343,13 @@
       ""
      ],
      "patching_rect": [
-      934.5,
-      228.0,
-      422.2,
-      22.0
+      397.2,
+      196.0,
+      180.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/saturation~/basic/inactive_passes_left_max"
+     "text": "test.assert Jamoma/Modular/saturation~/basic/inactive_passes_left_max",
+     "linecount": 3
     }
    },
    {
@@ -2360,12 +2362,13 @@
       ""
      ],
      "patching_rect": [
-      1386.8,
-      228.0,
-      428.0,
-      22.0
+      601.2,
+      196.0,
+      180.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/saturation~/basic/inactive_passes_right_min"
+     "text": "test.assert Jamoma/Modular/saturation~/basic/inactive_passes_right_min",
+     "linecount": 3
     }
    },
    {
@@ -2378,12 +2381,13 @@
       ""
      ],
      "patching_rect": [
-      1839.0,
-      228.0,
-      428.0,
-      22.0
+      805.2,
+      196.0,
+      180.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/saturation~/basic/inactive_passes_right_max"
+     "text": "test.assert Jamoma/Modular/saturation~/basic/inactive_passes_right_max",
+     "linecount": 3
     }
    },
    {
@@ -2401,8 +2405,8 @@
      ],
      "patching_rect": [
       30.0,
-      278.0,
-      2083.2,
+      268.0,
+      90.0,
       22.0
      ],
      "text": "p on",
@@ -3231,7 +3235,7 @@
         "box": {
          "id": "w2",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -3242,7 +3246,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 40"
+         "text": "deferlow"
         }
        },
        {
@@ -3839,12 +3843,13 @@
       ""
      ],
      "patching_rect": [
-      546.0,
-      348.0,
-      486.0,
-      22.0
+      193.2,
+      356.0,
+      180.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/saturation~/basic/active_blocks_the_constant_left_min"
+     "text": "test.assert Jamoma/Modular/saturation~/basic/active_blocks_the_constant_left_min",
+     "linecount": 3
     }
    },
    {
@@ -3857,12 +3862,13 @@
       ""
      ],
      "patching_rect": [
-      1062.1,
-      348.0,
-      486.0,
-      22.0
+      397.2,
+      356.0,
+      180.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/saturation~/basic/active_blocks_the_constant_left_max"
+     "text": "test.assert Jamoma/Modular/saturation~/basic/active_blocks_the_constant_left_max",
+     "linecount": 3
     }
    },
    {
@@ -3875,12 +3881,13 @@
       ""
      ],
      "patching_rect": [
-      1578.1,
-      348.0,
-      491.8,
-      22.0
+      601.2,
+      356.0,
+      180.0,
+      61
      ],
-     "text": "test.assert Jamoma/Modular/saturation~/basic/active_blocks_the_constant_right_min"
+     "text": "test.assert Jamoma/Modular/saturation~/basic/active_blocks_the_constant_right_min",
+     "linecount": 4
     }
    },
    {
@@ -3893,12 +3900,13 @@
       ""
      ],
      "patching_rect": [
-      2094.2,
-      348.0,
-      491.8,
-      22.0
+      805.2,
+      356.0,
+      180.0,
+      61
      ],
-     "text": "test.assert Jamoma/Modular/saturation~/basic/active_blocks_the_constant_right_max"
+     "text": "test.assert Jamoma/Modular/saturation~/basic/active_blocks_the_constant_right_max",
+     "linecount": 4
     }
    },
    {
@@ -3914,8 +3922,8 @@
      ],
      "patching_rect": [
       30.0,
-      398.0,
-      819.6,
+      441.0,
+      62.0,
       22.0
      ],
      "text": "p bypass",
@@ -4462,7 +4470,7 @@
         "box": {
          "id": "w2",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -4473,7 +4481,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 40"
+         "text": "deferlow"
         }
        },
        {
@@ -4876,12 +4884,13 @@
       ""
      ],
      "patching_rect": [
-      430.3,
-      468.0,
-      375.8,
-      22.0
+      193.2,
+      529.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/saturation~/basic/model_bypass_min"
+     "text": "test.assert Jamoma/Modular/saturation~/basic/model_bypass_min",
+     "linecount": 2
     }
    },
    {
@@ -4894,12 +4903,13 @@
       ""
      ],
      "patching_rect": [
-      830.6,
-      468.0,
-      375.8,
-      22.0
+      447.2,
+      529.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/saturation~/basic/model_bypass_max"
+     "text": "test.assert Jamoma/Modular/saturation~/basic/model_bypass_max",
+     "linecount": 2
     }
    },
    {
@@ -4913,8 +4923,8 @@
      ],
      "patching_rect": [
       30.0,
-      518.0,
-      56.8,
+      588.0,
+      42.6,
       22.0
      ],
      "text": "p stop",
@@ -5099,7 +5109,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      582.0,
+      632.0,
       103.2,
       22.0
      ],
@@ -5117,8 +5127,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      482.2,
-      194.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -5135,8 +5145,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      934.5,
-      194.0,
+      397.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -5153,8 +5163,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1386.8,
-      194.0,
+      601.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -5171,8 +5181,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1839.0,
-      194.0,
+      805.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -5189,8 +5199,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      546.0,
-      314.0,
+      193.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -5207,8 +5217,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1062.1,
-      314.0,
+      397.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -5225,8 +5235,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1578.1,
-      314.0,
+      601.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -5243,8 +5253,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      2094.2,
-      314.0,
+      805.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -5261,8 +5271,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      430.3,
-      434.0,
+      193.2,
+      485.0,
       24.0,
       24.0
      ]
@@ -5279,8 +5289,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      830.6,
-      434.0,
+      447.2,
+      485.0,
       24.0,
       24.0
      ]

@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   938.0
+   617.2,
+   1322.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       567.2,
       20.0
      ],
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1244.2,
-      94.0,
+      30.0,
+      1206.0,
       143.8,
       22.0
      ],
@@ -61,8 +61,8 @@
       ""
      ],
      "patching_rect": [
-      1244.2,
       30.0,
+      1142.0,
       68.4,
       22.0
      ],
@@ -77,8 +77,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1244.2,
-      158.0,
+      30.0,
+      1270.0,
       74.2,
       22.0
      ],
@@ -93,8 +93,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1342.4,
-      158.0,
+      128.2,
+      1270.0,
       80.0,
       22.0
      ],
@@ -112,7 +112,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -131,8 +131,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      582.2,
+      108.0,
+      73.2,
       22.0
      ],
      "text": "p old_name",
@@ -719,12 +719,13 @@
       ""
      ],
      "patching_rect": [
-      593.2,
-      194.0,
-      538.2,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/the_old_name_sets_the_parameter"
+     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/the_old_name_sets_the_parameter",
+     "linecount": 3
     }
    },
    {
@@ -739,8 +740,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      588.0,
+      268.0,
+      86.4,
       22.0
      ],
      "text": "p slash_name",
@@ -1207,12 +1208,13 @@
       ""
      ],
      "patching_rect": [
-      599.0,
-      314.0,
-      544.0,
-      22.0
+      193.2,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/the_form_with_a_slash_is_refused"
+     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/the_form_with_a_slash_is_refused",
+     "linecount": 3
     }
    },
    {
@@ -1227,8 +1229,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      599.6,
+      428.0,
+      48.0,
       22.0
      ],
      "text": "p ask",
@@ -1697,12 +1699,13 @@
       ""
      ],
      "patching_rect": [
-      610.6,
-      434.0,
-      555.6,
-      22.0
+      193.2,
+      516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/a_parameter_name_answers_its_value"
+     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/a_parameter_name_answers_its_value",
+     "linecount": 3
     }
    },
    {
@@ -1717,8 +1720,8 @@
      ],
      "patching_rect": [
       30.0,
-      484.0,
-      553.2,
+      588.0,
+      48.0,
       22.0
      ],
      "text": "p list",
@@ -2187,12 +2190,13 @@
       ""
      ],
      "patching_rect": [
-      564.2,
-      554.0,
-      509.2,
-      22.0
+      193.2,
+      676.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/the_list_has_the_old_names"
+     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/the_list_has_the_old_names",
+     "linecount": 3
     }
    },
    {
@@ -2207,8 +2211,8 @@
      ],
      "patching_rect": [
       30.0,
-      604.0,
-      564.8,
+      748.0,
+      64.2,
       22.0
      ],
      "text": "p function",
@@ -2647,12 +2651,13 @@
       ""
      ],
      "patching_rect": [
-      575.8,
-      674.0,
-      520.8,
-      22.0
+      193.2,
+      836.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/a_query_answers_the_function"
+     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/a_query_answers_the_function",
+     "linecount": 3
     }
    },
    {
@@ -2667,8 +2672,8 @@
      ],
      "patching_rect": [
       30.0,
-      724.0,
-      559.0,
+      908.0,
+      65.0,
       22.0
      ],
      "text": "p samples",
@@ -3137,12 +3142,13 @@
       ""
      ],
      "patching_rect": [
-      570.0,
-      794.0,
-      515.0,
-      22.0
+      193.2,
+      996.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/a_query_answers_100_samples"
+     "text": "test.assert Jamoma/Modular/j.map/function_parameter_names/a_query_answers_100_samples",
+     "linecount": 3
     }
    },
    {
@@ -3154,7 +3160,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      844.0,
+      1068.0,
       103.2,
       22.0
      ],
@@ -3172,8 +3178,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      593.2,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -3190,8 +3196,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      599.0,
-      280.0,
+      193.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -3208,8 +3214,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      610.6,
-      400.0,
+      193.2,
+      472.0,
       24.0,
       24.0
      ]
@@ -3226,8 +3232,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      564.2,
-      520.0,
+      193.2,
+      632.0,
       24.0,
       24.0
      ]
@@ -3244,8 +3250,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      575.8,
-      640.0,
+      193.2,
+      792.0,
       24.0,
       24.0
      ]
@@ -3262,8 +3268,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      570.0,
-      760.0,
+      193.2,
+      952.0,
       24.0,
       24.0
      ]

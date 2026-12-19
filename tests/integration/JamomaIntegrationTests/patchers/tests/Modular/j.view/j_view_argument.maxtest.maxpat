@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   500.0,
+   522.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       416.4,
       20.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1047.0,
-      94.0,
+      30.0,
+      406.0,
       62.6,
       22.0
      ]
@@ -61,8 +61,8 @@
       ""
      ],
      "patching_rect": [
-      1047.0,
       30.0,
+      342.0,
       114.8,
       22.0
      ],
@@ -77,8 +77,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1047.0,
-      158.0,
+      30.0,
+      470.0,
       126.4,
       22.0
      ],
@@ -96,8 +96,8 @@
       ""
      ],
      "patching_rect": [
-      1185.8,
-      94.0,
+      186.4,
+      406.0,
       85.8,
       22.0
      ],
@@ -114,8 +114,8 @@
       ""
      ],
      "patching_rect": [
-      1185.8,
-      30.0,
+      186.4,
+      342.0,
       132.2,
       22.0
      ],
@@ -133,7 +133,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -152,8 +152,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      501.0,
+      108.0,
+      124.8,
       22.0
      ],
      "text": "p create_and_delete",
@@ -1010,12 +1010,13 @@
       ""
      ],
      "patching_rect": [
-      512.0,
-      194.0,
-      457.0,
-      22.0
+      214.8,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/argument/waits_after_the_model_is_deleted"
+     "text": "test.assert Jamoma/Modular/j.view/argument/waits_after_the_model_is_deleted",
+     "linecount": 3
     }
    },
    {
@@ -1027,7 +1028,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -1045,8 +1046,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      512.0,
-      160.0,
+      214.8,
+      152.0,
       24.0,
       24.0
      ]

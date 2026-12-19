@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   458.0
+   500.0,
+   656.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       294.6,
       20.0
      ],
@@ -229,8 +229,8 @@
       ]
      },
      "patching_rect": [
-      989.0,
-      94.0,
+      30.0,
+      540.0,
       51.0,
       22.0
      ],
@@ -247,8 +247,8 @@
       ""
      ],
      "patching_rect": [
-      989.0,
       30.0,
+      476.0,
       114.8,
       22.0
      ],
@@ -263,8 +263,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      989.0,
-      158.0,
+      30.0,
+      604.0,
       126.4,
       22.0
      ],
@@ -468,8 +468,8 @@
       ]
      },
      "patching_rect": [
-      1127.8,
-      30.0,
+      186.4,
+      476.0,
       51.0,
       22.0
      ],
@@ -484,8 +484,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1127.8,
-      94.0,
+      186.4,
+      540.0,
       126.4,
       22.0
      ],
@@ -503,7 +503,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -522,8 +522,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      414.0,
+      108.0,
+      83.2,
       22.0
      ],
      "text": "p own_model",
@@ -990,12 +990,13 @@
       ""
      ],
      "patching_rect": [
-      425.0,
-      194.0,
-      370.0,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.send/relative/own_model_reached"
+     "text": "test.assert Jamoma/Modular/j.send/relative/own_model_reached",
+     "linecount": 2
     }
    },
    {
@@ -1010,8 +1011,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      472.0,
+      255.0,
+      89.0,
       22.0
      ],
      "text": "p other_model",
@@ -1240,12 +1241,13 @@
       ""
      ],
      "patching_rect": [
-      483.0,
-      314.0,
-      428.0,
-      22.0
+      193.2,
+      343.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.send/relative/other_model_keeps_its_value"
+     "text": "test.assert Jamoma/Modular/j.send/relative/other_model_keeps_its_value",
+     "linecount": 2
     }
    },
    {
@@ -1257,7 +1259,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      364.0,
+      402.0,
       103.2,
       22.0
      ],
@@ -1275,8 +1277,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      425.0,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -1293,8 +1295,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      483.0,
-      280.0,
+      193.2,
+      299.0,
       24.0,
       24.0
      ]

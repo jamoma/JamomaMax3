@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   1022.0,
+   592.0
   ],
   "boxes": [
    {
@@ -25,8 +25,8 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
-      689.0,
+      20.0,
+      640.0,
       20.0
      ],
      "text": "A bang sent to j.remote brings the current value out of it, of the parameter and of every other object on the node."
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      743.0,
       30.0,
+      412.0,
       62.6,
       22.0
      ],
@@ -63,8 +63,8 @@
       ""
      ],
      "patching_rect": [
-      829.6,
-      30.0,
+      122.6,
+      412.0,
       283.0,
       22.0
      ],
@@ -79,8 +79,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      829.6,
-      94.0,
+      122.6,
+      476.0,
       91.6,
       22.0
      ],
@@ -100,8 +100,8 @@
       ""
      ],
      "patching_rect": [
-      1136.6,
-      94.0,
+      435.6,
+      476.0,
       109.0,
       22.0
      ],
@@ -118,8 +118,8 @@
       ""
      ],
      "patching_rect": [
-      1136.6,
-      30.0,
+      435.6,
+      412.0,
       68.4,
       22.0
      ],
@@ -134,8 +134,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1136.6,
-      158.0,
+      435.6,
+      540.0,
       91.6,
       22.0
      ],
@@ -150,8 +150,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1252.2,
-      158.0,
+      551.2,
+      540.0,
       103.2,
       22.0
      ],
@@ -171,8 +171,8 @@
       ""
      ],
      "patching_rect": [
-      1229.0,
-      30.0,
+      684.4,
+      412.0,
       109.0,
       22.0
      ],
@@ -187,8 +187,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1269.6,
-      94.0,
+      725.0,
+      476.0,
       103.2,
       22.0
      ],
@@ -206,8 +206,8 @@
       ""
      ],
      "patching_rect": [
-      1362.0,
-      30.0,
+      858.2,
+      412.0,
       114.8,
       22.0
      ],
@@ -222,8 +222,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1396.8,
-      94.0,
+      893.0,
+      476.0,
       109.0,
       22.0
      ],
@@ -240,8 +240,8 @@
       ""
      ],
      "patching_rect": [
-      1500.8,
       30.0,
+      64.0,
       56.8,
       22.0
      ],
@@ -258,9 +258,9 @@
       ""
      ],
      "patching_rect": [
-      1529.8,
-      94.0,
-      74.2,
+      30.0,
+      108.0,
+      63.2,
       22.0
      ],
      "text": "p a_value",
@@ -555,9 +555,9 @@
       ""
      ],
      "patching_rect": [
-      1529.8,
-      158.0,
-      56.8,
+      30.0,
+      152.0,
+      104.0,
       22.0
      ],
      "text": "p bang",
@@ -1922,12 +1922,13 @@
       ""
      ],
      "patching_rect": [
-      1657.0,
-      286.0,
-      468.6,
-      22.0
+      194.0,
+      240.0,
+      140.0,
+      61
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/bang_to_remote/it_comes_out_of_the_remote"
+     "text": "test.assert Jamoma/Modular/j.remote/bang_to_remote/it_comes_out_of_the_remote",
+     "linecount": 4
     }
    },
    {
@@ -1940,12 +1941,13 @@
       ""
      ],
      "patching_rect": [
-      2149.6,
-      286.0,
-      491.8,
-      22.0
+      358.0,
+      240.0,
+      140.0,
+      74
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/bang_to_remote/it_comes_out_of_the_set_outlet"
+     "text": "test.assert Jamoma/Modular/j.remote/bang_to_remote/it_comes_out_of_the_set_outlet",
+     "linecount": 5
     }
    },
    {
@@ -1958,12 +1960,13 @@
       ""
      ],
      "patching_rect": [
-      2665.4,
-      286.0,
-      457.0,
-      22.0
+      522.0,
+      240.0,
+      140.0,
+      61
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/bang_to_remote/the_parameter_outputs_it"
+     "text": "test.assert Jamoma/Modular/j.remote/bang_to_remote/the_parameter_outputs_it",
+     "linecount": 4
     }
    },
    {
@@ -1976,12 +1979,13 @@
       ""
      ],
      "patching_rect": [
-      3146.4,
-      286.0,
-      474.4,
-      22.0
+      686.0,
+      240.0,
+      140.0,
+      61
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/bang_to_remote/the_other_remote_outputs_it"
+     "text": "test.assert Jamoma/Modular/j.remote/bang_to_remote/the_other_remote_outputs_it",
+     "linecount": 4
     }
    },
    {
@@ -1994,12 +1998,13 @@
       ""
      ],
      "patching_rect": [
-      3644.8,
-      286.0,
-      422.2,
-      22.0
+      850.0,
+      240.0,
+      140.0,
+      61
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/bang_to_remote/a_receiver_gets_it"
+     "text": "test.assert Jamoma/Modular/j.remote/bang_to_remote/a_receiver_gets_it",
+     "linecount": 4
     }
    },
    {
@@ -2010,8 +2015,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1529.8,
-      222.0,
+      30.0,
+      338.0,
       103.2,
       22.0
      ],
@@ -2029,8 +2034,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1657.0,
-      222.0,
+      194.0,
+      196.0,
       24.0,
       24.0
      ]
@@ -2047,8 +2052,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      2149.6,
-      222.0,
+      358.0,
+      196.0,
       24.0,
       24.0
      ]
@@ -2065,8 +2070,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      2665.4,
-      222.0,
+      522.0,
+      196.0,
       24.0,
       24.0
      ]
@@ -2083,8 +2088,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      3146.4,
-      222.0,
+      686.0,
+      196.0,
       24.0,
       24.0
      ]
@@ -2101,8 +2106,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      3644.8,
-      222.0,
+      850.0,
+      196.0,
       24.0,
       24.0
      ]

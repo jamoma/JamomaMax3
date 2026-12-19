@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   308.0
+   500.0,
+   529.0
   ],
   "boxes": [
    {
@@ -27,8 +27,8 @@
       ""
      ],
      "patching_rect": [
-      907.8,
       30.0,
+      285.0,
       120.6,
       22.0
      ],
@@ -45,8 +45,8 @@
       ""
      ],
      "patching_rect": [
-      1052.4,
-      30.0,
+      180.6,
+      285.0,
       196.0,
       22.0
      ],
@@ -64,8 +64,8 @@
       ""
      ],
      "patching_rect": [
-      1052.4,
-      94.0,
+      180.6,
+      349.0,
       85.8,
       22.0
      ],
@@ -82,8 +82,8 @@
       ""
      ],
      "patching_rect": [
-      1052.4,
-      158.0,
+      180.6,
+      413.0,
       40.0,
       22.0
      ],
@@ -98,8 +98,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1052.4,
-      222.0,
+      180.6,
+      477.0,
       91.6,
       22.0
      ],
@@ -117,7 +117,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       150.0,
       22.0
      ],
@@ -136,8 +136,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      431.4,
+      64.0,
+      117.6,
       22.0
      ],
      "text": "p fullscreen_exists",
@@ -336,12 +336,13 @@
       ""
      ],
      "patching_rect": [
-      442.4,
-      164.0,
-      387.4,
-      22.0
+      240.0,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/window%/parameters/fullscreen_exists"
+     "text": "test.assert Jamoma/Modular/window%/parameters/fullscreen_exists",
+     "linecount": 2
     }
    },
    {
@@ -353,7 +354,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      214.0,
+      211.0,
       103.2,
       22.0
      ],
@@ -371,8 +372,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      442.4,
-      130.0,
+      240.0,
+      108.0,
       24.0,
       24.0
      ]

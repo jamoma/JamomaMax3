@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   492.0
+   500.0,
+   682.0
   ],
   "boxes": [
    {
@@ -26,8 +26,8 @@
       ""
      ],
      "patching_rect": [
-      1139.8,
       30.0,
+      502.0,
       85.8,
       22.0
      ],
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      1139.8,
-      94.0,
+      30.0,
+      566.0,
       68.4,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1249.6,
-      30.0,
+      145.8,
+      502.0,
       91.6,
       22.0
      ],
@@ -80,8 +80,8 @@
       ""
      ],
      "patching_rect": [
-      1249.6,
-      94.0,
+      145.8,
+      566.0,
       132.2,
       22.0
      ],
@@ -96,8 +96,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1249.6,
-      158.0,
+      145.8,
+      630.0,
       91.6,
       22.0
      ],
@@ -115,7 +115,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -133,8 +133,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      56.8,
+      64.0,
+      41.8,
       22.0
      ],
      "text": "p load",
@@ -458,8 +458,8 @@
      ],
      "patching_rect": [
       30.0,
-      158.0,
-      483.6,
+      108.0,
+      48.0,
       22.0
      ],
      "text": "p save",
@@ -823,12 +823,13 @@
       ""
      ],
      "patching_rect": [
-      494.6,
-      228.0,
-      439.6,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/save/max_asks_every_object_to_save"
+     "text": "test.assert Jamoma/Modular/cue_script/save/max_asks_every_object_to_save",
+     "linecount": 3
     }
    },
    {
@@ -843,8 +844,8 @@
      ],
      "patching_rect": [
       30.0,
-      278.0,
-      547.4,
+      268.0,
+      48.0,
       22.0
      ],
      "text": "p file",
@@ -1312,12 +1313,13 @@
       ""
      ],
      "patching_rect": [
-      558.4,
-      348.0,
-      503.4,
-      22.0
+      193.2,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/cue_script/save/a_patcher_with_every_external_is_written"
+     "text": "test.assert Jamoma/Modular/cue_script/save/a_patcher_with_every_external_is_written",
+     "linecount": 3
     }
    },
    {
@@ -1329,7 +1331,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      398.0,
+      428.0,
       103.2,
       22.0
      ],
@@ -1347,8 +1349,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      494.6,
-      194.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -1365,8 +1367,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      558.4,
-      314.0,
+      193.2,
+      312.0,
       24.0,
       24.0
      ]

@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   818.0
+   976.8,
+   1213.0
   ],
   "boxes": [
    {
@@ -25,8 +25,8 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
-      694.8,
+      20.0,
+      640.0,
       20.0
      ],
      "text": "A remote array shows every instance with its index, sends to the selected ones, and `set` and `setArray` are silent."
@@ -44,8 +44,8 @@
       ""
      ],
      "patching_rect": [
-      2150.9,
-      94.0,
+      90.7,
+      1033.0,
       335.2,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      2090.2,
       30.0,
+      969.0,
       97.4,
       22.0
      ],
@@ -80,8 +80,8 @@
       ""
      ],
      "patching_rect": [
-      2211.6,
-      30.0,
+      151.4,
+      969.0,
       103.2,
       22.0
      ],
@@ -101,8 +101,8 @@
       ""
      ],
      "patching_rect": [
-      2510.1,
-      94.0,
+      627.2,
+      1033.0,
       161.2,
       22.0
      ],
@@ -119,8 +119,8 @@
       ""
      ],
      "patching_rect": [
-      2338.8,
-      30.0,
+      455.9,
+      969.0,
       68.4,
       22.0
      ],
@@ -137,8 +137,8 @@
       ""
      ],
      "patching_rect": [
-      2431.2,
-      30.0,
+      548.3,
+      969.0,
       74.2,
       22.0
      ],
@@ -153,8 +153,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2510.1,
-      158.0,
+      627.2,
+      1097.0,
       74.2,
       22.0
      ],
@@ -171,8 +171,8 @@
       ""
      ],
      "patching_rect": [
-      2150.9,
-      158.0,
+      90.7,
+      1097.0,
       68.4,
       22.0
      ],
@@ -187,8 +187,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2150.9,
-      222.0,
+      90.7,
+      1161.0,
       80.0,
       22.0
      ],
@@ -205,8 +205,8 @@
       ""
      ],
      "patching_rect": [
-      2736.3,
-      158.0,
+      853.4,
+      1097.0,
       68.4,
       22.0
      ],
@@ -221,8 +221,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2750.1,
-      222.0,
+      867.2,
+      1161.0,
       85.8,
       22.0
      ],
@@ -239,8 +239,8 @@
       ""
      ],
      "patching_rect": [
-      2672.3,
-      158.0,
+      789.4,
+      1097.0,
       40.0,
       22.0
      ],
@@ -257,8 +257,8 @@
       ""
      ],
      "patching_rect": [
-      2608.3,
-      158.0,
+      725.4,
+      1097.0,
       40.0,
       22.0
      ],
@@ -273,8 +273,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2640.3,
-      222.0,
+      757.4,
+      1161.0,
       85.8,
       22.0
      ],
@@ -292,7 +292,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -313,8 +313,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      1550.0,
+      108.0,
+      76.0,
       22.0
      ],
      "text": "p a_change",
@@ -1469,12 +1469,13 @@
       ""
      ],
      "patching_rect": [
-      540.3,
-      194.0,
-      486.0,
-      22.0
+      218.8,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.remote_array/basic/a_change_is_shown_with_its_index"
+     "text": "test.assert Jamoma/Modular/j.remote_array/basic/a_change_is_shown_with_its_index",
+     "linecount": 3
     }
    },
    {
@@ -1487,12 +1488,13 @@
       ""
      ],
      "patching_rect": [
-      1050.7,
-      194.0,
-      433.8,
-      22.0
+      472.8,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.remote_array/basic/the_set_outlet_gets_set"
+     "text": "test.assert Jamoma/Modular/j.remote_array/basic/the_set_outlet_gets_set",
+     "linecount": 3
     }
    },
    {
@@ -1505,12 +1507,13 @@
       ""
      ],
      "patching_rect": [
-      1561.0,
-      194.0,
-      451.2,
-      22.0
+      726.8,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.remote_array/basic/the_value_comes_before_set"
+     "text": "test.assert Jamoma/Modular/j.remote_array/basic/the_value_comes_before_set",
+     "linecount": 3
     }
    },
    {
@@ -1525,8 +1528,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      489.4,
+      268.0,
+      128.8,
       22.0
      ],
      "text": "p from_the_interface",
@@ -2053,12 +2056,13 @@
       ""
      ],
      "patching_rect": [
-      500.4,
-      314.0,
-      445.4,
-      22.0
+      218.8,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.remote_array/basic/reaches_the_selected_node"
+     "text": "test.assert Jamoma/Modular/j.remote_array/basic/reaches_the_selected_node",
+     "linecount": 3
     }
    },
    {
@@ -2074,8 +2078,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      924.0,
+      428.0,
+      86.6,
       22.0
      ],
      "text": "p set_silently",
@@ -2932,12 +2936,13 @@
       ""
      ],
      "patching_rect": [
-      482.5,
-      434.0,
-      428.0,
-      22.0
+      218.8,
+      516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.remote_array/basic/set_reaches_every_node"
+     "text": "test.assert Jamoma/Modular/j.remote_array/basic/set_reaches_every_node",
+     "linecount": 3
     }
    },
    {
@@ -2950,12 +2955,13 @@
       ""
      ],
      "patching_rect": [
-      935.0,
-      434.0,
-      428.0,
-      22.0
+      472.8,
+      516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.remote_array/basic/set_shows_nothing_here"
+     "text": "test.assert Jamoma/Modular/j.remote_array/basic/set_shows_nothing_here",
+     "linecount": 3
     }
    },
    {
@@ -2971,8 +2977,8 @@
      ],
      "patching_rect": [
       30.0,
-      484.0,
-      993.6,
+      588.0,
+      84.4,
       22.0
      ],
      "text": "p set_by_list",
@@ -3772,12 +3778,13 @@
       ""
      ],
      "patching_rect": [
-      517.3,
-      554.0,
-      457.0,
-      22.0
+      218.8,
+      676.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.remote_array/basic/set_array_reaches_the_nodes"
+     "text": "test.assert Jamoma/Modular/j.remote_array/basic/set_array_reaches_the_nodes",
+     "linecount": 3
     }
    },
    {
@@ -3790,12 +3797,13 @@
       ""
      ],
      "patching_rect": [
-      1004.6,
-      554.0,
-      462.8,
-      22.0
+      472.8,
+      676.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.remote_array/basic/set_array_shows_nothing_here"
+     "text": "test.assert Jamoma/Modular/j.remote_array/basic/set_array_shows_nothing_here",
+     "linecount": 3
     }
    },
    {
@@ -3810,8 +3818,8 @@
      ],
      "patching_rect": [
       30.0,
-      604.0,
-      425.6,
+      748.0,
+      58.4,
       22.0
      ],
      "text": "p by_list",
@@ -4369,12 +4377,13 @@
       ""
      ],
      "patching_rect": [
-      436.6,
-      674.0,
-      381.6,
-      22.0
+      218.8,
+      836.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.remote_array/basic/array_is_shown"
+     "text": "test.assert Jamoma/Modular/j.remote_array/basic/array_is_shown",
+     "linecount": 2
     }
    },
    {
@@ -4386,7 +4395,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      724.0,
+      895.0,
       103.2,
       22.0
      ],
@@ -4404,8 +4413,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      540.3,
-      160.0,
+      218.8,
+      152.0,
       24.0,
       24.0
      ]
@@ -4422,8 +4431,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1050.7,
-      160.0,
+      472.8,
+      152.0,
       24.0,
       24.0
      ]
@@ -4440,8 +4449,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1561.0,
-      160.0,
+      726.8,
+      152.0,
       24.0,
       24.0
      ]
@@ -4458,8 +4467,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      500.4,
-      280.0,
+      218.8,
+      312.0,
       24.0,
       24.0
      ]
@@ -4476,8 +4485,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      482.5,
-      400.0,
+      218.8,
+      472.0,
       24.0,
       24.0
      ]
@@ -4494,8 +4503,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      935.0,
-      400.0,
+      472.8,
+      472.0,
       24.0,
       24.0
      ]
@@ -4512,8 +4521,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      517.3,
-      520.0,
+      218.8,
+      632.0,
       24.0,
       24.0
      ]
@@ -4530,8 +4539,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1004.6,
-      520.0,
+      472.8,
+      632.0,
       24.0,
       24.0
      ]
@@ -4548,8 +4557,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      436.6,
-      640.0,
+      218.8,
+      792.0,
       24.0,
       24.0
      ]

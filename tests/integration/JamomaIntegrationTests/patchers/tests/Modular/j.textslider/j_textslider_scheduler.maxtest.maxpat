@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   541.8,
+   522.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       491.8,
       20.0
      ],
@@ -42,8 +42,8 @@
       ""
      ],
      "patching_rect": [
-      1209.4,
-      94.0,
+      30.0,
+      406.0,
       91.6,
       22.0
      ],
@@ -60,8 +60,8 @@
       ""
      ],
      "patching_rect": [
-      1209.4,
       30.0,
+      342.0,
       126.4,
       22.0
      ],
@@ -76,8 +76,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1209.4,
-      158.0,
+      30.0,
+      470.0,
       138.0,
       22.0
      ],
@@ -95,7 +95,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -114,8 +114,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      582.2,
+      108.0,
+      164.0,
       22.0
      ],
      "text": "p on_the_scheduler_thread",
@@ -312,7 +312,7 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -323,7 +323,7 @@
           68.4,
           22.0
          ],
-         "text": "delay 20"
+         "text": "deferlow"
         }
        },
        {
@@ -538,12 +538,13 @@
       ""
      ],
      "patching_rect": [
-      593.2,
-      194.0,
-      538.2,
-      22.0
+      254.0,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.textslider/scheduler/answers_at_once_on_the_scheduler_thread"
+     "text": "test.assert Jamoma/Modular/j.textslider/scheduler/answers_at_once_on_the_scheduler_thread",
+     "linecount": 3
     }
    },
    {
@@ -555,7 +556,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -573,8 +574,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      593.2,
-      160.0,
+      254.0,
+      152.0,
       24.0,
       24.0
      ]

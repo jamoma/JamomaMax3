@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   1628.0
+   871.4,
+   2377.0
   ],
   "boxes": [
    {
@@ -28,8 +28,8 @@
       ""
      ],
      "patching_rect": [
-      1081.8,
       30.0,
+      1941.0,
       196.0,
       22.0
      ],
@@ -47,8 +47,8 @@
       ""
      ],
      "patching_rect": [
-      1371.0,
-      158.0,
+      325.2,
+      2069.0,
       167.0,
       22.0
      ],
@@ -66,8 +66,8 @@
       ""
      ],
      "patching_rect": [
-      1336.4,
-      350.0,
+      290.6,
+      2261.0,
       126.4,
       22.0
      ],
@@ -84,8 +84,8 @@
       ""
      ],
      "patching_rect": [
-      1301.8,
-      30.0,
+      256.0,
+      1941.0,
       45.2,
       22.0
      ],
@@ -100,8 +100,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1336.4,
-      414.0,
+      290.6,
+      2325.0,
       62.6,
       22.0
      ],
@@ -116,8 +116,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1423.0,
-      414.0,
+      377.2,
+      2325.0,
       56.8,
       22.0
      ],
@@ -135,8 +135,8 @@
       ""
      ],
      "patching_rect": [
-      1371.0,
-      94.0,
+      325.2,
+      2005.0,
       80.0,
       22.0
      ],
@@ -153,8 +153,8 @@
       ""
      ],
      "patching_rect": [
-      1371.0,
-      30.0,
+      325.2,
+      1941.0,
       62.6,
       22.0
      ],
@@ -172,8 +172,8 @@
       ""
      ],
      "patching_rect": [
-      1371.0,
-      222.0,
+      325.2,
+      2133.0,
       114.8,
       22.0
      ],
@@ -190,8 +190,8 @@
       ""
      ],
      "patching_rect": [
-      1371.0,
-      286.0,
+      325.2,
+      2197.0,
       126.4,
       22.0
      ],
@@ -208,8 +208,8 @@
       ""
      ],
      "patching_rect": [
-      1457.6,
-      30.0,
+      522.2,
+      1941.0,
       74.2,
       22.0
      ],
@@ -226,8 +226,8 @@
       ""
      ],
      "patching_rect": [
-      1475.0,
-      94.0,
+      539.6,
+      2005.0,
       109.0,
       22.0
      ],
@@ -244,8 +244,8 @@
       ""
      ],
      "patching_rect": [
-      1555.8,
-      30.0,
+      678.6,
+      1941.0,
       85.8,
       22.0
      ],
@@ -262,8 +262,8 @@
       ""
      ],
      "patching_rect": [
-      1608.0,
-      94.0,
+      730.8,
+      2005.0,
       120.6,
       22.0
      ],
@@ -281,7 +281,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       68.4,
       22.0
      ],
@@ -300,8 +300,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      448.8,
+      64.0,
+      107.6,
       22.0
      ],
      "text": "p gives_a_matrix",
@@ -1052,12 +1052,13 @@
       ""
      ],
      "patching_rect": [
-      459.8,
-      164.0,
-      404.8,
-      22.0
+      273.8,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/gives_a_matrix"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/gives_a_matrix",
+     "linecount": 2
     }
    },
    {
@@ -1072,8 +1073,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      419.8,
+      211.0,
+      79.8,
       22.0
      ],
      "text": "p same_size",
@@ -1630,12 +1631,13 @@
       ""
      ],
      "patching_rect": [
-      430.8,
-      284.0,
-      375.8,
-      22.0
+      273.8,
+      299.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/same_size"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/same_size",
+     "linecount": 2
     }
    },
    {
@@ -1650,8 +1652,8 @@
      ],
      "patching_rect": [
       30.0,
-      334.0,
-      390.8,
+      358.0,
+      48.0,
       22.0
      ],
      "text": "p left",
@@ -2267,12 +2269,13 @@
       ""
      ],
      "patching_rect": [
-      401.8,
-      404.0,
-      346.8,
-      22.0
+      273.8,
+      446.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/left"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/left",
+     "linecount": 2
     }
    },
    {
@@ -2287,8 +2290,8 @@
      ],
      "patching_rect": [
       30.0,
-      454.0,
-      396.6,
+      505.0,
+      48.0,
       22.0
      ],
      "text": "p right",
@@ -2845,12 +2848,13 @@
       ""
      ],
      "patching_rect": [
-      407.6,
-      524.0,
-      352.6,
-      22.0
+      273.8,
+      593.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/right"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/right",
+     "linecount": 2
     }
    },
    {
@@ -2865,8 +2869,8 @@
      ],
      "patching_rect": [
       30.0,
-      574.0,
-      385.0,
+      652.0,
+      48.0,
       22.0
      ],
      "text": "p top",
@@ -3482,12 +3486,13 @@
       ""
      ],
      "patching_rect": [
-      396.0,
-      644.0,
-      341.0,
-      22.0
+      273.8,
+      740.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/top"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/top",
+     "linecount": 2
     }
    },
    {
@@ -3502,8 +3507,8 @@
      ],
      "patching_rect": [
       30.0,
-      694.0,
-      402.4,
+      799.0,
+      57.2,
       22.0
      ],
      "text": "p bottom",
@@ -4060,12 +4065,13 @@
       ""
      ],
      "patching_rect": [
-      413.4,
-      764.0,
-      358.4,
-      22.0
+      273.8,
+      887.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/bottom"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/bottom",
+     "linecount": 2
     }
    },
    {
@@ -4080,8 +4086,8 @@
      ],
      "patching_rect": [
       30.0,
-      814.0,
-      425.6,
+      946.0,
+      83.2,
       22.0
      ],
      "text": "p dim_is_set",
@@ -4846,12 +4852,13 @@
       ""
      ],
      "patching_rect": [
-      436.6,
-      884.0,
-      381.6,
-      22.0
+      273.8,
+      1034.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/dim_is_set"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/dim_is_set",
+     "linecount": 2
     }
    },
    {
@@ -4866,8 +4873,8 @@
      ],
      "patching_rect": [
       30.0,
-      934.0,
-      483.6,
+      1093.0,
+      148.8,
       22.0
      ],
      "text": "p dim_keeps_the_colour",
@@ -5424,12 +5431,13 @@
       ""
      ],
      "patching_rect": [
-      494.6,
-      1004.0,
-      439.6,
-      22.0
+      273.8,
+      1181.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/dim_keeps_the_colour"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/dim_keeps_the_colour",
+     "linecount": 3
     }
    },
    {
@@ -5444,8 +5452,8 @@
      ],
      "patching_rect": [
       30.0,
-      1054.0,
-      518.4,
+      1253.0,
+      183.8,
       22.0
      ],
      "text": "p dim_zero_follows_the_input",
@@ -6210,12 +6218,13 @@
       ""
      ],
      "patching_rect": [
-      529.4,
-      1124.0,
-      474.4,
-      22.0
+      273.8,
+      1341.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/dim_zero_follows_the_input"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/dim_zero_follows_the_input",
+     "linecount": 3
     }
    },
    {
@@ -6230,8 +6239,8 @@
      ],
      "patching_rect": [
       30.0,
-      1174.0,
-      448.8,
+      1413.0,
+      104.6,
       22.0
      ],
      "text": "p async_delivers",
@@ -7101,12 +7110,13 @@
       ""
      ],
      "patching_rect": [
-      459.8,
-      1244.0,
-      404.8,
-      22.0
+      273.8,
+      1501.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/async_delivers"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/async_delivers",
+     "linecount": 2
     }
    },
    {
@@ -7121,8 +7131,8 @@
      ],
      "patching_rect": [
       30.0,
-      1294.0,
-      460.4,
+      1560.0,
+      124.4,
       22.0
      ],
      "text": "p async_next_frame",
@@ -7784,12 +7794,13 @@
       ""
      ],
      "patching_rect": [
-      471.4,
-      1364.0,
-      416.4,
-      22.0
+      273.8,
+      1648.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/async_next_frame"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/async_next_frame",
+     "linecount": 2
     }
    },
    {
@@ -7804,8 +7815,8 @@
      ],
      "patching_rect": [
       30.0,
-      1414.0,
-      518.4,
+      1707.0,
+      178.8,
       22.0
      ],
      "text": "p async_silent_without_input",
@@ -8407,12 +8418,13 @@
       ""
      ],
      "patching_rect": [
-      529.4,
-      1484.0,
-      474.4,
-      22.0
+      273.8,
+      1795.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/async_silent_without_input"
+     "text": "test.assert Jamoma/Modular/texture2matrix%/converts/async_silent_without_input",
+     "linecount": 3
     }
    },
    {
@@ -8424,7 +8436,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      1534.0,
+      1867.0,
       103.2,
       22.0
      ],
@@ -8442,8 +8454,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      459.8,
-      130.0,
+      273.8,
+      108.0,
       24.0,
       24.0
      ]
@@ -8460,8 +8472,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      430.8,
-      250.0,
+      273.8,
+      255.0,
       24.0,
       24.0
      ]
@@ -8478,8 +8490,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      401.8,
-      370.0,
+      273.8,
+      402.0,
       24.0,
       24.0
      ]
@@ -8496,8 +8508,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      407.6,
-      490.0,
+      273.8,
+      549.0,
       24.0,
       24.0
      ]
@@ -8514,8 +8526,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      396.0,
-      610.0,
+      273.8,
+      696.0,
       24.0,
       24.0
      ]
@@ -8532,8 +8544,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      413.4,
-      730.0,
+      273.8,
+      843.0,
       24.0,
       24.0
      ]
@@ -8550,8 +8562,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      436.6,
-      850.0,
+      273.8,
+      990.0,
       24.0,
       24.0
      ]
@@ -8568,8 +8580,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      494.6,
-      970.0,
+      273.8,
+      1137.0,
       24.0,
       24.0
      ]
@@ -8586,8 +8598,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      529.4,
-      1090.0,
+      273.8,
+      1297.0,
       24.0,
       24.0
      ]
@@ -8604,8 +8616,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      459.8,
-      1210.0,
+      273.8,
+      1457.0,
       24.0,
       24.0
      ]
@@ -8622,8 +8634,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      471.4,
-      1330.0,
+      273.8,
+      1604.0,
       24.0,
       24.0
      ]
@@ -8640,8 +8652,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      529.4,
-      1450.0,
+      273.8,
+      1751.0,
       24.0,
       24.0
      ]

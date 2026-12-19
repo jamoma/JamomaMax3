@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   668.0
+   984.5,
+   1162.0
   ],
   "boxes": [
    {
@@ -28,8 +28,8 @@
       ""
      ],
      "patching_rect": [
-      965.8,
       30.0,
+      726.0,
       196.0,
       22.0
      ],
@@ -47,8 +47,8 @@
       ""
      ],
      "patching_rect": [
-      1185.8,
-      94.0,
+      256.0,
+      790.0,
       109.0,
       22.0
      ],
@@ -65,8 +65,8 @@
       ""
      ],
      "patching_rect": [
-      1185.8,
-      30.0,
+      256.0,
+      726.0,
       51.0,
       22.0
      ],
@@ -84,8 +84,8 @@
       ""
      ],
      "patching_rect": [
-      1223.3,
-      350.0,
+      293.5,
+      1046.0,
       126.4,
       22.0
      ],
@@ -102,8 +102,8 @@
       ""
      ],
      "patching_rect": [
-      1260.8,
-      30.0,
+      331.0,
+      726.0,
       45.2,
       22.0
      ],
@@ -118,8 +118,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1223.3,
-      414.0,
+      293.5,
+      1110.0,
       56.8,
       22.0
      ],
@@ -137,8 +137,8 @@
       ""
      ],
      "patching_rect": [
-      1185.8,
-      286.0,
+      256.0,
+      982.0,
       132.2,
       22.0
      ],
@@ -156,8 +156,8 @@
       ""
      ],
      "patching_rect": [
-      1185.8,
-      158.0,
+      256.0,
+      854.0,
       138.0,
       22.0
      ],
@@ -174,8 +174,8 @@
       ""
      ],
      "patching_rect": [
-      1185.8,
-      222.0,
+      256.0,
+      918.0,
       149.6,
       22.0
      ],
@@ -192,8 +192,8 @@
       ""
      ],
      "patching_rect": [
-      1330.0,
-      30.0,
+      449.9,
+      726.0,
       114.8,
       22.0
      ],
@@ -210,8 +210,8 @@
       ""
      ],
      "patching_rect": [
-      1330.0,
-      94.0,
+      449.9,
+      790.0,
       143.8,
       22.0
      ],
@@ -228,8 +228,8 @@
       ""
      ],
      "patching_rect": [
-      1468.8,
-      30.0,
+      623.7,
+      726.0,
       74.2,
       22.0
      ],
@@ -246,8 +246,8 @@
       ""
      ],
      "patching_rect": [
-      1497.8,
-      94.0,
+      652.7,
+      790.0,
       103.2,
       22.0
      ],
@@ -264,8 +264,8 @@
       ""
      ],
      "patching_rect": [
-      1567.0,
-      30.0,
+      785.9,
+      726.0,
       91.6,
       22.0
      ],
@@ -282,8 +282,8 @@
       ""
      ],
      "patching_rect": [
-      1625.0,
-      94.0,
+      843.9,
+      790.0,
       120.6,
       22.0
      ],
@@ -301,7 +301,7 @@
      ],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       150.0,
       22.0
      ],
@@ -320,8 +320,8 @@
      ],
      "patching_rect": [
       30.0,
-      94.0,
-      408.2,
+      64.0,
+      115.0,
       22.0
      ],
      "text": "p dim_is_the_size",
@@ -854,7 +854,7 @@
         "box": {
          "id": "w8",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -865,7 +865,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 300"
+         "text": "deferlow"
         }
        },
        {
@@ -1476,12 +1476,13 @@
       ""
      ],
      "patching_rect": [
-      419.2,
-      164.0,
-      364.2,
-      22.0
+      257.8,
+      152.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/noise%/generates/dim_is_the_size"
+     "text": "test.assert Jamoma/Modular/noise%/generates/dim_is_the_size",
+     "linecount": 2
     }
    },
    {
@@ -1496,8 +1497,8 @@
      ],
      "patching_rect": [
       30.0,
-      214.0,
-      396.6,
+      211.0,
+      96.2,
       22.0
      ],
      "text": "p frames_differ",
@@ -1800,7 +1801,7 @@
         "box": {
          "id": "w2",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -1811,7 +1812,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 300"
+         "text": "deferlow"
         }
        },
        {
@@ -2278,12 +2279,13 @@
       ""
      ],
      "patching_rect": [
-      407.6,
-      284.0,
-      352.6,
-      22.0
+      257.8,
+      299.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/noise%/generates/frames_differ"
+     "text": "test.assert Jamoma/Modular/noise%/generates/frames_differ",
+     "linecount": 2
     }
    },
    {
@@ -2298,8 +2300,8 @@
      ],
      "patching_rect": [
       30.0,
-      334.0,
-      419.8,
+      358.0,
+      127.6,
       22.0
      ],
      "text": "p one_plane_is_grey",
@@ -2691,7 +2693,7 @@
         "box": {
          "id": "w4",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -2702,7 +2704,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 300"
+         "text": "deferlow"
         }
        },
        {
@@ -3229,12 +3231,13 @@
       ""
      ],
      "patching_rect": [
-      430.8,
-      404.0,
-      375.8,
-      22.0
+      257.8,
+      446.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/noise%/generates/one_plane_is_grey"
+     "text": "test.assert Jamoma/Modular/noise%/generates/one_plane_is_grey",
+     "linecount": 2
     }
    },
    {
@@ -3249,8 +3252,8 @@
      ],
      "patching_rect": [
       30.0,
-      454.0,
-      460.4,
+      505.0,
+      167.8,
       22.0
      ],
      "text": "p four_planes_are_coloured",
@@ -3642,7 +3645,7 @@
         "box": {
          "id": "w4",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -3653,7 +3656,7 @@
           74.2,
           22.0
          ],
-         "text": "delay 300"
+         "text": "deferlow"
         }
        },
        {
@@ -4180,12 +4183,13 @@
       ""
      ],
      "patching_rect": [
-      471.4,
-      524.0,
-      416.4,
-      22.0
+      257.8,
+      593.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/noise%/generates/four_planes_are_coloured"
+     "text": "test.assert Jamoma/Modular/noise%/generates/four_planes_are_coloured",
+     "linecount": 2
     }
    },
    {
@@ -4197,7 +4201,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      574.0,
+      652.0,
       103.2,
       22.0
      ],
@@ -4215,8 +4219,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      419.2,
-      130.0,
+      257.8,
+      108.0,
       24.0,
       24.0
      ]
@@ -4233,8 +4237,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      407.6,
-      250.0,
+      257.8,
+      255.0,
       24.0,
       24.0
      ]
@@ -4251,8 +4255,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      430.8,
-      370.0,
+      257.8,
+      402.0,
       24.0,
       24.0
      ]
@@ -4269,8 +4273,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      471.4,
-      490.0,
+      257.8,
+      549.0,
       24.0,
       24.0
      ]

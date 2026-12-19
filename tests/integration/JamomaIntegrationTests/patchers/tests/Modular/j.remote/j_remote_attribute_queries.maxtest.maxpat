@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   938.0
+   553.4,
+   1244.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       503.4,
       20.0
      ],
@@ -45,8 +45,8 @@
       ""
      ],
      "patching_rect": [
-      1000.6,
-      94.0,
+      30.0,
+      1128.0,
       346.8,
       22.0
      ],
@@ -63,8 +63,8 @@
       ""
      ],
      "patching_rect": [
-      1000.6,
       30.0,
+      1064.0,
       62.6,
       22.0
      ],
@@ -79,8 +79,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1000.6,
-      158.0,
+      30.0,
+      1192.0,
       74.2,
       22.0
      ],
@@ -98,7 +98,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -117,8 +117,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      466.2,
+      108.0,
+      48.0,
       22.0
      ],
      "text": "p ask0",
@@ -827,12 +827,13 @@
       ""
      ],
      "patching_rect": [
-      477.2,
-      194.0,
-      422.2,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/address_answers"
+     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/address_answers",
+     "linecount": 2
     }
    },
    {
@@ -847,8 +848,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      448.8,
+      255.0,
+      48.0,
       22.0
      ],
      "text": "p ask1",
@@ -1407,12 +1408,13 @@
       ""
      ],
      "patching_rect": [
-      459.8,
-      314.0,
-      404.8,
-      22.0
+      193.2,
+      343.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/unit_answers"
+     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/unit_answers",
+     "linecount": 2
     }
    },
    {
@@ -1427,8 +1429,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      460.4,
+      402.0,
+      48.0,
       22.0
      ],
      "text": "p ask2",
@@ -1987,12 +1989,13 @@
       ""
      ],
      "patching_rect": [
-      471.4,
-      434.0,
-      416.4,
-      22.0
+      193.2,
+      490.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/active_answers"
+     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/active_answers",
+     "linecount": 2
     }
    },
    {
@@ -2007,8 +2010,8 @@
      ],
      "patching_rect": [
       30.0,
-      484.0,
-      460.4,
+      549.0,
+      48.0,
       22.0
      ],
      "text": "p ask3",
@@ -2567,12 +2570,13 @@
       ""
      ],
      "patching_rect": [
-      471.4,
-      554.0,
-      416.4,
-      22.0
+      193.2,
+      637.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/freeze_answers"
+     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/freeze_answers",
+     "linecount": 2
     }
    },
    {
@@ -2587,8 +2591,8 @@
      ],
      "patching_rect": [
       30.0,
-      604.0,
-      477.8,
+      696.0,
+      48.0,
       22.0
      ],
      "text": "p ask4",
@@ -3147,12 +3151,13 @@
       ""
      ],
      "patching_rect": [
-      488.8,
-      674.0,
-      433.8,
-      22.0
+      193.2,
+      784.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/highlight_answers"
+     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/highlight_answers",
+     "linecount": 2
     }
    },
    {
@@ -3167,8 +3172,8 @@
      ],
      "patching_rect": [
       30.0,
-      724.0,
-      466.2,
+      843.0,
+      48.0,
       22.0
      ],
      "text": "p get",
@@ -3727,12 +3732,13 @@
       ""
      ],
      "patching_rect": [
-      477.2,
-      794.0,
-      422.2,
-      22.0
+      193.2,
+      931.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/get_answers_too"
+     "text": "test.assert Jamoma/Modular/j.remote/attribute_queries/get_answers_too",
+     "linecount": 2
     }
    },
    {
@@ -3744,7 +3750,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      844.0,
+      990.0,
       103.2,
       22.0
      ],
@@ -3762,8 +3768,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      477.2,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -3780,8 +3786,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      459.8,
-      280.0,
+      193.2,
+      299.0,
       24.0,
       24.0
      ]
@@ -3798,8 +3804,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      471.4,
-      400.0,
+      193.2,
+      446.0,
       24.0,
       24.0
      ]
@@ -3816,8 +3822,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      471.4,
-      520.0,
+      193.2,
+      593.0,
       24.0,
       24.0
      ]
@@ -3834,8 +3840,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      488.8,
-      640.0,
+      193.2,
+      740.0,
       24.0,
       24.0
      ]
@@ -3852,8 +3858,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      477.2,
-      760.0,
+      193.2,
+      887.0,
       24.0,
       24.0
      ]

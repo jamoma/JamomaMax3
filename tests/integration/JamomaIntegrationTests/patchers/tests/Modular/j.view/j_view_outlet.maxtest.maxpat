@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   578.0
+   951.2,
+   970.0
   ],
   "boxes": [
    {
@@ -25,8 +25,8 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
-      764.4,
+      20.0,
+      640.0,
       20.0
      ],
      "text": "The left outlet of a view reports its named remotes and the parameters in the view patcher; a remote without a name stays quiet."
@@ -40,8 +40,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2148.2,
-      94.0,
+      30.0,
+      726.0,
       68.4,
       22.0
      ],
@@ -58,8 +58,8 @@
       ""
      ],
      "patching_rect": [
-      2148.2,
       30.0,
+      662.0,
       56.8,
       22.0
      ],
@@ -76,8 +76,8 @@
       ""
      ],
      "patching_rect": [
-      2240.6,
-      94.0,
+      140.0,
+      726.0,
       62.6,
       22.0
      ],
@@ -94,8 +94,8 @@
       ""
      ],
      "patching_rect": [
-      2229.0,
-      30.0,
+      128.4,
+      662.0,
       56.8,
       22.0
      ],
@@ -110,8 +110,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2240.6,
-      158.0,
+      140.0,
+      790.0,
       68.4,
       22.0
      ],
@@ -128,8 +128,8 @@
       ""
      ],
      "patching_rect": [
-      2309.8,
-      30.0,
+      238.4,
+      662.0,
       68.4,
       22.0
      ],
@@ -147,8 +147,8 @@
       ""
      ],
      "patching_rect": [
-      2327.2,
-      94.0,
+      255.8,
+      726.0,
       62.6,
       22.0
      ],
@@ -165,8 +165,8 @@
       ""
      ],
      "patching_rect": [
-      2333.0,
-      158.0,
+      261.6,
+      790.0,
       40.0,
       22.0
      ],
@@ -183,8 +183,8 @@
       ""
      ],
      "patching_rect": [
-      2367.6,
-      222.0,
+      296.2,
+      854.0,
       51.0,
       22.0
      ],
@@ -199,8 +199,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2367.6,
-      286.0,
+      296.2,
+      918.0,
       74.2,
       22.0
      ],
@@ -217,8 +217,8 @@
       ""
      ],
      "patching_rect": [
-      2402.2,
-      30.0,
+      330.8,
+      662.0,
       68.4,
       22.0
      ],
@@ -236,7 +236,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -257,8 +257,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      1567.4,
+      108.0,
+      76.0,
       22.0
      ],
      "text": "p changes",
@@ -1624,12 +1624,13 @@
       ""
      ],
      "patching_rect": [
-      546.1,
-      194.0,
-      399.0,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.view/outlet/a_named_remote_comes_out"
+     "text": "test.assert Jamoma/Modular/j.view/outlet/a_named_remote_comes_out",
+     "linecount": 2
     }
    },
    {
@@ -1642,12 +1643,13 @@
       ""
      ],
      "patching_rect": [
-      1062.3,
-      194.0,
-      451.2,
-      22.0
+      447.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/outlet/a_parameter_of_the_view_comes_out"
+     "text": "test.assert Jamoma/Modular/j.view/outlet/a_parameter_of_the_view_comes_out",
+     "linecount": 3
     }
    },
    {
@@ -1660,12 +1662,13 @@
       ""
      ],
      "patching_rect": [
-      1578.4,
-      194.0,
-      491.8,
-      22.0
+      701.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/outlet/a_named_remote_in_a_subpatcher_comes_out"
+     "text": "test.assert Jamoma/Modular/j.view/outlet/a_named_remote_in_a_subpatcher_comes_out",
+     "linecount": 3
     }
    },
    {
@@ -1680,8 +1683,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      495.2,
+      268.0,
+      57.6,
       22.0
      ],
      "text": "p setting",
@@ -2120,12 +2123,13 @@
       ""
      ],
      "patching_rect": [
-      506.2,
-      314.0,
-      451.2,
-      22.0
+      193.2,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/outlet/a_set_to_a_named_remote_comes_out"
+     "text": "test.assert Jamoma/Modular/j.view/outlet/a_set_to_a_named_remote_comes_out",
+     "linecount": 3
     }
    },
    {
@@ -2140,8 +2144,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      472.0,
+      428.0,
+      48.0,
       22.0
      ],
      "text": "p quiet",
@@ -2609,12 +2613,13 @@
       ""
      ],
      "patching_rect": [
-      483.0,
-      434.0,
-      428.0,
-      22.0
+      193.2,
+      516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.view/outlet/an_unnamed_remote_stays_quiet"
+     "text": "test.assert Jamoma/Modular/j.view/outlet/an_unnamed_remote_stays_quiet",
+     "linecount": 3
     }
    },
    {
@@ -2626,7 +2631,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      484.0,
+      588.0,
       103.2,
       22.0
      ],
@@ -2644,8 +2649,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      546.1,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -2662,8 +2667,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1062.3,
-      160.0,
+      447.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -2680,8 +2685,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1578.4,
-      160.0,
+      701.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -2698,8 +2703,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      506.2,
-      280.0,
+      193.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -2716,8 +2721,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      483.0,
-      400.0,
+      193.2,
+      472.0,
       24.0,
       24.0
      ]

@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   842.8,
+   445.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       410.6,
       20.0
      ],
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1214.8,
       30.0,
+      329.0,
       242.4,
       22.0
      ],
@@ -59,8 +59,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1214.8,
-      94.0,
+      30.0,
+      393.0,
       138.0,
       22.0
      ],
@@ -79,8 +79,8 @@
       ""
      ],
      "patching_rect": [
-      1481.2,
-      30.0,
+      302.4,
+      329.0,
       85.8,
       22.0
      ],
@@ -95,8 +95,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1481.2,
-      94.0,
+      302.4,
+      393.0,
       149.6,
       22.0
      ],
@@ -113,8 +113,8 @@
       ""
      ],
      "patching_rect": [
-      1654.8,
-      94.0,
+      545.8,
+      393.0,
       109.0,
       22.0
      ],
@@ -131,8 +131,8 @@
       ""
      ],
      "patching_rect": [
-      1591.0,
-      30.0,
+      482.0,
+      329.0,
       120.6,
       22.0
      ],
@@ -150,8 +150,8 @@
       ""
      ],
      "patching_rect": [
-      1787.8,
-      94.0,
+      737.0,
+      393.0,
       85.8,
       22.0
      ],
@@ -168,8 +168,8 @@
       ""
      ],
      "patching_rect": [
-      1735.6,
-      30.0,
+      684.8,
+      329.0,
       138.0,
       22.0
      ],
@@ -187,7 +187,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -207,8 +207,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      773.2,
+      108.0,
+      121.6,
       22.0
      ],
      "text": "p create_the_model",
@@ -1064,12 +1064,13 @@
       ""
      ],
      "patching_rect": [
-      407.1,
-      194.0,
-      341.0,
-      22.0
+      211.6,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.model/late/receive_follows"
+     "text": "test.assert Jamoma/Modular/j.model/late/receive_follows",
+     "linecount": 2
     }
    },
    {
@@ -1082,12 +1083,13 @@
       ""
      ],
      "patching_rect": [
-      784.2,
-      194.0,
-      352.6,
-      22.0
+      465.6,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.model/late/parameter_follows"
+     "text": "test.assert Jamoma/Modular/j.model/late/parameter_follows",
+     "linecount": 2
     }
    },
    {
@@ -1099,7 +1101,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -1117,8 +1119,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      407.1,
-      160.0,
+      211.6,
+      152.0,
       24.0,
       24.0
      ]
@@ -1135,8 +1137,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      784.2,
-      160.0,
+      465.6,
+      152.0,
       24.0,
       24.0
      ]

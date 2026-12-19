@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   877.8,
+   522.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       346.8,
       20.0
      ],
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1070.2,
       30.0,
+      342.0,
       80.0,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1174.2,
-      94.0,
+      140.0,
+      406.0,
       364.2,
       22.0
      ],
@@ -80,8 +80,8 @@
       ""
      ],
      "patching_rect": [
-      1174.2,
-      30.0,
+      140.0,
+      342.0,
       120.6,
       22.0
      ],
@@ -96,8 +96,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1174.2,
-      158.0,
+      140.0,
+      470.0,
       132.2,
       22.0
      ],
@@ -117,8 +117,8 @@
       ""
      ],
      "patching_rect": [
-      1562.4,
-      158.0,
+      777.8,
+      470.0,
       80.0,
       22.0
      ],
@@ -138,8 +138,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1562.4,
-      94.0,
+      777.8,
+      406.0,
       40.0,
       22.0
      ]
@@ -155,8 +155,8 @@
       ""
      ],
      "patching_rect": [
-      1318.8,
-      30.0,
+      534.2,
+      342.0,
       103.2,
       22.0
      ],
@@ -175,7 +175,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       56.8,
       22.0
      ],
@@ -194,8 +194,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      512.6,
+      108.0,
+      136.4,
       22.0
      ],
      "text": "p drag_during_a_ramp",
@@ -843,12 +843,13 @@
       ""
      ],
      "patching_rect": [
-      523.6,
-      194.0,
-      468.6,
-      22.0
+      226.4,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.remote/feedback/dragged_value_wins_over_the_ramp"
+     "text": "test.assert Jamoma/Modular/j.remote/feedback/dragged_value_wins_over_the_ramp",
+     "linecount": 3
     }
    },
    {
@@ -860,7 +861,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -878,8 +879,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      523.6,
-      160.0,
+      226.4,
+      152.0,
       24.0,
       24.0
      ]

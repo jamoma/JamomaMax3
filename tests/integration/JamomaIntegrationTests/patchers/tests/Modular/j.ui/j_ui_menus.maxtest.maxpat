@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   698.0
+   985.6,
+   989.0
   ],
   "boxes": [
    {
@@ -25,8 +25,8 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
-      712.2,
+      20.0,
+      640.0,
       20.0
      ],
      "text": "The two menus of the panel's header: the model and its presets (the circle), and what is below the model (the address)."
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1887.2,
       30.0,
+      809.0,
       80.0,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1991.2,
-      94.0,
+      140.0,
+      873.0,
       254.0,
       22.0
      ],
@@ -80,8 +80,8 @@
       ""
      ],
      "patching_rect": [
-      1991.2,
-      30.0,
+      140.0,
+      809.0,
       97.4,
       22.0
      ],
@@ -96,8 +96,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1991.2,
-      158.0,
+      140.0,
+      937.0,
       109.0,
       22.0
      ],
@@ -114,8 +114,8 @@
       ""
      ],
      "patching_rect": [
-      2269.2,
-      94.0,
+      580.6,
+      873.0,
       45.2,
       22.0
      ],
@@ -132,8 +132,8 @@
       ""
      ],
      "patching_rect": [
-      2112.6,
-      30.0,
+      424.0,
+      809.0,
       80.0,
       22.0
      ],
@@ -148,8 +148,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2269.2,
-      158.0,
+      580.6,
+      937.0,
       91.6,
       22.0
      ],
@@ -167,7 +167,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -188,8 +188,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      1393.4,
+      108.0,
+      89.8,
       22.0
      ],
      "text": "p model_menu",
@@ -1260,12 +1260,13 @@
       ""
      ],
      "patching_rect": [
-      488.1,
-      194.0,
-      329.4,
-      22.0
+      227.6,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/menus/lists_the_class"
+     "text": "test.assert Jamoma/Modular/j.ui/menus/lists_the_class",
+     "linecount": 2
     }
    },
    {
@@ -1278,12 +1279,13 @@
       ""
      ],
      "patching_rect": [
-      946.3,
-      194.0,
-      433.8,
-      22.0
+      481.6,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/menus/lists_the_user_defined_parameters"
+     "text": "test.assert Jamoma/Modular/j.ui/menus/lists_the_user_defined_parameters",
+     "linecount": 3
     }
    },
    {
@@ -1296,12 +1298,13 @@
       ""
      ],
      "patching_rect": [
-      1404.4,
-      194.0,
-      404.8,
-      22.0
+      735.6,
+      196.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/menus/lists_the_generic_parameters"
+     "text": "test.assert Jamoma/Modular/j.ui/menus/lists_the_generic_parameters",
+     "linecount": 2
     }
    },
    {
@@ -1317,8 +1320,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      866.0,
+      268.0,
+      91.8,
       22.0
      ],
      "text": "p preset_menu",
@@ -2002,12 +2005,13 @@
       ""
      ],
      "patching_rect": [
-      453.5,
-      314.0,
-      399.0,
-      22.0
+      227.6,
+      356.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/menus/has_the_documentation_items"
+     "text": "test.assert Jamoma/Modular/j.ui/menus/has_the_documentation_items",
+     "linecount": 2
     }
    },
    {
@@ -2020,12 +2024,13 @@
       ""
      ],
      "patching_rect": [
-      877.0,
-      314.0,
-      358.4,
-      22.0
+      481.6,
+      356.0,
+      230.0,
+      35
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/menus/has_the_preset_items"
+     "text": "test.assert Jamoma/Modular/j.ui/menus/has_the_preset_items",
+     "linecount": 2
     }
    },
    {
@@ -2040,8 +2045,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      466.2,
+      415.0,
+      137.6,
       22.0
      ],
      "text": "p choose_a_parameter",
@@ -2480,12 +2485,13 @@
       ""
      ],
      "patching_rect": [
-      477.2,
-      434.0,
-      422.2,
-      22.0
+      227.6,
+      503.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/menus/a_choice_asks_for_the_reference"
+     "text": "test.assert Jamoma/Modular/j.ui/menus/a_choice_asks_for_the_reference",
+     "linecount": 3
     }
    },
    {
@@ -2500,8 +2506,8 @@
      ],
      "patching_rect": [
       30.0,
-      484.0,
-      535.8,
+      575.0,
+      68.2,
       22.0
      ],
      "text": "p initialize",
@@ -2907,12 +2913,13 @@
       ""
      ],
      "patching_rect": [
-      546.8,
-      554.0,
-      491.8,
-      22.0
+      227.6,
+      663.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/menus/initialize_model_state_restores_the_default"
+     "text": "test.assert Jamoma/Modular/j.ui/menus/initialize_model_state_restores_the_default",
+     "linecount": 3
     }
    },
    {
@@ -2924,7 +2931,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      604.0,
+      735.0,
       103.2,
       22.0
      ],
@@ -2942,8 +2949,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      488.1,
-      160.0,
+      227.6,
+      152.0,
       24.0,
       24.0
      ]
@@ -2960,8 +2967,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      946.3,
-      160.0,
+      481.6,
+      152.0,
       24.0,
       24.0
      ]
@@ -2978,8 +2985,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1404.4,
-      160.0,
+      735.6,
+      152.0,
       24.0,
       24.0
      ]
@@ -2996,8 +3003,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      453.5,
-      280.0,
+      227.6,
+      312.0,
       24.0,
       24.0
      ]
@@ -3014,8 +3021,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      877.0,
-      280.0,
+      481.6,
+      312.0,
       24.0,
       24.0
      ]
@@ -3032,8 +3039,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      477.2,
-      400.0,
+      227.6,
+      459.0,
       24.0,
       24.0
      ]
@@ -3050,8 +3057,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      546.8,
-      520.0,
+      227.6,
+      619.0,
       24.0,
       24.0
      ]

@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   818.0
+   1057.0,
+   1162.0
   ],
   "boxes": [
    {
@@ -25,8 +25,8 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
-      770.2,
+      20.0,
+      640.0,
       20.0
      ],
      "text": "The easing function, its parameters and the ramp drive of a parameter, also through j.remote (the help patcher's Ramp/Ease pane)."
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1302.2,
       30.0,
+      982.0,
       80.0,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1406.2,
-      94.0,
+      140.0,
+      1046.0,
       196.0,
       22.0
      ],
@@ -80,8 +80,8 @@
       ""
      ],
      "patching_rect": [
-      1406.2,
-      30.0,
+      140.0,
+      982.0,
       97.4,
       22.0
      ],
@@ -96,8 +96,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1406.2,
-      158.0,
+      140.0,
+      1110.0,
       109.0,
       22.0
      ],
@@ -112,8 +112,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1539.2,
-      158.0,
+      273.0,
+      1110.0,
       103.2,
       22.0
      ],
@@ -133,8 +133,8 @@
       ""
      ],
      "patching_rect": [
-      1626.2,
-      94.0,
+      504.8,
+      1046.0,
       178.6,
       22.0
      ],
@@ -151,8 +151,8 @@
       ""
      ],
      "patching_rect": [
-      1527.6,
-      30.0,
+      406.2,
+      982.0,
       114.8,
       22.0
      ],
@@ -172,8 +172,8 @@
       ""
      ],
      "patching_rect": [
-      1828.8,
-      94.0,
+      875.8,
+      1046.0,
       161.2,
       22.0
      ],
@@ -190,8 +190,8 @@
       ""
      ],
      "patching_rect": [
-      1666.4,
-      30.0,
+      713.4,
+      982.0,
       97.4,
       22.0
      ],
@@ -209,7 +209,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -228,8 +228,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      547.4,
+      108.0,
+      57.8,
       22.0
      ],
      "text": "p choose",
@@ -907,12 +907,13 @@
       ""
      ],
      "patching_rect": [
-      558.4,
-      194.0,
-      503.4,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter/general/easing/a_remote_chooses_the_function"
+     "text": "test.assert Jamoma/Modular/j.parameter/general/easing/a_remote_chooses_the_function",
+     "linecount": 3
     }
    },
    {
@@ -927,8 +928,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      524.2,
+      268.0,
+      48.0,
       22.0
      ],
      "text": "p list",
@@ -1398,12 +1399,13 @@
       ""
      ],
      "patching_rect": [
-      535.2,
-      314.0,
-      480.2,
-      22.0
+      193.2,
+      356.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter/general/easing/the_parameters_are_listed"
+     "text": "test.assert Jamoma/Modular/j.parameter/general/easing/the_parameters_are_listed",
+     "linecount": 3
     }
    },
    {
@@ -1418,8 +1420,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      628.6,
+      428.0,
+      49.8,
       22.0
      ],
      "text": "p width",
@@ -1886,12 +1888,13 @@
       ""
      ],
      "patching_rect": [
-      639.6,
-      434.0,
-      584.6,
-      22.0
+      193.2,
+      516.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter/general/easing/a_parameter_of_the_function_is_set_and_read"
+     "text": "test.assert Jamoma/Modular/j.parameter/general/easing/a_parameter_of_the_function_is_set_and_read",
+     "linecount": 3
     }
    },
    {
@@ -1906,8 +1909,8 @@
      ],
      "patching_rect": [
       30.0,
-      484.0,
-      530.0,
+      588.0,
+      48.0,
       22.0
      ],
      "text": "p drive",
@@ -2465,12 +2468,13 @@
       ""
      ],
      "patching_rect": [
-      541.0,
-      554.0,
-      486.0,
-      22.0
+      193.2,
+      676.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter/general/easing/a_remote_chooses_the_drive"
+     "text": "test.assert Jamoma/Modular/j.parameter/general/easing/a_remote_chooses_the_drive",
+     "linecount": 3
     }
    },
    {
@@ -2485,8 +2489,8 @@
      ],
      "patching_rect": [
       30.0,
-      604.0,
-      617.0,
+      748.0,
+      67.4,
       22.0
      ],
      "text": "p no_ramp",
@@ -2863,12 +2867,13 @@
       ""
      ],
      "patching_rect": [
-      628.0,
-      674.0,
-      573.0,
-      22.0
+      193.2,
+      836.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.parameter/general/easing/without_a_drive_the_target_is_set_at_once"
+     "text": "test.assert Jamoma/Modular/j.parameter/general/easing/without_a_drive_the_target_is_set_at_once",
+     "linecount": 3
     }
    },
    {
@@ -2880,7 +2885,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      724.0,
+      908.0,
       103.2,
       22.0
      ],
@@ -2898,8 +2903,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      558.4,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -2916,8 +2921,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      535.2,
-      280.0,
+      193.2,
+      312.0,
       24.0,
       24.0
      ]
@@ -2934,8 +2939,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      639.6,
-      400.0,
+      193.2,
+      472.0,
       24.0,
       24.0
      ]
@@ -2952,8 +2957,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      541.0,
-      520.0,
+      193.2,
+      632.0,
       24.0,
       24.0
      ]
@@ -2970,8 +2975,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      628.0,
-      640.0,
+      193.2,
+      792.0,
       24.0,
       24.0
      ]

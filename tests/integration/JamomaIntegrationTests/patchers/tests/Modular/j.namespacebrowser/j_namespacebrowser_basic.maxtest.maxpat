@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   582.4,
+   522.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       532.4,
       20.0
      ],
@@ -42,8 +42,8 @@
       ""
      ],
      "patching_rect": [
-      1174.6,
-      94.0,
+      30.0,
+      406.0,
       155.4,
       22.0
      ],
@@ -60,8 +60,8 @@
       ""
      ],
      "patching_rect": [
-      1174.6,
       30.0,
+      342.0,
       62.6,
       22.0
      ],
@@ -76,8 +76,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1174.6,
-      158.0,
+      30.0,
+      470.0,
       68.4,
       22.0
      ],
@@ -95,7 +95,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -114,8 +114,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      564.8,
+      108.0,
+      60.4,
       22.0
      ],
      "text": "p entered",
@@ -792,12 +792,13 @@
       ""
      ],
      "patching_rect": [
-      575.8,
-      194.0,
-      520.8,
-      22.0
+      193.2,
+      196.0,
+      230.0,
+      48
      ],
-     "text": "test.assert Jamoma/Modular/j.namespacebrowser/basic/the_address_in_the_field_comes_out"
+     "text": "test.assert Jamoma/Modular/j.namespacebrowser/basic/the_address_in_the_field_comes_out",
+     "linecount": 3
     }
    },
    {
@@ -809,7 +810,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      268.0,
       103.2,
       22.0
      ],
@@ -827,8 +828,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      575.8,
-      160.0,
+      193.2,
+      152.0,
       24.0,
       24.0
      ]

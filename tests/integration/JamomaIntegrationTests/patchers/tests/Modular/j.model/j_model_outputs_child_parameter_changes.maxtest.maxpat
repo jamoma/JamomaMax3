@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   1189.4,
+   484.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       410.6,
       20.0
      ],
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      3655.0,
       30.0,
+      368.0,
       62.6,
       22.0
      ],
@@ -59,8 +59,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3655.0,
-      94.0,
+      30.0,
+      432.0,
       138.0,
       22.0
      ],
@@ -445,8 +445,8 @@
       ]
      },
      "patching_rect": [
-      3817.0,
-      94.0,
+      273.4,
+      432.0,
       62.6,
       22.0
      ],
@@ -469,8 +469,8 @@
       ""
      ],
      "patching_rect": [
-      3741.6,
-      30.0,
+      198.0,
+      368.0,
       126.4,
       22.0
      ],
@@ -489,7 +489,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       56.8,
       22.0
      ],
@@ -513,8 +513,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      3080.0,
+      108.0,
+      119.4,
       22.0
      ],
      "text": "p change_the_child",
@@ -2033,12 +2033,13 @@
       ""
      ],
      "patching_rect": [
-      540.2,
-      194.0,
-      486.0,
-      22.0
+      209.4,
+      196.0,
+      140.0,
+      74
      ],
-     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/decimal"
+     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/decimal",
+     "linecount": 5
     }
    },
    {
@@ -2051,12 +2052,13 @@
       ""
      ],
      "patching_rect": [
-      1050.3,
-      194.0,
-      486.0,
-      22.0
+      373.4,
+      196.0,
+      140.0,
+      61
      ],
-     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/integer"
+     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/integer",
+     "linecount": 4
     }
    },
    {
@@ -2069,12 +2071,13 @@
       ""
      ],
      "patching_rect": [
-      1560.5,
-      194.0,
-      480.2,
-      22.0
+      537.4,
+      196.0,
+      140.0,
+      61
      ],
-     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/string"
+     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/string",
+     "linecount": 4
     }
    },
    {
@@ -2087,12 +2090,13 @@
       ""
      ],
      "patching_rect": [
-      2070.7,
-      194.0,
-      486.0,
-      22.0
+      701.4,
+      196.0,
+      140.0,
+      61
      ],
-     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/boolean"
+     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/boolean",
+     "linecount": 4
     }
    },
    {
@@ -2105,12 +2109,13 @@
       ""
      ],
      "patching_rect": [
-      2580.8,
-      194.0,
-      474.4,
-      22.0
+      865.4,
+      196.0,
+      140.0,
+      61
      ],
-     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/array"
+     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/array",
+     "linecount": 4
     }
    },
    {
@@ -2123,12 +2128,13 @@
       ""
      ],
      "patching_rect": [
-      3091.0,
-      194.0,
-      486.0,
-      22.0
+      1029.4,
+      196.0,
+      140.0,
+      61
      ],
-     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/generic"
+     "text": "test.assert Jamoma/Modular/j.model/outputs_nested_model_parameter_change/generic",
+     "linecount": 4
     }
    },
    {
@@ -2140,7 +2146,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      294.0,
       103.2,
       22.0
      ],
@@ -2158,8 +2164,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      540.2,
-      160.0,
+      209.4,
+      152.0,
       24.0,
       24.0
      ]
@@ -2176,8 +2182,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1050.3,
-      160.0,
+      373.4,
+      152.0,
       24.0,
       24.0
      ]
@@ -2194,8 +2200,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1560.5,
-      160.0,
+      537.4,
+      152.0,
       24.0,
       24.0
      ]
@@ -2212,8 +2218,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      2070.7,
-      160.0,
+      701.4,
+      152.0,
       24.0,
       24.0
      ]
@@ -2230,8 +2236,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      2580.8,
-      160.0,
+      865.4,
+      152.0,
       24.0,
       24.0
      ]
@@ -2248,8 +2254,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      3091.0,
-      160.0,
+      1029.4,
+      152.0,
       24.0,
       24.0
      ]
