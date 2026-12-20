@@ -12,8 +12,8 @@
 		"rect": [
 			100.0,
 			100.0,
-			1052.0,
-			294.0
+			735.0,
+			382.0
 		],
 		"boxes": [
 			{
@@ -23,7 +23,7 @@
 					"numinlets": 0,
 					"numoutlets": 1,
 					"patching_rect": [
-						658.0,
+						660.0,
 						20.0,
 						30.0,
 						30.0
@@ -40,8 +40,8 @@
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						588.0,
-						20.0,
+						660.0,
+						72.0,
 						55.0,
 						22.0
 					],
@@ -58,8 +58,8 @@
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						332.0,
-						200.0,
+						318.0,
+						232.0,
 						133.0,
 						22.0
 					],
@@ -76,8 +76,8 @@
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						332.0,
-						244.0,
+						318.0,
+						276.0,
 						61.5,
 						22.0
 					],
@@ -94,8 +94,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						408.0,
-						244.0,
+						318.0,
+						332.0,
 						30.0,
 						30.0
 					]
@@ -108,15 +108,16 @@
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						732.0,
-						72.0,
+						396.0,
+						276.0,
 						300.0,
 						36.0
 					],
 					"outlettype": [
 						""
 					],
-					"text": "j.model @description \"Gives a texture as a Jitter matrix\""
+					"text": "j.model @description \"Gives a texture as a Jitter matrix\"",
+					"linecount": 2
 				}
 			},
 			{
@@ -126,8 +127,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						730.0,
-						244.0,
+						392.0,
+						332.0,
 						30.0,
 						30.0
 					]
@@ -141,7 +142,7 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						20.0,
-						72.0,
+						116.0,
 						310.0,
 						49.0
 					],
@@ -160,8 +161,8 @@
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						228.0,
-						156.0,
+						208.0,
+						188.0,
 						87.5,
 						22.0
 					],
@@ -178,8 +179,8 @@
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						334.0,
-						72.0,
+						344.0,
+						116.0,
 						310.0,
 						49.0
 					],
@@ -198,8 +199,8 @@
 					"numinlets": 1,
 					"numoutlets": 1,
 					"patching_rect": [
-						330.0,
-						156.0,
+						310.0,
+						188.0,
 						100.5,
 						22.0
 					],
@@ -234,14 +235,10 @@
 						0
 					],
 					"midpoints": [
-						648.0,
-						60.0,
-						648.0,
-						144.0,
-						448.0,
-						144.0,
-						448.0,
-						188.0
+						670.0,
+						220.0,
+						328.0,
+						220.0
 					]
 				}
 			},

@@ -12,7 +12,7 @@
 		"rect": [
 			100.0,
 			100.0,
-			393.0,
+			381.0,
 			205.0
 		],
 		"openinpresentation": 1,
@@ -102,7 +102,7 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						337.0,
+						336.0,
 						160.0,
 						25.0,
 						25.0
