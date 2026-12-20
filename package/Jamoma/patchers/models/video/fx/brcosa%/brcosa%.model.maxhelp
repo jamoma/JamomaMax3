@@ -13,7 +13,7 @@
 			100.0,
 			100.0,
 			760.0,
-			705.0
+			595
 		],
 		"default_fontsize": 12.0,
 		"default_fontname": "Arial",
@@ -44,105 +44,58 @@
 			},
 			{
 				"box": {
-					"id": "obj-1",
-					"maxclass": "comment",
+					"id": "obj-n",
+					"maxclass": "newobj",
 					"numinlets": 1,
-					"numoutlets": 0,
+					"numoutlets": 2,
 					"patching_rect": [
 						25.0,
-						133.0,
-						640.0,
-						20.0
-					],
-					"text": "Start the toggle to send a picture through."
-				}
-			},
-			{
-				"box": {
-					"id": "obj-2",
-					"maxclass": "toggle",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						25.0,
-						179.0,
-						24.0,
+						141.0,
+						126.1,
 						22.0
 					],
+					"text": "noise%.model noise%",
 					"outlettype": [
+						"",
 						""
 					]
 				}
 			},
 			{
 				"box": {
-					"id": "obj-3",
-					"maxclass": "newobj",
-					"numinlets": 2,
-					"numoutlets": 1,
-					"patching_rect": [
-						25.0,
-						223.0,
-						63.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "qmetro 40"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-4",
+					"id": "obj-p1",
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						25.0,
-						267.0,
-						119.0,
+						351.0,
+						213.0,
+						131.0,
 						22.0
 					],
 					"outlettype": [
 						"",
 						""
 					],
-					"text": "jit.noise 4 char 16 12"
+					"text": "texture2matrix%.model"
 				}
 			},
 			{
 				"box": {
-					"id": "obj-5",
-					"maxclass": "newobj",
+					"id": "obj-p2",
+					"maxclass": "jit.pwindow",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"patching_rect": [
-						25.0,
-						311.0,
-						49.0,
-						22.0
+						351.0,
+						261.0,
+						80.0,
+						60.0
 					],
 					"outlettype": [
 						"",
 						""
-					],
-					"text": "jit.gl.pix"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-6",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						82.0,
-						312.0,
-						220.0,
-						20.0
-					],
-					"text": "a texture to try the model with"
+					]
 				}
 			},
 			{
@@ -153,7 +106,7 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						25.0,
-						361.0,
+						213.0,
 						300.0,
 						70.0
 					],
@@ -175,7 +128,7 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						25.0,
-						461.0,
+						347.0,
 						131.0,
 						22.0
 					],
@@ -194,7 +147,7 @@
 					"numoutlets": 0,
 					"patching_rect": [
 						164.0,
-						462.0,
+						348.0,
 						330.0,
 						20.0
 					],
@@ -209,7 +162,7 @@
 					"numoutlets": 2,
 					"patching_rect": [
 						25.0,
-						505.0,
+						395.0,
 						240.0,
 						180.0
 					],
@@ -221,54 +174,6 @@
 			}
 		],
 		"lines": [
-			{
-				"patchline": {
-					"source": [
-						"obj-2",
-						0
-					],
-					"destination": [
-						"obj-3",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-3",
-						0
-					],
-					"destination": [
-						"obj-4",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-4",
-						0
-					],
-					"destination": [
-						"obj-5",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-5",
-						0
-					],
-					"destination": [
-						"obj-7",
-						0
-					]
-				}
-			},
 			{
 				"patchline": {
 					"source": [
@@ -289,6 +194,42 @@
 					],
 					"destination": [
 						"obj-10",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-n",
+						0
+					],
+					"destination": [
+						"obj-7",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-n",
+						0
+					],
+					"destination": [
+						"obj-p1",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-p1",
+						0
+					],
+					"destination": [
+						"obj-p2",
 						0
 					]
 				}

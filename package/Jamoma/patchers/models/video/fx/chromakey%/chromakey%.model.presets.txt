@@ -4,7 +4,7 @@
 data/active 1
 alphaignore 1
 data/bypass 0
-key/color 0.392157 0.392157 0.392157
+key/color 0. 1. 0.
 fade 0.100000
 key/max 1.000000
 key/min 0.000000
