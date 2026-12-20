@@ -6,7 +6,8 @@
  * @brief j.namespace_menu: a native menu of the namespace, to choose an address from.
  *
  * `j.namespace_menu [input|output]`. `bang` opens the menu at the mouse: the nodes of the namespace in submenus that follow their addresses;
- * for an input parameters and returns, for an output parameters and messages, without an argument all three. The chosen address leaves the left
+ * for an input parameters and returns, for an output parameters and messages, without an argument all three. `@filter video` or `@filter audio`
+ * lists only the ports (`@tags video`; `j.in~` and `j.out~`, which need no tag), whatever the argument; the default `none` lists everything. The chosen address leaves the left
  * outlet; closing the menu in any other way sends nothing. `set <address>` says which item has the tick. For patches and tests, `menu:list`
  * answers every item as `menu:item <address> <ticked>` on the dump outlet and `menu:choose <address>` chooses one without opening the menu.
  */
@@ -43,6 +44,16 @@ public:
     inlet<> input{this, "(bang) open the menu, (set) the ticked address"};  /**< The inlet. */
     outlet<> chosen_out{this, "(symbol) the chosen address"};              /**< Outlet 0. */
     jamoma_max::dump_outlet dump_out{this, "(anything) dump"};             /**< Outlet 1: the dump outlet. */
+
+    /** Which ports are listed: `none` (everything, the default), `video` (what is tagged `video`) or `audio` (`j.in~` and `j.out~`). */
+    attribute<symbol> filter{this, "filter", "none", description{"Lists only the ports of video or audio: none, video or audio."}, setter{MIN_FUNCTION {
+        const std::string wanted = args.empty() ? "" : static_cast<symbol>(args[0]).c_str();
+        if (wanted != "none" && wanted != "video" && wanted != "audio") {
+            cerr << "filter: " << wanted << " is not none, video or audio" << endl;
+            return {symbol("none")};
+        }
+        return args;
+    }}};
 
     /** After construction: registers the dump outlet. */
     message<> setup{this, "setup", MIN_FUNCTION {
@@ -90,7 +101,14 @@ public:
 
 private:
     /** @return The menu as it is now. */
-    std::vector<jamoma::MenuNode> lines() const { return jamoma::namespace_menu(jamoma::Registry::instance().names(), use_); }
+    std::vector<jamoma::MenuNode> lines() { return jamoma::namespace_menu(jamoma::Registry::instance().names(), use_, menu_filter()); }
+
+    /** @return The filter as the attribute says. */
+    jamoma::MenuFilter menu_filter()
+    {
+        const std::string name = static_cast<symbol>(filter.get()).c_str();
+        return name == "video" ? jamoma::MenuFilter::Video : name == "audio" ? jamoma::MenuFilter::Audio : jamoma::MenuFilter::None;
+    }
 
     /** @return The addresses of all items, in the order of the menu. @param lines The menu. */
     static std::vector<std::string> addresses(const std::vector<jamoma::MenuNode>& lines)

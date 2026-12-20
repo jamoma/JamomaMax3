@@ -52,6 +52,21 @@
 			<description>Does what choosing the item of this address does. Nothing happens if the menu has no such item.</description>
 		</method>
 	</methodlist>
+	<attributelist>
+		<attribute name="filter" get="1" set="1" type="symbol" size="1">
+			<digest>Which ports are listed</digest>
+			<description>none (the default) lists everything the use allows. video lists only the nodes tagged video: the j.in and j.out objects marked with <at>tags</at> video. audio lists only j.in~ and j.out~ (audio/in.1, audio/out.L and so on), which need no tag. With video or audio the ports are listed whatever the use is.</description>
+			<attributelist>
+				<attribute name="enumvals" get="1" set="1" type="atom" size="3">
+					<enumlist>
+						<enum name="none"><digest>Everything</digest></enum>
+						<enum name="video"><digest>The ports tagged video</digest></enum>
+						<enum name="audio"><digest>j.in~ and j.out~</digest></enum>
+					</enumlist>
+				</attribute>
+			</attributelist>
+		</attribute>
+	</attributelist>
 	<seealsolist>
 		<seealso name="j.namespace" />
 	</seealsolist>

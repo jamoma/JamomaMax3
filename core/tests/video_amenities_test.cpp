@@ -54,8 +54,8 @@ TEST_CASE("video_amenities_follow_the_ports", "[video]")
     Rig r;
     CHECK(r.has() == std::vector<bool>{false, false, false});
     {
-        const auto in = r.ns.subscribe(Address::parse("/m/data/in.1"), r.in);
-        const auto out = r.ns.subscribe(Address::parse("/m/data/out.1"), r.out);
+        const auto in = r.ns.subscribe(Address::parse("/m/video/in.1"), r.in);
+        const auto out = r.ns.subscribe(Address::parse("/m/video/out.1"), r.out);
         CHECK(r.has() == std::vector<bool>{true, true, true});
         for (const char* name : {"mute", "freeze", "bypass"}) {
             CHECK(r.parameter(name)->type() == jamoma::DataType::Boolean);
@@ -70,7 +70,7 @@ TEST_CASE("video_amenities_follow_the_ports", "[video]")
 TEST_CASE("video_amenities_a_source_has_no_bypass", "[video]")
 {
     Rig r;
-    const auto out = r.ns.subscribe(Address::parse("/m/data/out.1"), r.out);
+    const auto out = r.ns.subscribe(Address::parse("/m/video/out.1"), r.out);
     CHECK(r.has() == std::vector<bool>{true, true, false});
 }
 
@@ -78,7 +78,7 @@ TEST_CASE("video_amenities_a_source_has_no_bypass", "[video]")
 TEST_CASE("video_amenities_an_input_alone_has_all_three", "[video]")
 {
     Rig r;
-    const auto in = r.ns.subscribe(Address::parse("/m/data/in.1"), r.in);
+    const auto in = r.ns.subscribe(Address::parse("/m/video/in.1"), r.in);
     CHECK(r.has() == std::vector<bool>{true, true, true});
 }
 
@@ -87,8 +87,8 @@ TEST_CASE("video_amenities_untagged_ports_make_nothing", "[video]")
 {
     Rig r;
     Data in{jamoma::Service::Return}, out{jamoma::Service::Return};
-    const auto a = r.ns.subscribe(Address::parse("/m/data/in.1"), in);
-    const auto b = r.ns.subscribe(Address::parse("/m/data/out.1"), out);
+    const auto a = r.ns.subscribe(Address::parse("/m/video/in.1"), in);
+    const auto b = r.ns.subscribe(Address::parse("/m/video/out.1"), out);
     CHECK(r.has() == std::vector<bool>{false, false, false});
 }
 
@@ -98,7 +98,7 @@ TEST_CASE("video_amenities_ports_there_already", "[video]")
     jamoma::Namespace ns;
     Data out{jamoma::Service::Return};
     out.set_tags({"video"});
-    const auto sub = ns.subscribe(Address::parse("/m/data/out.1"), out);
+    const auto sub = ns.subscribe(Address::parse("/m/video/out.1"), out);
     VideoAmenities amenities(ns, Address::parse("/m"));
     CHECK(ns.lookup(Address::parse("/m/video/mute")) != nullptr);
 }
@@ -107,8 +107,8 @@ TEST_CASE("video_amenities_ports_there_already", "[video]")
 TEST_CASE("video_amenities_presets_store_and_recall", "[video]")
 {
     Rig r;
-    const auto in = r.ns.subscribe(Address::parse("/m/data/in.1"), r.in);
-    const auto out = r.ns.subscribe(Address::parse("/m/data/out.1"), r.out);
+    const auto in = r.ns.subscribe(Address::parse("/m/video/in.1"), r.in);
+    const auto out = r.ns.subscribe(Address::parse("/m/video/out.1"), r.out);
     jamoma::PresetManager presets(r.ns, Address::parse("/m"));
     r.parameter("mute")->command({1});
     r.parameter("freeze")->command({1});
@@ -128,13 +128,13 @@ TEST_CASE("video_amenities_keep_values_when_made_again", "[video]")
     out.set_tags({"video"});
     VideoAmenities::Levels kept;
     {
-        const auto sub = ns.subscribe(Address::parse("/m/data/out.1"), out);
+        const auto sub = ns.subscribe(Address::parse("/m/video/out.1"), out);
         VideoAmenities first(ns, Address::parse("/m"));
         dynamic_cast<Data*>(ns.lookup(Address::parse("/m/video/freeze"))->object())->command({1});
         kept = first.levels();
     }
     VideoAmenities second(ns, Address::parse("/n"), kept);
-    const auto sub = ns.subscribe(Address::parse("/n/data/out.1"), out);
+    const auto sub = ns.subscribe(Address::parse("/n/video/out.1"), out);
     CHECK(dynamic_cast<Data*>(ns.lookup(Address::parse("/n/video/freeze"))->object())->value().at(0).as_double() == 1.0);
 }
 
@@ -142,9 +142,9 @@ TEST_CASE("video_amenities_keep_values_when_made_again", "[video]")
 TEST_CASE("video_amenities_reach_their_model_only", "[video]")
 {
     Rig r;
-    const auto a = r.ns.subscribe(Address::parse("/n/data/out.1"), r.out);
+    const auto a = r.ns.subscribe(Address::parse("/n/video/out.1"), r.out);
     Data nested{jamoma::Service::Return};
     nested.set_tags({"video"});
-    const auto b = r.ns.subscribe(Address::parse("/m/sub/data/out.1"), nested);
+    const auto b = r.ns.subscribe(Address::parse("/m/sub/video/out.1"), nested);
     CHECK(r.has() == std::vector<bool>{false, false, false});
 }

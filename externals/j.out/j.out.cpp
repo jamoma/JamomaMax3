@@ -5,7 +5,7 @@
  * @file j.out.cpp
  * @brief j.out (data): the way a model sends data out. Values pass through, and the last one is visible in the namespace.
  *
- * The object registers a node `data/out.<instance>` in its model (a `Data` of type generic that holds the last value, so `j.receive` can
+ * The object registers a node `data/out.<instance>` in its model (`video/out.<instance>` with `@tags video`) (a `Data` of type generic that holds the last value, so `j.receive` can
  * follow it). Attributes `mute` (nothing passes), `freeze` (the last value is output again instead of the new one), `mix` and `gain`
  * (stored only: they act on audio, which is not built yet). See docs/inventory/j.in-j.out.md for what is and is not done.
  */
@@ -157,7 +157,8 @@ private:
         subscription_ = jamoma::Subscription();
         const std::string tag = static_cast<symbol>(tags.get()).c_str();
         node_.set_tags(tag.empty() ? std::vector<std::string>{} : std::vector<std::string>{tag}); // `video` gives the model its video/* controls
-        subscription_ = jamoma::Registry::instance().names().subscribe(jamoma::Address::parse(prefix + "/data/out." + instance_), node_);
+        const std::string folder = tag == "video" ? "video" : "data"; // a video port is `video/out.N`, as an audio port is `audio/out`
+        subscription_ = jamoma::Registry::instance().names().subscribe(jamoma::Address::parse(prefix + "/" + folder + "/out." + instance_), node_);
     }
 
     /** Sends a value out of the model unless muted; a frozen output repeats the last value. @param in The incoming value. */

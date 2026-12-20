@@ -23,6 +23,13 @@ enum class MenuUse {
     Output /**< Something to send to: parameters and messages. */
 };
 
+/** Which nodes are listed: the ports of the models that take or give video (by their tag) or audio (by what they are). */
+enum class MenuFilter {
+    None,  /**< Everything (the default). */
+    Video, /**< Only the nodes tagged `video`: the `j.in` and `j.out` marked `@tags video`. */
+    Audio  /**< Only the audio ports: `j.in~` and `j.out~` (`audio/in.1`, `audio/out.L` and so on), which are audio by definition and need no tag. */
+};
+
 /** A line of the menu: an item that can be chosen, or a submenu. */
 struct MenuNode {
     std::string label;              /**< The name shown (with `.n` for an instance). */
@@ -38,8 +45,9 @@ struct MenuNode {
  * alphabetical order (upper and lower case alike), instances of a name in numerical order.
  * @param ns The namespace.
  * @param use What is listed.
+ * @param filter Which ports; `video` needs the tag `video`, `audio` the node to be a `j.in~` or `j.out~`; with a filter the nodes are chosen by the tag alone and `use` makes no difference (the ports are returns, which an output use would hide).
  * @return The lines of the first level.
  */
-JAMOMA_API std::vector<MenuNode> namespace_menu(const Namespace& ns, MenuUse use);
+JAMOMA_API std::vector<MenuNode> namespace_menu(const Namespace& ns, MenuUse use, MenuFilter filter = MenuFilter::None);
 
 } // namespace jamoma

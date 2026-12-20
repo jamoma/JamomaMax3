@@ -63,12 +63,12 @@ struct VideoAmenities::Impl : std::enable_shared_from_this<VideoAmenities::Impl>
     const jamoma::Address model;                /**< The model. */
     Levels kept;                                /**< Values waiting for their control. */
     std::array<Parameter, Count> parameters;    /**< The controls. */
-    Ports inputs;                               /**< The model's `data/in.*`. */
-    Ports outputs;                              /**< The model's `data/out.*`. */
+    Ports inputs;                               /**< The model's `video/in.*`. */
+    Ports outputs;                              /**< The model's `video/out.*`. */
     std::recursive_mutex mutex;                 /**< Guards the ports: they may register from another thread. */
 
     /** @param name `in` or `out`. @return The pattern of the model's ports of that kind. */
-    jamoma::Address pattern(const char* name) const { return jamoma::Address::parse(model.str() + "/data/" + name + ".*"); }
+    jamoma::Address pattern(const char* name) const { return jamoma::Address::parse(model.str() + "/video/" + name + ".*"); }
 
     /** @param ports The ports. @return True if one of them is tagged `video`. */
     static bool any(const Ports& ports)

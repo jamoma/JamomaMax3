@@ -406,6 +406,7 @@ to, and so is a value the function refuses. Choosing a function again starts fro
 
 - Video models process on the GPU: they take a `jit_matrix` or a `jit_gl_texture` and output a `jit_gl_texture`. A patcher that needs the output as a matrix puts `texture2matrix%` after the model.
 - They need an OpenGL context to output anything: a `window%`, one of the video sources, or a `jit.world` in the patch.
+- A `j.in` or `j.out` marked `@tags video` is the node `video/in.N` or `video/out.N` of its model, next to `video/mute` and the others (an audio port is `audio/in`), and not `data/in.N` or `data/out.N`: a `j.receive` of such a port uses `/<model>/video/out.1`.
 - `video/mute`, `video/freeze` and `video/bypass` belong to every model whose ports are marked `@tags video`. Mute outputs one black frame and then nothing, freeze holds the frame that was last output, bypass passes input 1 on unprocessed.
 - `grab%` always outputs textures. Its parameter `output_texture` is kept for old presets and switches nothing.
 - `j.ui` sizes the host of its view or module as the old object did, but only for patchers named `.view` or `.module`: a subpatcher of your own with a `j.ui` in it keeps its window. The patchers do not count as changed by it.

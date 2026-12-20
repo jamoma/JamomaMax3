@@ -20,7 +20,7 @@
 namespace jamoma::video {
 
 /**
- * While a model has a port `data/in.N` or `data/out.N` tagged `video`, makes its parameters `video/mute` and `video/freeze`, and with such an input
+ * While a model has a port `video/in.N` or `video/out.N` (a `j.in` or `j.out` with `@tags video`), makes its parameters `video/mute` and `video/freeze`, and with such an input
  * also `video/bypass`. They are ordinary boolean parameters, tagged `generic`; what they do to the picture is up to the model's patcher. Main thread.
  */
 class JAMOMA_API VideoAmenities {

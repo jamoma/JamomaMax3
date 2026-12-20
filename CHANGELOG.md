@@ -19,6 +19,9 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - The video models `chromakey%` and `keyscreen%` are back, on the GPU.
 - The header of `j.ui` shows mute, freeze and bypass buttons for a video model, and `j.ui` takes the message `freeze`.
 - A model with a `j.in` or `j.out` marked `@tags video` has the parameters `video/mute` and `video/freeze`, and with such an input also `video/bypass`.
+- A `j.in` or `j.out` marked `@tags video` is now the node `video/in.N` or `video/out.N` of its model instead of `data/in.N` or `data/out.N`.
+- `j.namespace_menu` has an attribute `@filter` (`none`, `video` or `audio`; default `none`): `video` lists only the ports marked `@tags video`, `audio` only `j.in~` and `j.out~`.
+- The model menu of `j.ui` lists the names under each heading in alphabetical order.
 - The xy pad of the large `mapper` view follows the colour theme of Max (background, curve and centre lines) instead of a fixed light grey.
   The red position lines are unchanged.
 - Function row of the large `mapper` view: no frames or colons around "Function" and the parameter labels, and no parameter field for functions

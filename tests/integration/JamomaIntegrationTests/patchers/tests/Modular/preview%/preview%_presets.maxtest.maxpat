@@ -666,7 +666,7 @@
           91.6,
           22.0
          ],
-         "text": "sel /brcosa%"
+         "text": "sel /brcosa%/video/out.1"
         }
        },
        {
@@ -720,7 +720,7 @@
           184.4,
           22.0
          ],
-         "text": "j.receive /pv/monitoredModel"
+         "text": "j.receive /pv/monitored_port"
         }
        },
        {

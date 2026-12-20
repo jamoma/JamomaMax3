@@ -91,7 +91,7 @@ When <at>
 				Instance name to subscribe output in the Jamoma model namespace
 			</digest>
 			<description>
-				An argument to <o>j.out</o> sets an instance name to subscribe output in the model namespace. The full address of this node will be <i>&lt;model name&gt;/data/out.&lt;argument&gt;</i>
+				An argument to <o>j.out</o> sets an instance name to subscribe output in the model namespace. The full address of this node will be <i>&lt;model name&gt;/data/out.&lt;argument&gt;</i>, or <i>&lt;model name&gt;/video/out.&lt;argument&gt;</i> with <at>tags</at> video
 				<br />
 				<br />It also sets the name of a <o>j.out</o> to pair with
 			</description>

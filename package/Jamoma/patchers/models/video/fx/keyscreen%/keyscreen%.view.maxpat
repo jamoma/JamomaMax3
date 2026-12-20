@@ -98,7 +98,7 @@
 						157.0,
 						67.0
 					],
-					"text": "ideally, this should be done dynamically by changing the j.receive address (eg with sprintf data/in.%i), but that crashes"
+					"text": "ideally, this should be done dynamically by changing the j.receive address (eg with sprintf video/in.%i), but that crashes"
 				}
 			},
 			{
@@ -120,7 +120,7 @@
 						103.0,
 						19.0
 					],
-					"text": "j.receive data/in.3"
+					"text": "j.receive video/in.3"
 				}
 			},
 			{
@@ -142,7 +142,7 @@
 						103.0,
 						19.0
 					],
-					"text": "j.receive data/in.2"
+					"text": "j.receive video/in.2"
 				}
 			},
 			{
@@ -184,7 +184,7 @@
 						103.0,
 						19.0
 					],
-					"text": "j.receive data/in.1"
+					"text": "j.receive video/in.1"
 				}
 			},
 			{

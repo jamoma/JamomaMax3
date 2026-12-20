@@ -38,6 +38,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cctype>
 #include <cmath>
 #include <cstdint>
 #include <memory>
@@ -1095,7 +1096,7 @@ private:
         return nullptr;
     }
 
-    /** @return The menu of the model's class and of what is below the model, in the order of the old object. */
+    /** @return The menu of the model's class and of what is below the model; the names in each section are in alphabetical order. */
     std::vector<Line> model_lines()
     {
         jamoma::Model* m = model();
@@ -1128,7 +1129,11 @@ private:
         for (const auto& [heading, names] : sections) {
             lines.push_back({"", {}});
             lines.push_back({heading, {}});
-            for (const std::string& name : *names) {
+            std::vector<std::string> sorted = *names; // alphabetical, whatever order the model was built in
+            std::sort(sorted.begin(), sorted.end(), [](const std::string& a, const std::string& b) {
+                return std::lexicographical_compare(a.begin(), a.end(), b.begin(), b.end(), [](unsigned char x, unsigned char y) { return std::tolower(x) < std::tolower(y); });
+            });
+            for (const std::string& name : sorted) {
                 lines.push_back({name, [this, name] { // the inspector of the j.model, and the message out of the outlet for a patch
                     const std::string address = model_ + "/" + name;
                     const std::weak_ptr<int> alive = alive_.weak();

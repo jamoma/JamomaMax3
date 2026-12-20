@@ -131,7 +131,7 @@
 						103.0,
 						22.0
 					],
-					"text": "j.receive data/in.1"
+					"text": "j.receive video/in.1"
 				}
 			},
 			{

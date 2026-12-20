@@ -18,8 +18,8 @@ Input: a 16 x 16 4-plane char matrix of one colour (ARGB 255 200 100 50); "effec
 | One texture into two effects with different brightness | Both outputs are right |
 | Texture through `j.in` and `j.out` in a model; effect inside a model, world outside | Unchanged `jit_gl_texture`; works |
 | Matrix through `j.in` and `j.out` | Unchanged `jit_matrix` |
-| `j.receive /<model>/data/out.1` | Receives the texture message |
-| `j.send` or `j.remote` to `/<model>/data/in.1` | Nothing comes out of the `j.in`, **also for a plain integer**: not about video. Not needed by this milestone |
+| `j.receive /<model>/video/out.1` | Receives the texture message |
+| `j.send` or `j.remote` to `/<model>/video/in.1` | Nothing comes out of the `j.in`, **also for a plain integer**: not about video. Not needed by this milestone |
 | Texture into `jit.matrix @adapt 1` | Synchronous read-back, exact values; ten different frames in one scheduler tick came back right, in order |
 | Texture into `jit.gl.asyncread <world>` | Outputs on every frame the world renders, not once per input: first the framebuffer, then after the texture arrives a black 16 x 16 frame, then the texture, repeatedly |
 

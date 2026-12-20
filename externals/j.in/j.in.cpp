@@ -8,7 +8,7 @@
  * A message that names a parameter or message of the model, or is one of j.model itself (`preset:new` and the like), goes there instead of
  * out of the outlet, as in the old Jamoma; so a model takes such messages in its inlet.
  *
- * The object registers a node `data/in.<instance>` in its model (a `Data` of type generic that holds the last value). Attributes `mute`
+ * The object registers a node `data/in.<instance>` in its model (`video/in.<instance>` with `@tags video`) (a `Data` of type generic that holds the last value). Attributes `mute`
  * (nothing passes) and `bypass` (stored only: the link to the `j.out` of the same instance is not built yet). See
  * docs/inventory/j.in-j.out.md.
  */
@@ -147,7 +147,8 @@ private:
         subscription_ = jamoma::Subscription();
         const std::string tag = static_cast<symbol>(tags.get()).c_str();
         node_.set_tags(tag.empty() ? std::vector<std::string>{} : std::vector<std::string>{tag}); // `video` gives the model its video/* controls
-        subscription_ = jamoma::Registry::instance().names().subscribe(jamoma::Address::parse(prefix + "/data/in." + instance_), node_);
+        const std::string folder = tag == "video" ? "video" : "data"; // a video port is `video/in.N`, as an audio port is `audio/in`
+        subscription_ = jamoma::Registry::instance().names().subscribe(jamoma::Address::parse(prefix + "/" + folder + "/in." + instance_), node_);
     }
 
     /**
