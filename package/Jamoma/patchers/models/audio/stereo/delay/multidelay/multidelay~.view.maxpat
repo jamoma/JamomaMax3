@@ -15,6 +15,19 @@
         "boxes": [
             {
                 "box": {
+                    "id": "obj-35",
+                    "background": 1,
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 300.0, 105.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 300.0, 105.0 ]
+                }
+            },
+            {
+                "box": {
                     "id": "obj-8",
                     "maxclass": "live.text",
                     "mode": 0,
@@ -725,18 +738,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 34.0, 327.0, 23.0, 23.0 ]
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-35",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 105.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 300.0, 105.0 ]
                 }
             }
         ],

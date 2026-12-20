@@ -15,6 +15,19 @@
         "boxes": [
             {
                 "box": {
+                    "background": 1,
+                    "id": "obj-6",
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 150.0, 70.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 150.0, 70.0 ]
+                }
+            },
+            {
+                "box": {
                     "id": "obj-9",
                     "maxclass": "toggle",
                     "numinlets": 1,
@@ -201,19 +214,6 @@
                     "patching_rect": [ 12.0, 167.0, 73.0, 22.0 ],
                     "text": "j.view",
                     "varname": "j.model"
-                }
-            },
-            {
-                "box": {
-                    "background": 1,
-                    "id": "obj-6",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 150.0, 70.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 150.0, 70.0 ]
                 }
             }
         ],

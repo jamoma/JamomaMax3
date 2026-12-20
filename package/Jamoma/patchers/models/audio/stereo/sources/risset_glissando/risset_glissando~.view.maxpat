@@ -37,6 +37,32 @@
 		"boxes": [
 			{
 				"box": {
+					"id": "obj-40",
+					"background": 1,
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						0.0,
+						0.0,
+						300.0,
+						105.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						300.0,
+						105.0
+					],
+					"text": "/no_model_address"
+				}
+			},
+			{
+				"box": {
 					"annotation": "amplitude of output signal 1",
 					"id": "obj-1",
 					"maxclass": "live.meter~",
@@ -655,31 +681,6 @@
 						28.0,
 						28.0
 					]
-				}
-			},
-			{
-				"box": {
-					"id": "obj-40",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						0.0,
-						0.0,
-						300.0,
-						105.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						300.0,
-						105.0
-					],
-					"text": "/no_model_address"
 				}
 			}
 		],

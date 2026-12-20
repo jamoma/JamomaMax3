@@ -37,6 +37,26 @@
 		"boxes": [
 			{
 				"box": {
+					"id": "obj-34",
+					"background": 1,
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						300.0,
+						105.0
+					],
+					"text": "/window%"
+				}
+			},
+			{
+				"box": {
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"frgb": 0.0,
@@ -1319,25 +1339,6 @@
 					],
 					"text": "j.view",
 					"varname": "j.model"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-34",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						300.0,
-						105.0
-					],
-					"text": "/window%"
 				}
 			},
 			{

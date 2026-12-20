@@ -1078,6 +1078,10 @@ def main(argv):
         for b, a in zip(before, after):
             print("%-60s boxes %3d  overlaps %3d>%3d  crossings %3d>%3d  upward %3d>%3d  overlapping segments %d>%d  window %dx%d > %dx%d" % (
                 b[0][:60], b[1], b[2], a[2], b[3], a[3], b[4], a[4], b[7], a[7], b[5], b[6], a[5], a[6]))
+        boxes = [e["box"] for e in data["patcher"].get("boxes", [])]
+        ui = [i for i, b in enumerate(boxes) if b.get("maxclass") == "j.ui" or (b.get("text") or "").startswith("j.ui")]
+        if ui and (ui[0] != 0 or boxes[ui[0]].get("background") != 1):
+            print("   j.ui must have background 1 and be the first box (rule 48), or it covers the controls: it is box %d of %d, background %s" % (ui[0] + 1, len(boxes), boxes[ui[0]].get("background", 0)))
         for name, what, b_, a_ in log:
             if what == "kept":
                 print("   KEPT   %-70s before %s  new would be %s" % (name[:70], b_, a_))

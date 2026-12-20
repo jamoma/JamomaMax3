@@ -14,6 +14,19 @@
         "boxes": [
             {
                 "box": {
+                    "id": "obj-4",
+                    "background": 1,
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
+                }
+            },
+            {
+                "box": {
                     "id": "obj-9",
                     "maxclass": "newobj",
                     "numinlets": 1,
@@ -1956,18 +1969,6 @@
                             "expression": ""
                         }
                     }
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-4",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
                 }
             }
         ],

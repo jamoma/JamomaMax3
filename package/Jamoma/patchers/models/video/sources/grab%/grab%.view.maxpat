@@ -14,6 +14,19 @@
         "boxes": [
             {
                 "box": {
+                    "id": "obj-4",
+                    "background": 1,
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
+                }
+            },
+            {
+                "box": {
                     "id": "obj-8",
                     "maxclass": "live.text",
                     "numinlets": 1,
@@ -474,18 +487,6 @@
                     "patching_rect": [ 332.166626, 382.508606, 56.0, 22.0 ],
                     "presentation": 1,
                     "presentation_rect": [ 28.0, 21.0, 128.0, 22.0 ]
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-4",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
                 }
             }
         ],

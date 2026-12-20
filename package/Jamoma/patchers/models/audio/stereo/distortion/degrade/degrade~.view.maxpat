@@ -37,6 +37,32 @@
 		"boxes": [
 			{
 				"box": {
+					"background": 1,
+					"id": "obj-2",
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						0.0,
+						0.0,
+						150.0,
+						70.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						150.0,
+						70.0
+					],
+					"text": "/deg"
+				}
+			},
+			{
+				"box": {
 					"annotation": "The number of bits that will be retained in each sample - use this for bit crunching effects",
 					"id": "obj-14",
 					"maxclass": "live.dial",
@@ -303,32 +329,6 @@
 						20.0
 					],
 					"text": "j.view"
-				}
-			},
-			{
-				"box": {
-					"background": 1,
-					"id": "obj-2",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						0.0,
-						0.0,
-						150.0,
-						70.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						150.0,
-						70.0
-					],
-					"text": "/deg"
 				}
 			}
 		],

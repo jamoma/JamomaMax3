@@ -15,6 +15,19 @@
         "boxes": [
             {
                 "box": {
+                    "background": 1,
+                    "id": "obj-34",
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
+                }
+            },
+            {
+                "box": {
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-4",
@@ -228,19 +241,6 @@
                     "presentation": 1,
                     "presentation_rect": [ 4.0, 21.0, 178.0, 49.0 ],
                     "viewvisibility": 1
-                }
-            },
-            {
-                "box": {
-                    "background": 1,
-                    "id": "obj-34",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
                 }
             }
         ],

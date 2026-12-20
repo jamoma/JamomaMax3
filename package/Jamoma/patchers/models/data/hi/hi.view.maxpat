@@ -46,6 +46,27 @@
 		"boxes": [
 			{
 				"box": {
+					"fontface": 0,
+					"id": "obj-24",
+					"background": 1,
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						300.0,
+						70.0
+					],
+					"text": "/hi_help"
+				}
+			},
+			{
+				"box": {
 					"annotation": "send output in the low-priority queue",
 					"automation": "Off",
 					"automationon": "On",
@@ -633,26 +654,6 @@
 						24.0
 					],
 					"style": ""
-				}
-			},
-			{
-				"box": {
-					"fontface": 0,
-					"id": "obj-24",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						300.0,
-						70.0
-					],
-					"text": "/hi_help"
 				}
 			}
 		],

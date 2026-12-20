@@ -37,6 +37,33 @@
 		"boxes": [
 			{
 				"box": {
+					"id": "obj-63",
+					"background": 1,
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						0.0,
+						0.0,
+						300.0,
+						140.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						300.0,
+						140.0
+					],
+					"text": "/chromakey%"
+				}
+			},
+			{
+				"box": {
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"frgb": 0.0,
@@ -904,32 +931,6 @@
 						45.0
 					],
 					"varname": "pik"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-63",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"",
-						""
-					],
-					"patching_rect": [
-						0.0,
-						0.0,
-						300.0,
-						140.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						300.0,
-						140.0
-					],
-					"text": "/chromakey%"
 				}
 			},
 			{

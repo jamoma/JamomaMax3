@@ -46,6 +46,27 @@
 		"boxes": [
 			{
 				"box": {
+					"fontface": 0,
+					"id": "obj-2",
+					"background": 1,
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						300.0,
+						70.0
+					],
+					"text": "/no_model_address"
+				}
+			},
+			{
+				"box": {
 					"id": "obj-5",
 					"maxclass": "live.text",
 					"numinlets": 1,
@@ -324,26 +345,6 @@
 						25.0
 					],
 					"style": ""
-				}
-			},
-			{
-				"box": {
-					"fontface": 0,
-					"id": "obj-2",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						300.0,
-						70.0
-					],
-					"text": "/no_model_address"
 				}
 			}
 		],

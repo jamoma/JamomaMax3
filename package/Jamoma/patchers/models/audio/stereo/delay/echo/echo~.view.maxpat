@@ -15,6 +15,19 @@
         "boxes": [
             {
                 "box": {
+                    "background": 1,
+                    "id": "obj-48",
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 300.0, 105.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 300.0, 105.0 ]
+                }
+            },
+            {
+                "box": {
                     "bubble": 1,
                     "bubbleside": 3,
                     "id": "obj-38",
@@ -672,19 +685,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 62.0, 265.59021, 25.0, 25.0 ]
-                }
-            },
-            {
-                "box": {
-                    "background": 1,
-                    "id": "obj-48",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 105.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 300.0, 105.0 ]
                 }
             },
             {

@@ -38,7 +38,8 @@
 					],
 					"outlettype": [
 						""
-					]
+					],
+					"background": 1
 				}
 			},
 			{

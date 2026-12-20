@@ -499,6 +499,8 @@ Blocks are found by structure, not by name: the smallest connected group of boxe
 
 **Rule 47.** **What does not belong to the flow is one subpatcher.** This holds for every patcher. Boxes that no cord joins to the main flow (the largest connected group) are a separate concern: relays between names and addresses, start and stop of the audio, bookkeeping. When they are eight boxes or more together they are **one subpatcher without ports**, named for what they do (`p relays`), not a row of pairs along the bottom. A comment, and an initialiser (its reach is the models of its own level), stay where they are. The flow then has the window to itself: two fixtures that scrolled both ways fit with the section in one box, and the cords that had to run back up to it are gone. Whether so many relays are needed at all is open question 2.
 
+**Rule 48.** **In a view the `j.ui` is in the background.** The `j.ui` has the attribute **Include in Background** (`"background": 1`) and is the **first box** of the patcher (Send to Back). Then every control stands in front of it. A `j.ui` in front of them covers the controls and they no longer react to the mouse (`texture2matrix%.view`, found 20 December 2026: moving the `j.ui` to the back of the box order was not enough, only the attribute made the controls work in Max). The layout tool keeps the order and the attributes of the boxes, so it never fixes this; it only reports it (`layout_style.py --check`).
+
 ## Checks (run by the tool; a failure blocks the commit)
 
 | Check | Pass condition |
@@ -523,6 +525,7 @@ Blocks are found by structure, not by name: the smallest connected group of boxe
 | Grid | all added objects on the `GRID` |
 | Scrolling (tests) | the top level of a test does not extend past its window to the right; a subpatcher does not extend in both directions; a patcher that scrolls has its padding box (rules 39, 41) |
 | Assertion size (tests) | a `test.assert` box is as wide as its longest word (rule 43; set by `tidy_test.py`; a changed test must not have more such boxes than before, a new one none) |
+| `j.ui` at the back | in a view the `j.ui` has `background` 1 and is the first box of the patcher (rule 48; reported by `layout_style.py --check`) |
 | Interface order | the left-to-right order of the `inlet` boxes, and of the `outlet` boxes, of every subpatcher is the same as in the committed version (rule 44; a failure blocks the commit; `straighten.py` accepts a move only if the order is kept) |
 
 Beyond the script, I look at a Max screenshot of one patcher of each kind.

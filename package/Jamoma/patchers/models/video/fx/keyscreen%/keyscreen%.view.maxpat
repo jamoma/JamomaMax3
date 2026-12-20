@@ -37,6 +37,33 @@
 		"boxes": [
 			{
 				"box": {
+					"id": "obj-67",
+					"background": 1,
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						0.0,
+						0.0,
+						300.0,
+						140.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						300.0,
+						140.0
+					],
+					"text": "/noModelAddress"
+				}
+			},
+			{
+				"box": {
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-42",
@@ -1040,32 +1067,6 @@
 					"triangle": 0,
 					"triscale": 0.9,
 					"varname": "tol"
-				}
-			},
-			{
-				"box": {
-					"id": "obj-67",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"",
-						""
-					],
-					"patching_rect": [
-						0.0,
-						0.0,
-						300.0,
-						140.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						300.0,
-						140.0
-					],
-					"text": "/noModelAddress"
 				}
 			}
 		],

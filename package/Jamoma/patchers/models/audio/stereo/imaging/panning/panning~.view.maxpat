@@ -37,6 +37,32 @@
 		"boxes": [
 			{
 				"box": {
+					"background": 1,
+					"id": "obj-34",
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						0.0,
+						-1.0,
+						150.0,
+						70.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						150.0,
+						70.0
+					],
+					"text": "/no_..ess"
+				}
+			},
+			{
+				"box": {
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-24",
@@ -502,32 +528,6 @@
 						20.0
 					],
 					"text": "j.view"
-				}
-			},
-			{
-				"box": {
-					"background": 1,
-					"id": "obj-34",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						0.0,
-						-1.0,
-						150.0,
-						70.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						150.0,
-						70.0
-					],
-					"text": "/no_..ess"
 				}
 			}
 		],

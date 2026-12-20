@@ -12,6 +12,19 @@
         "rect": [ 34.0, 96.0, 798.0, 877.0 ],
         "openinpresentation": 1,
         "boxes": [
+            {
+                "box": {
+                    "background": 1,
+                    "id": "obj-12",
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 300.0, 105.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 450.0, 105.0 ]
+                }
+            },
             {"box": {"id": "obj-214", "maxclass": "textbutton", "text": "\u2a2f", "fontsize": 14.0, "annotation": "Set to none", "hint": "Set to none", "numinlets": 1, "numoutlets": 3, "outlettype": ["", "", "int"], "parameter_enable": 0, "patching_rect": [1004.0, 191.0, 19.0, 19.0], "presentation": 1, "presentation_rect": [222.0, 52.0, 19.0, 19.0]}},
             {"box": {"id": "obj-215", "maxclass": "newobj", "text": "t b b", "fontname": "Arial", "fontsize": 12.0, "numinlets": 1, "numoutlets": 2, "outlettype": ["", ""], "patching_rect": [1004.0, 217.0, 40.0, 22.0]}},
             {"box": {"id": "obj-216", "maxclass": "message", "text": "set none", "fontname": "Arial", "fontsize": 12.0, "numinlets": 2, "numoutlets": 1, "outlettype": [""], "patching_rect": [1049.0, 243.0, 60.0, 22.0]}},
@@ -950,19 +963,6 @@
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 371.0, 56.0, 45.0, 22.0 ],
                     "text": "j.view"
-                }
-            },
-            {
-                "box": {
-                    "background": 1,
-                    "id": "obj-12",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 105.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 450.0, 105.0 ]
                 }
             }
         ],
