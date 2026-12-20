@@ -384,5 +384,44 @@ class ProgressBarTests(unittest.TestCase):
         self.assertEqual(rm.progress_bar(4, 4, 8), "[========]   4/4")
 
 
+class TerminateMaxTests(unittest.TestCase):
+    """terminate_max: a Max that did not quit is stopped, and its recovery files are removed only once it is really gone (it writes them while it shuts down)."""
+
+    def run_it(self, polls_running, kill_works=True):
+        """Runs terminate_max with a Max that stays for `polls_running` checks; returns the log of the calls."""
+        log = []
+        state = {"left": polls_running}
+
+        def running():
+            log.append("running" if state["left"] > 0 else "gone")
+            state["left"] -= 1
+            return state["left"] >= 0
+
+        def kill(force):
+            log.append("kill -9" if force else "kill")
+            if force and kill_works:
+                state["left"] = 0
+
+        rm.terminate_max(running, kill, lambda s: log.append("wait"), lambda: log.append("clear"), wait=3)
+        return log
+
+    def test_the_files_are_removed_after_max_is_gone_not_before(self):
+        log = self.run_it(2)
+        self.assertEqual(log[-1], "clear")
+        self.assertEqual(log[log.index("clear") - 1], "gone")
+        self.assertNotIn("kill -9", log)
+
+    def test_a_max_that_ignores_the_first_kill_is_killed_hard(self):
+        log = self.run_it(10)
+        self.assertIn("kill -9", log)
+        self.assertLess(log.index("kill"), log.index("kill -9"))
+        self.assertEqual(log[-1], "clear")
+
+    def test_nothing_is_killed_if_max_is_already_gone(self):
+        log = self.run_it(0)
+        self.assertNotIn("kill", log)
+        self.assertEqual(log[-1], "clear")
+
+
 if __name__ == "__main__":
     unittest.main()

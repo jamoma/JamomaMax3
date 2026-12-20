@@ -16,8 +16,10 @@ For each batch of tests it writes a small driver patcher that sends ``;test.mast
 (max-test runs them in sequence and records every assertion in an sqlite database), launches Max 9 (on macOS
 through Launch Services), waits for Max's own log to say the run is complete, asks Max to quit through a UDP
 message, and reads the database. A killed Max restores its previous session on the next launch: if Max does not
-quit, the runner on Windows leaves it running, with the links in place, and stops; on macOS it kills Max and
-removes the recovery files.
+quit, the runner on Windows leaves it running, with the links in place, and stops; on macOS it stops Max (first the polite
+signal, a hard one after 15 s) and removes the recovery files once Max is gone. The recovery files are also removed before every
+launch and after every quit: Max writes them while a test that ran out of time is still open, and would reopen that test beside
+the next one, where both answer to the same global sends.
 
 It temporarily links three packages into the Packages folder of Max 9 in Documents (symbolic links, junctions on
 Windows; only those that are not already there, and it removes only what it created): Jamoma (this repository's
@@ -263,10 +265,30 @@ def quit_max() -> bool:
         time.sleep(1)
     if WINDOWS:
         return False
-    subprocess.run(["pkill", "-f", MAX_PROCESS])
-    time.sleep(2)
-    clear_recovery()
+    terminate_max(max_running, lambda force: subprocess.run(["pkill", "-9" if force else "-TERM", "-f", MAX_PROCESS]), time.sleep, clear_recovery)
     return True
+
+
+def terminate_max(running, kill, sleep, clear, wait=15) -> None:
+    """Stops a Max that did not quit, and only then removes its recovery files.
+
+    Max writes its recovery workspace while it shuts down, which with audio running takes seconds: a file removed too early is written again, and the next
+    Max restores the test that was killed beside the next one (both answer to the same global sends, so the next test can fail). First the polite signal,
+    then, if Max is still there after `wait` seconds, a hard one. `running`, `kill(force)`, `sleep(seconds)` and `clear()` are passed in so that this can be tested.
+    """
+    if running():
+        kill(False)
+        for _ in range(wait):
+            if not running():
+                break
+            sleep(1)
+        else:
+            kill(True)
+            for _ in range(wait):
+                if not running():
+                    break
+                sleep(1)
+    clear()
 
 
 def read_log(newer_than: float = 0.0, path=None) -> str:
@@ -369,6 +391,7 @@ def run_batch(names, workdir, per_test_timeout, db_path) -> tuple:
     before = last_test_id(db_path)
     patch = pathlib.Path(workdir) / "driver.maxpat"
     patch.write_text(json.dumps(make_driver(names)), encoding="utf-8")
+    clear_recovery()  # a recovery file that a killed Max wrote late would open the killed test beside this one
     launched = time.time()
     launch(patch)
     deadline = launched + per_test_timeout * len(names) + 15
@@ -381,6 +404,8 @@ def run_batch(names, workdir, per_test_timeout, db_path) -> tuple:
     wait_until_quittable(launched)
     log = read_log(launched)
     stuck = not quit_max()
+    if not stuck:
+        clear_recovery()  # also after a quit that was not a kill: Max writes its workspace while a timed-out test is still open, and would reopen it for the next launch (or for you)
     results = summarize(db_path, before, names)
     if crashed:
         results = {n: (s, d + "; Max exited before the test finished (crash?)") if s != "PASS" else (s, d) for n, (s, d) in results.items()}
