@@ -94,3 +94,11 @@ cords instead of `s`/`r`, `loadbang` > `deferlow` > script, `route done` for `te
 `test.assert`; the old patcher is in git), run it, then pick one audio test, and compare run time and object count.
 Open: whether the OpenGL context is ready without the old `delay 1500`; how to lay out nine wide `test.assert` boxes
 without crossings.
+
+## Windows of help patchers in tests (noted 20 December 2026)
+
+`j_model_open` asserts that the help patcher of a model is **loaded** (its model appears in the namespace), no longer that it has a **visible
+window**. Max's js has no list of windows: `max.frontpatcher.wind` and `next` reach only the windows behind the one with the focus, and on
+Windows a window opened by `fileload` and `vis` does not take the focus (a `front` after `vis` did not change that; measured 20 December 2026,
+10 runs each). A missing `vis` is therefore not caught by that test. A way to ask for the window of a given patcher, for instance an answer from
+`j.model` that says whether the window it opened is visible, would bring the check back.
