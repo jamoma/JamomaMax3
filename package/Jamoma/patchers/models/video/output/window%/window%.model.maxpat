@@ -11,8 +11,8 @@
 		"rect": [
 			562.0,
 			229.0,
-			1063.0,
-			691.15
+			1320.0,
+			520.0
 		],
 		"bglocked": 0,
 		"openinpresentation": 0,
@@ -54,8 +54,8 @@
 						""
 					],
 					"patching_rect": [
-						150.358346,
-						236.85,
+						1020.0,
+						78.0,
 						52.0,
 						21.0
 					],
@@ -79,8 +79,8 @@
 						""
 					],
 					"patching_rect": [
-						224.15,
-						236.85,
+						1084.0,
+						78.0,
 						52.0,
 						21.0
 					],
@@ -102,8 +102,8 @@
 						"bang"
 					],
 					"patching_rect": [
-						150.358346,
-						200.05,
+						1020.0,
+						34.0,
 						83.166656,
 						21.0
 					],
@@ -192,7 +192,7 @@
 										""
 									],
 									"patching_rect": [
-										198.0,
+										210.0,
 										64.0,
 										92.5,
 										22.0
@@ -231,7 +231,7 @@
 										""
 									],
 									"patching_rect": [
-										198.0,
+										210.0,
 										108.0,
 										36.0,
 										22.0
@@ -251,7 +251,7 @@
 										"bang"
 									],
 									"patching_rect": [
-										185.0,
+										196.0,
 										20.0,
 										32.0,
 										22.0
@@ -337,8 +337,8 @@
 						]
 					},
 					"patching_rect": [
-						336.85,
-						8.0,
+						190.0,
+						298.0,
 						100.0,
 						21.0
 					],
@@ -374,7 +374,7 @@
 						"rect": [
 							342.0,
 							434.0,
-							634.0,
+							414.0,
 							354.0
 						],
 						"bglocked": 0,
@@ -417,7 +417,7 @@
 										""
 									],
 									"patching_rect": [
-										564.0,
+										344.0,
 										248.0,
 										50.0,
 										22.0
@@ -434,7 +434,7 @@
 									"numinlets": 1,
 									"numoutlets": 0,
 									"patching_rect": [
-										228.0,
+										30.0,
 										204.0,
 										199.0,
 										60.0
@@ -452,7 +452,7 @@
 									"numoutlets": 0,
 									"patching_rect": [
 										20.0,
-										204.0,
+										116.0,
 										199.0,
 										47.0
 									],
@@ -471,7 +471,7 @@
 										""
 									],
 									"patching_rect": [
-										434.0,
+										250.0,
 										204.0,
 										105.0,
 										22.0
@@ -491,7 +491,7 @@
 										""
 									],
 									"patching_rect": [
-										392.0,
+										228.0,
 										160.0,
 										39.5,
 										22.0
@@ -510,7 +510,7 @@
 										""
 									],
 									"patching_rect": [
-										375.0,
+										228.0,
 										116.0,
 										50.0,
 										22.0
@@ -530,7 +530,7 @@
 										"bang"
 									],
 									"patching_rect": [
-										362.0,
+										214.0,
 										72.0,
 										32.0,
 										22.0
@@ -549,7 +549,7 @@
 										"bang"
 									],
 									"patching_rect": [
-										450.0,
+										292.0,
 										116.0,
 										24.0,
 										22.0
@@ -569,7 +569,7 @@
 										""
 									],
 									"patching_rect": [
-										460.0,
+										292.0,
 										72.0,
 										89.0,
 										22.0
@@ -589,7 +589,7 @@
 										""
 									],
 									"patching_rect": [
-										492.0,
+										262.0,
 										248.0,
 										58.0,
 										35.0
@@ -609,7 +609,7 @@
 										""
 									],
 									"patching_rect": [
-										460.0,
+										292.0,
 										20.0,
 										30.0,
 										30.0
@@ -625,7 +625,7 @@
 									"numinlets": 1,
 									"numoutlets": 0,
 									"patching_rect": [
-										528.0,
+										308.0,
 										304.0,
 										30.0,
 										30.0
@@ -690,18 +690,10 @@
 										1
 									],
 									"midpoints": [
-										556.0,
-										104.0,
-										556.0,
-										148.0,
-										556.0,
-										148.0,
-										556.0,
-										192.0,
-										556.0,
-										192.0,
-										556.0,
-										236.0
+										371.5,
+										236,
+										271.5,
+										236
 									]
 								}
 							},
@@ -792,8 +784,8 @@
 						]
 					},
 					"patching_rect": [
-						363.875,
-						152.9,
+						306.0,
+						298.0,
 						193.0,
 						21.0
 					],
@@ -816,8 +808,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						687.6,
-						47.1,
+						580.0,
+						104.0,
 						150.0,
 						31.0
 					],
@@ -836,8 +828,8 @@
 						""
 					],
 					"patching_rect": [
-						616.10838,
-						200.05,
+						631.0,
+						298.0,
 						103.0,
 						21.0
 					],
@@ -855,8 +847,8 @@
 						""
 					],
 					"patching_rect": [
-						588.7,
-						131.05,
+						550.0,
+						166.0,
 						99.0,
 						21.0
 					],
@@ -874,8 +866,8 @@
 						""
 					],
 					"patching_rect": [
-						399.8125,
-						350.7,
+						997.0,
+						342.0,
 						157.0,
 						21.0
 					],
@@ -894,8 +886,8 @@
 						""
 					],
 					"patching_rect": [
-						442.65,
-						316.2,
+						1170.0,
+						342.0,
 						90.0,
 						21.0
 					],
@@ -913,8 +905,8 @@
 						""
 					],
 					"patching_rect": [
-						399.8125,
-						277.1,
+						997.0,
+						298.0,
 						100.0,
 						21.0
 					],
@@ -933,8 +925,8 @@
 						""
 					],
 					"patching_rect": [
-						588.7,
-						164.975,
+						515.0,
+						298.0,
 						100.0,
 						21.0
 					],
@@ -952,8 +944,8 @@
 						""
 					],
 					"patching_rect": [
-						664.6,
-						257.55,
+						190.0,
+						342.0,
 						65.0,
 						21.0
 					],
@@ -971,8 +963,8 @@
 						""
 					],
 					"patching_rect": [
-						336.85,
-						220.75,
+						670.0,
+						166.0,
 						86.0,
 						21.0
 					],
@@ -995,8 +987,8 @@
 						""
 					],
 					"patching_rect": [
-						336.85,
-						45.95,
+						400.0,
+						34.0,
 						307.0,
 						62.0
 					],
@@ -1027,8 +1019,8 @@
 						"rect": [
 							990.0,
 							199.0,
-							1430.0,
-							193.0
+							1200.0,
+							179.0
 						],
 						"bglocked": 0,
 						"openinpresentation": 0,
@@ -1072,8 +1064,8 @@
 										""
 									],
 									"patching_rect": [
-										708.0,
-										104.0,
+										752.0,
+										92.0,
 										117.0,
 										21.0
 									],
@@ -1087,7 +1079,7 @@
 									"fontname": "Arial",
 									"fontsize": 12.0,
 									"id": "obj-78",
-									"linecount": 2,
+									"linecount": 3,
 									"maxclass": "newobj",
 									"numinlets": 1,
 									"numoutlets": 2,
@@ -1096,7 +1088,7 @@
 										""
 									],
 									"patching_rect": [
-										956.0,
+										752.0,
 										20.0,
 										220.0,
 										49.0
@@ -1117,8 +1109,8 @@
 										""
 									],
 									"patching_rect": [
-										600.0,
-										104.0,
+										986.0,
+										92.0,
 										93.0,
 										21.0
 									],
@@ -1138,8 +1130,8 @@
 										""
 									],
 									"patching_rect": [
-										504.0,
-										104.0,
+										508.0,
+										92.0,
 										81.0,
 										21.0
 									],
@@ -1162,9 +1154,9 @@
 										""
 									],
 									"patching_rect": [
-										648.0,
+										508.0,
 										20.0,
-										300.0,
+										230.0,
 										49.0
 									],
 									"style": "",
@@ -1183,8 +1175,8 @@
 										""
 									],
 									"patching_rect": [
-										366.0,
-										104.0,
+										254.0,
+										92.0,
 										123.0,
 										21.0
 									],
@@ -1206,9 +1198,9 @@
 										""
 									],
 									"patching_rect": [
-										334.0,
+										254.0,
 										20.0,
-										300.0,
+										240.0,
 										49.0
 									],
 									"style": "",
@@ -1222,7 +1214,7 @@
 									"fontname": "Arial",
 									"fontsize": 12.0,
 									"id": "obj-62",
-									"linecount": 2,
+									"linecount": 3,
 									"maxclass": "newobj",
 									"numinlets": 1,
 									"numoutlets": 2,
@@ -1231,7 +1223,7 @@
 										""
 									],
 									"patching_rect": [
-										1190.0,
+										986.0,
 										20.0,
 										220.0,
 										49.0
@@ -1252,8 +1244,8 @@
 										""
 									],
 									"patching_rect": [
-										272.0,
-										104.0,
+										20.0,
+										92.0,
 										79.0,
 										21.0
 									],
@@ -1277,7 +1269,7 @@
 									"patching_rect": [
 										20.0,
 										20.0,
-										300.0,
+										220.0,
 										49.0
 									],
 									"style": "",
@@ -1293,8 +1285,8 @@
 									"numinlets": 1,
 									"numoutlets": 0,
 									"patching_rect": [
-										488.0,
-										148.0,
+										20.0,
+										134.0,
 										25.0,
 										25.0
 									],
@@ -1446,8 +1438,8 @@
 						]
 					},
 					"patching_rect": [
-						75.608336,
-						160.375,
+						935.0,
+						34.0,
 						71.0,
 						23.0
 					],
@@ -1486,7 +1478,7 @@
 							840.0,
 							184.0,
 							1025.0,
-							601.0
+							760.0
 						],
 						"bglocked": 0,
 						"openinpresentation": 0,
@@ -1531,7 +1523,7 @@
 									],
 									"patching_rect": [
 										411.0,
-										448.0,
+										598.0,
 										91.0,
 										21.0
 									],
@@ -1545,7 +1537,7 @@
 									"fontname": "Arial",
 									"fontsize": 12.0,
 									"id": "obj-27",
-									"linecount": 2,
+									"linecount": 3,
 									"maxclass": "newobj",
 									"numinlets": 1,
 									"numoutlets": 2,
@@ -1555,7 +1547,7 @@
 									],
 									"patching_rect": [
 										411.0,
-										401.0,
+										551.0,
 										594.0,
 										33.0
 									],
@@ -1576,7 +1568,7 @@
 									],
 									"patching_rect": [
 										306.0,
-										390.5,
+										540.5,
 										95.0,
 										21.0
 									],
@@ -1599,12 +1591,13 @@
 									],
 									"patching_rect": [
 										306.0,
-										366.0,
+										516.0,
 										692.0,
 										21.0
 									],
 									"style": "",
-									"text": "j.parameter floating @type boolean @default 0 @description \"keep the window always in front of other apps\" @repetitions/filter 1"
+									"text": "j.parameter floating @type boolean @default 0 @description \"keep the window always in front of other apps\" @repetitions/filter 1",
+									"linecount": 3
 								}
 							},
 							{
@@ -1620,7 +1613,7 @@
 									],
 									"patching_rect": [
 										516.0,
-										482.0,
+										632.0,
 										113.0,
 										21.0
 									],
@@ -1634,7 +1627,7 @@
 									"fontname": "Arial",
 									"fontsize": 12.0,
 									"id": "obj-41",
-									"linecount": 2,
+									"linecount": 3,
 									"maxclass": "newobj",
 									"numinlets": 1,
 									"numoutlets": 2,
@@ -1644,7 +1637,7 @@
 									],
 									"patching_rect": [
 										516.0,
-										444.5,
+										594.5,
 										436.0,
 										33.0
 									],
@@ -1665,7 +1658,7 @@
 									],
 									"patching_rect": [
 										287.0,
-										333.5,
+										483.5,
 										80.0,
 										21.0
 									],
@@ -1687,12 +1680,13 @@
 									],
 									"patching_rect": [
 										287.0,
-										308.0,
+										458.0,
 										287.0,
 										21.0
 									],
 									"style": "",
-									"text": "j.message front @description \"bring window to front\""
+									"text": "j.message front @description \"bring window to front\"",
+									"linecount": 3
 								}
 							},
 							{
@@ -1708,7 +1702,7 @@
 									],
 									"patching_rect": [
 										263.5,
-										281.0,
+										431.0,
 										82.0,
 										21.0
 									],
@@ -1722,7 +1716,7 @@
 									"fontname": "Arial",
 									"fontsize": 12.0,
 									"id": "obj-57",
-									"linecount": 2,
+									"linecount": 3,
 									"maxclass": "newobj",
 									"numinlets": 1,
 									"numoutlets": 2,
@@ -1732,7 +1726,7 @@
 									],
 									"patching_rect": [
 										263.5,
-										234.0,
+										384.0,
 										567.0,
 										33.0
 									],
@@ -1749,7 +1743,7 @@
 									"numoutlets": 0,
 									"patching_rect": [
 										19.5,
-										551.0,
+										701.0,
 										25.0,
 										25.0
 									],
@@ -1767,8 +1761,8 @@
 									],
 									"parameter_enable": 0,
 									"patching_rect": [
-										37.5,
-										73.0,
+										130.0,
+										139.0,
 										20.0,
 										20.0
 									],
@@ -1798,7 +1792,7 @@
 										"rect": [
 											25.0,
 											69.0,
-											133.0,
+											127.0,
 											193.0
 										],
 										"bglocked": 0,
@@ -1844,7 +1838,7 @@
 														""
 													],
 													"patching_rect": [
-														28.0,
+														34.0,
 														108.0,
 														57.766541,
 														19.0
@@ -1888,7 +1882,7 @@
 														""
 													],
 													"patching_rect": [
-														88.0,
+														82.0,
 														20.0,
 														25.0,
 														25.0
@@ -1904,7 +1898,7 @@
 													"numinlets": 1,
 													"numoutlets": 0,
 													"patching_rect": [
-														28.0,
+														34.0,
 														148.0,
 														25.0,
 														25.0
@@ -1959,8 +1953,8 @@
 										]
 									},
 									"patching_rect": [
-										77.5,
-										43.0,
+										130.0,
+										95.0,
 										38.0,
 										21.0
 									],
@@ -1988,7 +1982,7 @@
 									],
 									"patching_rect": [
 										167.5,
-										158.0,
+										308.0,
 										77.0,
 										21.0
 									],
@@ -2009,7 +2003,7 @@
 									],
 									"patching_rect": [
 										246.0,
-										201.0,
+										351.0,
 										75.0,
 										21.0
 									],
@@ -2023,7 +2017,7 @@
 									"fontname": "Arial",
 									"fontsize": 12.0,
 									"id": "obj-11",
-									"linecount": 2,
+									"linecount": 3,
 									"maxclass": "newobj",
 									"numinlets": 1,
 									"numoutlets": 2,
@@ -2033,7 +2027,7 @@
 									],
 									"patching_rect": [
 										246.0,
-										162.0,
+										312.0,
 										471.0,
 										35.0
 									],
@@ -2056,12 +2050,13 @@
 									],
 									"patching_rect": [
 										167.5,
-										126.0,
+										276.0,
 										553.0,
 										22.0
 									],
 									"style": "",
-									"text": "j.parameter size @type array @default 320 240 @description \"size of the window\" @repetitions/filter 1"
+									"text": "j.parameter size @type array @default 320 240 @description \"size of the window\" @repetitions/filter 1",
+									"linecount": 3
 								}
 							},
 							{
@@ -2077,14 +2072,15 @@
 										""
 									],
 									"patching_rect": [
-										130.5,
+										130.0,
 										51.0,
 										614.0,
 										21.0
 									],
 									"style": "",
 									"text": "j.parameter fullscreen/shortcut @type integer @description \"ascii reference of the key that toggle fullscreen on/off\"",
-									"varname": "fullscreen[2]"
+									"varname": "fullscreen[2]",
+									"linecount": 3
 								}
 							},
 							{
@@ -2101,7 +2097,7 @@
 									],
 									"patching_rect": [
 										19.5,
-										158.0,
+										308.0,
 										56.0,
 										33.0
 									],
@@ -2122,8 +2118,8 @@
 										""
 									],
 									"patching_rect": [
-										77.5,
-										158.0,
+										130.0,
+										227.0,
 										64.0,
 										33.0
 									],
@@ -2152,7 +2148,8 @@
 									],
 									"style": "",
 									"text": "j.parameter interpolate @type boolean @description \"Interpolate the video output\" @repetitions/filter 1",
-									"varname": "interpolate[1]"
+									"varname": "interpolate[1]",
+									"linecount": 3
 								}
 							},
 							{
@@ -2169,14 +2166,15 @@
 										""
 									],
 									"patching_rect": [
-										77.5,
-										87.0,
+										130.0,
+										183.0,
 										731.0,
 										21.0
 									],
 									"style": "",
 									"text": "j.parameter fullscreen @type boolean @description \"Toggle fullscreen - can be turned on and off with the ESC key.\" @repetitions/filter 1",
-									"varname": "fullscreen[1]"
+									"varname": "fullscreen[1]",
+									"linecount": 3
 								}
 							}
 						],
@@ -2478,8 +2476,8 @@
 						]
 					},
 					"patching_rect": [
-						40.15,
-						74.7,
+						770.0,
+						34.0,
 						67.0,
 						23.0
 					],
@@ -2517,7 +2515,7 @@
 						"rect": [
 							34.0,
 							79.0,
-							968.0,
+							1024.0,
 							221.0
 						],
 						"bglocked": 0,
@@ -2563,7 +2561,7 @@
 										""
 									],
 									"patching_rect": [
-										396.0,
+										500.0,
 										120.0,
 										112.0,
 										33.0
@@ -2585,7 +2583,7 @@
 										"int"
 									],
 									"patching_rect": [
-										312.0,
+										362.0,
 										78.0,
 										32.5,
 										21.0
@@ -2606,7 +2604,7 @@
 										""
 									],
 									"patching_rect": [
-										258.0,
+										362.0,
 										120.0,
 										123.0,
 										21.0
@@ -2628,13 +2626,14 @@
 										""
 									],
 									"patching_rect": [
-										334.0,
+										362.0,
 										20.0,
 										300.0,
 										36.0
 									],
 									"style": "",
-									"text": "j.parameter mousewheel/active @type boolean @description \"active the mouse wheel\""
+									"text": "j.parameter mousewheel/active @type boolean @description \"active the mouse wheel\"",
+									"linecount": 2
 								}
 							},
 							{
@@ -2650,7 +2649,7 @@
 										""
 									],
 									"patching_rect": [
-										160.0,
+										128.0,
 										120.0,
 										83.666687,
 										33.0
@@ -2672,7 +2671,7 @@
 										""
 									],
 									"patching_rect": [
-										698.0,
+										830.0,
 										120.0,
 										99.0,
 										33.0
@@ -2694,7 +2693,7 @@
 										"int"
 									],
 									"patching_rect": [
-										596.0,
+										704.0,
 										78.0,
 										32.5,
 										21.0
@@ -2716,7 +2715,7 @@
 										"int"
 									],
 									"patching_rect": [
-										92.0,
+										20.0,
 										78.0,
 										32.5,
 										21.0
@@ -2737,7 +2736,7 @@
 										""
 									],
 									"patching_rect": [
-										524.0,
+										704.0,
 										120.0,
 										111.0,
 										21.0
@@ -2759,13 +2758,14 @@
 										""
 									],
 									"patching_rect": [
-										648.0,
+										704.0,
 										20.0,
 										300.0,
 										36.0
 									],
 									"style": "",
-									"text": "j.parameter idlemouse/active @type boolean @description \"active the mouse IDLE\""
+									"text": "j.parameter idlemouse/active @type boolean @description \"active the mouse IDLE\"",
+									"linecount": 2
 								}
 							},
 							{
@@ -2780,7 +2780,7 @@
 										""
 									],
 									"patching_rect": [
-										52.0,
+										20.0,
 										120.0,
 										94.0,
 										21.0
@@ -2808,7 +2808,8 @@
 										36.0
 									],
 									"style": "",
-									"text": "j.parameter pickray/active @type boolean @description \"active the mouse\""
+									"text": "j.parameter pickray/active @type boolean @description \"active the mouse\"",
+									"linecount": 2
 								}
 							},
 							{
@@ -2819,7 +2820,7 @@
 									"numinlets": 1,
 									"numoutlets": 0,
 									"patching_rect": [
-										310.0,
+										44.0,
 										176.0,
 										25.0,
 										25.0
@@ -2994,14 +2995,20 @@
 									"source": [
 										"obj-7",
 										0
+									],
+									"midpoints": [
+										713.5,
+										165,
+										53.5,
+										165
 									]
 								}
 							}
 						]
 					},
 					"patching_rect": [
-						58.55,
-						116.1,
+						855.0,
+						34.0,
 						62.0,
 						23.0
 					],
@@ -3030,8 +3037,8 @@
 						""
 					],
 					"patching_rect": [
-						389.4625,
-						432.35,
+						1151.0,
+						430.0,
 						110.0,
 						35.0
 					],
@@ -3047,8 +3054,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						16.0,
-						348.4,
+						770.0,
+						298.0,
 						25.0,
 						25.0
 					],
@@ -3069,8 +3076,8 @@
 						""
 					],
 					"patching_rect": [
-						523.15,
-						402.45,
+						1160.0,
+						34.0,
 						126.0,
 						45.0
 					],
@@ -3092,8 +3099,8 @@
 						""
 					],
 					"patching_rect": [
-						16.0,
-						303.55,
+						770.0,
+						254.0,
 						246.0,
 						21.0
 					],
@@ -3110,8 +3117,8 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						523.15,
-						470.3,
+						1160.0,
+						97.0,
 						25.0,
 						25.0
 					],
@@ -3129,8 +3136,8 @@
 						""
 					],
 					"patching_rect": [
-						16.0,
-						8.0,
+						25.0,
+						34.0,
 						25.0,
 						25.0
 					],
@@ -3150,8 +3157,8 @@
 						""
 					],
 					"patching_rect": [
-						16.0,
-						45.95,
+						25.0,
+						78.0,
 						55.0,
 						21.0
 					],
@@ -3173,8 +3180,8 @@
 						""
 					],
 					"patching_rect": [
-						126.4,
-						571.5,
+						800.0,
+						430.0,
 						89.666672,
 						35.0
 					],
@@ -3196,8 +3203,8 @@
 						""
 					],
 					"patching_rect": [
-						301.775,
-						476.05,
+						1014.0,
+						430.0,
 						120.666672,
 						35.0
 					],
@@ -3219,8 +3226,8 @@
 						""
 					],
 					"patching_rect": [
-						214.0875,
-						523.2,
+						906.0,
+						430.0,
 						91.666672,
 						35.0
 					],
@@ -3244,8 +3251,8 @@
 						""
 					],
 					"patching_rect": [
-						126.4,
-						402.45,
+						800.0,
+						386.0,
 						324.0,
 						22.0
 					],
@@ -3265,8 +3272,8 @@
 						""
 					],
 					"patching_rect": [
-						499.0,
-						372.55,
+						25.0,
+						122.0,
 						61.5,
 						22.0
 					],
@@ -3283,8 +3290,8 @@
 						""
 					],
 					"patching_rect": [
-						614.0,
-						461.45,
+						68.0,
+						166.0,
 						61.5,
 						22.0
 					],
@@ -3302,8 +3309,8 @@
 						""
 					],
 					"patching_rect": [
-						556.5,
-						507.45,
+						360.0,
+						210.0,
 						321.5,
 						22.0
 					],
@@ -3321,8 +3328,8 @@
 						""
 					],
 					"patching_rect": [
-						499.0,
-						564.9499999999999,
+						25.0,
+						210.0,
 						308.5,
 						22.0
 					],
@@ -3339,8 +3346,8 @@
 						""
 					],
 					"patching_rect": [
-						936.0,
-						464.55,
+						400.0,
+						166.0,
 						107.0,
 						22.0
 					],
@@ -3458,12 +3465,6 @@
 					"source": [
 						"obj-37",
 						0
-					],
-					"midpoints": [
-						347.775,
-						289.175,
-						26.925,
-						289.175
 					]
 				}
 			},
@@ -3548,12 +3549,6 @@
 					"source": [
 						"obj-59",
 						0
-					],
-					"midpoints": [
-						69.475,
-						147.15,
-						26.925,
-						147.15
 					]
 				}
 			},
@@ -3568,12 +3563,6 @@
 					"source": [
 						"obj-64",
 						0
-					],
-					"midpoints": [
-						51.075,
-						105.75,
-						26.925,
-						105.75
 					]
 				}
 			},
@@ -3588,12 +3577,6 @@
 					"source": [
 						"obj-66",
 						0
-					],
-					"midpoints": [
-						86.533336,
-						202.35,
-						26.925,
-						202.35
 					]
 				}
 			},
@@ -3622,12 +3605,6 @@
 					"source": [
 						"obj-78",
 						0
-					],
-					"midpoints": [
-						347.775,
-						122.425,
-						691.625,
-						122.425
 					]
 				}
 			},
@@ -3670,12 +3647,6 @@
 					"source": [
 						"obj-9",
 						1
-					],
-					"midpoints": [
-						214.375,
-						337.475,
-						137.325,
-						337.475
 					]
 				}
 			},
@@ -3724,6 +3695,12 @@
 					"destination": [
 						"obj-m11-3",
 						0
+					],
+					"midpoints": [
+						56,
+						155,
+						369.5,
+						155
 					]
 				}
 			},
