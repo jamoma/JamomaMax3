@@ -671,9 +671,9 @@
       ""
      ],
      "patching_rect": [
-      51.5,
+      80.6,
       152.0,
-      434.8,
+      402.2,
       35.5
      ],
      "text": "test.assert Jamoma/Modular/j.model/open/internal_shows_the_model_window",
@@ -1636,7 +1636,7 @@
      "patching_rect": [
       51.5,
       343.0,
-      434.8,
+      398.0,
       35.5
      ],
      "text": "test.assert Jamoma/Modular/j.model/open/help_without_a_file_says_missing",
@@ -1655,10 +1655,11 @@
      "patching_rect": [
       546.3,
       343.0,
-      434.8,
-      22.0
+      310.4,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.model/open/and_posts_an_error"
+     "text": "test.assert Jamoma/Modular/j.model/open/and_posts_an_error",
+     "linecount": 2
     }
    },
    {
@@ -2475,7 +2476,7 @@
       ""
      ],
      "patching_rect": [
-      51.5,
+      56.3,
       490.0,
       434.8,
       35.5
@@ -2496,10 +2497,11 @@
      "patching_rect": [
       546.3,
       490.0,
-      434.8,
-      22.0
+      345.8,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.model/open/and_its_file_is_answered"
+     "text": "test.assert Jamoma/Modular/j.model/open/and_its_file_is_answered",
+     "linecount": 2
     }
    },
    {
@@ -3256,7 +3258,7 @@
      "patching_rect": [
       51.5,
       637.0,
-      434.8,
+      403.2,
       35.5
      ],
      "text": "test.assert Jamoma/Modular/j.model/open/a_model_with_help_gives_no_error",
@@ -3275,7 +3277,7 @@
      "patching_rect": [
       546.3,
       637.0,
-      434.8,
+      432.4,
       35.5
      ],
      "text": "test.assert Jamoma/Modular/j.model/open/the_menu_still_sends_the_message_out",
@@ -3343,7 +3345,7 @@
           ""
          ],
          "patching_rect": [
-          142.0,
+          165.0,
           160.0,
           114.8,
           22.0
@@ -3361,9 +3363,9 @@
           ""
          ],
          "patching_rect": [
-          383.0,
+          378.6,
           336.0,
-          78.0,
+          84.0,
           22.0
          ],
          "text": "int -1"
@@ -3379,7 +3381,7 @@
           ""
          ],
          "patching_rect": [
-          442.0,
+          443.6,
           72.0,
           207.6,
           22.0
@@ -3397,7 +3399,7 @@
           ""
          ],
          "patching_rect": [
-          442.0,
+          443.6,
           116.0,
           40.0,
           22.0
@@ -3415,7 +3417,7 @@
           ""
          ],
          "patching_rect": [
-          383.0,
+          378.6,
           380.0,
           45.2,
           22.0
@@ -3446,7 +3448,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          383.0,
+          378.6,
           424.0,
           30.0,
           30.0
@@ -3480,7 +3482,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          224.0,
+          151.0,
           116.0,
           207.6,
           22.0
@@ -3554,7 +3556,7 @@
          "patching_rect": [
           142.0,
           204.0,
-          50.0,
+          97.0,
           22.0
          ],
          "text": "t b i"
@@ -3572,7 +3574,7 @@
          "patching_rect": [
           142.0,
           248.0,
-          70.0,
+          124.0,
           22.0
          ],
          "text": "onebang 1"
@@ -3774,9 +3776,9 @@
       ""
      ],
      "patching_rect": [
-      51.5,
+      112.4,
       784.0,
-      434.8,
+      358.4,
       35.5
      ],
      "text": "test.assert Jamoma/Modular/j.model/open/the_help_patcher_is_loaded",
@@ -4651,9 +4653,9 @@
       ""
      ],
      "patching_rect": [
-      51.5,
+      76.0,
       975.0,
-      434.8,
+      411.4,
       35.5
      ],
      "text": "test.assert Jamoma/Modular/j.model/open/the_menu_opens_the_model_window",
@@ -4905,7 +4907,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      51.5,
+      80.6,
       108.0,
       24.0,
       24.0
@@ -4959,7 +4961,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      51.5,
+      56.3,
       446.0,
       24.0,
       24.0
@@ -5031,7 +5033,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      51.5,
+      112.4,
       740.0,
       24.0,
       24.0
@@ -5049,7 +5051,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      51.5,
+      76.0,
       931.0,
       24.0,
       24.0
@@ -5088,108 +5090,6 @@
       "boxes": [
        {
         "box": {
-         "id": "rj",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          20.0,
-          74.2,
-          22.0
-         ],
-         "text": "r zzop_js"
-        }
-       },
-       {
-        "box": {
-         "id": "rui",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          851.6,
-          464.0,
-          74.2,
-          22.0
-         ],
-         "text": "r zzop_ui"
-        }
-       },
-       {
-        "box": {
-         "id": "r",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          725.8,
-          20.0,
-          74.2,
-          22.0
-         ],
-         "text": "r zzop_to"
-        }
-       },
-       {
-        "box": {
-         "id": "sui",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          851.6,
-          592.0,
-          103.2,
-          22.0
-         ],
-         "text": "s zzop_from_ui"
-        }
-       },
-       {
-        "box": {
-         "id": "sj",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          20.0,
-          148.0,
-          97.4,
-          22.0
-         ],
-         "text": "s zzop_window"
-        }
-       },
-       {
-        "box": {
-         "id": "se",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          20.0,
-          402.0,
-          91.6,
-          22.0
-         ],
-         "text": "s zzop_error"
-        }
-       },
-       {
-        "box": {
          "id": "jh",
          "maxclass": "newobj",
          "numinlets": 1,
@@ -5199,154 +5099,11 @@
          ],
          "patching_rect": [
           20.0,
-          528.0,
-          254.0,
+          92.0,
+          230.0,
           22.0
          ],
          "text": "js window_titled.js qmetro.model.maxhelp"
-        }
-       },
-       {
-        "box": {
-         "id": "model",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          725.8,
-          84.0,
-          120.6,
-          22.0
-         ],
-         "text": "zzopen.model zzop",
-         "varname": "model"
-        }
-       },
-       {
-        "box": {
-         "id": "q",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          685.2,
-          464.0,
-          126.4,
-          22.0
-         ],
-         "text": "qmetro.model zzopq"
-        }
-       },
-       {
-        "box": {
-         "id": "ui2",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          718.0,
-          114.8,
-          22.0
-         ],
-         "text": "zzopen.view zzop"
-        }
-       },
-       {
-        "box": {
-         "id": "en",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          210.0,
-          97.4,
-          22.0
-         ],
-         "text": "r zzop_listen"
-        }
-       },
-       {
-        "box": {
-         "id": "rui2",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          654.0,
-          80.0,
-          22.0
-         ],
-         "text": "r zzop_ui2"
-        }
-       },
-       {
-        "box": {
-         "id": "sf",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          221.2,
-          782.0,
-          80.0,
-          22.0
-         ],
-         "text": "s zzop_has"
-        }
-       },
-       {
-        "box": {
-         "id": "js",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          84.0,
-          143.8,
-          22.0
-         ],
-         "text": "js window_of.js model"
-        }
-       },
-       {
-        "box": {
-         "id": "ui",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          851.6,
-          528.0,
-          120.6,
-          22.0
-         ],
-         "text": "zzopen.view zzopq"
         }
        },
        {
@@ -5360,47 +5117,11 @@
          ],
          "patching_rect": [
           20.0,
-          464.0,
-          103.2,
+          20.0,
+          89.0,
           22.0
          ],
          "text": "r zzop_helpwin"
-        }
-       },
-       {
-        "box": {
-         "id": "err",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          274.0,
-          51.0,
-          22.0
-         ],
-         "text": "error"
-        }
-       },
-       {
-        "box": {
-         "id": "rf",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          221.19999999999993,
-          654.0,
-          85.8,
-          22.0
-         ],
-         "text": "r zzop_file"
         }
        },
        {
@@ -5412,78 +5133,11 @@
          "outlettype": [],
          "patching_rect": [
           20.0,
-          592.0,
-          114.8,
+          164.0,
+          107.0,
           22.0
          ],
          "text": "s zzop_helpshown"
-        }
-       },
-       {
-        "box": {
-         "id": "p",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          338.0,
-          40.0,
-          22.0
-         ],
-         "text": "t b"
-        }
-       },
-       {
-        "box": {
-         "id": "jf",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          221.2,
-          718.0,
-          375.8,
-          22.0
-         ],
-         "text": "js file_has.js /tmp/jamoma_m7_zzop.html <h1>zzopen.model</h1>"
-        }
-       },
-       {
-        "box": {
-         "id": "back",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          725.8,
-          148.0,
-          85.8,
-          22.0
-         ],
-         "text": "s zzop_from"
-        }
-       },
-       {
-        "box": {
-         "id": "scroll_padding",
-         "maxclass": "comment",
-         "text": "",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "patching_rect": [
-          20.0,
-          824.0,
-          20.0,
-          20.0
-         ]
         }
        },
        {
@@ -5498,9 +5152,9 @@
           ""
          ],
          "patching_rect": [
-          1200.0,
-          40.0,
-          400.0,
+          290.0,
+          20.0,
+          430.0,
           22.0
          ],
          "text": "j.namespace @address / @output children @format list @relative 1 @update 1"
@@ -5516,9 +5170,9 @@
           ""
          ],
          "patching_rect": [
-          1200.0,
-          100.0,
-          180.0,
+          740.0,
+          92.0,
+          114.0,
           22.0
          ],
          "text": "js list_has.js qmetro"
@@ -5534,100 +5188,530 @@
           ""
          ],
          "patching_rect": [
-          1400.0,
-          40.0,
-          120.0,
+          740.0,
+          20.0,
+          92.0,
           22.0
          ],
          "text": "r zzop_helpwait"
         }
+       },
+       {
+        "box": {
+         "id": "p_bookkeeping",
+         "maxclass": "newobj",
+         "text": "p bookkeeping",
+         "numinlets": 0,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          20.0,
+          226.0,
+          87.0,
+          22.0
+         ],
+         "patcher": {
+          "fileversion": 1,
+          "appversion": {
+           "major": 9,
+           "minor": 2,
+           "revision": 2,
+           "architecture": "x64",
+           "modernui": 1
+          },
+          "classnamespace": "box",
+          "rect": [
+           100.0,
+           100.0,
+           1084.6,
+           194.0
+          ],
+          "boxes": [
+           {
+            "box": {
+             "id": "en",
+             "maxclass": "newobj",
+             "numinlets": 0,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              146.0,
+              20.0,
+              97.4,
+              22.0
+             ],
+             "text": "r zzop_listen"
+            }
+           },
+           {
+            "box": {
+             "id": "err",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              178.0,
+              64.0,
+              51.0,
+              22.0
+             ],
+             "text": "error"
+            }
+           },
+           {
+            "box": {
+             "id": "p",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              178.0,
+              108.0,
+              40.0,
+              22.0
+             ],
+             "text": "t b"
+            }
+           },
+           {
+            "box": {
+             "id": "se",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 0,
+             "outlettype": [],
+             "patching_rect": [
+              178.0,
+              152.0,
+              91.6,
+              22.0
+             ],
+             "text": "s zzop_error"
+            }
+           },
+           {
+            "box": {
+             "id": "back",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 0,
+             "outlettype": [],
+             "patching_rect": [
+              808.0,
+              108.0,
+              85.8,
+              22.0
+             ],
+             "text": "s zzop_from"
+            }
+           },
+           {
+            "box": {
+             "id": "model",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              808.0,
+              64.0,
+              120.6,
+              22.0
+             ],
+             "text": "zzopen.model zzop",
+             "varname": "model"
+            }
+           },
+           {
+            "box": {
+             "id": "r",
+             "maxclass": "newobj",
+             "numinlets": 0,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              808.0,
+              20.0,
+              74.2,
+              22.0
+             ],
+             "text": "r zzop_to"
+            }
+           },
+           {
+            "box": {
+             "id": "jf",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              390.0,
+              64.0,
+              375.8,
+              22.0
+             ],
+             "text": "js file_has.js /tmp/jamoma_m7_zzop.html <h1>zzopen.model</h1>"
+            }
+           },
+           {
+            "box": {
+             "id": "rf",
+             "maxclass": "newobj",
+             "numinlets": 0,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              352.0,
+              20.0,
+              85.8,
+              22.0
+             ],
+             "text": "r zzop_file"
+            }
+           },
+           {
+            "box": {
+             "id": "sf",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 0,
+             "outlettype": [],
+             "patching_rect": [
+              390.0,
+              108.0,
+              80.0,
+              22.0
+             ],
+             "text": "s zzop_has"
+            }
+           },
+           {
+            "box": {
+             "id": "js",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              20.0,
+              64.0,
+              143.8,
+              22.0
+             ],
+             "text": "js window_of.js model"
+            }
+           },
+           {
+            "box": {
+             "id": "rj",
+             "maxclass": "newobj",
+             "numinlets": 0,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              20.0,
+              20.0,
+              74.2,
+              22.0
+             ],
+             "text": "r zzop_js"
+            }
+           },
+           {
+            "box": {
+             "id": "sj",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 0,
+             "outlettype": [],
+             "patching_rect": [
+              20.0,
+              108.0,
+              97.4,
+              22.0
+             ],
+             "text": "s zzop_window"
+            }
+           },
+           {
+            "box": {
+             "id": "rui",
+             "maxclass": "newobj",
+             "numinlets": 0,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              942.0,
+              20.0,
+              74.2,
+              22.0
+             ],
+             "text": "r zzop_ui"
+            }
+           },
+           {
+            "box": {
+             "id": "sui",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 0,
+             "outlettype": [],
+             "patching_rect": [
+              942.0,
+              108.0,
+              103.2,
+              22.0
+             ],
+             "text": "s zzop_from_ui"
+            }
+           },
+           {
+            "box": {
+             "id": "ui",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              942.0,
+              64.0,
+              120.6,
+              22.0
+             ],
+             "text": "zzopen.view zzopq"
+            }
+           },
+           {
+            "box": {
+             "id": "rui2",
+             "maxclass": "newobj",
+             "numinlets": 0,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              258.0,
+              20.0,
+              80.0,
+              22.0
+             ],
+             "text": "r zzop_ui2"
+            }
+           },
+           {
+            "box": {
+             "id": "ui2",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              258.0,
+              64.0,
+              114.8,
+              22.0
+             ],
+             "text": "zzopen.view zzop"
+            }
+           },
+           {
+            "box": {
+             "id": "q",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              454.0,
+              20.0,
+              126.4,
+              22.0
+             ],
+             "text": "qmetro.model zzopq"
+            }
+           }
+          ],
+          "lines": [
+           {
+            "patchline": {
+             "source": [
+              "r",
+              0
+             ],
+             "destination": [
+              "model",
+              0
+             ]
+            }
+           },
+           {
+            "patchline": {
+             "source": [
+              "model",
+              0
+             ],
+             "destination": [
+              "back",
+              0
+             ]
+            }
+           },
+           {
+            "patchline": {
+             "source": [
+              "rui",
+              0
+             ],
+             "destination": [
+              "ui",
+              0
+             ]
+            }
+           },
+           {
+            "patchline": {
+             "source": [
+              "rui2",
+              0
+             ],
+             "destination": [
+              "ui2",
+              0
+             ]
+            }
+           },
+           {
+            "patchline": {
+             "source": [
+              "ui",
+              0
+             ],
+             "destination": [
+              "sui",
+              0
+             ]
+            }
+           },
+           {
+            "patchline": {
+             "source": [
+              "rf",
+              0
+             ],
+             "destination": [
+              "jf",
+              0
+             ]
+            }
+           },
+           {
+            "patchline": {
+             "source": [
+              "jf",
+              0
+             ],
+             "destination": [
+              "sf",
+              0
+             ]
+            }
+           },
+           {
+            "patchline": {
+             "source": [
+              "rj",
+              0
+             ],
+             "destination": [
+              "js",
+              0
+             ]
+            }
+           },
+           {
+            "patchline": {
+             "source": [
+              "js",
+              0
+             ],
+             "destination": [
+              "sj",
+              0
+             ]
+            }
+           },
+           {
+            "patchline": {
+             "source": [
+              "en",
+              0
+             ],
+             "destination": [
+              "err",
+              0
+             ]
+            }
+           },
+           {
+            "patchline": {
+             "source": [
+              "err",
+              0
+             ],
+             "destination": [
+              "p",
+              0
+             ]
+            }
+           },
+           {
+            "patchline": {
+             "source": [
+              "p",
+              0
+             ],
+             "destination": [
+              "se",
+              0
+             ]
+            }
+           }
+          ]
+         }
+        }
        }
       ],
       "lines": [
-       {
-        "patchline": {
-         "source": [
-          "r",
-          0
-         ],
-         "destination": [
-          "model",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "model",
-          0
-         ],
-         "destination": [
-          "back",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "rui",
-          0
-         ],
-         "destination": [
-          "ui",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "rui2",
-          0
-         ],
-         "destination": [
-          "ui2",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "ui",
-          0
-         ],
-         "destination": [
-          "sui",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "rf",
-          0
-         ],
-         "destination": [
-          "jf",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "jf",
-          0
-         ],
-         "destination": [
-          "sf",
-          0
-         ]
-        }
-       },
        {
         "patchline": {
          "source": [
@@ -5648,66 +5732,6 @@
          ],
          "destination": [
           "sh",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "rj",
-          0
-         ],
-         "destination": [
-          "js",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "js",
-          0
-         ],
-         "destination": [
-          "sj",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "en",
-          0
-         ],
-         "destination": [
-          "err",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "err",
-          0
-         ],
-         "destination": [
-          "p",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "p",
-          0
-         ],
-         "destination": [
-          "se",
           0
          ]
         }
