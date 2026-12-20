@@ -173,10 +173,39 @@ def changed(argv):
     return result
 
 
+SPLIT_FROM = pathlib.Path(__file__).with_name("split_from.txt")
+
+
+def parse_split_from(text):
+    """{new test: the test it was split from} from lines `new = parent` (paths from the repository root; `#` starts a comment)."""
+    table = {}
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if "=" in line:
+            new, parent = (s.strip() for s in line.split("=", 1))
+            table[new] = parent
+    return table
+
+
+def baseline(rel, old, table, parent_text):
+    """The text a file is compared with: its own earlier version, else the parent it was split from (see split_test.py), else none."""
+    if old is not None:
+        return old
+    return parent_text(table[rel]) if rel in table else None
+
+
 def main(argv):
+    table = parse_split_from(SPLIT_FROM.read_text(encoding="utf-8")) if SPLIT_FROM.exists() else {}
+    base_name = argv[argv.index("--base") + 1] if "--base" in argv else "HEAD"
+
+    def parent_text(rel):
+        shown = git("show", base_name + ":" + rel)
+        return shown.stdout if shown.returncode == 0 else None
+
     failures = 0
     items = [i for i in changed(argv[1:]) if i[0].endswith(SUFFIXES)]
     for rel, now, old in items:
+        old = baseline(rel, old, table, parent_text)
         is_test = rel.endswith(".maxtest.maxpat")
         problem = verdict(None if old is None else totals_of_text(old, is_test, False), totals_of_text(now, is_test))
         if old is not None and not problem:

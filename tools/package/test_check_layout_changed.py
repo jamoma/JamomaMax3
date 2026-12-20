@@ -104,9 +104,6 @@ class LayoutCheckTests(unittest.TestCase):
         self.assertEqual("not a readable patcher", c.verdict(None, c.totals_of_text("{}")))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class FitBeatsStraightTests(unittest.TestCase):
     """Rule 20: a patcher that no longer exceeds its window may have up to FIT_ALLOWANCE more upward cords, never more overlaps or crossings."""
@@ -120,3 +117,27 @@ class FitBeatsStraightTests(unittest.TestCase):
         self.assertIsNone(c.verdict(before, (0, 5, 2, 0, 0, 0)))  # crossings are advisory (decided 20 December 2026): straight cords and flow come first
         self.assertIn("overlaps", c.verdict(before, (1, 4, 2, 0, 0, 0)))
         self.assertIn("overlaps", c.verdict(before, (1, 4, 2, 0, 0, 0)))
+
+
+class SplitFromTests(unittest.TestCase):
+    """A test that was split from another is judged against its parent."""
+
+    TABLE = "# new = parent\nMod/a_two.maxtest.maxpat = Mod/a_one.maxtest.maxpat\n\nMod/a_three.maxtest.maxpat=Mod/a_one.maxtest.maxpat\n"
+
+    def test_the_table_is_read_and_comments_and_blank_lines_are_ignored(self):
+        self.assertEqual(c.parse_split_from(self.TABLE), {"Mod/a_two.maxtest.maxpat": "Mod/a_one.maxtest.maxpat", "Mod/a_three.maxtest.maxpat": "Mod/a_one.maxtest.maxpat"})
+
+    def test_a_new_file_gets_the_text_of_its_parent_as_its_base(self):
+        table = c.parse_split_from(self.TABLE)
+        self.assertEqual(c.baseline("Mod/a_two.maxtest.maxpat", None, table, lambda rel: "PARENT " + rel), "PARENT Mod/a_one.maxtest.maxpat")
+
+    def test_a_file_with_a_base_of_its_own_keeps_it(self):
+        table = c.parse_split_from(self.TABLE)
+        self.assertEqual(c.baseline("Mod/a_two.maxtest.maxpat", "OWN", table, lambda rel: "PARENT"), "OWN")
+
+    def test_a_file_that_is_not_in_the_table_has_no_base(self):
+        self.assertIsNone(c.baseline("Mod/other.maxtest.maxpat", None, {}, lambda rel: "PARENT"))
+
+
+if __name__ == "__main__":
+    unittest.main()
