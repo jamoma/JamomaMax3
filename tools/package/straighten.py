@@ -37,6 +37,11 @@ def diagonals(patcher, by):
     return sum(1 for pl in cords_of(patcher, by) if abs(offset(pl, by)) > 1.0)
 
 
+def port_order(by):
+    """The ids of the inlet boxes and of the outlet boxes, each left to right: Max numbers the ports of a subpatcher by their position."""
+    return tuple(tuple(i for _, i in sorted((b["patching_rect"][0], i) for i, b in by.items() if b.get("maxclass") == kind)) for kind in ("inlet", "outlet"))
+
+
 def move_set(box_id, patcher, by):
     """The box and every box below it that gets all its cords from boxes of the set."""
     cords = cords_of(patcher, by)
@@ -93,6 +98,7 @@ def straighten(patcher):
     start = diagonals(patcher, by)
     before = L.metrics(patcher)
     saved = {i: list(b["patching_rect"]) for i, b in by.items()}
+    ports = port_order(by)
     widen(patcher, by)
     if any(a > b for a, b in zip(L.metrics(patcher), before)):
         for i, r in saved.items():
@@ -117,7 +123,7 @@ def straighten(patcher):
                     continue
                 for i in members:
                     by[i]["patching_rect"][0] = round(by[i]["patching_rect"][0] + dx, 1)
-                better = diagonals(patcher, by) < now and all(a <= b for a, b in zip(L.metrics(patcher), base))
+                better = port_order(by) == ports and diagonals(patcher, by) < now and all(a <= b for a, b in zip(L.metrics(patcher), base))
                 if better:
                     done = True
                     break

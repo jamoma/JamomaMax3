@@ -1261,9 +1261,9 @@
       ""
      ],
      "patching_rect": [
-      264.6,
+      199.4,
       152.0,
-      432.6,
+      442.8,
       35.5
      ],
      "text": "test.assert Jamoma/Modular/alphablend%/blends/second_input_never_fed_is_black",
@@ -2868,7 +2868,7 @@
       ""
      ],
      "patching_rect": [
-      237.6,
+      199.4,
       312.0,
       442.8,
       35.5
@@ -4477,7 +4477,7 @@
      "patching_rect": [
       199.4,
       472.0,
-      404.6,
+      442.8,
       35.5
      ],
      "text": "test.assert Jamoma/Modular/alphablend%/blends/inverse_is_the_second_input",
@@ -5933,13 +5933,12 @@
       ""
      ],
      "patching_rect": [
-      218.0,
+      199.4,
       632.0,
-      300.0,
-      35.5
+      442.8,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/alphablend%/blends/alpha_64",
-     "linecount": 2
+     "text": "test.assert Jamoma/Modular/alphablend%/blends/alpha_64"
     }
    },
    {
@@ -7093,13 +7092,12 @@
       ""
      ],
      "patching_rect": [
-      251.4,
+      199.4,
       779.0,
-      332.4,
-      35.5
+      442.8,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/alphablend%/blends/alpha_64_normal",
-     "linecount": 2
+     "text": "test.assert Jamoma/Modular/alphablend%/blends/alpha_64_normal"
     }
    },
    {
@@ -8104,13 +8102,12 @@
       ""
      ],
      "patching_rect": [
-      296.4,
+      199.4,
       926.0,
-      300.0,
-      35.5
+      442.8,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/alphablend%/blends/alpha_192",
-     "linecount": 2
+     "text": "test.assert Jamoma/Modular/alphablend%/blends/alpha_192"
     }
    },
    {
@@ -9264,13 +9261,12 @@
       ""
      ],
      "patching_rect": [
-      269.4,
+      199.4,
       1073.0,
-      342.2,
-      35.5
+      442.8,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/alphablend%/blends/alpha_192_inverse",
-     "linecount": 2
+     "text": "test.assert Jamoma/Modular/alphablend%/blends/alpha_192_inverse"
     }
    },
    {
@@ -10722,13 +10718,12 @@
       ""
      ],
      "patching_rect": [
-      242.4,
+      199.4,
       1220.0,
-      375.6,
-      35.5
+      442.8,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/alphablend%/blends/second_of_another_size",
-     "linecount": 2
+     "text": "test.assert Jamoma/Modular/alphablend%/blends/second_of_another_size"
     }
    },
    {
@@ -11301,9 +11296,9 @@
       ""
      ],
      "patching_rect": [
-      215.4,
+      199.4,
       1367.0,
-      420.6,
+      442.8,
       35.5
      ],
      "text": "test.assert Jamoma/Modular/alphablend%/blends/second_of_another_size_blends",
@@ -11337,7 +11332,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      264.6,
+      199.4,
       108.0,
       24.0,
       24.0
@@ -11355,7 +11350,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      237.6,
+      199.4,
       268.0,
       24.0,
       24.0
@@ -11391,7 +11386,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      218.0,
+      199.4,
       588.0,
       24.0,
       24.0
@@ -11409,7 +11404,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      251.4,
+      199.4,
       735.0,
       24.0,
       24.0
@@ -11427,7 +11422,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      296.4,
+      199.4,
       882.0,
       24.0,
       24.0
@@ -11445,7 +11440,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      269.4,
+      199.4,
       1029.0,
       24.0,
       24.0
@@ -11463,7 +11458,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      242.4,
+      199.4,
       1176.0,
       24.0,
       24.0
@@ -11481,7 +11476,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      215.4,
+      199.4,
       1323.0,
       24.0,
       24.0

@@ -13,7 +13,7 @@
    34.0,
    96.0,
    1062.2,
-   989.0
+   800.0
   ],
   "boxes": [
    {
@@ -30,300 +30,6 @@
       20.0
      ],
      "text": "A panel that feeds a subpatcher has a button that shows it, titled with the address."
-    }
-   },
-   {
-    "box": {
-     "id": "m",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      809.0,
-      80.0,
-      22.0
-     ],
-     "text": "j.model sw"
-    }
-   },
-   {
-    "box": {
-     "id": "u",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      140.0,
-      873.0,
-      45.2,
-      22.0
-     ],
-     "text": "j.ui"
-    }
-   },
-   {
-    "box": {
-     "id": "u_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      140.0,
-      809.0,
-      103.2,
-      22.0
-     ],
-     "text": "r ui_sub_to_ui"
-    }
-   },
-   {
-    "box": {
-     "id": "u_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      140.0,
-      937.0,
-      114.8,
-      22.0
-     ],
-     "text": "s ui_sub_from_ui"
-    }
-   },
-   {
-    "box": {
-     "id": "u2",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      371.4,
-      873.0,
-      45.2,
-      22.0
-     ],
-     "text": "j.ui"
-    }
-   },
-   {
-    "box": {
-     "id": "u2_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      371.4,
-      809.0,
-      109.0,
-      22.0
-     ],
-     "text": "r ui_sub_to_ui2"
-    }
-   },
-   {
-    "box": {
-     "id": "u2_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      469.6,
-      937.0,
-      120.6,
-      22.0
-     ],
-     "text": "s ui_sub_from_ui2"
-    }
-   },
-   {
-    "box": {
-     "id": "sp",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      278.8,
-      937.0,
-      62.6,
-      22.0
-     ],
-     "text": "p panel",
-     "patcher": {
-      "fileversion": 1,
-      "appversion": {
-       "major": 9,
-       "minor": 2,
-       "revision": 2,
-       "architecture": "x64",
-       "modernui": 1
-      },
-      "classnamespace": "box",
-      "rect": [
-       34.0,
-       96.0,
-       400.0,
-       240.0
-      ],
-      "boxes": [
-       {
-        "box": {
-         "id": "in",
-         "maxclass": "inlet",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          30.0,
-          30.0,
-          40.0,
-          22.0
-         ],
-         "index": 1,
-         "comment": ""
-        }
-       },
-       {
-        "box": {
-         "id": "s",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          30.0,
-          94.0,
-          68.4,
-          22.0
-         ],
-         "text": "s sw_got"
-        }
-       }
-      ],
-      "lines": [
-       {
-        "patchline": {
-         "source": [
-          "in",
-          0
-         ],
-         "destination": [
-          "s",
-          0
-         ]
-        }
-       }
-      ]
-     },
-     "varname": "sp"
-    }
-   },
-   {
-    "box": {
-     "id": "got",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      620.2,
-      809.0,
-      68.4,
-      22.0
-     ],
-     "text": "r sw_got"
-    }
-   },
-   {
-    "box": {
-     "id": "got_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      620.2,
-      873.0,
-      138.0,
-      22.0
-     ],
-     "text": "s ui_sub_from_button"
-    }
-   },
-   {
-    "box": {
-     "id": "js",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      857.8,
-      873.0,
-      184.4,
-      22.0
-     ],
-     "text": "js subwindow_state.js sp /sw"
-    }
-   },
-   {
-    "box": {
-     "id": "js_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      788.2,
-      809.0,
-      103.2,
-      22.0
-     ],
-     "text": "r ui_sub_to_js"
-    }
-   },
-   {
-    "box": {
-     "id": "js_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      857.8,
-      937.0,
-      138.0,
-      22.0
-     ],
-     "text": "s ui_sub_from_window"
     }
    },
    {
@@ -357,7 +63,7 @@
      "patching_rect": [
       30.0,
       108.0,
-      91.2,
+      99.6,
       22.0
      ],
      "text": "p has_a_panel",
@@ -374,8 +80,8 @@
       "rect": [
        34.0,
        96.0,
-       692.4,
-       490.0
+       597.0,
+       430.0
       ],
       "boxes": [
        {
@@ -388,8 +94,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          30.0,
+          20.0,
+          20.0,
           30.0,
           30.0
          ]
@@ -405,8 +111,8 @@
           ""
          ],
          "patching_rect": [
-          362.8,
-          150.0,
+          274.0,
+          72.0,
           114.8,
           22.0
          ],
@@ -424,8 +130,8 @@
           ""
          ],
          "patching_rect": [
-          362.8,
-          190.0,
+          292.0,
+          116.0,
           85.8,
           22.0
          ],
@@ -443,8 +149,8 @@
           ""
          ],
          "patching_rect": [
-          362.8,
-          230.0,
+          228.0,
+          160.0,
           62.6,
           22.0
          ],
@@ -461,8 +167,8 @@
           ""
          ],
          "patching_rect": [
-          362.8,
-          270.0,
+          228.0,
+          204.0,
           40.0,
           22.0
          ],
@@ -479,8 +185,8 @@
           ""
          ],
          "patching_rect": [
-          362.8,
-          310.0,
+          238.0,
+          292.0,
           51.0,
           22.0
          ],
@@ -497,8 +203,8 @@
           ""
          ],
          "patching_rect": [
-          489.6,
-          230.0,
+          404.0,
+          72.0,
           172.8,
           22.0
          ],
@@ -515,8 +221,8 @@
           ""
          ],
          "patching_rect": [
-          489.6,
-          270.0,
+          394.0,
+          116.0,
           40.0,
           22.0
          ],
@@ -531,8 +237,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          30.0,
-          430.0,
+          20.0,
+          380.0,
           30.0,
           30.0
          ]
@@ -546,8 +252,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          362.8,
-          430.0,
+          238.0,
+          380.0,
           30.0,
           30.0
          ]
@@ -564,8 +270,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          70.0,
+          20.0,
+          72.0,
           51.0,
           22.0
          ],
@@ -580,8 +286,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          110.0,
+          104.0,
+          116.0,
           172.8,
           22.0
          ],
@@ -598,8 +304,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          150.0,
+          20.0,
+          116.0,
           68.4,
           22.0
          ],
@@ -616,8 +322,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          190.0,
+          20.0,
+          160.0,
           68.4,
           22.0
          ],
@@ -634,8 +340,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          230.0,
+          20.0,
+          204.0,
           68.4,
           22.0
          ],
@@ -654,8 +360,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          270.0,
+          20.0,
+          248.0,
           62.6,
           22.0
          ],
@@ -670,8 +376,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          350.0,
+          63.6,
+          336.0,
           103.2,
           22.0
          ],
@@ -688,8 +394,8 @@
           ""
          ],
          "patching_rect": [
-          150.0,
-          310.0,
+          63.6,
+          292.0,
           45.2,
           22.0
          ],
@@ -767,6 +473,12 @@
          "destination": [
           "h0_0",
           1
+         ],
+         "midpoints": [
+          404.0,
+          280.0,
+          280.0,
+          280.0
          ]
         }
        },
@@ -916,13 +628,12 @@
       ""
      ],
      "patching_rect": [
-      193.2,
+      86.0,
       196.0,
-      230.0,
-      48
+      556.2,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/subwindow/has_a_panel_when_a_subpatcher_is_connected",
-     "linecount": 3
+     "text": "test.assert Jamoma/Modular/j.ui/subwindow/has_a_panel_when_a_subpatcher_is_connected"
     }
    },
    {
@@ -937,8 +648,8 @@
      ],
      "patching_rect": [
       30.0,
-      268.0,
-      72.6,
+      255.0,
+      75.0,
       22.0
      ],
      "text": "p has_none",
@@ -1041,9 +752,9 @@
           ""
          ],
          "patching_rect": [
-          595.4,
+          634.2,
           190.0,
-          51.0,
+          112.8,
           22.0
          ],
          "text": "int 0"
@@ -1095,7 +806,7 @@
           ""
          ],
          "patching_rect": [
-          595.4,
+          634.2,
           230.0,
           45.2,
           22.0
@@ -1126,7 +837,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          595.4,
+          634.2,
           310.0,
           30.0,
           30.0
@@ -1213,7 +924,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          63.4,
           230.0,
           109.0,
           22.0
@@ -1231,7 +942,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          63.4,
           190.0,
           45.2,
           22.0
@@ -1435,13 +1146,12 @@
       ""
      ],
      "patching_rect": [
-      193.2,
-      356.0,
-      230.0,
-      48
+      86.0,
+      343.0,
+      556.2,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/subwindow/has_none_without_a_subpatcher",
-     "linecount": 3
+     "text": "test.assert Jamoma/Modular/j.ui/subwindow/has_none_without_a_subpatcher"
     }
    },
    {
@@ -1456,8 +1166,8 @@
      ],
      "patching_rect": [
       30.0,
-      428.0,
-      48.0,
+      402.0,
+      88.8,
       22.0
      ],
      "text": "p click",
@@ -1474,8 +1184,8 @@
       "rect": [
        34.0,
        96.0,
-       765.2,
-       450.0
+       600.0,
+       342.0
       ],
       "boxes": [
        {
@@ -1488,8 +1198,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          30.0,
+          20.0,
+          20.0,
           30.0,
           30.0
          ]
@@ -1505,8 +1215,8 @@
           ""
          ],
          "patching_rect": [
-          447.2,
-          190.0,
+          290.0,
+          72.0,
           138.0,
           22.0
          ],
@@ -1524,8 +1234,8 @@
           ""
          ],
          "patching_rect": [
-          447.2,
-          230.0,
+          324.0,
+          116.0,
           80.0,
           22.0
          ],
@@ -1542,8 +1252,8 @@
           ""
          ],
          "patching_rect": [
-          447.2,
-          270.0,
+          266.0,
+          160.0,
           40.0,
           22.0
          ],
@@ -1560,9 +1270,9 @@
           ""
          ],
          "patching_rect": [
-          447.2,
-          310.0,
-          51.0,
+          182.0,
+          248.0,
+          104.0,
           22.0
          ],
          "text": "int 0"
@@ -1578,8 +1288,8 @@
           ""
          ],
          "patching_rect": [
-          597.2,
-          230.0,
+          442.0,
+          72.0,
           138.0,
           22.0
          ],
@@ -1596,8 +1306,8 @@
           ""
          ],
          "patching_rect": [
-          597.2,
-          270.0,
+          442.0,
+          116.0,
           40.0,
           22.0
          ],
@@ -1612,8 +1322,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          30.0,
-          390.0,
+          20.0,
+          292.0,
           30.0,
           30.0
          ]
@@ -1627,8 +1337,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          447.2,
-          390.0,
+          182.0,
+          292.0,
           30.0,
           30.0
          ]
@@ -1646,9 +1356,9 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          70.0,
-          62.6,
+          20.0,
+          72.0,
+          168.0,
           22.0
          ],
          "text": "t b b b"
@@ -1662,8 +1372,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          269.2,
-          110.0,
+          170.0,
+          116.0,
           138.0,
           22.0
          ],
@@ -1678,8 +1388,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          150.0,
+          104.0,
+          160.0,
           103.2,
           22.0
          ],
@@ -1696,8 +1406,8 @@
           ""
          ],
          "patching_rect": [
-          150.0,
-          110.0,
+          104.0,
+          116.0,
           51.0,
           22.0
          ],
@@ -1714,8 +1424,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          190.0,
+          20.0,
+          116.0,
           68.4,
           22.0
          ],
@@ -1732,8 +1442,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          230.0,
+          20.0,
+          160.0,
           68.4,
           22.0
          ],
@@ -1751,9 +1461,9 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          270.0,
-          51.0,
+          20.0,
+          204.0,
+          57.0,
           22.0
          ],
          "text": "t b b"
@@ -1955,13 +1665,12 @@
       ""
      ],
      "patching_rect": [
-      193.2,
-      516.0,
-      230.0,
-      35
+      86.0,
+      490.0,
+      556.2,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/subwindow/a_click_sends_a_bang",
-     "linecount": 2
+     "text": "test.assert Jamoma/Modular/j.ui/subwindow/a_click_sends_a_bang"
     }
    },
    {
@@ -1976,8 +1685,8 @@
      ],
      "patching_rect": [
       30.0,
-      575.0,
-      61.8,
+      549.0,
+      130.2,
       22.0
      ],
      "text": "p window",
@@ -2043,9 +1752,9 @@
           ""
          ],
          "patching_rect": [
-          453.0,
+          520.8,
           150.0,
-          51.0,
+          101.2,
           22.0
          ],
          "text": "int 0"
@@ -2110,7 +1819,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          453.0,
+          520.8,
           230.0,
           30.0,
           30.0
@@ -2162,7 +1871,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          66.8,
           150.0,
           103.2,
           22.0
@@ -2294,13 +2003,13 @@
       ""
      ],
      "patching_rect": [
-      193.2,
-      663.0,
-      230.0,
-      48
+      86.0,
+      637.0,
+      556.2,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/j.ui/subwindow/a_click_shows_the_subpatcher_with_the_address_as_title",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -2312,7 +2021,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      735.0,
+      696.0,
       103.2,
       22.0
      ],
@@ -2330,7 +2039,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
+      86.0,
       152.0,
       24.0,
       24.0
@@ -2348,8 +2057,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
-      312.0,
+      86.0,
+      299.0,
       24.0,
       24.0
      ]
@@ -2366,8 +2075,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
-      472.0,
+      86.0,
+      446.0,
       24.0,
       24.0
      ]
@@ -2384,111 +2093,441 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
-      619.0,
+      86.0,
+      593.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      762.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       905.6,
+       150.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "u_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          130.0,
+          20.0,
+          103.2,
+          22.0
+         ],
+         "text": "r ui_sub_to_ui"
+        }
+       },
+       {
+        "box": {
+         "id": "js",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          701.2,
+          64.0,
+          184.4,
+          22.0
+         ],
+         "text": "js subwindow_state.js sp /sw"
+        }
+       },
+       {
+        "box": {
+         "id": "u_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          130.0,
+          108.0,
+          114.8,
+          22.0
+         ],
+         "text": "s ui_sub_from_ui"
+        }
+       },
+       {
+        "box": {
+         "id": "u",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          130.0,
+          64.0,
+          45.2,
+          22.0
+         ],
+         "text": "j.ui"
+        }
+       },
+       {
+        "box": {
+         "id": "u2_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          362.6,
+          108.0,
+          120.6,
+          22.0
+         ],
+         "text": "s ui_sub_from_ui2"
+        }
+       },
+       {
+        "box": {
+         "id": "m",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          70.0,
+          22.0
+         ],
+         "text": "j.model sw"
+        }
+       },
+       {
+        "box": {
+         "id": "got",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          525.2,
+          20.0,
+          68.4,
+          22.0
+         ],
+         "text": "r sw_got"
+        }
+       },
+       {
+        "box": {
+         "id": "sp",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          260.0,
+          108.0,
+          62.6,
+          22.0
+         ],
+         "text": "p panel",
+         "patcher": {
+          "fileversion": 1,
+          "appversion": {
+           "major": 9,
+           "minor": 2,
+           "revision": 2,
+           "architecture": "x64",
+           "modernui": 1
+          },
+          "classnamespace": "box",
+          "rect": [
+           34.0,
+           96.0,
+           108.0,
+           106.0
+          ],
+          "boxes": [
+           {
+            "box": {
+             "id": "in",
+             "maxclass": "inlet",
+             "numinlets": 0,
+             "numoutlets": 1,
+             "outlettype": [
+              ""
+             ],
+             "patching_rect": [
+              20.0,
+              20.0,
+              40.0,
+              22.0
+             ],
+             "index": 1,
+             "comment": ""
+            }
+           },
+           {
+            "box": {
+             "id": "s",
+             "maxclass": "newobj",
+             "numinlets": 1,
+             "numoutlets": 0,
+             "outlettype": [],
+             "patching_rect": [
+              20.0,
+              64.0,
+              68.4,
+              22.0
+             ],
+             "text": "s sw_got"
+            }
+           }
+          ],
+          "lines": [
+           {
+            "patchline": {
+             "source": [
+              "in",
+              0
+             ],
+             "destination": [
+              "s",
+              0
+             ]
+            }
+           }
+          ]
+         },
+         "varname": "sp"
+        }
+       },
+       {
+        "box": {
+         "id": "u2",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          362.6,
+          64.0,
+          45.2,
+          22.0
+         ],
+         "text": "j.ui"
+        }
+       },
+       {
+        "box": {
+         "id": "u2_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          362.6,
+          20.0,
+          109.0,
+          22.0
+         ],
+         "text": "r ui_sub_to_ui2"
+        }
+       },
+       {
+        "box": {
+         "id": "js_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          701.2,
+          108.0,
+          138.0,
+          22.0
+         ],
+         "text": "s ui_sub_from_window"
+        }
+       },
+       {
+        "box": {
+         "id": "got_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          525.2,
+          64.0,
+          138.0,
+          22.0
+         ],
+         "text": "s ui_sub_from_button"
+        }
+       },
+       {
+        "box": {
+         "id": "js_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          701.2,
+          20.0,
+          103.2,
+          22.0
+         ],
+         "text": "r ui_sub_to_js"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "u_r0",
+          0
+         ],
+         "destination": [
+          "u",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "u",
+          0
+         ],
+         "destination": [
+          "u_s0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "u2_r0",
+          0
+         ],
+         "destination": [
+          "u2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "u2",
+          0
+         ],
+         "destination": [
+          "u2_s0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "u",
+          0
+         ],
+         "destination": [
+          "sp",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "got",
+          0
+         ],
+         "destination": [
+          "got_s0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "js_r0",
+          0
+         ],
+         "destination": [
+          "js",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "js",
+          0
+         ],
+         "destination": [
+          "js_s0",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "u_r0",
-      0
-     ],
-     "destination": [
-      "u",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "u",
-      0
-     ],
-     "destination": [
-      "u_s0",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "u2_r0",
-      0
-     ],
-     "destination": [
-      "u2",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "u2",
-      0
-     ],
-     "destination": [
-      "u2_s0",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "u",
-      0
-     ],
-     "destination": [
-      "sp",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "got",
-      0
-     ],
-     "destination": [
-      "got_s0",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "js_r0",
-      0
-     ],
-     "destination": [
-      "js",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "js",
-      0
-     ],
-     "destination": [
-      "js_s0",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

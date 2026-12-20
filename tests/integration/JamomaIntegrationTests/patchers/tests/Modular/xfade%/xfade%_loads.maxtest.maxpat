@@ -12,7 +12,7 @@
   "rect": [
    34.0,
    96.0,
-   700.0,
+   776.0,
    560.0
   ],
   "boxes": [
@@ -98,8 +98,8 @@
       "rect": [
        84.0,
        146.0,
-       260.0,
-       386
+       97.0,
+       386.0
       ],
       "boxes": [
        {
@@ -112,8 +112,8 @@
           ""
          ],
          "patching_rect": [
-          30,
-          30,
+          20.0,
+          20.0,
           30,
           30
          ],
@@ -130,8 +130,8 @@
           ""
          ],
          "patching_rect": [
-          30,
-          80,
+          20.0,
+          72.0,
           57.4,
           22
          ],
@@ -148,8 +148,8 @@
           ""
          ],
          "patching_rect": [
-          30,
-          118,
+          20.0,
+          116.0,
           57.4,
           22
          ],
@@ -166,8 +166,8 @@
           ""
          ],
          "patching_rect": [
-          30,
-          156,
+          20.0,
+          160.0,
           57.4,
           22
          ],
@@ -184,8 +184,8 @@
           ""
          ],
          "patching_rect": [
-          30,
-          194,
+          20.0,
+          204.0,
           57.4,
           22
          ],
@@ -202,8 +202,8 @@
           ""
          ],
          "patching_rect": [
-          30,
-          232,
+          20.0,
+          248.0,
           57.4,
           22
          ],
@@ -220,8 +220,8 @@
           ""
          ],
          "patching_rect": [
-          30,
-          270,
+          20.0,
+          292.0,
           57.4,
           22
          ],
@@ -236,8 +236,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          30,
-          316,
+          20.0,
+          336.0,
           30,
           30
          ],
@@ -383,7 +383,7 @@
      "patching_rect": [
       30,
       240,
-      51,
+      130.2,
       22
      ],
      "text": "t b b"
@@ -401,7 +401,7 @@
      "patching_rect": [
       62.0,
       328,
-      86,
+      157.2,
       22
      ],
      "text": "float -999."
@@ -417,7 +417,7 @@
       ""
      ],
      "patching_rect": [
-      129.0,
+      200.2,
       284,
       132.2,
       22
@@ -473,8 +473,8 @@
      "patching_rect": [
       62.0,
       460,
-      283,
-      22
+      286.8,
+      22.0
      ],
      "text": "test.assert Jamoma/Modular/xfade%/loads/xfade"
     }
@@ -532,6 +532,37 @@
       22
      ],
      "text": "xfade%.model fx"
+    }
+   },
+   {
+    "box": {
+     "id": "fixture_note",
+     "maxclass": "comment",
+     "text": "The objects under test stay on this level, in the area below, because they are wired to the steps and the assertions.",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      546,
+      640.0,
+      20.0
+     ],
+     "linecount": 1
+    }
+   },
+   {
+    "box": {
+     "id": "scroll_padding",
+     "maxclass": "comment",
+     "text": "",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      586.0,
+      20.0,
+      20.0
+     ]
     }
    }
   ],

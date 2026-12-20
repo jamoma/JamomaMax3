@@ -12,117 +12,10 @@
   "rect": [
    34.0,
    96.0,
-   500.0,
+   524.8,
    529.0
   ],
   "boxes": [
-   {
-    "box": {
-     "id": "pv",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      349.0,
-      126.4,
-      22.0
-     ],
-     "text": "preview%.module pv"
-    }
-   },
-   {
-    "box": {
-     "id": "pv_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      285.0,
-      51.0,
-      22.0
-     ],
-     "text": "r mod"
-    }
-   },
-   {
-    "box": {
-     "id": "rc",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      186.4,
-      285.0,
-      184.4,
-      22.0
-     ],
-     "text": "j.receive /pv/monitoredModel"
-    }
-   },
-   {
-    "box": {
-     "id": "sel",
-     "maxclass": "newobj",
-     "numinlets": 2,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      261.8,
-      349.0,
-      91.6,
-      22.0
-     ],
-     "text": "sel /brcosa%"
-    }
-   },
-   {
-    "box": {
-     "id": "yes",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      261.8,
-      413.0,
-      40.0,
-      22.0
-     ],
-     "text": "t 1"
-    }
-   },
-   {
-    "box": {
-     "id": "s",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      261.8,
-      477.0,
-      91.6,
-      22.0
-     ],
-     "text": "s is_monitor"
-    }
-   },
    {
     "box": {
      "id": "loadbang",
@@ -154,7 +47,7 @@
      "patching_rect": [
       30.0,
       64.0,
-      104.4,
+      130.2,
       22.0
      ],
      "text": "p default_recalls",
@@ -171,8 +64,8 @@
       "rect": [
        34.0,
        96.0,
-       455.4,
-       650.0
+       408.0,
+       562.0
       ],
       "boxes": [
        {
@@ -185,8 +78,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          30.0,
+          148.0,
+          20.0,
           30.0,
           30.0
          ]
@@ -202,8 +95,8 @@
           ""
          ],
          "patching_rect": [
-          333.8,
-          470.0,
+          257.0,
+          424.0,
           91.6,
           22.0
          ],
@@ -220,9 +113,9 @@
           ""
          ],
          "patching_rect": [
-          333.8,
-          510.0,
-          51.0,
+          198.0,
+          468.0,
+          78.0,
           22.0
          ],
          "text": "int 0"
@@ -236,8 +129,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          30.0,
-          590.0,
+          148.0,
+          512.0,
           30.0,
           30.0
          ]
@@ -251,8 +144,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          333.8,
-          590.0,
+          198.0,
+          512.0,
           30.0,
           30.0
          ]
@@ -268,8 +161,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          70.0,
+          148.0,
+          72.0,
           80.0,
           22.0
          ],
@@ -284,8 +177,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          70.0,
+          20.0,
+          72.0,
           120.6,
           20.0
          ],
@@ -303,9 +196,9 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          110.0,
-          51.0,
+          148.0,
+          116.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -319,8 +212,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          190.0,
+          224.4,
+          204.0,
           51.0,
           22.0
          ],
@@ -337,8 +230,8 @@
           ""
          ],
          "patching_rect": [
-          150.0,
-          150.0,
+          224.4,
+          160.0,
           143.8,
           22.0
          ],
@@ -355,8 +248,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          230.0,
+          148.0,
+          160.0,
           68.4,
           22.0
          ],
@@ -373,8 +266,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          270.0,
+          148.0,
+          204.0,
           68.4,
           22.0
          ],
@@ -391,8 +284,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          310.0,
+          148.0,
+          248.0,
           68.4,
           22.0
          ],
@@ -409,8 +302,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          350.0,
+          148.0,
+          292.0,
           68.4,
           22.0
          ],
@@ -427,8 +320,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          390.0,
+          148.0,
+          336.0,
           68.4,
           22.0
          ],
@@ -445,8 +338,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          430.0,
+          148.0,
+          380.0,
           68.4,
           22.0
          ],
@@ -464,9 +357,9 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          470.0,
-          51.0,
+          148.0,
+          424.0,
+          57.0,
           22.0
          ],
          "text": "t b b"
@@ -668,10 +561,10 @@
       ""
      ],
      "patching_rect": [
-      194.4,
+      141.2,
       152.0,
-      230.0,
-      35
+      310.4,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/preview%/presets/default_recalls",
      "linecount": 2
@@ -704,63 +597,206 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      194.4,
+      141.2,
       108.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      277.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       390.8,
+       194.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "s",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          186.4,
+          152.0,
+          91.6,
+          22.0
+         ],
+         "text": "s is_monitor"
+        }
+       },
+       {
+        "box": {
+         "id": "sel",
+         "maxclass": "newobj",
+         "numinlets": 2,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          186.4,
+          64.0,
+          91.6,
+          22.0
+         ],
+         "text": "sel /brcosa%"
+        }
+       },
+       {
+        "box": {
+         "id": "pv",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          64.0,
+          126.4,
+          22.0
+         ],
+         "text": "preview%.module pv"
+        }
+       },
+       {
+        "box": {
+         "id": "pv_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          51.0,
+          22.0
+         ],
+         "text": "r mod"
+        }
+       },
+       {
+        "box": {
+         "id": "rc",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          186.4,
+          20.0,
+          184.4,
+          22.0
+         ],
+         "text": "j.receive /pv/monitoredModel"
+        }
+       },
+       {
+        "box": {
+         "id": "yes",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          186.4,
+          108.0,
+          40.0,
+          22.0
+         ],
+         "text": "t 1"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "pv_r0",
+          0
+         ],
+         "destination": [
+          "pv",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "rc",
+          0
+         ],
+         "destination": [
+          "sel",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "sel",
+          0
+         ],
+         "destination": [
+          "yes",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "yes",
+          0
+         ],
+         "destination": [
+          "s",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "pv_r0",
-      0
-     ],
-     "destination": [
-      "pv",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "rc",
-      0
-     ],
-     "destination": [
-      "sel",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "sel",
-      0
-     ],
-     "destination": [
-      "yes",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "yes",
-      0
-     ],
-     "destination": [
-      "s",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

@@ -12,7 +12,7 @@
   "rect": [
    34.0,
    96.0,
-   697.2,
+   837.2,
    509.0
   ],
   "boxes": [
@@ -30,59 +30,6 @@
       20.0
      ],
      "text": "dump reports the type and the range."
-    }
-   },
-   {
-    "box": {
-     "id": "p",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      393.0,
-      248.2,
-      22.0
-     ],
-     "text": "j.parameter d @type integer @range 0 10"
-    }
-   },
-   {
-    "box": {
-     "id": "p_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      329.0,
-      103.2,
-      22.0
-     ],
-     "text": "r par_dmp_to_p"
-    }
-   },
-   {
-    "box": {
-     "id": "p_s1",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      30.0,
-      457.0,
-      132.2,
-      22.0
-     ],
-     "text": "s par_dmp_from_dump"
     }
    },
    {
@@ -239,9 +186,9 @@
           ""
          ],
          "patching_rect": [
-          447.2,
+          486.0,
           230.0,
-          51.0,
+          124.4,
           22.0
          ],
          "text": "int 0"
@@ -351,7 +298,7 @@
          "patching_rect": [
           753.4,
           230.0,
-          91.6,
+          124.4,
           22.0
          ],
          "text": "float -1000."
@@ -459,9 +406,9 @@
           ""
          ],
          "patching_rect": [
-          1059.6,
+          1026.8,
           230.0,
-          91.6,
+          124.4,
           22.0
          ],
          "text": "float -1000."
@@ -515,7 +462,7 @@
          "patching_rect": [
           753.4,
           270.0,
-          103.2,
+          151.4,
           22.0
          ],
          "text": "expr $f2 - $f1"
@@ -562,7 +509,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          447.2,
+          486.0,
           390.0,
           30.0,
           30.0
@@ -631,7 +578,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          92.7,
           270.0,
           103.2,
           22.0
@@ -649,12 +596,27 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          92.7,
           230.0,
           45.2,
           22.0
          ],
          "text": "dump"
+        }
+       },
+       {
+        "box": {
+         "id": "scroll_padding",
+         "maxclass": "comment",
+         "text": "",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          1361.8,
+          20.0,
+          20.0,
+          20.0
+         ]
         }
        }
       ],
@@ -1021,10 +983,10 @@
       ""
      ],
      "patching_rect": [
-      193.2,
+      51.5,
       196.0,
-      230.0,
-      35
+      300.0,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/j.parameter/general/dump/type",
      "linecount": 2
@@ -1040,10 +1002,10 @@
       ""
      ],
      "patching_rect": [
-      447.2,
+      411.5,
       196.0,
-      230.0,
-      35
+      300.0,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/j.parameter/general/dump/range",
      "linecount": 2
@@ -1076,7 +1038,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
+      51.5,
       152.0,
       24.0,
       24.0
@@ -1094,39 +1056,128 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      447.2,
+      411.5,
       152.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      321.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       388.2,
+       150.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "p_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          103.2,
+          22.0
+         ],
+         "text": "r par_dmp_to_p"
+        }
+       },
+       {
+        "box": {
+         "id": "p_s1",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          236.0,
+          108.0,
+          132.2,
+          22.0
+         ],
+         "text": "s par_dmp_from_dump"
+        }
+       },
+       {
+        "box": {
+         "id": "p",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          64.0,
+          236.0,
+          22.0
+         ],
+         "text": "j.parameter d @type integer @range 0 10"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "p_r0",
+          0
+         ],
+         "destination": [
+          "p",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "p",
+          1
+         ],
+         "destination": [
+          "p_s1",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "p_r0",
-      0
-     ],
-     "destination": [
-      "p",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "p",
-      1
-     ],
-     "destination": [
-      "p_s1",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

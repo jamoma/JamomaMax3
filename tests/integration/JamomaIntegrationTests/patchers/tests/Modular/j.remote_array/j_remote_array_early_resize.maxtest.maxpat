@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   622.6,
-   522.0
+   730.0,
+   509.0
   ],
   "boxes": [
    {
@@ -45,7 +45,7 @@
      ],
      "patching_rect": [
       30.0,
-      342.0,
+      329.0,
       335.2,
       22.0
      ],
@@ -63,7 +63,7 @@
      ],
      "patching_rect": [
       30.0,
-      406.0,
+      393.0,
       68.4,
       22.0
      ],
@@ -79,7 +79,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      470.0,
+      457.0,
       80.0,
       22.0
      ],
@@ -99,8 +99,8 @@
       ""
      ],
      "patching_rect": [
-      441.4,
-      470.0,
+      395.2,
+      457.0,
       161.2,
       22.0
      ],
@@ -118,7 +118,7 @@
      ],
      "patching_rect": [
       395.2,
-      342.0,
+      329.0,
       68.4,
       22.0
      ],
@@ -136,7 +136,7 @@
      ],
      "patching_rect": [
       487.6,
-      342.0,
+      329.0,
       68.4,
       22.0
      ],
@@ -154,7 +154,7 @@
      ],
      "patching_rect": [
       487.6,
-      406.0,
+      393.0,
       103.2,
       22.0
      ],
@@ -192,7 +192,7 @@
      "patching_rect": [
       30.0,
       108.0,
-      48.0,
+      130.2,
       22.0
      ],
      "text": "p send",
@@ -313,9 +313,9 @@
           ""
          ],
          "patching_rect": [
-          304.8,
+          245.8,
           590.0,
-          51.0,
+          78.0,
           22.0
          ],
          "text": "int 0"
@@ -380,7 +380,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          304.8,
+          245.8,
           670.0,
           30.0,
           30.0
@@ -400,7 +400,7 @@
          "patching_rect": [
           30.0,
           70.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -414,7 +414,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           110.0,
           114.8,
           22.0
@@ -507,7 +507,7 @@
          "patching_rect": [
           30.0,
           310.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -521,7 +521,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           390.0,
           68.4,
           22.0
@@ -539,7 +539,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          106.4,
           350.0,
           85.8,
           22.0
@@ -614,7 +614,7 @@
          "patching_rect": [
           30.0,
           550.0,
-          51.0,
+          57.0,
           22.0
          ],
          "text": "t b b"
@@ -900,13 +900,13 @@
       ""
      ],
      "patching_rect": [
-      193.2,
+      141.2,
       196.0,
-      230.0,
-      48
+      400.8,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/j.remote_array/early_resize/all_three_are_bound",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -918,7 +918,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      268.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -936,10 +936,41 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
+      141.2,
       152.0,
       24.0,
       24.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "fixture_note",
+     "maxclass": "comment",
+     "text": "The objects under test stay on this level, in the area below, because they are wired to the steps and the assertions.",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      499.0,
+      640.0,
+      20.0
+     ],
+     "linecount": 1
+    }
+   },
+   {
+    "box": {
+     "id": "scroll_padding",
+     "maxclass": "comment",
+     "text": "",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      539.0,
+      20.0,
+      20.0
      ]
     }
    }

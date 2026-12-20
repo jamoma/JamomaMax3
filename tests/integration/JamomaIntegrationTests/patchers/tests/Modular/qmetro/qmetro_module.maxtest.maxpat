@@ -13,7 +13,7 @@
    34.0,
    96.0,
    1121.0,
-   726.0
+   700.0
   ],
   "boxes": [
    {
@@ -24,209 +24,12 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
+      20.0,
       20.0,
       532.4,
       20.0
      ],
      "text": "The qmetro module loads its default preset, and the trigger fires when the metro starts."
-    }
-   },
-   {
-    "box": {
-     "id": "qm",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      546.0,
-      114.8,
-      22.0
-     ],
-     "text": "qmetro.module q1"
-    }
-   },
-   {
-    "box": {
-     "id": "rt",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 3,
-     "outlettype": [
-      "",
-      "",
-      ""
-     ],
-     "patching_rect": [
-      174.8,
-      610.0,
-      126.4,
-      22.0
-     ],
-     "text": "j.receive /q1/time"
-    }
-   },
-   {
-    "box": {
-     "id": "rt_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      174.8,
-      546.0,
-      91.6,
-      22.0
-     ],
-     "text": "r qm_to_time"
-    }
-   },
-   {
-    "box": {
-     "id": "rt_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      174.8,
-      674.0,
-      103.2,
-      22.0
-     ],
-     "text": "s qm_from_time"
-    }
-   },
-   {
-    "box": {
-     "id": "ra",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 3,
-     "outlettype": [
-      "",
-      "",
-      ""
-     ],
-     "patching_rect": [
-      366.0,
-      610.0,
-      167.0,
-      22.0
-     ],
-     "text": "j.receive /q1/data/active"
-    }
-   },
-   {
-    "box": {
-     "id": "ra_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      331.2,
-      546.0,
-      103.2,
-      22.0
-     ],
-     "text": "r qm_to_active"
-    }
-   },
-   {
-    "box": {
-     "id": "ra_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      366.0,
-      674.0,
-      114.8,
-      22.0
-     ],
-     "text": "s qm_from_active"
-    }
-   },
-   {
-    "box": {
-     "id": "sa",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      661.6,
-      610.0,
-      149.6,
-      22.0
-     ],
-     "text": "j.send /q1/data/active"
-    }
-   },
-   {
-    "box": {
-     "id": "sa_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      563.0,
-      546.0,
-      109.0,
-      22.0
-     ],
-     "text": "r qm_set_active"
-    }
-   },
-   {
-    "box": {
-     "id": "rtr",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      841.2,
-      546.0,
-      143.8,
-      22.0
-     ],
-     "text": "j.receive /q1/trigger"
-    }
-   },
-   {
-    "box": {
-     "id": "rtr_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      980.4,
-      610.0,
-      120.6,
-      22.0
-     ],
-     "text": "s qm_from_trigger"
     }
    },
    {
@@ -239,7 +42,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       64.0,
       68.4,
       22.0
@@ -259,7 +62,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       108.0,
       101.4,
       22.0
@@ -364,9 +167,9 @@
           ""
          ],
          "patching_rect": [
-          400.8,
+          422.2,
           350.0,
-          51.0,
+          112.8,
           22.0
          ],
          "text": "int 0"
@@ -473,9 +276,9 @@
           ""
          ],
          "patching_rect": [
-          707.0,
+          613.2,
           350.0,
-          51.0,
+          112.8,
           22.0
          ],
          "text": "int 0"
@@ -540,7 +343,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          400.8,
+          422.2,
           430.0,
           30.0,
           30.0
@@ -555,7 +358,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          707.0,
+          613.2,
           430.0,
           30.0,
           30.0
@@ -575,7 +378,7 @@
          "patching_rect": [
           30.0,
           70.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -589,7 +392,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           110.0,
           167.0,
           22.0
@@ -715,7 +518,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          80.1,
           350.0,
           91.6,
           22.0
@@ -1027,13 +830,12 @@
       ""
      ],
      "patching_rect": [
-      193.2,
+      61.2,
       196.0,
-      230.0,
-      35
+      508.4,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/qmetro/module/default_preset_sets_time",
-     "linecount": 2
+     "text": "test.assert Jamoma/Modular/qmetro/module/default_preset_sets_time"
     }
    },
    {
@@ -1046,13 +848,12 @@
       ""
      ],
      "patching_rect": [
-      447.2,
+      592.6,
       196.0,
-      230.0,
-      48
+      508.4,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/qmetro/module/default_preset_stops_the_metro",
-     "linecount": 3
+     "text": "test.assert Jamoma/Modular/qmetro/module/default_preset_stops_the_metro"
     }
    },
    {
@@ -1066,9 +867,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      268.0,
-      77.8,
+      20.0,
+      255.0,
+      107.4,
       22.0
      ],
      "text": "p switch_on",
@@ -1085,8 +886,8 @@
       "rect": [
        34.0,
        96.0,
-       753.6,
-       410.0
+       632.0,
+       342.0
       ],
       "boxes": [
        {
@@ -1099,8 +900,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          30.0,
+          20.0,
+          20.0,
           30.0,
           30.0
          ]
@@ -1116,8 +917,8 @@
           ""
          ],
          "patching_rect": [
-          453.0,
-          190.0,
+          338.0,
+          72.0,
           120.6,
           22.0
          ],
@@ -1134,8 +935,8 @@
           ""
          ],
          "patching_rect": [
-          453.0,
-          230.0,
+          382.0,
+          116.0,
           40.0,
           22.0
          ],
@@ -1152,9 +953,9 @@
           ""
          ],
          "patching_rect": [
-          453.0,
-          270.0,
-          51.0,
+          204.0,
+          248.0,
+          196.0,
           22.0
          ],
          "text": "int 0"
@@ -1170,8 +971,8 @@
           ""
          ],
          "patching_rect": [
-          585.6,
-          190.0,
+          474.0,
+          72.0,
           138.0,
           22.0
          ],
@@ -1188,8 +989,8 @@
           ""
          ],
          "patching_rect": [
-          585.6,
-          230.0,
+          474.0,
+          116.0,
           40.0,
           22.0
          ],
@@ -1204,8 +1005,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          30.0,
-          350.0,
+          20.0,
+          292.0,
           30.0,
           30.0
          ]
@@ -1219,8 +1020,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          453.0,
-          350.0,
+          204.0,
+          292.0,
           30.0,
           30.0
          ]
@@ -1238,9 +1039,9 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          70.0,
-          62.6,
+          20.0,
+          72.0,
+          228.0,
           22.0
          ],
          "text": "t b 1 b"
@@ -1254,8 +1055,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          275.0,
-          110.0,
+          228.0,
+          116.0,
           138.0,
           22.0
          ],
@@ -1270,8 +1071,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          110.0,
+          104.0,
+          116.0,
           109.0,
           22.0
          ],
@@ -1288,8 +1089,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          150.0,
+          20.0,
+          116.0,
           68.4,
           22.0
          ],
@@ -1306,8 +1107,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          190.0,
+          20.0,
+          160.0,
           68.4,
           22.0
          ],
@@ -1325,9 +1126,9 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          230.0,
-          51.0,
+          20.0,
+          204.0,
+          57.0,
           22.0
          ],
          "text": "t b b"
@@ -1505,13 +1306,13 @@
       ""
      ],
      "patching_rect": [
-      193.2,
-      356.0,
-      230.0,
-      48
+      61.2,
+      343.0,
+      508.4,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/qmetro/module/the_trigger_fires_when_the_metro_is_switched_on",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -1524,8 +1325,8 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      428.0,
+      20.0,
+      402.0,
       80.4,
       22.0
      ],
@@ -1543,8 +1344,8 @@
       "rect": [
        34.0,
        96.0,
-       400.0,
-       250.0
+       189.0,
+       210.0
       ],
       "boxes": [
        {
@@ -1557,8 +1358,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          30.0,
+          20.0,
+          20.0,
           30.0,
           30.0
          ]
@@ -1572,8 +1373,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          30.0,
-          190.0,
+          20.0,
+          160.0,
           30.0,
           30.0
          ]
@@ -1590,9 +1391,9 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          70.0,
-          51.0,
+          20.0,
+          72.0,
+          57.0,
           22.0
          ],
          "text": "t b 0"
@@ -1606,8 +1407,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          110.0,
+          58.0,
+          116.0,
           109.0,
           22.0
          ],
@@ -1664,8 +1465,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
-      472.0,
+      20.0,
+      446.0,
       103.2,
       22.0
      ],
@@ -1683,7 +1484,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
+      61.2,
       152.0,
       24.0,
       24.0
@@ -1701,7 +1502,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      447.2,
+      592.6,
       152.0,
       24.0,
       24.0
@@ -1719,87 +1520,320 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
-      312.0,
+      61.2,
+      299.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      512.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       907.6,
+       150.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "rt_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          204.8,
+          20.0,
+          91.6,
+          22.0
+         ],
+         "text": "r qm_to_time"
+        }
+       },
+       {
+        "box": {
+         "id": "qm",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          114.8,
+          22.0
+         ],
+         "text": "qmetro.module q1"
+        }
+       },
+       {
+        "box": {
+         "id": "ra_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          341.2,
+          108.0,
+          114.8,
+          22.0
+         ],
+         "text": "s qm_from_active"
+        }
+       },
+       {
+        "box": {
+         "id": "rt",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 3,
+         "outlettype": [
+          "",
+          "",
+          ""
+         ],
+         "patching_rect": [
+          204.8,
+          64.0,
+          126.4,
+          22.0
+         ],
+         "text": "j.receive /q1/time"
+        }
+       },
+       {
+        "box": {
+         "id": "sa_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          550.2,
+          20.0,
+          109.0,
+          22.0
+         ],
+         "text": "r qm_set_active"
+        }
+       },
+       {
+        "box": {
+         "id": "rt_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          204.8,
+          108.0,
+          103.2,
+          22.0
+         ],
+         "text": "s qm_from_time"
+        }
+       },
+       {
+        "box": {
+         "id": "sa",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          550.2,
+          64.0,
+          149.6,
+          22.0
+         ],
+         "text": "j.send /q1/data/active"
+        }
+       },
+       {
+        "box": {
+         "id": "ra",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 3,
+         "outlettype": [
+          "",
+          "",
+          ""
+         ],
+         "patching_rect": [
+          341.2,
+          64.0,
+          167.0,
+          22.0
+         ],
+         "text": "j.receive /q1/data/active"
+        }
+       },
+       {
+        "box": {
+         "id": "ra_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          341.20000000000005,
+          20.0,
+          103.2,
+          22.0
+         ],
+         "text": "r qm_to_active"
+        }
+       },
+       {
+        "box": {
+         "id": "rtr_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          743.8,
+          64.0,
+          120.6,
+          22.0
+         ],
+         "text": "s qm_from_trigger"
+        }
+       },
+       {
+        "box": {
+         "id": "rtr",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          743.8000000000001,
+          20.0,
+          143.8,
+          22.0
+         ],
+         "text": "j.receive /q1/trigger"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "rt_r0",
+          0
+         ],
+         "destination": [
+          "rt",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "rt",
+          0
+         ],
+         "destination": [
+          "rt_s0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "ra_r0",
+          0
+         ],
+         "destination": [
+          "ra",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "ra",
+          0
+         ],
+         "destination": [
+          "ra_s0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "sa_r0",
+          0
+         ],
+         "destination": [
+          "sa",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "rtr",
+          0
+         ],
+         "destination": [
+          "rtr_s0",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "rt_r0",
-      0
-     ],
-     "destination": [
-      "rt",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "rt",
-      0
-     ],
-     "destination": [
-      "rt_s0",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "ra_r0",
-      0
-     ],
-     "destination": [
-      "ra",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "ra",
-      0
-     ],
-     "destination": [
-      "ra_s0",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "sa_r0",
-      0
-     ],
-     "destination": [
-      "sa",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "rtr",
-      0
-     ],
-     "destination": [
-      "rtr_s0",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

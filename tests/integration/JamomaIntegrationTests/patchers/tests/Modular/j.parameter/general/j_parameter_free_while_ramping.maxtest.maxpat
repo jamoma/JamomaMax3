@@ -13,7 +13,7 @@
    34.0,
    96.0,
    895.2,
-   522.0
+   509.0
   ],
   "boxes": [
    {
@@ -30,133 +30,6 @@
       20.0
      ],
      "text": "Deleting a parameter in the middle of a ramp does not crash."
-    }
-   },
-   {
-    "box": {
-     "id": "rp",
-     "maxclass": "newobj",
-     "text": "j.parameter rp @type decimal @ramp/drive max",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      406.0,
-      277.2,
-      22.0
-     ],
-     "varname": "rp"
-    }
-   },
-   {
-    "box": {
-     "id": "rp_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      342.0,
-      109.0,
-      22.0
-     ],
-     "text": "r par_fre_to_rp"
-    }
-   },
-   {
-    "box": {
-     "id": "tp",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      505.4,
-      406.0,
-      85.8,
-      22.0
-     ],
-     "text": "thispatcher"
-    }
-   },
-   {
-    "box": {
-     "id": "tp_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      337.2,
-      342.0,
-      138.0,
-      22.0
-     ],
-     "text": "r par_fre_to_patcher"
-    }
-   },
-   {
-    "box": {
-     "id": "alive",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      737.2,
-      406.0,
-      40.0,
-      22.0
-     ],
-     "text": "t 1"
-    }
-   },
-   {
-    "box": {
-     "id": "alive_r",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      621.2,
-      342.0,
-      126.4,
-      22.0
-     ],
-     "text": "r par_fre_to_alive"
-    }
-   },
-   {
-    "box": {
-     "id": "alive_s",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      737.2,
-      470.0,
-      138.0,
-      22.0
-     ],
-     "text": "s par_fre_from_alive"
     }
    },
    {
@@ -256,9 +129,9 @@
           ""
          ],
          "patching_rect": [
-          563.2,
+          492.6,
           430.0,
-          51.0,
+          89.6,
           22.0
          ],
          "text": "int 0"
@@ -323,7 +196,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          563.2,
+          492.6,
           510.0,
           30.0,
           30.0
@@ -374,7 +247,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           150.0,
           109.0,
           22.0
@@ -392,7 +265,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           110.0,
           126.4,
           22.0
@@ -447,7 +320,7 @@
          "patching_rect": [
           30.0,
           230.0,
-          51.0,
+          101.2,
           22.0
          ],
          "text": "t b b"
@@ -461,7 +334,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          112.2,
           310.0,
           138.0,
           22.0
@@ -479,7 +352,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          112.2,
           270.0,
           114.8,
           22.0
@@ -549,7 +422,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          73.6,
           430.0,
           126.4,
           22.0
@@ -777,13 +650,13 @@
       ""
      ],
      "patching_rect": [
-      235.0,
+      156.0,
       196.0,
-      230.0,
-      48
+      400.0,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/j.parameter/general/free_while_ramping/survived",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -795,7 +668,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      268.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -813,63 +686,226 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      235.0,
+      156.0,
       152.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      321.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       670.0,
+       150.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "alive_r",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          512.0,
+          20.0,
+          126.4,
+          22.0
+         ],
+         "text": "r par_fre_to_alive"
+        }
+       },
+       {
+        "box": {
+         "id": "rp",
+         "maxclass": "newobj",
+         "text": "j.parameter rp @type decimal @ramp/drive max",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          64.0,
+          274.0,
+          22.0
+         ],
+         "varname": "rp"
+        }
+       },
+       {
+        "box": {
+         "id": "tp",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          334.0,
+          64.0,
+          85.8,
+          22.0
+         ],
+         "text": "thispatcher"
+        }
+       },
+       {
+        "box": {
+         "id": "alive",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          512.0,
+          64.0,
+          40.0,
+          22.0
+         ],
+         "text": "t 1"
+        }
+       },
+       {
+        "box": {
+         "id": "alive_s",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          512.0,
+          108.0,
+          138.0,
+          22.0
+         ],
+         "text": "s par_fre_from_alive"
+        }
+       },
+       {
+        "box": {
+         "id": "tp_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          334.0,
+          20.0,
+          138.0,
+          22.0
+         ],
+         "text": "r par_fre_to_patcher"
+        }
+       },
+       {
+        "box": {
+         "id": "rp_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          109.0,
+          22.0
+         ],
+         "text": "r par_fre_to_rp"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "rp_r0",
+          0
+         ],
+         "destination": [
+          "rp",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "tp_r0",
+          0
+         ],
+         "destination": [
+          "tp",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "alive_r",
+          0
+         ],
+         "destination": [
+          "alive",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "alive",
+          0
+         ],
+         "destination": [
+          "alive_s",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "rp_r0",
-      0
-     ],
-     "destination": [
-      "rp",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "tp_r0",
-      0
-     ],
-     "destination": [
-      "tp",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "alive_r",
-      0
-     ],
-     "destination": [
-      "alive",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "alive",
-      0
-     ],
-     "destination": [
-      "alive_s",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

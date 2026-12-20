@@ -29,6 +29,7 @@ def git(*args):
     return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
 
 
+ADVISORY = ("crossings",)  # reported, never blocking: straight cords and a clear flow come first (decided 20 December 2026)
 NAMES = ("overlaps", "crossings", "upward cords", "scrolling", "assertion width", "windows exceeded")  # the last only decides the allowance of rule 20, it is not a check of its own
 
 
@@ -64,7 +65,8 @@ def assertion_widths(patcher):
         if "patcher" in b:
             n += assertion_widths(b["patcher"])
         if b.get("text", "").startswith("test.assert ") and "patching_rect" in b:
-            width, lines = tidy_test.assertion_size(b["text"])
+            width, _ = tidy_test.assertion_size(b["text"])
+            lines = layout_style.wrapped_lines(b["text"], b["patching_rect"][2])  # a grid has one common width (rule 43), so only the box's own width counts
             if b["patching_rect"][2] < width - 1.0 or b.get("linecount", 1) != lines:
                 n += 1
     return n
@@ -104,11 +106,45 @@ def verdict(before, after):
     if after is None:
         return "not a readable patcher"
     if before is None:
-        return None if not any(after[:5]) else "new file with " + ", ".join("%s %d" % (n, a) for n, a in zip(NAMES[:5], after[:5]) if a) + " (must be 0)"
+        bad = [(n, a) for n, a in zip(NAMES[:5], after[:5]) if a and n not in ADVISORY]
+        return None if not bad else "new file with " + ", ".join("%s %d" % w for w in bad) + " (must be 0)"
     # rule 20 (fit beats straight): each patcher that no longer exceeds its window buys up to FIT_ALLOWANCE more upward cords, never more overlaps or crossings
     allowance = layout_style.FIT_ALLOWANCE * max(0, before[5] - after[5])
-    worse = [(n, b, a) for n, b, a in zip(NAMES[:5], before, after) if a > b + (allowance if n == "upward cords" else 0)]
+    worse = [(n, b, a) for n, b, a in zip(NAMES[:5], before, after) if n not in ADVISORY and a > b + (allowance if n == "upward cords" else 0)]
     return None if not worse else "worse than before: " + ", ".join("%s %d to %d" % w for w in worse)
+
+
+def port_order(patcher):
+    """{kind: ids of the inlet / outlet boxes of one patcher, left to right}: Max numbers the ports of a subpatcher by their position."""
+    order = {}
+    for kind in ("inlet", "outlet"):
+        ports = [e["box"] for e in patcher.get("boxes", []) if e["box"].get("maxclass") == kind and "patching_rect" in e["box"]]
+        order[kind] = [b["id"] for b in sorted(ports, key=lambda b: b["patching_rect"][0])]
+    return order
+
+
+def port_problems(old, new, where=""):
+    """Subpatchers (at any depth) whose inlets or outlets changed their left-to-right order: that rewires every cord to the box."""
+    found = []
+    before, after = port_order(old), port_order(new)
+    for kind in before:
+        same = [i for i in before[kind] if i in after[kind]]
+        if same != [i for i in after[kind] if i in before[kind]]:
+            found.append("%s: the order of the %ss changed" % (where or "top level", kind))
+    boxes = {e["box"]["id"]: e["box"] for e in new.get("boxes", [])}
+    for e in old.get("boxes", []):
+        b = e["box"]
+        if "patcher" in b and b["id"] in boxes and "patcher" in boxes[b["id"]]:
+            found += port_problems(b["patcher"], boxes[b["id"]]["patcher"], (where + " / " if where else "") + str(b.get("text", b["id"])))
+    return found
+
+
+def port_problems_of_text(old, now):
+    """The port-order problems between two file texts; [] if either is not a patcher."""
+    try:
+        return port_problems(json.loads(old)["patcher"], json.loads(now)["patcher"])
+    except (ValueError, KeyError, TypeError):
+        return []
 
 
 def changed(argv):
@@ -143,6 +179,9 @@ def main(argv):
     for rel, now, old in items:
         is_test = rel.endswith(".maxtest.maxpat")
         problem = verdict(None if old is None else totals_of_text(old, is_test, False), totals_of_text(now, is_test))
+        if old is not None and not problem:
+            ports = port_problems_of_text(old, now)
+            problem = "interface order changed: " + "; ".join(ports) if ports else None
         if problem:
             failures += 1
             print("%s: %s" % (rel, problem))

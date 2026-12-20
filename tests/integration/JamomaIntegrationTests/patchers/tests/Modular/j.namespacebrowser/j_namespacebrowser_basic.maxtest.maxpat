@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   582.4,
-   522.0
+   705.6,
+   509.0
   ],
   "boxes": [
    {
@@ -30,58 +30,6 @@
       20.0
      ],
      "text": "The view of the namespace browser: an address in its text field comes out of its outlet."
-    }
-   },
-   {
-    "box": {
-     "id": "v",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      406.0,
-      155.4,
-      22.0
-     ],
-     "text": "j.namespacebrowser.view"
-    }
-   },
-   {
-    "box": {
-     "id": "v_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      342.0,
-      62.6,
-      22.0
-     ],
-     "text": "r nb_in"
-    }
-   },
-   {
-    "box": {
-     "id": "v_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      30.0,
-      470.0,
-      68.4,
-      22.0
-     ],
-     "text": "s nb_out"
     }
    },
    {
@@ -115,7 +63,7 @@
      "patching_rect": [
       30.0,
       108.0,
-      60.4,
+      130.2,
       22.0
      ],
      "text": "p entered",
@@ -218,9 +166,9 @@
           ""
          ],
          "patching_rect": [
-          389.2,
+          330.2,
           550.0,
-          51.0,
+          78.0,
           22.0
          ],
          "text": "int 0"
@@ -285,7 +233,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          389.2,
+          330.2,
           630.0,
           30.0,
           30.0
@@ -305,7 +253,7 @@
          "patching_rect": [
           30.0,
           70.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -319,7 +267,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           110.0,
           126.4,
           22.0
@@ -461,7 +409,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           350.0,
           62.6,
           22.0
@@ -518,7 +466,7 @@
          "patching_rect": [
           30.0,
           510.0,
-          51.0,
+          57.0,
           22.0
          ],
          "text": "t b b"
@@ -792,13 +740,13 @@
       ""
      ],
      "patching_rect": [
-      193.2,
+      141.2,
       196.0,
-      230.0,
-      48
+      492.4,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/j.namespacebrowser/basic/the_address_in_the_field_comes_out",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -810,7 +758,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      268.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -828,39 +776,127 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
+      141.2,
       152.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      321.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       195.4,
+       150.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "v_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          62.6,
+          22.0
+         ],
+         "text": "r nb_in"
+        }
+       },
+       {
+        "box": {
+         "id": "v_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          20.0,
+          108.0,
+          68.4,
+          22.0
+         ],
+         "text": "s nb_out"
+        }
+       },
+       {
+        "box": {
+         "id": "v",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          64.0,
+          155.4,
+          22.0
+         ],
+         "text": "j.namespacebrowser.view"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "v_r0",
+          0
+         ],
+         "destination": [
+          "v",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "v",
+          0
+         ],
+         "destination": [
+          "v_s0",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "v_r0",
-      0
-     ],
-     "destination": [
-      "v",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "v",
-      0
-     ],
-     "destination": [
-      "v_s0",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

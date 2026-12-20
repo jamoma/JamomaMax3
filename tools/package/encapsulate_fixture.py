@@ -62,10 +62,10 @@ def pack(sub,width=1160.0,gap=40.0):
 
 
 def is_kept(box):
-    """True for what stays on the top level: toggles, assertions, steps, starters, terminate, comments, the padding."""
+    """True for what stays on the top level: toggles, assertions, steps and starters (a subpatcher with an outlet; one without, such as `p view`, is part of the fixture), terminate, comments, the padding."""
     text = box.get("text", "")
     return (box.get("id") == P.PAD_ID or box["maxclass"] in ("toggle", "comment") or text.startswith(("test.assert", "test.terminate", "j.initialized", "j.init"))
-            or text == "loadbang" or ("patcher" in box and text.startswith("p ") and text != "p fixture"))
+            or text == "loadbang" or ("patcher" in box and text.startswith("p ") and text != "p fixture" and box.get("numoutlets", 0) > 0))
 
 
 def encapsulate(path):

@@ -155,7 +155,7 @@ right of the main chain, each in the row of the object it feeds.
 
 **Rule 8.** **Ports.** Any patch that has ports (a model, abstraction, subpatcher, bpatcher, a help
 or test patcher that is used inside another) has its `inlet` objects in one row at the top and its `outlet` objects in
-one row at the bottom. The same goes for `j.in`, `j.in~`, `j.out` and `j.out~`.
+one row at the bottom, in the order of the ports, whatever the cords to them look like: an outlet moved sideways to stand under its source silently renumbers the ports (rule 44), so the row stays and its cords may be diagonal (decided 20 December 2026). The same goes for `j.in`, `j.in~`, `j.out` and `j.out~`.
 Every `inlet` and `outlet` has its **comment** attribute set.
 Every `j.in`, `j.in~`, `j.out` and `j.out~` has a **descriptive name** of what comes in
 or goes out (not "input 1"), kept in the `@description` attribute once the objects have
@@ -215,6 +215,7 @@ happen first is on the right. The box is **made wide enough** that each outlet
 sits directly above its target, so the cords are straight (rule 5); a narrow
 box is widened by setting its width. Where the targets are the inlets of one object,
 that object can be widened instead (or as well) so that its inlets stand under the outlets.
+**The order the cords are wired in is part of the layout.** When the targets do not depend on one another, the outlets are wired to the targets in the order the targets stand, left to right, so the cords do not cross and the targets run right to left, as the outlets fire. A fan-out whose cords cross each other is a sign that the wiring, not the position, is the problem. Only where one target must run before another does that order decide, and the crossings are accepted. A rewired fan-out changes the order of execution: it is never done by a tool, and the test is run again after it.
 
 ### Rows and columns
 
@@ -239,7 +240,7 @@ comment above the first object of each section names it, placed by rule 17. No c
 panels and no empty space as the only marker. A section that has been encapsulated is
 named by its `p` instead.
 
-**Rule 19.** Box widths follow Fix Width (see the box-width rule: ceil(Arial 12 text width) + `BOX_PADDING`).
+**Rule 19.** Box widths follow Fix Width (see the box-width rule: ceil(Arial 12 text width) + `BOX_PADDING`). This is the first thing to do to any patcher that is arranged, fixtures included: it often saves a whole column. `tools/package/fix_widths.py` does it (boxes with long attributes, comments and the minimum width of a box with several inlets excepted).
 
 Exception: **boxes with long attribute lists** are given a fixed width and wrap (Max wraps only at the box width, so each
 attribute cannot be forced onto a new line; choose the width so that attributes mostly
@@ -263,7 +264,7 @@ patching area). The size of every box counts, so the stored width and `linecount
 sizes it from the `linecount`, and a box stored narrower than it is drawn sticks out of the window.
 
 **Fit beats straight.** When two layouts of a patcher are possible and one of them fits the window (rule 20) where the other does not, the one that fits is
-chosen, even if it has up to `FIT_ALLOWANCE` (2) more upward cords. It never has more overlaps or more crossings: an overlap hides a box, a crossing hides which cord goes where, an upward
+chosen, even if it has up to `FIT_ALLOWANCE` (2) more upward cords. It never has more overlaps: an overlap hides a box; a crossing hides which cord goes where, but crossings are advisory (see the checks table), an upward
 cord only makes a cord longer to follow. The reason is that a reader of a patcher that scrolls cannot see the whole of it, and that is worse than one cord that goes back up. The
 rule applies to each patcher on its own, so it cannot be used to pay for the upward cords of one patcher with the fit of another. `layout_style.py` makes the choice by this rule
 (`layout_one`), and `check_layout_changed.py` accepts it: each patcher of the file that no longer reaches beyond its window buys `FIT_ALLOWANCE` upward cords.
@@ -283,7 +284,7 @@ also one with fewer than `ENCAPSULATE_ABOVE` objects.
 measures, one per preset, one per partial), each block is a subpatcher of its own, and the blocks that belong to the same subject are
 then grouped in one more subpatcher (the minimum and the maximum watch of one partial: `p partial_3`). This is not left to taste: the
 number of boxes at the level above is then the number of subjects, not of blocks, and the row of outlets follows that count. A group of
-two or more such blocks meets rule 22 whatever the count of objects in it.
+two or more such blocks meets rule 22 whatever the count of objects in it. The blocks have one interface (rule 45), in a fixture as much as anywhere else.
 
 **Encapsulation also makes a patch smaller, not only simpler.** A patcher that is too wide or too tall for the
 window when its boxes are laid out by the rules (for instance because several wide boxes, such as long
@@ -294,7 +295,7 @@ subpatcher's outlet. The subpatcher is laid out by the same rules, and its own w
 (rule 20); encapsulating is never a way to hide a mess (Scope). Do not encapsulate to save space if the patch would
 fit anyway, and do not shrink a box below its rule 19 width instead.
 
-**Rule 23.** **Parameter chains** are good candidates for encapsulation.
+**Rule 23.** **Parameter chains** are good candidates for encapsulation. So is a **receive and what only it feeds**, when it is repeated (a receive of a shared name and the `route` that picks one value from it, eight times in a step): each pair is one subpatcher with one outlet, named for the value (`p from_model_hhh`), which takes the receivers and the long cords out of the patcher around it.
 
 **Rule 24.** **Names of subpatchers use underscores, not camelCase**, and say what the task is:
 `p set_alpha_mode`, not `p setAlphaMode` or `p stuff`. *(Applies to `p`, bpatcher
@@ -448,6 +449,7 @@ in them; they are collected here so that a reader of a test finds them in one pl
 - **What the top level shows** (rules 38, 42): the toggle and the assertion of every assertion, the steps that lead to them, and nothing else; the logic is embedded.
 - **Size and scrolling** (rules 39, 41): the top level scrolls only downwards; a subpatcher scrolls in one direction; every window is wide enough to show all of its content; what scrolls ends with padding.
 - **Order and sizes of assertions** (rule 40 and below): a grid runs in execution order; an assertion box is never narrower than its longest word.
+- **What may not move** (rules 42 and 44): a fixture that holds the initialiser of its models, or objects that make others at run time, stays on the top level; the order of the ports of a subpatcher never changes, whatever tool moves its boxes.
 - **Tools:** `tools/package/encapsulate_fixture.py` (the fixture into `p fixture`), `tidy_test.py` (assertion sizes, straight cords, windows, padding), `straighten.py`, `pad_scrolling.py`; `check_layout_changed.py` enforces them on commit.
 
 **Rule 38.** **Assertions on the top level.** In a test patcher the toggle and the
@@ -465,7 +467,37 @@ a subpatcher has an outlet for each of its results, and these outlets go to the 
 
 **Rule 42.** **The top level shows the outcome.** What a reader needs to see on the top level of a test is the outcome of its assertions: the toggles and the assertion objects (rule 38), and what leads to them in order (the starter, the steps, `test.terminate`). The logic that does the actual test processing, such as the model under test, the units around it and the plumbing that feeds it, is embedded in subpatchers. For a test built as a chain of steps it is **one** subpatcher `p fixture` placed below `test.terminate`, which talks to the steps through `send` and `receive`, never through cords. For a script test (comments read by a script object) the script, the device and the plumbing are in one subpatcher whose outlets carry the results to the toggles and assertions. If the move is not practical, the fixture may stay on the top level, but then a comment says so and the top level stays tidy: the fixture in one contained area (top, bottom or a boxed region), apart from the flow and the assertions. Subpatchers follow rules 39 and 41. `tools/package/encapsulate_fixture.py <test>` makes the move and lays the fixture out; `tools/package/tidy_test.py <test>` then wraps the assertions at `LONG_ATTRIBUTE_WIDTH`, makes cords straight where that costs nothing (`straighten.py`, rule 5: a box moves sideways, a two-port box is widened) and fits the windows and padding. Every patcher of a test, subpatchers included, follows the straight-cord rule.
 
-**Rule 43.** **An assertion box is as wide as its longest word.** Max wraps the text of a box at spaces only, and an assertion name is one long word. A `test.assert` box is therefore at least as wide as its name plus 16 px (and at least `LONG_ATTRIBUTE_WIDTH` when its text does not fit on one line), with `linecount` set to the lines the text takes; a narrower box cuts the name off. `tidy_test.py` sets the sizes.
+**What belongs to the fixture and what stays on the top level** (found by running the revised tests in Max, 20 December 2026). A step is a subpatcher **with an outlet**: it hands a result to a toggle and an assertion. A subpatcher without an outlet (a `p view`, a window that only shows something) is part of the fixture and moves with it. The fixture is **not** moved into `p fixture`, and stays on the top level in a contained area with its comment, in these cases:
+- **A `j.init` stands on the top level next to other `j.` objects (models, parameters).** `j.init` initialises only the models of **its own patcher level**. A model moved into `p fixture` is then never initialised, the test never reaches `test.terminate` and stalls (18 tests stalled this way). A `j.init` on the top level and the models it serves stay together; if the models have to move, the `j.init` moves with them.
+- **The fixture makes objects at run time** (an object that sends a script to its own patcher that creates a `j.ui`, as in `j_ui_grid`): moved into a subpatcher the objects are made in the wrong patcher and the test fails.
+- **A cord joins the fixture and something that has to stay** (a step or an assertion). The tool then reports "NOT changed" and leaves the test as it was.
+
+A fixture that is wider than the window is moved first and laid out in rows within the window, then the grid of steps is made (otherwise the grid is skipped as "wider than the window" and the test scrolls both ways).
+
+**Rule 43.** **An assertion box is as wide as its longest word.** Max wraps the text of a box at spaces only, and an assertion name is one long word. A `test.assert` box is therefore at least as wide as its name plus 16 px (and at least `LONG_ATTRIBUTE_WIDTH` when its text does not fit on one line), with `linecount` set to the lines the text takes; a narrower box cuts the name off. `tidy_test.py` sets the sizes. **All the assertions of a grid have the same width, the widest one's of the test** (decided 20 December 2026), and the columns of the grid stand at the same x in every step, so the columns line up from the first step to the last; on the `echo~` test this took the top level from 1096 to 813 px with nothing else changing.
+
+**Rule 44.** **The order of the ports of a subpatcher never changes.** This holds for every patcher, not only for tests. Max numbers the inlets and outlets of a subpatcher (`p name`) by the **left-to-right position** of their `inlet` and `outlet` boxes inside it, and the file has no other number for them. Moving such a box sideways past a neighbour renumbers the ports and silently rewires every cord that leaves or enters the subpatcher: the first and second outlet of a `p delete_a_node` were swapped this way by the straightening tool, and the test was wrong without any error. Layout, straightening and every other tool and hand edit therefore keep the left-to-right order of the `inlet` boxes and of the `outlet` boxes of every subpatcher as it was. A box that would have to cross a neighbour to make a cord vertical stays where it is.
+
+**Rule 45.** **Blocks of one kind have one interface.** This holds for every patcher, not only for tests. When a patcher holds several blocks of the same kind (rule 22: the same objects with the same cords between them, one per value, per channel, per partial), every block becomes a subpatcher with **the same ports in the same order**:
+- the order is decided by the **role** of the inner box a port serves (the inner boxes from top to bottom, then their port numbers), never by where the outside source of a given block happens to stand. The signal is always the first inlet and the reset the second, also in the block whose reset stands left of its signal;
+- **one inlet for what one outside source feeds together**: a source that feeds two inner boxes of a block reaches them through one inlet, which fans out inside; sources that feed different inner boxes get an inlet each;
+- a port that a block does not use is left unconnected, so that all blocks can be swapped for one another;
+- the `inlet` boxes (and the `outlet` boxes) inside stand left to right in the order of the ports (rule 44), and the names of the blocks say what differs between them (`p measure_left`, `p measure_r880`, `p tone_440`).
+
+Blocks are found by structure, not by name: the smallest connected group of boxes that occurs again with the same objects and cords is the pattern; every place it occurs, also inside a larger group, is a block; then the same is done with what is left (a chain that held the first blocks is a block of its own once they are taken out). Boxes that feed many others (a model, a click, a clock) are not part of any block. A fixture is no exception (rule 42): the repeated measuring chains and signal chains of a fixture are blocks. `tools/package/encapsulate_group.py` does it, checks the result for duplicate cords and wrong port counts (two identical cords into one inlet make Max report "outlet already connected"), and lays the patcher out again.
+
+**Rule 46.** **Layers: the cords run down, the sources stand on top.** This holds for every patcher. A box stands **below** every box that feeds it, so no cord runs up (a cord back to a box that is on the way is feedback and stays as it is).
+- The boxes that nothing feeds, and the boxes that feed many (a model, a click, a clock), stand in the first row. The other boxes stand in rows by the longest path to them.
+- A box stands straight under its **main feeder**: a box that feeds only it and a few others (the tone that a measure watches) wins; where all feeders are shared, the one with most boxes below it (the main source) wins, never a click or trigger that merely reaches every block. Blocks that belong together are in one column, the measure under its tone (rule 5), and all blocks of one kind stand in **one row**, also those that are fed straight from the source. Boxes under one source stand in the order of the outlets they come from, left to right (rule 13), so the targets of the left outlet stand left of those of the right outlet. A block that only measures what another block makes stands directly under it.
+- **Several sources feeding the same boxes** fan out together. The source that feeds the main flow decides the order of the boxes. A source with one outlet and many targets (a click, a trigger) stands to the side, beyond all its targets, so that all its cords run down and none has to go back up.
+- **The spine.** The model, or whatever the patcher is about, stands on the left with what is most closely related up- and downstream: its feeders directly above its inlets (the feeder of the second inlet above the right part of the box), what it feeds directly below.
+- **A source of many** (a counter, a click and the message that triggers it) stands to the right, **above its rightmost target and a little above the row of its targets**, so its cords only run down and to the left. A chain that feeds one box from outside stands above that box, over the inlet it goes to.
+- **Small blocks stand next to what feeds them** (the two bookkeeping blocks beside the subtractions they watch), not in a row of their own.
+- A row that would be wider than the window is first made narrower (rule 19), then what does not belong to the flow is encapsulated (rule 47); only then does it continue in a row below it. Boxes moved down and to the left to make room are what causes cords back up, so that is the last resort, and never a source whose cords go to boxes in the row above (a wide row is better than a cord that has to go back up); a cord that would run up is removed by moving its target and everything that follows it further down, not by moving the source up.
+
+`tools/package/layer_layout.py` lays a group of boxes out this way and `tools/package/push_down.py` moves the targets of upward cords down.
+
+**Rule 47.** **What does not belong to the flow is one subpatcher.** This holds for every patcher. Boxes that no cord joins to the main flow (the largest connected group) are a separate concern: relays between names and addresses, start and stop of the audio, bookkeeping. When they are eight boxes or more together they are **one subpatcher without ports**, named for what they do (`p relays`), not a row of pairs along the bottom. A comment, and an initialiser (its reach is the models of its own level), stay where they are. The flow then has the window to itself: two fixtures that scrolled both ways fit with the section in one box, and the cords that had to run back up to it are gone. Whether so many relays are needed at all is open question 2.
 
 ## Checks (run by the tool; a failure blocks the commit)
 
@@ -477,7 +509,7 @@ a subpatcher has an outlet for each of its results, and these outlets go to the 
 | Cord over a box | preferably no cord runs over a box that is not its source or target (rule 10; rule 3 has priority, so this is reported, not blocked) |
 | Model info object | directly above its `outlet`, same left edge, straight cord (rule 8) |
 | Columns | spine, input columns and chains share their left edges (rules 8, 4, 6); first objects of the columns top-aligned (rule 8) |
-| Crossings | not more than before the change, and at most `MAX_CROSSINGS` per patcher |
+| Crossings | **advisory** (decided 20 December 2026): fewer is better, the tools aim at it and `check_layout_changed.py` reports it, but it never blocks; a few more crossings are accepted for straight cords and a clear flow. `MAX_CROSSINGS` per patcher is the level above which a patcher is worth a second look |
 | Longest cord | at most `LONGEST_CORD_ROWS` rows, unless it is a send to the top or a cord of a staircase (rule 7) |
 | Staircase | steps all the same size and direction, no cord crosses another or runs over a box |
 | Ports | all inlets in one row at the top, all outlets in one row at the bottom, comments set |
@@ -491,6 +523,7 @@ a subpatcher has an outlet for each of its results, and these outlets go to the 
 | Grid | all added objects on the `GRID` |
 | Scrolling (tests) | the top level of a test does not extend past its window to the right; a subpatcher does not extend in both directions; a patcher that scrolls has its padding box (rules 39, 41) |
 | Assertion size (tests) | a `test.assert` box is as wide as its longest word (rule 43; set by `tidy_test.py`; a changed test must not have more such boxes than before, a new one none) |
+| Interface order | the left-to-right order of the `inlet` boxes, and of the `outlet` boxes, of every subpatcher is the same as in the committed version (rule 44; a failure blocks the commit; `straighten.py` accepts a move only if the order is kept) |
 
 Beyond the script, I look at a Max screenshot of one patcher of each kind.
 
@@ -511,11 +544,19 @@ done.
 
 | Tool | What it does | Rule |
 |---|---|---|
-| `encapsulate_fixture.py <test>` | moves everything that is not a toggle, an assertion, a step, a starter, `test.terminate` or a comment into `p fixture` below `test.terminate`, lays it out and packs it in rows within the window; stops if a cord joins the fixture and the rest | 42 |
+| `encapsulate_fixture.py <test>` | moves everything that is not a toggle, an assertion, a step, a starter, `test.terminate` or a comment into `p fixture` below `test.terminate`, lays it out and packs it in rows within the window; stops if a cord joins the fixture and the rest; a `p` without an outlet counts as fixture | 42 |
 | `tidy_test.py <test>` | sizes every `test.assert` box (as wide as its longest word, `linecount` set), runs `straighten.py`, fits every window and adds the padding | 39, 41, 43, 5 |
-| `straighten.py <file>` | moves a box (with what only it feeds) sideways so a cord becomes vertical, and widens a two-port box so both its cords can be; a move is kept only if the layout metrics do not get worse; boxes with cords that have break points stay | 5 |
+| `straighten.py <file>` | moves a box (with what only it feeds) sideways so a cord becomes vertical, and widens a two-port box so both its cords can be; a move is kept only if the layout metrics do not get worse and the order of the ports of every subpatcher is unchanged (rule 44); boxes with cords that have break points stay | 5, 44 |
+| `grid_test.py <test>` | for a chain of steps: the flow (a first step may be preceded by several starters, a counter and a selector) in one column, the toggles and assertions of each step in a grid beside it (rule 40), the objects under test packed in rows below; a group of them that is wider than the window is laid out again first | 38, 40 |
+| `reflow.py <test>` | after boxes got bigger (an assertion box sized by rule 43): sizes the assertions, straightens, stretches the top level at every line where boxes overlap (right for boxes side by side, down for boxes one above the other; nothing is rearranged), fits the width (`fit_width.py`) and pads; kept only if the file is not worse | 39, 43 |
+| `encapsulate_group.py <test>` | finds the repeated blocks of the `p fixture` of a test by structure, makes each a subpatcher with the same ports in the same order (rule 45), checks cords and port counts, lays the fixture out in layers (`layer_layout.py`), moves targets of upward cords down (`push_down.py`) and fits it; kept only if the test is not worse | 22, 45, 46 |
+| `fix_widths.py <file>` | gives every object and message box the width of its text plus the padding, at least 29.5 px (rule 19) | 19 |
+| `encapsulate_group.py` (second step) | `encapsulate_separate` makes boxes that nothing joins to the main flow one subpatcher without ports (rule 47) | 47 |
+| `layer_layout.py` | lays a group of boxes out in rows so that every cord runs down, the main flow is straight and fan-out targets stand in the order of the outlets; `tuck_sources` then puts feeders above the inlets they go to and sources of many above their rightmost target (rule 46) | 46 |
+| `push_down.py <file>` | moves the target of every upward cord, and what follows it, down below its source; moves boxes apart that then overlap | 46 |
+| `fit_width.py <test>` | brings the top level inside its window by taking out blank space: everything left to the margin, the empty strips between columns narrowed, and, if that is not enough, the fewest columns on the right moved below the rest as one block (the break points of cords that join it to the rest are dropped); then pads | 39 |
 | `pad_scrolling.py <file>` | clamps every window to `WINDOW_MAX_W` x `WINDOW_MAX_H`, makes a window that scrolls down wide enough for its content, and adds, moves or removes the `scroll_padding` comment in every patcher that scrolls | 39, 41 |
-| `check_layout_changed.py` | on commit and in `ctest`: a changed patcher must not be worse than before, a new one must be clean (overlaps, crossings, upward cords, scrolling, assertion width); the top level of a test is exempt from crossings and cords over boxes (rule 40) | all above |
+| `check_layout_changed.py` | on commit and in `ctest`: a changed patcher must not be worse than before, a new one must be clean (overlaps, upward cords, scrolling, assertion width; crossings are advisory); the top level of a test is exempt from crossings and cords over boxes (rule 40) | all above |
 
 These tools are what rules 38 to 43, and rule 5 for tests, mean in practice: run `encapsulate_fixture.py` once when the fixture is moved, then `tidy_test.py` after every
 change to a test, then `check_layout_changed.py`. Choosing the grid (the order of the toggles and assertions, rule 40) and moving the script of a script test into a subpatcher
@@ -536,13 +577,17 @@ in the hand layout, and the Z cord of the second chain still runs over a box of 
 
 ## Open questions
 
-- Rule 30: a test in Max that a loop counting its own rounds is enough.
+- **Rule 30, objects made by script a set number of times** (the principle is decided and written in rule 30): early tests kept the patcher open with a delay; the loop now counts its own rounds and signals when the last one is done, and the test carries on to the next assertion and ends on that signal, never on a timer. Still to do: a short test in Max that confirms counting the rounds is enough where Max defers part of each round (rule 28), and a check of the `recreate` tests against it.
+- **Sends and receives between steps and fixture** (settled 20 December 2026): the names stay the contract between steps and watchers on one side and the fixture on the other, and the relays between names and OSC addresses are one subpatcher without ports (rule 47). Steps and watchers do not use `j.send` or `j.receive` themselves: that would repeat the addresses in every one of them. What remains open is only the planned script shape (see "Notes on tests"), where a step has no named sends at all.
 - Rules 38 to 43, found by applying them to the first seven tests (December 2026). Each is a case the rules do not decide; the tests stay as the rules leave them until the guide says what to do:
   - **Encapsulation of watch blocks** is decided by rules 21 to 23 and the new paragraph "Repeated blocks are always encapsulated" (the first version of the guide said only "consider"). Applied to `10harmonics~_basic`: each watch block is a `p watch_<value>`, and the min / max pair of a partial is grouped in `p partial_<n>`. `p factor` went from 2023 x 940 to 1085 x 630, `p fundamental_220` and `p factor` have no more than 3 crossings.
-  - **Where a step's outlets go.** Rule 5 wants cords straight, rule 8 wants the outlets in one row at the bottom, and a block of several watch columns cannot satisfy both without cords over boxes.
-  - **Cords that cross inside a subpatcher** (`p fixture`, the measuring chains): the guide says "not more than before", which lets a test that was never clean stay unclean; does a subpatcher made by rule 42 have to be clean?
-  - **Grid columns.** Rule 43 gives every assertion its own width, so the columns of a grid are uneven; a common width for a grid would line them up.
-  - **Script tests.** The comments of a script test must stay together in one patcher, and `test_script.js` has to find them there; the guide does not say where the script, the device and the results router go (rule 42 says "embedded", the alphablend% pilot put them in `p script`, with the router on the top level).
+  - **Where a step's outlets go** (settled 20 December 2026): rule 8 wins. The outlets stand in one row at the bottom; the cords to them may be diagonal. Straight cords to outlets at different heights (take B) were refused because one outlet nudged sideways changes the numbering. What makes such a step clearer is not the position of its outlets but the encapsulation of repeated receive and route pairs (rule 23) and a fan-out wired in the order of its targets (rule 13): the step `after_initialisation` went from 31 to 28 crossings and from 44 to 36 boxes.
+  - **Cords that cross inside a subpatcher** (settled 20 December 2026): crossings are advisory everywhere, not only in subpatchers made by rule 42. Two takes of the `soundfile~` fixture showed the reason: the one with 17 crossings and straight cords was preferred over a drawing with fewer crossings, 8 cords running up and none straight. Of five fixtures two (`multidelay~`, `echo~`) cannot be drawn without crossings at all. So the requirement is to encourage fewer, never to block.
+  - **A fixture that cannot move and is wider than the window** (settled 20 December 2026): no test has this any more. A `p view` is part of the fixture, which moves; the five fixtures that scrolled both ways fit through narrower boxes (rule 19), the separate concern in one subpatcher (rule 47) and layers (rule 46). Should a fixture with a real cord to a step and wider than the window turn up, the order of remedies in rule 46 applies and scrolling down only is accepted.
+  - **The width of the spine** (found 20 December 2026): the author made the model box of one fixture wider than Fix Width gives so that each outlet stands over its target (straight cords); rule 19 and rule 5 disagree there. Not decided; the tool leaves widths alone after `fix_widths.py`.
+  - **A `p fixture` that is wider than its window** (settled 20 December 2026): the five tests whose fixture scrolled both ways (`soundfile~_basic`, `multidelay~_basic`, `spectral_gate~_basic`, `echo~_basic`, `amogwai~_basic`) were not too wide because of the window rule but because their measuring and signal chains were not encapsulated. With the repeated blocks as subpatchers (rule 45) and the fixture laid out in layers (rule 46) each one scrolls down only, with fewer crossings and fewer upward cords than before, so no allowance against rule 39 is needed.
+  - **Grid columns** (settled 20 December 2026): one common width for all assertions of a test and fixed columns (rule 43). Built as `common_grid.py` (one width for the test, else one width per column; a test keeps its own widths when even that would make it scroll sideways, rule 20 wins: 21 of 352 tests, those with assertions spread over four to seven columns).
+  - **Script tests** (settled 20 December 2026): the comments, the script object and the device under test are in one `p script`; the router that sends each check's result on stands on the top level beside the toggles and assertions (the `alphablend%` pilot), so the reader sees where each result comes from. No named sends and receives between them. The comments of a script test must stay together in one patcher, and `test_script.js` has to find them there.
 
 Work that follows from these rules (reviewing all tests, `@description` on the ports, the
 script helper) is listed in `docs/later.md`.

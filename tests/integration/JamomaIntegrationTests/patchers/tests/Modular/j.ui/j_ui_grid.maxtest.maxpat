@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   518.6,
-   847.0
+   730.0,
+   800.0
   ],
   "boxes": [
    {
@@ -319,7 +319,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          48.4,
           190.0,
           132.2,
           22.0
@@ -337,7 +337,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          48.4,
           150.0,
           387.4,
           22.0
@@ -461,7 +461,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           430.0,
           132.2,
           22.0
@@ -479,7 +479,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           390.0,
           143.8,
           22.0
@@ -539,6 +539,21 @@
           22.0
          ],
          "text": "deferlow"
+        }
+       },
+       {
+        "box": {
+         "id": "scroll_padding",
+         "maxclass": "comment",
+         "text": "",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          1404.8,
+          20.0,
+          20.0,
+          20.0
+         ]
         }
        }
       ],
@@ -800,7 +815,7 @@
      "patching_rect": [
       30.0,
       152.0,
-      87.2,
+      114.2,
       22.0
      ],
      "text": "p measure_u1",
@@ -867,9 +882,9 @@
           ""
          ],
          "patching_rect": [
-          505.2,
+          561.4,
           150.0,
-          85.8,
+          101.2,
           22.0
          ],
          "text": "zl reg none"
@@ -922,7 +937,7 @@
           ""
          ],
          "patching_rect": [
-          505.2,
+          561.4,
           190.0,
           120.6,
           22.0
@@ -953,7 +968,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          505.2,
+          561.4,
           270.0,
           30.0,
           30.0
@@ -1005,7 +1020,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          66.8,
           190.0,
           132.2,
           22.0
@@ -1023,7 +1038,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          66.8,
           150.0,
           80.0,
           22.0
@@ -1179,13 +1194,12 @@
       ""
      ],
      "patching_rect": [
-      214.8,
+      125.2,
       240.0,
-      230.0,
-      35
+      372.8,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/grid/snaps_a_created_size",
-     "linecount": 2
+     "text": "test.assert Jamoma/Modular/j.ui/grid/snaps_a_created_size"
     }
    },
    {
@@ -1201,7 +1215,7 @@
      "patching_rect": [
       30.0,
       299.0,
-      87.2,
+      114.2,
       22.0
      ],
      "text": "p measure_u2",
@@ -1268,9 +1282,9 @@
           ""
          ],
          "patching_rect": [
-          505.2,
+          561.4,
           150.0,
-          85.8,
+          101.2,
           22.0
          ],
          "text": "zl reg none"
@@ -1323,7 +1337,7 @@
           ""
          ],
          "patching_rect": [
-          505.2,
+          561.4,
           190.0,
           120.6,
           22.0
@@ -1354,7 +1368,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          505.2,
+          561.4,
           270.0,
           30.0,
           30.0
@@ -1406,7 +1420,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          66.8,
           190.0,
           132.2,
           22.0
@@ -1424,7 +1438,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          66.8,
           150.0,
           80.0,
           22.0
@@ -1580,10 +1594,10 @@
       ""
      ],
      "patching_rect": [
-      214.8,
+      125.2,
       387.0,
-      230.0,
-      35
+      372.8,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/j.ui/grid/keeps_the_size_when_snap_is_off",
      "linecount": 2
@@ -1602,7 +1616,7 @@
      "patching_rect": [
       30.0,
       446.0,
-      87.2,
+      130.2,
       22.0
      ],
      "text": "p measure_u3",
@@ -1669,9 +1683,9 @@
           ""
          ],
          "patching_rect": [
-          505.2,
+          561.4,
           150.0,
-          85.8,
+          101.2,
           22.0
          ],
          "text": "zl reg none"
@@ -1724,7 +1738,7 @@
           ""
          ],
          "patching_rect": [
-          505.2,
+          561.4,
           190.0,
           120.6,
           22.0
@@ -1755,7 +1769,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          505.2,
+          561.4,
           270.0,
           30.0,
           30.0
@@ -1807,7 +1821,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          66.8,
           190.0,
           132.2,
           22.0
@@ -1825,7 +1839,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          66.8,
           150.0,
           80.0,
           22.0
@@ -1981,13 +1995,12 @@
       ""
      ],
      "patching_rect": [
-      214.8,
+      125.2,
       534.0,
-      230.0,
-      35
+      372.8,
+      22.0
      ],
-     "text": "test.assert Jamoma/Modular/j.ui/grid/snaps_a_resize",
-     "linecount": 2
+     "text": "test.assert Jamoma/Modular/j.ui/grid/snaps_a_resize"
     }
    },
    {
@@ -2017,7 +2030,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      214.8,
+      125.2,
       196.0,
       24.0,
       24.0
@@ -2035,7 +2048,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      214.8,
+      125.2,
       343.0,
       24.0,
       24.0
@@ -2053,10 +2066,41 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      214.8,
+      125.2,
       490.0,
       24.0,
       24.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "fixture_note",
+     "maxclass": "comment",
+     "text": "The objects under test stay on this level, in the area below, because they are wired to the steps and the assertions.",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      837.0,
+      640.0,
+      20.0
+     ],
+     "linecount": 1
+    }
+   },
+   {
+    "box": {
+     "id": "scroll_padding",
+     "maxclass": "comment",
+     "text": "",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      877.0,
+      20.0,
+      20.0
      ]
     }
    }

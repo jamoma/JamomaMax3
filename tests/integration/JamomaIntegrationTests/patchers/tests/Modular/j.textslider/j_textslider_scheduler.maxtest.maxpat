@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   541.8,
-   522.0
+   773.4,
+   509.0
   ],
   "boxes": [
    {
@@ -30,58 +30,6 @@
       20.0
      ],
      "text": "A value that arrives on the scheduler thread is answered at once, on that thread."
-    }
-   },
-   {
-    "box": {
-     "id": "s",
-     "maxclass": "j.textslider",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      406.0,
-      91.6,
-      22.0
-     ],
-     "text": "j.textslider"
-    }
-   },
-   {
-    "box": {
-     "id": "s_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      342.0,
-      126.4,
-      22.0
-     ],
-     "text": "r ts_sch_to_slider"
-    }
-   },
-   {
-    "box": {
-     "id": "s_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      30.0,
-      470.0,
-      138.0,
-      22.0
-     ],
-     "text": "s ts_sch_from_slider"
     }
    },
    {
@@ -132,8 +80,8 @@
       "rect": [
        34.0,
        96.0,
-       947.6,
-       410.0
+       964.0,
+       342.0
       ],
       "boxes": [
        {
@@ -146,8 +94,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          30.0,
+          20.0,
+          20.0,
           30.0,
           30.0
          ]
@@ -163,8 +111,8 @@
           ""
          ],
          "patching_rect": [
-          525.2,
-          190.0,
+          380.0,
+          160.0,
           138.0,
           22.0
          ],
@@ -181,9 +129,9 @@
           ""
          ],
          "patching_rect": [
-          525.2,
-          230.0,
-          74.2,
+          602.0,
+          204.0,
+          119.0,
           22.0
          ],
          "text": "float -1."
@@ -199,8 +147,8 @@
           ""
          ],
          "patching_rect": [
-          675.2,
-          150.0,
+          702.0,
+          72.0,
           242.4,
           22.0
          ],
@@ -217,8 +165,8 @@
           ""
          ],
          "patching_rect": [
-          675.2,
-          190.0,
+          702.0,
+          116.0,
           40.0,
           22.0
          ],
@@ -235,8 +183,8 @@
           ""
          ],
          "patching_rect": [
-          525.2,
-          270.0,
+          602.0,
+          248.0,
           62.6,
           22.0
          ],
@@ -251,8 +199,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          30.0,
-          350.0,
+          20.0,
+          292.0,
           30.0,
           30.0
          ]
@@ -266,8 +214,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          525.2,
-          350.0,
+          602.0,
+          292.0,
           30.0,
           30.0
          ]
@@ -284,9 +232,9 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          70.0,
-          51.0,
+          20.0,
+          72.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -300,8 +248,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          110.0,
+          446.0,
+          116.0,
           242.4,
           22.0
          ],
@@ -318,8 +266,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          150.0,
+          20.0,
+          116.0,
           68.4,
           22.0
          ],
@@ -334,8 +282,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          150.0,
+          102.0,
+          116.0,
           335.2,
           20.0
          ],
@@ -354,9 +302,9 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          190.0,
-          80.0,
+          20.0,
+          160.0,
+          92.0,
           22.0
          ],
          "text": "t b b 0.25"
@@ -370,8 +318,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          230.0,
+          94.0,
+          204.0,
           126.4,
           22.0
          ],
@@ -538,13 +486,13 @@
       ""
      ],
      "patching_rect": [
-      254.0,
+      175.0,
       196.0,
-      230.0,
-      48
+      499.4,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/j.textslider/scheduler/answers_at_once_on_the_scheduler_thread",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -556,7 +504,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      268.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -574,39 +522,127 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      254.0,
+      175.0,
       152.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      321.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       178.0,
+       150.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "s_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          126.4,
+          22.0
+         ],
+         "text": "r ts_sch_to_slider"
+        }
+       },
+       {
+        "box": {
+         "id": "s",
+         "maxclass": "j.textslider",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          64.0,
+          91.6,
+          22.0
+         ],
+         "text": "j.textslider"
+        }
+       },
+       {
+        "box": {
+         "id": "s_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          20.0,
+          108.0,
+          138.0,
+          22.0
+         ],
+         "text": "s ts_sch_from_slider"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "s_r0",
+          0
+         ],
+         "destination": [
+          "s",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "s",
+          0
+         ],
+         "destination": [
+          "s_s0",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "s_r0",
-      0
-     ],
-     "destination": [
-      "s",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "s",
-      0
-     ],
-     "destination": [
-      "s_s0",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

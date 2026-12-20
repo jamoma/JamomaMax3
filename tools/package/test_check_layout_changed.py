@@ -70,6 +70,16 @@ class AssertionWidthTests(unittest.TestCase):
         width, lines = c.tidy_test.assertion_size(self.NAME)
         self.assertIsNone(c.verdict(None, c.totals_of_text(self.assertion(width, lines), True)))
 
+    def test_a_wider_box_with_the_matching_linecount_passes(self):
+        """Rule 43: a grid has one common width, so a box may be wider than its own text needs."""
+        width, lines = c.tidy_test.assertion_size(self.NAME)
+        wide = width + 80
+        self.assertIsNone(c.verdict(None, c.totals_of_text(self.assertion(wide, c.layout_style.wrapped_lines(self.NAME, wide)), True)))
+
+    def test_a_wider_box_with_a_linecount_that_does_not_match_is_a_violation(self):
+        width, lines = c.tidy_test.assertion_size(self.NAME)
+        self.assertIn("assertion width 1", c.verdict(None, c.totals_of_text(self.assertion(width + 400, 9), True)))
+
 
 class LayoutCheckTests(unittest.TestCase):
     def test_a_clean_new_patcher_passes(self):
@@ -107,5 +117,6 @@ class FitBeatsStraightTests(unittest.TestCase):
         self.assertIsNone(c.verdict(before, (0, 4, 2 + allow, 0, 0, 0)))
         self.assertIn("upward cords", c.verdict(before, (0, 4, 3 + allow, 0, 0, 0)))
         self.assertIn("upward cords", c.verdict(before, (0, 4, 3, 0, 0, 1)))
-        self.assertIn("crossings", c.verdict(before, (0, 5, 2, 0, 0, 0)))
+        self.assertIsNone(c.verdict(before, (0, 5, 2, 0, 0, 0)))  # crossings are advisory (decided 20 December 2026): straight cords and flow come first
+        self.assertIn("overlaps", c.verdict(before, (1, 4, 2, 0, 0, 0)))
         self.assertIn("overlaps", c.verdict(before, (1, 4, 2, 0, 0, 0)))

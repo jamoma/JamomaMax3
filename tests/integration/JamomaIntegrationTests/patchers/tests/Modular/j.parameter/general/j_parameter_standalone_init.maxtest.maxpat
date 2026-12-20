@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   500.0,
-   458.0
+   628.8,
+   445.0
   ],
   "boxes": [
    {
@@ -30,41 +30,6 @@
       20.0
      ],
      "text": "A parameter outside a model outputs its default when the patcher loads."
-    }
-   },
-   {
-    "box": {
-     "id": "p",
-     "maxclass": "newobj",
-     "text": "j.parameter solo @type integer",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      342.0,
-      196.0,
-      22.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "p_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      30.0,
-      406.0,
-      114.8,
-      22.0
-     ],
-     "text": "s par_sol_from_p"
     }
    },
    {
@@ -98,7 +63,7 @@
      "patching_rect": [
       30.0,
       108.0,
-      94.0,
+      130.2,
       22.0
      ],
      "text": "p after_loading",
@@ -115,8 +80,8 @@
       "rect": [
        34.0,
        96.0,
-       400.0,
-       370.0
+       245.0,
+       342.0
       ],
       "boxes": [
        {
@@ -129,8 +94,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          30.0,
+          20.0,
+          20.0,
           30.0,
           30.0
          ]
@@ -146,8 +111,8 @@
           ""
          ],
          "patching_rect": [
-          170.0,
-          150.0,
+          131.0,
+          160.0,
           114.8,
           22.0
          ],
@@ -164,9 +129,9 @@
           ""
          ],
          "patching_rect": [
-          170.0,
-          190.0,
-          56.8,
+          72.0,
+          204.0,
+          78.0,
           22.0
          ],
          "text": "int -1"
@@ -182,8 +147,8 @@
           ""
          ],
          "patching_rect": [
-          170.0,
-          230.0,
+          72.0,
+          248.0,
           45.2,
           22.0
          ],
@@ -198,8 +163,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          30.0,
-          310.0,
+          20.0,
+          292.0,
           30.0,
           30.0
          ]
@@ -213,8 +178,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          170.0,
-          310.0,
+          72.0,
+          292.0,
           30.0,
           30.0
          ]
@@ -230,8 +195,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          70.0,
+          20.0,
+          72.0,
           68.4,
           22.0
          ],
@@ -248,8 +213,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          110.0,
+          20.0,
+          116.0,
           68.4,
           22.0
          ],
@@ -267,9 +232,9 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          150.0,
-          51.0,
+          20.0,
+          160.0,
+          57.0,
           22.0
          ],
          "text": "t b b"
@@ -387,13 +352,13 @@
       ""
      ],
      "patching_rect": [
-      193.2,
+      141.2,
       196.0,
-      230.0,
-      48
+      415.6,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/j.parameter/general/standalone_init/outputs_default",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -405,7 +370,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      268.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -423,27 +388,98 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
+      141.2,
       152.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      321.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       221.0,
+       106.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "p",
+         "maxclass": "newobj",
+         "text": "j.parameter solo @type integer",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          181.0,
+          22.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "p_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          20.0,
+          64.0,
+          114.8,
+          22.0
+         ],
+         "text": "s par_sol_from_p"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "p",
+          0
+         ],
+         "destination": [
+          "p_s0",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "p",
-      0
-     ],
-     "destination": [
-      "p_s0",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

@@ -1559,9 +1559,9 @@
       ""
      ],
      "patching_rect": [
-      168.2,
+      141.2,
       152.0,
-      300.0,
+      304.6,
       35.5
      ],
      "text": "test.assert Jamoma/Modular/alphablend%/keeps_alpha/live",
@@ -2755,7 +2755,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      168.2,
+      141.2,
       108.0,
       24.0,
       24.0

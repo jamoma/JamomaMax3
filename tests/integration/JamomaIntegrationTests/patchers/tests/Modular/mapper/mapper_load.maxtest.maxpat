@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1167.2,
-   850.0
+   1179.2,
+   800.0
   ],
   "boxes": [
    {
@@ -30,399 +30,6 @@
       20.0
      ],
      "text": "mapper loads with its five arrays."
-    }
-   },
-   {
-    "box": {
-     "id": "m",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      502.0,
-      126.4,
-      22.0
-     ],
-     "text": "mapper.model tmapl"
-    }
-   },
-   {
-    "box": {
-     "id": "vw",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      186.4,
-      502.0,
-      97.4,
-      22.0
-     ],
-     "text": "j.view /tmapl"
-    }
-   },
-   {
-    "box": {
-     "id": "ui",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      313.8,
-      566.0,
-      45.2,
-      22.0
-     ],
-     "text": "j.ui"
-    }
-   },
-   {
-    "box": {
-     "id": "ui_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      313.8,
-      502.0,
-      85.8,
-      22.0
-     ],
-     "text": "r ml_recall"
-    }
-   },
-   {
-    "box": {
-     "id": "rfn",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      429.6,
-      502.0,
-      167.0,
-      22.0
-     ],
-     "text": "j.receive /tmapl/function"
-    }
-   },
-   {
-    "box": {
-     "id": "rfn_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      429.6,
-      566.0,
-      97.4,
-      22.0
-     ],
-     "text": "s ml_function"
-    }
-   },
-   {
-    "box": {
-     "id": "sa",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      626.6,
-      566.0,
-      236.6,
-      22.0
-     ],
-     "text": "j.send /tmapl/input/going.up/action.3"
-    }
-   },
-   {
-    "box": {
-     "id": "sa_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      626.6,
-      502.0,
-      74.2,
-      22.0
-     ],
-     "text": "r ml_to_a"
-    }
-   },
-   {
-    "box": {
-     "id": "ra",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      893.2,
-      502.0,
-      254.0,
-      22.0
-     ],
-     "text": "j.receive /tmapl/input/going.up/action.3"
-    }
-   },
-   {
-    "box": {
-     "id": "ra_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      1055.6,
-      566.0,
-      56.8,
-      22.0
-     ],
-     "text": "s ml_a"
-    }
-   },
-   {
-    "box": {
-     "id": "sb",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      682.0,
-      248.2,
-      22.0
-     ],
-     "text": "j.send /tmapl/input/going.down/action.1"
-    }
-   },
-   {
-    "box": {
-     "id": "sb_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      618.0,
-      74.2,
-      22.0
-     ],
-     "text": "r ml_to_b"
-    }
-   },
-   {
-    "box": {
-     "id": "rb",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      308.2,
-      618.0,
-      265.6,
-      22.0
-     ],
-     "text": "j.receive /tmapl/input/going.down/action.1"
-    }
-   },
-   {
-    "box": {
-     "id": "rb_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      482.2,
-      682.0,
-      56.8,
-      22.0
-     ],
-     "text": "s ml_b"
-    }
-   },
-   {
-    "box": {
-     "id": "sc",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      603.8,
-      682.0,
-      242.4,
-      22.0
-     ],
-     "text": "j.send /tmapl/output/going.up/action.2"
-    }
-   },
-   {
-    "box": {
-     "id": "sc_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      603.8,
-      618.0,
-      74.2,
-      22.0
-     ],
-     "text": "r ml_to_c"
-    }
-   },
-   {
-    "box": {
-     "id": "rc",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      876.2,
-      618.0,
-      259.8,
-      22.0
-     ],
-     "text": "j.receive /tmapl/output/going.up/action.2"
-    }
-   },
-   {
-    "box": {
-     "id": "rc_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      1044.4,
-      682.0,
-      56.8,
-      22.0
-     ],
-     "text": "s ml_c"
-    }
-   },
-   {
-    "box": {
-     "id": "sd",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      798.0,
-      254.0,
-      22.0
-     ],
-     "text": "j.send /tmapl/output/going.down/action.3"
-    }
-   },
-   {
-    "box": {
-     "id": "sd_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      734.0,
-      74.2,
-      22.0
-     ],
-     "text": "r ml_to_d"
-    }
-   },
-   {
-    "box": {
-     "id": "rd",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      314.0,
-      734.0,
-      271.4,
-      22.0
-     ],
-     "text": "j.receive /tmapl/output/going.down/action.3"
-    }
-   },
-   {
-    "box": {
-     "id": "rd_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      493.8,
-      798.0,
-      56.8,
-      22.0
-     ],
-     "text": "s ml_d"
     }
    },
    {
@@ -564,7 +171,7 @@
          "patching_rect": [
           534.8,
           510.0,
-          51.0,
+          159.2,
           22.0
          ],
          "text": "int 0"
@@ -673,7 +280,7 @@
          "patching_rect": [
           759.8,
           510.0,
-          51.0,
+          159.2,
           22.0
          ],
          "text": "int 0"
@@ -782,7 +389,7 @@
          "patching_rect": [
           984.8,
           510.0,
-          51.0,
+          159.2,
           22.0
          ],
          "text": "int 0"
@@ -891,7 +498,7 @@
          "patching_rect": [
           1209.8,
           510.0,
-          51.0,
+          159.2,
           22.0
          ],
          "text": "int 0"
@@ -1021,7 +628,7 @@
          "patching_rect": [
           30.0,
           70.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -1035,7 +642,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           110.0,
           126.4,
           22.0
@@ -1323,7 +930,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          100.8,
           550.0,
           74.2,
           22.0
@@ -1341,12 +948,27 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          100.8,
           510.0,
           40.0,
           22.0
          ],
          "text": "x_d"
+        }
+       },
+       {
+        "box": {
+         "id": "scroll_padding",
+         "maxclass": "comment",
+         "text": "",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          1430.8,
+          20.0,
+          20.0,
+          20.0
+         ]
         }
        }
       ],
@@ -1941,13 +1563,13 @@
       ""
      ],
      "patching_rect": [
-      193.2,
-      196.0,
-      180.0,
-      48
+      47.8,
+      291.0,
+      386.6,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/mapper/load/the_array_node_1_exists",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -1960,13 +1582,13 @@
       ""
      ],
      "patching_rect": [
-      397.2,
-      196.0,
-      180.0,
-      48
+      494.4,
+      291.0,
+      386.6,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/mapper/load/the_array_node_2_exists",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -1979,13 +1601,13 @@
       ""
      ],
      "patching_rect": [
-      601.2,
+      47.8,
       196.0,
-      180.0,
-      48
+      386.6,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/mapper/load/the_array_node_3_exists",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -1998,13 +1620,13 @@
       ""
      ],
      "patching_rect": [
-      805.2,
+      494.4,
       196.0,
-      180.0,
-      48
+      386.6,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/mapper/load/the_array_node_4_exists",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -2019,8 +1641,8 @@
      ],
      "patching_rect": [
       30.0,
-      268.0,
-      53.8,
+      350.0,
+      130.2,
       22.0
      ],
      "text": "p preset",
@@ -2123,9 +1745,9 @@
           ""
          ],
          "patching_rect": [
-          551.6,
+          492.6,
           390.0,
-          51.0,
+          78.0,
           22.0
          ],
          "text": "int 0"
@@ -2190,7 +1812,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          551.6,
+          492.6,
           470.0,
           30.0,
           30.0
@@ -2241,7 +1863,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           150.0,
           85.8,
           22.0
@@ -2259,7 +1881,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           110.0,
           225.0,
           22.0
@@ -2352,7 +1974,7 @@
          "patching_rect": [
           30.0,
           350.0,
-          51.0,
+          57.0,
           22.0
          ],
          "text": "t b b"
@@ -2578,13 +2200,13 @@
       ""
      ],
      "patching_rect": [
-      193.2,
-      356.0,
-      230.0,
-      48
+      47.8,
+      438.0,
+      386.6,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/mapper/load/a_preset_of_the_file_is_recalled",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -2596,7 +2218,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      428.0,
+      497.0,
       103.2,
       22.0
      ],
@@ -2614,8 +2236,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
-      152.0,
+      47.8,
+      247.0,
       24.0,
       24.0
      ]
@@ -2632,8 +2254,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      397.2,
-      152.0,
+      494.4,
+      247.0,
       24.0,
       24.0
      ]
@@ -2650,7 +2272,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      601.2,
+      47.8,
       152.0,
       24.0,
       24.0
@@ -2668,7 +2290,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      805.2,
+      494.4,
       152.0,
       24.0,
       24.0
@@ -2686,135 +2308,564 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
-      312.0,
+      47.8,
+      394.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      563.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       1174.2,
+       378.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "vw",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          757.0,
+          20.0,
+          97.4,
+          22.0
+         ],
+         "text": "j.view /tmapl"
+        }
+       },
+       {
+        "box": {
+         "id": "rd_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          296.6,
+          336.0,
+          56.8,
+          22.0
+         ],
+         "text": "s ml_d"
+        }
+       },
+       {
+        "box": {
+         "id": "ui_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          314.00000000000006,
+          146.0,
+          85.8,
+          22.0
+         ],
+         "text": "r ml_recall"
+        }
+       },
+       {
+        "box": {
+         "id": "rb",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          646.8000000000001,
+          146.0,
+          265.6,
+          22.0
+         ],
+         "text": "j.receive /tmapl/input/going.down/action.1"
+        }
+       },
+       {
+        "box": {
+         "id": "m",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          126.4,
+          22.0
+         ],
+         "text": "mapper.model tmapl"
+        }
+       },
+       {
+        "box": {
+         "id": "sc",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          186.4,
+          84.0,
+          242.4,
+          22.0
+         ],
+         "text": "j.send /tmapl/output/going.up/action.2"
+        }
+       },
+       {
+        "box": {
+         "id": "rb_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          646.8,
+          210.0,
+          56.8,
+          22.0
+         ],
+         "text": "s ml_b"
+        }
+       },
+       {
+        "box": {
+         "id": "sa",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          336.0,
+          236.6,
+          22.0
+         ],
+         "text": "j.send /tmapl/input/going.up/action.3"
+        }
+       },
+       {
+        "box": {
+         "id": "sc_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          186.4,
+          20.0,
+          74.2,
+          22.0
+         ],
+         "text": "r ml_to_c"
+        }
+       },
+       {
+        "box": {
+         "id": "ui",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          314.00000000000006,
+          210.0,
+          45.2,
+          22.0
+         ],
+         "text": "j.ui"
+        }
+       },
+       {
+        "box": {
+         "id": "ra_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          608.0,
+          336.0,
+          56.8,
+          22.0
+         ],
+         "text": "s ml_a"
+        }
+       },
+       {
+        "box": {
+         "id": "sd",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          210.0,
+          254.0,
+          22.0
+         ],
+         "text": "j.send /tmapl/output/going.down/action.3"
+        }
+       },
+       {
+        "box": {
+         "id": "rfn",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          439.80000000000007,
+          146.0,
+          167.0,
+          22.0
+         ],
+         "text": "j.receive /tmapl/function"
+        }
+       },
+       {
+        "box": {
+         "id": "sd_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          146.0,
+          74.2,
+          22.0
+         ],
+         "text": "r ml_to_d"
+        }
+       },
+       {
+        "box": {
+         "id": "rfn_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          439.80000000000007,
+          210.0,
+          97.4,
+          22.0
+         ],
+         "text": "s ml_function"
+        }
+       },
+       {
+        "box": {
+         "id": "rd",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          296.6,
+          272.0,
+          271.4,
+          22.0
+         ],
+         "text": "j.receive /tmapl/output/going.down/action.3"
+        }
+       },
+       {
+        "box": {
+         "id": "rc",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          894.4,
+          20.0,
+          259.8,
+          22.0
+         ],
+         "text": "j.receive /tmapl/output/going.up/action.2"
+        }
+       },
+       {
+        "box": {
+         "id": "sb_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          468.79999999999995,
+          20.0,
+          74.2,
+          22.0
+         ],
+         "text": "r ml_to_b"
+        }
+       },
+       {
+        "box": {
+         "id": "sb",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          468.79999999999995,
+          84.0,
+          248.2,
+          22.0
+         ],
+         "text": "j.send /tmapl/input/going.down/action.1"
+        }
+       },
+       {
+        "box": {
+         "id": "sa_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          272.0,
+          74.2,
+          22.0
+         ],
+         "text": "r ml_to_a"
+        }
+       },
+       {
+        "box": {
+         "id": "rc_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          894.4,
+          84.0,
+          56.8,
+          22.0
+         ],
+         "text": "s ml_c"
+        }
+       },
+       {
+        "box": {
+         "id": "ra",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          607.9999999999999,
+          272.0,
+          254.0,
+          22.0
+         ],
+         "text": "j.receive /tmapl/input/going.up/action.3"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "ui_r0",
+          0
+         ],
+         "destination": [
+          "ui",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "rfn",
+          0
+         ],
+         "destination": [
+          "rfn_s0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "sa_r0",
+          0
+         ],
+         "destination": [
+          "sa",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "ra",
+          0
+         ],
+         "destination": [
+          "ra_s0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "sb_r0",
+          0
+         ],
+         "destination": [
+          "sb",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "rb",
+          0
+         ],
+         "destination": [
+          "rb_s0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "sc_r0",
+          0
+         ],
+         "destination": [
+          "sc",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "rc",
+          0
+         ],
+         "destination": [
+          "rc_s0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "sd_r0",
+          0
+         ],
+         "destination": [
+          "sd",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "rd",
+          0
+         ],
+         "destination": [
+          "rd_s0",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "ui_r0",
-      0
-     ],
-     "destination": [
-      "ui",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "rfn",
-      0
-     ],
-     "destination": [
-      "rfn_s0",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "sa_r0",
-      0
-     ],
-     "destination": [
-      "sa",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "ra",
-      0
-     ],
-     "destination": [
-      "ra_s0",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "sb_r0",
-      0
-     ],
-     "destination": [
-      "sb",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "rb",
-      0
-     ],
-     "destination": [
-      "rb_s0",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "sc_r0",
-      0
-     ],
-     "destination": [
-      "sc",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "rc",
-      0
-     ],
-     "destination": [
-      "rc_s0",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "sd_r0",
-      0
-     ],
-     "destination": [
-      "sd",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "rd",
-      0
-     ],
-     "destination": [
-      "rd_s0",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

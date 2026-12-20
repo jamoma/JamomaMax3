@@ -13,7 +13,7 @@
    34.0,
    96.0,
    681.0,
-   522.0
+   509.0
   ],
   "boxes": [
    {
@@ -30,145 +30,6 @@
       20.0
      ],
      "text": "j.function_edit asks the j.map it is connected to for its function and the parameters, and j.map answers."
-    }
-   },
-   {
-    "box": {
-     "id": "w",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      406.0,
-      109.0,
-      22.0
-     ],
-     "text": "j.function_edit"
-    }
-   },
-   {
-    "box": {
-     "id": "w_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      342.0,
-      97.4,
-      22.0
-     ],
-     "text": "r fe_from_map"
-    }
-   },
-   {
-    "box": {
-     "id": "w_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      30.0,
-      470.0,
-      85.8,
-      22.0
-     ],
-     "text": "s fe_to_map"
-    }
-   },
-   {
-    "box": {
-     "id": "m",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      180.6,
-      406.0,
-      143.8,
-      22.0
-     ],
-     "text": "j.map @function power"
-    }
-   },
-   {
-    "box": {
-     "id": "m_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      169.0,
-      342.0,
-      85.8,
-      22.0
-     ],
-     "text": "r fe_to_map"
-    }
-   },
-   {
-    "box": {
-     "id": "m_s1",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      180.6,
-      470.0,
-      97.4,
-      22.0
-     ],
-     "text": "s fe_from_map"
-    }
-   },
-   {
-    "box": {
-     "id": "spy_r",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      354.4,
-      342.0,
-      85.8,
-      22.0
-     ],
-     "text": "r fe_to_map"
-    }
-   },
-   {
-    "box": {
-     "id": "spy",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      424.0,
-      406.0,
-      74.2,
-      22.0
-     ],
-     "text": "s fe_seen"
     }
    },
    {
@@ -202,7 +63,7 @@
      "patching_rect": [
       30.0,
       108.0,
-      48.0,
+      130.2,
       22.0
      ],
      "text": "p asks",
@@ -219,8 +80,8 @@
       "rect": [
        34.0,
        96.0,
-       576.4,
-       850.0
+       606.4,
+       800.0
       ],
       "boxes": [
        {
@@ -305,9 +166,9 @@
           ""
          ],
          "patching_rect": [
-          322.2,
+          263.2,
           710.0,
-          51.0,
+          78.0,
           22.0
          ],
          "text": "int 0"
@@ -372,7 +233,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          322.2,
+          263.2,
           790.0,
           30.0,
           30.0
@@ -392,7 +253,7 @@
          "patching_rect": [
           30.0,
           70.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -406,7 +267,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           110.0,
           109.0,
           22.0
@@ -535,7 +396,7 @@
          "patching_rect": [
           30.0,
           390.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -549,7 +410,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           470.0,
           85.8,
           22.0
@@ -567,7 +428,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          106.4,
           430.0,
           132.2,
           22.0
@@ -660,10 +521,25 @@
          "patching_rect": [
           30.0,
           670.0,
-          51.0,
+          57.0,
           22.0
          ],
          "text": "t b b"
+        }
+       },
+       {
+        "box": {
+         "id": "scroll_padding",
+         "maxclass": "comment",
+         "text": "",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          20.0,
+          840.0,
+          20.0,
+          20.0
+         ]
         }
        }
       ],
@@ -970,13 +846,13 @@
       ""
      ],
      "patching_rect": [
-      193.2,
+      141.2,
       196.0,
-      230.0,
-      48
+      447.0,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/j.function_edit/basic/it_asks_for_a_parameter_by_name",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -988,7 +864,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      268.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -1006,75 +882,250 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      193.2,
+      141.2,
       152.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      321.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       536.2,
+       150.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "m_s1",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          293.0,
+          108.0,
+          97.4,
+          22.0
+         ],
+         "text": "s fe_from_map"
+        }
+       },
+       {
+        "box": {
+         "id": "spy",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          430.4,
+          64.0,
+          74.2,
+          22.0
+         ],
+         "text": "s fe_seen"
+        }
+       },
+       {
+        "box": {
+         "id": "m",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          169.0,
+          64.0,
+          143.8,
+          22.0
+         ],
+         "text": "j.map @function power"
+        }
+       },
+       {
+        "box": {
+         "id": "m_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          169.0,
+          20.0,
+          85.8,
+          22.0
+         ],
+         "text": "r fe_to_map"
+        }
+       },
+       {
+        "box": {
+         "id": "w_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          97.4,
+          22.0
+         ],
+         "text": "r fe_from_map"
+        }
+       },
+       {
+        "box": {
+         "id": "w",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          64.0,
+          109.0,
+          22.0
+         ],
+         "text": "j.function_edit"
+        }
+       },
+       {
+        "box": {
+         "id": "w_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          20.0,
+          108.0,
+          85.8,
+          22.0
+         ],
+         "text": "s fe_to_map"
+        }
+       },
+       {
+        "box": {
+         "id": "spy_r",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          430.4,
+          20.0,
+          85.8,
+          22.0
+         ],
+         "text": "r fe_to_map"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "w_r0",
+          0
+         ],
+         "destination": [
+          "w",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "w",
+          0
+         ],
+         "destination": [
+          "w_s0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "m_r0",
+          0
+         ],
+         "destination": [
+          "m",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "m",
+          1
+         ],
+         "destination": [
+          "m_s1",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "spy_r",
+          0
+         ],
+         "destination": [
+          "spy",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "w_r0",
-      0
-     ],
-     "destination": [
-      "w",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "w",
-      0
-     ],
-     "destination": [
-      "w_s0",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "m_r0",
-      0
-     ],
-     "destination": [
-      "m",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "m",
-      1
-     ],
-     "destination": [
-      "m_s1",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "spy_r",
-      0
-     ],
-     "destination": [
-      "spy",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

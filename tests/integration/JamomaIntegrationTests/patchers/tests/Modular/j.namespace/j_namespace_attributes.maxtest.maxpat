@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   500.0,
-   522.0
+   671.2,
+   509.0
   ],
   "boxes": [
    {
@@ -30,77 +30,6 @@
       20.0
      ],
      "text": "Reading every attribute of the object must not bring Max down."
-    }
-   },
-   {
-    "box": {
-     "id": "o",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      30.0,
-      342.0,
-      85.8,
-      22.0
-     ],
-     "text": "j.namespace",
-     "varname": "target"
-    }
-   },
-   {
-    "box": {
-     "id": "js",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      145.8,
-      406.0,
-      184.4,
-      22.0
-     ],
-     "text": "js attribute_reads.js target"
-    }
-   },
-   {
-    "box": {
-     "id": "js_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      145.8,
-      342.0,
-      103.2,
-      22.0
-     ],
-     "text": "r ns_att_to_js"
-    }
-   },
-   {
-    "box": {
-     "id": "js_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      145.8,
-      470.0,
-      114.8,
-      22.0
-     ],
-     "text": "s ns_att_from_js"
     }
    },
    {
@@ -151,8 +80,8 @@
       "rect": [
        34.0,
        96.0,
-       796.8,
-       370.0
+       587.0,
+       298.0
       ],
       "boxes": [
        {
@@ -165,8 +94,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          30.0,
+          20.0,
+          20.0,
           30.0,
           30.0
          ]
@@ -182,8 +111,8 @@
           ""
          ],
          "patching_rect": [
-          415.0,
-          190.0,
+          178.0,
+          160.0,
           114.8,
           22.0
          ],
@@ -200,8 +129,8 @@
           ""
          ],
          "patching_rect": [
-          415.0,
-          230.0,
+          208.0,
+          204.0,
           51.0,
           22.0
          ],
@@ -218,8 +147,8 @@
           ""
          ],
          "patching_rect": [
-          541.8,
-          150.0,
+          344.0,
+          72.0,
           225.0,
           22.0
          ],
@@ -236,8 +165,8 @@
           ""
          ],
          "patching_rect": [
-          541.8,
-          190.0,
+          344.0,
+          116.0,
           40.0,
           22.0
          ],
@@ -252,8 +181,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          30.0,
-          310.0,
+          20.0,
+          248.0,
           30.0,
           30.0
          ]
@@ -267,8 +196,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          415.0,
-          310.0,
+          208.0,
+          248.0,
           30.0,
           30.0
          ]
@@ -285,8 +214,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          70.0,
+          20.0,
+          72.0,
           51.0,
           22.0
          ],
@@ -301,8 +230,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          110.0,
+          104.0,
+          116.0,
           225.0,
           22.0
          ],
@@ -319,8 +248,8 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          150.0,
+          20.0,
+          116.0,
           68.4,
           22.0
          ],
@@ -339,9 +268,9 @@
           ""
          ],
          "patching_rect": [
-          30.0,
-          190.0,
-          62.6,
+          20.0,
+          160.0,
+          76.0,
           22.0
          ],
          "text": "t b b b"
@@ -355,8 +284,8 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
-          230.0,
+          76.0,
+          204.0,
           103.2,
           22.0
          ],
@@ -398,6 +327,12 @@
          "destination": [
           "h0_0",
           1
+         ],
+         "midpoints": [
+          354.0,
+          192.0,
+          250.0,
+          192.0
          ]
         }
        },
@@ -511,13 +446,13 @@
       ""
      ],
      "patching_rect": [
-      228.6,
+      149.6,
       196.0,
-      230.0,
-      48
+      422.6,
+      35.5
      ],
      "text": "test.assert Jamoma/Modular/j.namespace/attributes/every_attribute_can_be_read",
-     "linecount": 3
+     "linecount": 2
     }
    },
    {
@@ -529,7 +464,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      268.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -547,39 +482,146 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      228.6,
+      149.6,
       152.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      321.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       350.2,
+       150.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "o",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          85.8,
+          22.0
+         ],
+         "text": "j.namespace",
+         "varname": "target"
+        }
+       },
+       {
+        "box": {
+         "id": "js",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          145.8,
+          64.0,
+          184.4,
+          22.0
+         ],
+         "text": "js attribute_reads.js target"
+        }
+       },
+       {
+        "box": {
+         "id": "js_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          145.8,
+          20.0,
+          103.2,
+          22.0
+         ],
+         "text": "r ns_att_to_js"
+        }
+       },
+       {
+        "box": {
+         "id": "js_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          145.8,
+          108.0,
+          114.8,
+          22.0
+         ],
+         "text": "s ns_att_from_js"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "js_r0",
+          0
+         ],
+         "destination": [
+          "js",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "js",
+          0
+         ],
+         "destination": [
+          "js_s0",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "js_r0",
-      0
-     ],
-     "destination": [
-      "js",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "js",
-      0
-     ],
-     "destination": [
-      "js_s0",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [
