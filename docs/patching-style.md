@@ -27,6 +27,10 @@ No published Max layout rule set for Claude Code was found.
   never a way to hide a mess.
 - Presentation layouts are never touched; these rules are for patching mode (views with a `j.ui`: rule 36).
 
+**A box is as high as its `linecount`.** Max draws an object or message box as high as its `linecount` says, whatever height the file holds, and rewrites the
+rectangle only when the patcher is saved. A tool that sets or keeps a `linecount` must leave that much room below the box; `check_layout_changed.py`
+measures overlaps with the drawn height.
+
 ## Constants
 
 Every measure in these rules is a named constant. The values below are proposals, not
@@ -97,6 +101,11 @@ outlet other than the first that connects to a downstream object, and the first 
 connects to an inlet other than the first. A slanted cord there looks worse than a box moved
 sideways, so the exception is also a straight vertical cord (the outlet directly above the
 inlet), not a slant.
+
+**Straight cords come before compactness and symmetry** (decided by the author, 21 December 2026, from `movie%.model`): where one column can be
+straight by putting the next box, or the `outlet`, directly under its source, do that. In a patcher where several equal chains are collected, the
+collecting `outlet` stands **under the first chain**, so that at least that cord is straight, not centred under them; the other cords run into it
+diagonally or segmented. A longer patcher with straight columns is better than a short one with slants.
 
 **Rule 4.** **The spine.** Where one chain carries the flow, the objects of the main chain that ends in `j.out` (and the first
 `outlet`) stand in **one column on the left of the patcher**, aligned on their **left edge**,

@@ -81,6 +81,21 @@ class AssertionWidthTests(unittest.TestCase):
         self.assertIn("assertion width 1", c.verdict(None, c.totals_of_text(self.assertion(width + 400, 9), True)))
 
 
+class WrappedBoxTests(unittest.TestCase):
+    """Max sizes a box from its linecount, not from the height in the file: overlaps are measured with what Max draws."""
+
+    def stacked(self, linecount):
+        top = {"id": "a", "maxclass": "newobj", "text": "j.return x", "patching_rect": [10.0, 10.0, 475.0, 22.0], "linecount": linecount}
+        below = {"id": "b", "maxclass": "newobj", "text": "print", "patching_rect": [10.0, 33.0, 60.0, 22.0]}
+        return {"rect": [0, 0, 600, 200], "boxes": [{"box": top}, {"box": below}], "lines": []}
+
+    def test_a_box_of_three_lines_saved_one_line_high_overlaps_what_stands_below_it(self):
+        self.assertEqual(c.totals(self.stacked(3))[0], 1)
+
+    def test_a_box_of_one_line_does_not(self):
+        self.assertEqual(c.totals(self.stacked(1))[0], 0)
+
+
 class LayoutCheckTests(unittest.TestCase):
     def test_a_clean_new_patcher_passes(self):
         self.assertIsNone(c.verdict(None, c.totals_of_text(CLEAN)))

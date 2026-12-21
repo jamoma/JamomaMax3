@@ -101,6 +101,7 @@ FIT_ALLOWANCE = 2  # upward cords a layout may add to a patcher it makes fit its
 LONG_ATTRIBUTE_WIDTH = 300.0
 LONG_BOXES = ("j.parameter", "j.message", "j.return", "j.model")
 LINE_HEIGHT = 13.5
+BOX_HEIGHT_ONE_LINE = 22.0
 PORT_INSET = 9.5      # centre of the outermost inlet or outlet from the box edge (measured in Max 9 at 100 %, not the 3.5 of the port's half width)
 
 
@@ -922,10 +923,23 @@ def cords_over_boxes(patcher, by_id, lines):
     return n
 
 
+def as_drawn(box):
+    """The box with the height Max draws it at: an object or message box is as high as its `linecount` says, whatever the file's
+    `patching_rect` says (Max rewrites the rectangle only when the patcher is saved)."""
+    lines = box.get("linecount", 1)
+    if box.get("maxclass") not in ("newobj", "message") or lines < 2:
+        return box
+    r = box["patching_rect"]
+    height = BOX_HEIGHT_ONE_LINE + LINE_HEIGHT * (lines - 1)
+    if r[3] >= height - 1.0:
+        return box
+    return dict(box, patching_rect=[r[0], r[1], r[2], height])
+
+
 def metrics(patcher):
     """(overlaps of boxes, crossings of cords, cords that go up without being a loop or a two-way pair) of one patcher."""
     boxes = [e["box"] for e in patcher.get("boxes", [])]
-    withrect = [b for b in boxes if "patching_rect" in b]
+    withrect = [as_drawn(b) for b in boxes if "patching_rect" in b]
     by_id = {b["id"]: b for b in withrect}
     overlaps = 0
     for i in range(len(withrect)):
