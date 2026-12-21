@@ -54,21 +54,6 @@
             {
                 "box": {
                     "fontface": 1,
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "id": "obj-34",
-                    "items": [ "Jitter Matrix", ",", "OpenGL texture" ],
-                    "maxclass": "umenu",
-                    "numinlets": 1,
-                    "numoutlets": 3,
-                    "outlettype": [ "int", "", "" ],
-                    "parameter_enable": 0,
-                    "patching_rect": [ 491.0, 495.517212, 90.0, 22.0 ]
-                }
-            },
-            {
-                "box": {
-                    "fontface": 1,
                     "fontsize": 12.0,
                     "id": "obj-10",
                     "maxclass": "comment",
@@ -76,17 +61,6 @@
                     "numoutlets": 0,
                     "patching_rect": [ 109.0, 69.0, 103.0, 20.0 ],
                     "text": "Output image as"
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-7",
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 4,
-                    "outlettype": [ "", "", "", "" ],
-                    "patching_rect": [ 491.0, 451.517212, 134.0, 22.0 ],
-                    "text": "j.remote output_texture"
                 }
             },
             {
@@ -631,21 +605,8 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-7", 0 ],
-                    "source": [ "obj-34", 0 ],
-                    "midpoints": [ 500.5, 525.517212, 481.5, 525.517212, 481.5, 440.517212, 500.5, 440.517212 ]
-                }
-            },
-            {
-                "patchline": {
                     "destination": [ "obj-17", 0 ],
                     "source": [ "obj-5", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-34", 0 ],
-                    "source": [ "obj-7", 0 ]
                 }
             },
             {

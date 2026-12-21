@@ -8,3 +8,43 @@ framemotor 1
 framemotor/fps 25
 dim 8 6
 planes 4
+
+
+- preset "qvga"
+dim 320 240
+planes 4
+
+
+- preset "vga"
+dim 640 480
+planes 4
+
+
+- preset "720p"
+dim 1280 720
+planes 4
+
+
+- preset "1080p"
+dim 1920 1080
+planes 4
+
+
+- preset "4k"
+dim 3840 2160
+planes 4
+
+
+- preset "bw"
+dim 8 6
+planes 1
+
+
+- preset "bw_vga"
+dim 640 480
+planes 1
+
+
+- preset "bw_1080p"
+dim 1920 1080
+planes 1

@@ -56,7 +56,7 @@ did; a change in how audio or data models behave. All existing tests stay green.
 - Sources output `jit_gl_texture`. Effects take textures, process on the GPU and output textures. `window%` displays them.
 - A matrix sent into an effect or into `window%` is uploaded and processed. This is expected from how Jitter's GPU objects work and is verified in the
   spike (section 5).
-- `movie%` and `grab%` keep their parameter `output_texture`, so that old presets and patches that set it load. It no longer switches anything: the
+- (Changed 21 December 2026: the parameter is removed.) `movie%` and `grab%` were to keep their parameter `output_texture`, so that old presets and patches that set it load. It no longer switches anything: the
   output is always a texture **(builder's call)**.
 - What breaks, by decision: an old patch with its own `jit.*` matrix objects after a video model. The fix is one `texture2matrix` box. This goes in
   `docs/changes.md` and in the release notes, with a picture of the fix.

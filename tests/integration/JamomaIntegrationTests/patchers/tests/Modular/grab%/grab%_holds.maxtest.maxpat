@@ -50,7 +50,7 @@
       278.4,
       22.0
      ],
-     "text": "p output_texture_does_not_reach_the_grabber",
+     "text": "p the_grabber_gets_no_output_texture",
      "patcher": {
       "fileversion": 1,
       "appversion": {
@@ -113,9 +113,9 @@
           ""
          ],
          "patching_rect": [
-          340.0,
+          334.0,
           556.0,
-          78.0,
+          84.0,
           22.0
          ],
          "text": "int 0"
@@ -131,7 +131,7 @@
           ""
          ],
          "patching_rect": [
-          340.0,
+          334.0,
           600.0,
           45.2,
           22.0
@@ -162,7 +162,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          340.0,
+          334.0,
           644.0,
           30.0,
           30.0
@@ -220,40 +220,6 @@
           22.0
          ],
          "text": "t b b"
-        }
-       },
-       {
-        "box": {
-         "id": "s1_0",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          364.4,
-          204.0,
-          138.0,
-          22.0
-         ],
-         "text": "s set_output_texture"
-        }
-       },
-       {
-        "box": {
-         "id": "m1_0",
-         "maxclass": "message",
-         "numinlets": 2,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          364.4,
-          160.0,
-          40.0,
-          22.0
-         ],
-         "text": "0"
         }
        },
        {
@@ -485,30 +451,6 @@
         "patchline": {
          "source": [
           "t1",
-          1
-         ],
-         "destination": [
-          "m1_0",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "m1_0",
-          0
-         ],
-         "destination": [
-          "s1_0",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "t1",
           0
          ],
          "destination": [
@@ -651,12 +593,12 @@
       ""
      ],
      "patching_rect": [
-      86.0,
+      113.4,
       152.0,
-      452.0,
+      406.2,
       35.5
      ],
-     "text": "test.assert Jamoma/Modular/grab%/holds/output_texture_does_not_reach_the_grabber",
+     "text": "test.assert Jamoma/Modular/grab%/holds/the_grabber_gets_no_output_texture",
      "linecount": 2
     }
    },
@@ -673,7 +615,7 @@
      "patching_rect": [
       30.0,
       211.0,
-      75.0,
+      102.4,
       22.0
      ],
      "text": "p dim",
@@ -739,9 +681,9 @@
           ""
          ],
          "patching_rect": [
-          72.0,
+          66.0,
           512.0,
-          78.0,
+          84.0,
           22.0
          ],
          "text": "int 0"
@@ -757,7 +699,7 @@
           ""
          ],
          "patching_rect": [
-          72.0,
+          66.0,
           556.0,
           45.2,
           22.0
@@ -788,7 +730,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          72.0,
+          66.0,
           600.0,
           30.0,
           30.0
@@ -1231,9 +1173,9 @@
       ""
      ],
      "patching_rect": [
-      86.0,
+      113.4,
       299.0,
-      452.0,
+      406.2,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/grab%/holds/dim"
@@ -1252,7 +1194,7 @@
      "patching_rect": [
       30.0,
       345.0,
-      75.4,
+      190.0,
       22.0
      ],
      "text": "p open",
@@ -1318,9 +1260,9 @@
           ""
          ],
          "patching_rect": [
-          72.0,
+          66.0,
           512.0,
-          78.0,
+          84.0,
           22.0
          ],
          "text": "int 0"
@@ -1336,7 +1278,7 @@
           ""
          ],
          "patching_rect": [
-          72.0,
+          66.0,
           556.0,
           45.2,
           22.0
@@ -1367,7 +1309,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          72.0,
+          66.0,
           600.0,
           30.0,
           30.0
@@ -1810,9 +1752,9 @@
       ""
      ],
      "patching_rect": [
-      86.0,
+      113.4,
       433.0,
-      452.0,
+      406.2,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/grab%/holds/open"
@@ -1831,7 +1773,7 @@
      "patching_rect": [
       30.0,
       479.0,
-      163.0,
+      176.8,
       22.0
      ],
      "text": "p close",
@@ -1897,9 +1839,9 @@
           ""
          ],
          "patching_rect": [
-          72.0,
+          66.0,
           512.0,
-          78.0,
+          84.0,
           22.0
          ],
          "text": "int 0"
@@ -1915,7 +1857,7 @@
           ""
          ],
          "patching_rect": [
-          72.0,
+          66.0,
           556.0,
           45.2,
           22.0
@@ -1946,7 +1888,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          72.0,
+          66.0,
           600.0,
           30.0,
           30.0
@@ -2389,9 +2331,9 @@
       ""
      ],
      "patching_rect": [
-      86.0,
+      113.4,
       567.0,
-      452.0,
+      406.2,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/grab%/holds/close"
@@ -2410,7 +2352,7 @@
      "patching_rect": [
       30.0,
       613.0,
-      149.8,
+      157.2,
       22.0
      ],
      "text": "p a_frame_comes_out",
@@ -3227,9 +3169,9 @@
       ""
      ],
      "patching_rect": [
-      86.0,
+      113.4,
       701.0,
-      452.0,
+      406.2,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/grab%/holds/a_frame_comes_out"
@@ -3384,7 +3326,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          206.0,
+          178.0,
           732.0,
           30.0,
           30.0
@@ -3698,7 +3640,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          286.0,
+          262.0,
           556.0,
           45.2,
           22.0
@@ -3752,7 +3694,7 @@
           ""
          ],
          "patching_rect": [
-          198.0,
+          178.0,
           556.0,
           68.4,
           22.0
@@ -3771,7 +3713,7 @@
           ""
          ],
          "patching_rect": [
-          198.0,
+          178.0,
           600.0,
           51.0,
           22.0
@@ -4125,9 +4067,9 @@
       ""
      ],
      "patching_rect": [
-      86.0,
+      113.4,
       848.0,
-      452.0,
+      406.2,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/grab%/holds/mute_gives_black"
@@ -4160,7 +4102,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      86.0,
+      113.4,
       108.0,
       24.0,
       24.0
@@ -4178,7 +4120,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      86.0,
+      113.4,
       255.0,
       24.0,
       24.0
@@ -4196,7 +4138,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      86.0,
+      113.4,
       389.0,
       24.0,
       24.0
@@ -4214,7 +4156,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      86.0,
+      113.4,
       523.0,
       24.0,
       24.0
@@ -4232,7 +4174,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      86.0,
+      113.4,
       657.0,
       24.0,
       24.0
@@ -4250,7 +4192,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      86.0,
+      113.4,
       804.0,
       24.0,
       24.0
@@ -4513,24 +4455,6 @@
           22.0
          ],
          "text": "r zz_from_grab"
-        }
-       },
-       {
-        "box": {
-         "id": "r_output_texture",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          486.20000000000005,
-          402.0,
-          138.0,
-          22.0
-         ],
-         "text": "r set_output_texture"
         }
        },
        {
@@ -4800,24 +4724,6 @@
           22.0
          ],
          "text": "j.send /cam/video/mute"
-        }
-       },
-       {
-        "box": {
-         "id": "send_output_texture",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          486.2,
-          466.0,
-          172.8,
-          22.0
-         ],
-         "text": "j.send /cam/output_texture"
         }
        },
        {
@@ -5152,18 +5058,6 @@
          ],
          "destination": [
           "send_status",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "r_output_texture",
-          0
-         ],
-         "destination": [
-          "send_output_texture",
           0
          ]
         }

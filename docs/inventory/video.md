@@ -91,7 +91,7 @@ Old: `sources/movie%/movie%.model.maxpat`. A `jit.movie` driven by a `qmetro` (`
 (`file/path`, `file/play`, `rate`, `loop/*`), `vol`, `dim`, `adapt`, `unique`, `colormode` and `output_texture`; message `frame` sends `time $1`, which is in the time units of the file
 and not a frame number. Presets: `default` opens `countdown.mov` of Max.
 
-New: the same, with `jit.movie @output_texture 1` and a `jit.world` of its own as context. `output_texture` is kept so that presets recall; it switches nothing.
+New: the same, with `jit.movie @output_texture 1` and a `jit.world` of its own as context. The parameter `output_texture` is removed: the model always outputs a texture.
 ## noise%
 
 Old: `sources/noise%/noise%.model.maxpat`. A `jit.noise 4 char 640 480` driven by a `qmetro` (`framemotor`, `framemotor/fps`), with the parameters `dim` and `planes` (1 to 4). `j.in` goes into the `jit.noise`, so a bang makes a frame.

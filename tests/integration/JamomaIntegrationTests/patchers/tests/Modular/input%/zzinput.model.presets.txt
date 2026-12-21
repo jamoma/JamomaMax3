@@ -10,7 +10,6 @@ cam/input none
 cam/status none
 cam/framemotor 0
 cam/framemotor/fps 0
-cam/output_texture 0
 data/active 1
 data/bypass 0
 framemotor 1
@@ -25,10 +24,9 @@ movie/framemotor/fps 0
 movie/loop/mode loop
 movie/loop/points 0.000000 1000.000000
 movie/loop/report 0
-movie/output_texture 0
 movie/rate 1.000000
 movie/unique 0
-movie/vol 0.000000
+movie/volume 0.000000
 noise/dim 640.000000 480.000000
 noise/framemotor 0
 noise/framemotor/fps 0

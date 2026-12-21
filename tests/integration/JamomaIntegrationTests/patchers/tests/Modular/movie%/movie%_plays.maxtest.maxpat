@@ -47,7 +47,7 @@
      "patching_rect": [
       30.0,
       64.0,
-      190.4,
+      314.4,
       22.0
      ],
      "text": "p first_second_is_red",
@@ -183,7 +183,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          418.0,
+          380.0,
           1348.0,
           30.0,
           30.0
@@ -905,7 +905,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          498.0,
+          464.0,
           1172.0,
           45.2,
           22.0
@@ -959,7 +959,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           1172.0,
           68.4,
           22.0
@@ -978,7 +978,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           1216.0,
           51.0,
           22.0
@@ -1611,12 +1611,13 @@
       ""
      ],
      "patching_rect": [
-      115.8,
+      141.2,
       152.0,
-      443.2,
-      22.0
+      362.0,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/movie%/plays/first_second_is_red"
+     "text": "test.assert Jamoma/Modular/movie%/plays/first_second_is_red",
+     "linecount": 2
     }
    },
    {
@@ -1768,7 +1769,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          418.0,
+          380.0,
           732.0,
           30.0,
           30.0
@@ -2082,7 +2083,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          498.0,
+          464.0,
           556.0,
           45.2,
           22.0
@@ -2136,7 +2137,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           556.0,
           68.4,
           22.0
@@ -2155,7 +2156,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           600.0,
           51.0,
           22.0
@@ -2509,12 +2510,13 @@
       ""
      ],
      "patching_rect": [
-      115.8,
+      141.2,
       299.0,
-      443.2,
-      22.0
+      362.0,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/movie%/plays/second_second_is_green"
+     "text": "test.assert Jamoma/Modular/movie%/plays/second_second_is_green",
+     "linecount": 2
     }
    },
    {
@@ -2533,7 +2535,7 @@
       260.4,
       22.0
      ],
-     "text": "p a_texture_whatever_output_texture_says",
+     "text": "p seeking_back_is_red_again",
      "patcher": {
       "fileversion": 1,
       "appversion": {
@@ -2596,9 +2598,9 @@
           ""
          ],
          "patching_rect": [
-          649.2,
+          643.2,
           1030.0,
-          78.0,
+          84.0,
           22.0
          ],
          "text": "int -999"
@@ -2619,7 +2621,7 @@
           364.2,
           22.0
          ],
-         "text": "r movie%_plays_a_texture_whatever_output_texture_says_begin"
+         "text": "r movie%_plays_seeking_back_is_red_again_begin"
         }
        },
        {
@@ -2650,7 +2652,7 @@
           ""
          ],
          "patching_rect": [
-          649.2,
+          643.2,
           1070.0,
           45.2,
           22.0
@@ -2681,7 +2683,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          649.2,
+          643.2,
           1150.0,
           30.0,
           30.0
@@ -2716,46 +2718,12 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          304.0,
+          73.6,
           110.0,
           364.2,
           22.0
          ],
-         "text": "s movie%_plays_a_texture_whatever_output_texture_says_begin"
-        }
-       },
-       {
-        "box": {
-         "id": "s0_1",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          51.8,
-          150.0,
-          138.0,
-          22.0
-         ],
-         "text": "s set_output_texture"
-        }
-       },
-       {
-        "box": {
-         "id": "m0_1",
-         "maxclass": "message",
-         "numinlets": 2,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          51.8,
-          110.0,
-          40.0,
-          22.0
-         ],
-         "text": "0"
+         "text": "s movie%_plays_seeking_back_is_red_again_begin"
         }
        },
        {
@@ -3255,30 +3223,6 @@
         "patchline": {
          "source": [
           "t0",
-          1
-         ],
-         "destination": [
-          "m0_1",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "m0_1",
-          0
-         ],
-         "destination": [
-          "s0_1",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "t0",
           0
          ],
          "destination": [
@@ -3565,12 +3509,12 @@
       ""
      ],
      "patching_rect": [
-      115.8,
+      141.2,
       446.0,
-      443.2,
+      362.0,
       35.5
      ],
-     "text": "test.assert Jamoma/Modular/movie%/plays/a_texture_whatever_output_texture_says",
+     "text": "test.assert Jamoma/Modular/movie%/plays/seeking_back_is_red_again",
      "linecount": 2
     }
    },
@@ -3587,7 +3531,7 @@
      "patching_rect": [
       30.0,
       505.0,
-      104.8,
+      176.8,
       22.0
      ],
      "text": "p freeze_holds",
@@ -3723,7 +3667,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          418.0,
+          380.0,
           864.0,
           30.0,
           30.0
@@ -4126,7 +4070,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          498.0,
+          464.0,
           688.0,
           45.2,
           22.0
@@ -4180,7 +4124,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           688.0,
           68.4,
           22.0
@@ -4199,7 +4143,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           732.0,
           51.0,
           22.0
@@ -4628,9 +4572,9 @@
       ""
      ],
      "patching_rect": [
-      115.8,
+      141.2,
       593.0,
-      443.2,
+      362.0,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/movie%/plays/freeze_holds"
@@ -4649,7 +4593,7 @@
      "patching_rect": [
       30.0,
       652.0,
-      149.8,
+      166.4,
       22.0
      ],
      "text": "p freeze_off",
@@ -4785,7 +4729,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          418.0,
+          380.0,
           864.0,
           30.0,
           30.0
@@ -5188,7 +5132,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          498.0,
+          464.0,
           688.0,
           45.2,
           22.0
@@ -5242,7 +5186,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           688.0,
           68.4,
           22.0
@@ -5261,7 +5205,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           732.0,
           51.0,
           22.0
@@ -5690,9 +5634,9 @@
       ""
      ],
      "patching_rect": [
-      115.8,
+      141.2,
       740.0,
-      443.2,
+      362.0,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/movie%/plays/freeze_off"
@@ -5847,7 +5791,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          210.0,
+          178.0,
           732.0,
           30.0,
           30.0
@@ -6161,7 +6105,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          290.0,
+          262.0,
           556.0,
           45.2,
           22.0
@@ -6215,7 +6159,7 @@
           ""
          ],
          "patching_rect": [
-          202.0,
+          178.0,
           556.0,
           68.4,
           22.0
@@ -6234,7 +6178,7 @@
           ""
          ],
          "patching_rect": [
-          202.0,
+          178.0,
           600.0,
           51.0,
           22.0
@@ -6588,12 +6532,13 @@
       ""
      ],
      "patching_rect": [
-      115.8,
+      141.2,
       887.0,
-      443.2,
-      22.0
+      362.0,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/movie%/plays/mute_gives_black"
+     "text": "test.assert Jamoma/Modular/movie%/plays/mute_gives_black",
+     "linecount": 2
     }
    },
    {
@@ -6609,7 +6554,7 @@
      "patching_rect": [
       30.0,
       946.0,
-      112.4,
+      157.2,
       22.0
      ],
      "text": "p mute_only_once",
@@ -6745,7 +6690,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          418.0,
+          380.0,
           732.0,
           30.0,
           30.0
@@ -7059,7 +7004,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          498.0,
+          464.0,
           556.0,
           45.2,
           22.0
@@ -7113,7 +7058,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           556.0,
           68.4,
           22.0
@@ -7132,7 +7077,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           600.0,
           51.0,
           22.0
@@ -7486,9 +7431,9 @@
       ""
      ],
      "patching_rect": [
-      115.8,
+      141.2,
       1034.0,
-      443.2,
+      362.0,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/movie%/plays/mute_only_once"
@@ -7643,7 +7588,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          418.0,
+          380.0,
           864.0,
           30.0,
           30.0
@@ -8046,7 +7991,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          498.0,
+          464.0,
           688.0,
           45.2,
           22.0
@@ -8100,7 +8045,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           688.0,
           68.4,
           22.0
@@ -8119,7 +8064,7 @@
           ""
          ],
          "patching_rect": [
-          408.0,
+          380.0,
           732.0,
           51.0,
           22.0
@@ -8548,9 +8493,9 @@
       ""
      ],
      "patching_rect": [
-      115.8,
+      141.2,
       1181.0,
-      443.2,
+      362.0,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/movie%/plays/mute_off"
@@ -8583,7 +8528,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      115.8,
+      141.2,
       108.0,
       24.0,
       24.0
@@ -8601,7 +8546,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      115.8,
+      141.2,
       255.0,
       24.0,
       24.0
@@ -8619,7 +8564,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      115.8,
+      141.2,
       402.0,
       24.0,
       24.0
@@ -8637,7 +8582,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      115.8,
+      141.2,
       549.0,
       24.0,
       24.0
@@ -8655,7 +8600,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      115.8,
+      141.2,
       696.0,
       24.0,
       24.0
@@ -8673,7 +8618,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      115.8,
+      141.2,
       843.0,
       24.0,
       24.0
@@ -8691,7 +8636,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      115.8,
+      141.2,
       990.0,
       24.0,
       24.0
@@ -8709,7 +8654,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      115.8,
+      141.2,
       1137.0,
       24.0,
       24.0
@@ -8914,42 +8859,6 @@
        },
        {
         "box": {
-         "id": "send_output_texture",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          718.0,
-          172.8,
-          22.0
-         ],
-         "text": "j.send /mov/output_texture"
-        }
-       },
-       {
-        "box": {
-         "id": "r_output_texture",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          654.0,
-          138.0,
-          22.0
-         ],
-         "text": "r set_output_texture"
-        }
-       },
-       {
-        "box": {
          "id": "px_r0",
          "maxclass": "newobj",
          "numinlets": 0,
@@ -9069,7 +8978,7 @@
           109.0,
           22.0
          ],
-         "text": "j.send /mov/vol"
+         "text": "j.send /mov/volume"
         }
        },
        {
@@ -9312,18 +9221,6 @@
          ],
          "destination": [
           "send_file_play",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "r_output_texture",
-          0
-         ],
-         "destination": [
-          "send_output_texture",
           0
          ]
         }

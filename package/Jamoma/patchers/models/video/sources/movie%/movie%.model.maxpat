@@ -22,10 +22,6 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 885.0, 20.0, 37.0, 22.0 ],
-                    "saved_object_attributes": {
-                        "attr_comment": "",
-                        "c": ""
-                    },
                     "text": "in 2"
                 }
             },
@@ -211,8 +207,8 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-m11-gate", 1 ],
-                                                    "source": [ "obj-m11-t", 0 ],
-                                                    "midpoints": [ 104.0, 192.0, 180.0, 192.0 ]
+                                                    "midpoints": [ 103.5, 192.0, 180.5, 192.0 ],
+                                                    "source": [ "obj-m11-t", 0 ]
                                                 }
                                             },
                                             {
@@ -236,7 +232,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 366.20000000000005, 368.0, 140.0, 22.0 ],
+                                    "patching_rect": [ 366.20000000000005, 484.0, 140.0, 22.0 ],
                                     "text": "j.send loop/points:range",
                                     "varname": "loop[2]"
                                 }
@@ -277,7 +273,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 248.20000000000005, 331.0, 66.0, 22.0 ],
+                                    "patching_rect": [ 248.20000000000005, 447.0, 66.0, 22.0 ],
                                     "text": "prepend 0"
                                 }
                             },
@@ -290,7 +286,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 248.20000000000005, 368.0, 105.0, 22.0 ],
+                                    "patching_rect": [ 248.20000000000005, 484.0, 105.0, 22.0 ],
                                     "text": "j.send loop/points",
                                     "varname": "loop[3]"
                                 }
@@ -300,13 +296,13 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-42",
+                                    "linecount": 3,
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 569.2, 175.0, 359.0, 22.0 ],
-                                    "text": "j.return moviedim @type array \"@native size of the current video\"",
-                                    "linecount": 3
+                                    "patching_rect": [ 569.2, 175.0, 191.0, 49.0 ],
+                                    "text": "j.return moviedim @type array \"@native size of the current video\""
                                 }
                             },
                             {
@@ -340,13 +336,13 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-4",
+                                    "linecount": 3,
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 510.20000000000005, 211.0, 464.0, 22.0 ],
-                                    "text": "j.return loop/notify @type none @description \"notify that you reach the end of the file\"",
-                                    "linecount": 3
+                                    "patching_rect": [ 510.20000000000005, 236.0, 244.0, 49.0 ],
+                                    "text": "j.return loop/notify @type none @description \"notify that you reach the end of the file\""
                                 }
                             },
                             {
@@ -358,7 +354,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 452.20000000000005, 234.0, 96.0, 22.0 ],
+                                    "patching_rect": [ 452.20000000000005, 297.0, 96.0, 22.0 ],
                                     "text": "j.send getlength",
                                     "varname": "dim[6]"
                                 }
@@ -368,14 +364,14 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-35",
+                                    "linecount": 2,
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 303.20000000000005, 276.0, 168.0, 22.0 ],
+                                    "patching_rect": [ 303.20000000000005, 339.0, 164.0, 35.0 ],
                                     "text": "j.return length @type decimal",
-                                    "varname": "dim[5]",
-                                    "linecount": 2
+                                    "varname": "dim[5]"
                                 }
                             },
                             {
@@ -387,7 +383,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "float" ],
-                                    "patching_rect": [ 303.20000000000005, 247.0, 51.0, 22.0 ],
+                                    "patching_rect": [ 303.20000000000005, 310.0, 51.0, 22.0 ],
                                     "text": "/ 1."
                                 }
                             },
@@ -396,13 +392,13 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-24",
+                                    "linecount": 3,
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 277.20000000000005, 305.0, 475.0, 22.0 ],
-                                    "text": "j.return duration @type integer @description \"the current video file duration (in frames)\"",
-                                    "linecount": 3
+                                    "patching_rect": [ 277.20000000000005, 386.0, 243.0, 49.0 ],
+                                    "text": "j.return duration @type integer @description \"the current video file duration (in frames)\""
                                 }
                             },
                             {
@@ -410,13 +406,13 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-29",
+                                    "linecount": 3,
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 218.20000000000005, 402.0, 373.0, 22.0 ],
-                                    "text": "j.return time @type integer @description \"the current video file time\"",
-                                    "linecount": 3
+                                    "patching_rect": [ 218.20000000000005, 518.0, 223.0, 49.0 ],
+                                    "text": "j.return time @type integer @description \"the current video file time\""
                                 }
                             },
                             {
@@ -466,7 +462,7 @@
                                     "maxclass": "outlet",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 102.0, 338.072388, 30.0, 30.0 ]
+                                    "patching_rect": [ 102.0, 454.072388, 30.0, 30.0 ]
                                 }
                             },
                             {
@@ -476,7 +472,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 900.0, 625.0, 330.0, 60.0 ],
+                                    "patching_rect": [ 900.0, 741.0, 330.0, 60.0 ],
                                     "text": "The size jit.movie reports becomes dim only with adapt on; otherwise a file that opens would replace the dim of a preset. With a texture as output jit.movie can answer with the width only, which would make the picture one pixel high."
                                 }
                             }
@@ -485,9 +481,9 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-2", 0 ],
+                                    "midpoints": [ 257.70000000000005, 477.49093600000003, 375.70000000000005, 477.49093600000003 ],
                                     "order": 0,
-                                    "source": [ "obj-17", 0 ],
-                                    "midpoints": [ 257.70000000000005, 361.49093600000003, 375.70000000000005, 361.49093600000003 ]
+                                    "source": [ "obj-17", 0 ]
                                 }
                             },
                             {
@@ -614,98 +610,6 @@
                 "box": {
                     "fontname": "Arial",
                     "fontsize": 12.0,
-                    "id": "obj-49",
-                    "maxclass": "newobj",
-                    "numinlets": 0,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patcher": {
-                        "fileversion": 1,
-                        "appversion": {
-                            "major": 9,
-                            "minor": 2,
-                            "revision": 3,
-                            "architecture": "x64",
-                            "modernui": 1
-                        },
-                        "classnamespace": "box",
-                        "rect": [ 134.0, 168.0, 360.0, 230.0 ],
-                        "boxes": [
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-18",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 20.0, 92.0, 104.0, 22.0 ],
-                                    "text": "output_texture $1"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-20",
-                                    "linecount": 3,
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "" ],
-                                    "patching_rect": [ 20.0, 20.0, 320.0, 49.0 ],
-                                    "text": "j.parameter output_texture @type boolean @description \"Flag determining whether camera image is passed out as a Jitter matrix or an OpenGL texture.\""
-                                }
-                            },
-                            {
-                                "box": {
-                                    "comment": "",
-                                    "id": "obj-48",
-                                    "index": 1,
-                                    "maxclass": "outlet",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 20.0, 136.0, 30.0, 30.0 ]
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-note-output",
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 132.0, 132.0, 200.0, 47.0 ],
-                                    "linecount": 3,
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "text": "Not connected on purpose: the model always outputs a texture. The parameter is kept so that presets can still set it."
-                                }
-                            }
-                        ],
-                        "lines": [
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-48", 0 ],
-                                    "source": [ "obj-18", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-18", 0 ],
-                                    "source": [ "obj-20", 0 ]
-                                }
-                            }
-                        ]
-                    },
-                    "patching_rect": [ 712.0, 64.0, 54.0, 22.0 ],
-                    "text": "p output"
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
                     "id": "obj-47",
                     "maxclass": "newobj",
                     "numinlets": 0,
@@ -728,14 +632,14 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-14",
+                                    "linecount": 2,
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 20.0, 20.0, 300.0, 36.0 ],
-                                    "text": "j.parameter vol @type decimal @description \"Volume of the video\"",
-                                    "varname": "file/framedump[2]",
-                                    "linecount": 2
+                                    "patching_rect": [ 20.0, 20.0, 300.0, 35.0 ],
+                                    "text": "j.parameter volume @type decimal @description \"Volume of the video\"",
+                                    "varname": "file/framedump[2]"
                                 }
                             },
                             {
@@ -908,7 +812,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 20.0, 20.0, 300.0, 49.0 ],
+                                    "patching_rect": [ 20.0, 20.0, 302.0, 49.0 ],
                                     "text": "j.parameter colormode @type string @description \"Set the colormode argb or uyvy\" @range argb uyvy @default argb",
                                     "varname": "dim[1]"
                                 }
@@ -954,10 +858,6 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 75.0, 20.0, 37.0, 22.0 ],
-                    "saved_object_attributes": {
-                        "attr_comment": "",
-                        "c": ""
-                    },
                     "text": "in 1"
                 }
             },
@@ -970,10 +870,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 130.0, 432.0, 37.0, 22.0 ],
-                    "saved_object_attributes": {
-                        "attr_comment": "",
-                        "c": ""
-                    },
                     "text": "out 1"
                 }
             },
@@ -986,10 +882,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 890.0, 432.0, 37.0, 22.0 ],
-                    "saved_object_attributes": {
-                        "attr_comment": "",
-                        "c": ""
-                    },
                     "text": "out 2"
                 }
             },
@@ -1036,7 +928,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 104.0, 136.0, 93.0, 22.0 ],
+                                    "patching_rect": [ 20.0, 142.0, 93.0, 22.0 ],
                                     "text": "qmetro 30"
                                 }
                             },
@@ -1078,7 +970,7 @@
                                     "maxclass": "outlet",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 104.0, 180.0, 25.0, 25.0 ]
+                                    "patching_rect": [ 20.0, 186.0, 25.0, 25.0 ]
                                 }
                             }
                         ],
@@ -1379,7 +1271,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "patching_rect": [ 20.0, 108.0, 221.0, 76.0 ],
-                                    "text": "data/active data/bypass framemotor colormode direction loop/mode loop/points loop/report rate unique dim adapt vol highquality singlefield deinterlace path"
+                                    "text": "data/active data/bypass framemotor colormode direction loop/mode loop/points loop/report rate unique dim adapt volume highquality singlefield deinterlace path"
                                 }
                             },
                             {
@@ -1449,8 +1341,8 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-7", 0 ],
-                                    "source": [ "obj-4", 2 ],
-                                    "midpoints": [ 640.5, 416.0, 382.5, 416.0 ]
+                                    "midpoints": [ 640.5, 416.0, 359.5, 416.0 ],
+                                    "source": [ "obj-4", 2 ]
                                 }
                             },
                             {
@@ -1504,8 +1396,8 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-41", 2 ],
-                                    "source": [ "obj-53", 1 ],
-                                    "midpoints": [ 270.5, 308.0, 55.0, 308.0 ]
+                                    "midpoints": [ 270.5, 308.0, 55.0, 308.0 ],
+                                    "source": [ "obj-53", 1 ]
                                 }
                             },
                             {
@@ -1607,7 +1499,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 134.0, 168.0, 1196.0, 269.0 ],
+                        "rect": [ 134.0, 168.0, 1278.0, 363.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -1618,7 +1510,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 778.0, 180.0, 55.0, 22.0 ],
+                                    "patching_rect": [ 956.0, 174.0, 55.0, 22.0 ],
                                     "text": "pipe 100"
                                 }
                             },
@@ -1631,7 +1523,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 778.0, 136.0, 144.0, 22.0 ],
+                                    "patching_rect": [ 956.0, 136.0, 144.0, 22.0 ],
                                     "text": "t getdim l"
                                 }
                             },
@@ -1644,7 +1536,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 778.0, 92.0, 106.0, 22.0 ],
+                                    "patching_rect": [ 956.0, 92.0, 106.0, 22.0 ],
                                     "text": "prepend adapt"
                                 }
                             },
@@ -1672,7 +1564,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 606.0, 92.0, 106.0, 22.0 ],
+                                    "patching_rect": [ 722.0, 92.0, 106.0, 22.0 ],
                                     "text": "prepend unique"
                                 }
                             },
@@ -1685,7 +1577,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 482.0, 92.0, 109.0, 22.0 ],
+                                    "patching_rect": [ 488.0, 92.0, 109.0, 22.0 ],
                                     "text": "prepend singlefield"
                                 }
                             },
@@ -1698,7 +1590,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 354.0, 92.0, 113.0, 22.0 ],
+                                    "patching_rect": [ 254.0, 92.0, 113.0, 22.0 ],
                                     "text": "prepend highquality"
                                 }
                             },
@@ -1711,7 +1603,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 224.0, 92.0, 115.0, 22.0 ],
+                                    "patching_rect": [ 20.0, 92.0, 115.0, 22.0 ],
                                     "text": "prepend deinterlace"
                                 }
                             },
@@ -1725,7 +1617,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 722.0, 20.0, 220.0, 36.0 ],
+                                    "patching_rect": [ 722.0, 20.0, 220.0, 35.0 ],
                                     "text": "j.parameter unique @type boolean @description \"unique frame playback\"",
                                     "varname": "unique"
                                 }
@@ -1740,7 +1632,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 20.0, 20.0, 220.0, 36.0 ],
+                                    "patching_rect": [ 20.0, 20.0, 220.0, 35.0 ],
                                     "text": "j.message deinterlace @type boolean @description \"deinterlace movie.\"",
                                     "varname": "deinterlace"
                                 }
@@ -1755,7 +1647,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 488.0, 20.0, 220.0, 36.0 ],
+                                    "patching_rect": [ 488.0, 20.0, 220.0, 35.0 ],
                                     "text": "j.message singlefield @type boolean @description \"singlefield playback\"",
                                     "varname": "singlefield"
                                 }
@@ -1770,7 +1662,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 254.0, 20.0, 220.0, 36.0 ],
+                                    "patching_rect": [ 254.0, 20.0, 220.0, 35.0 ],
                                     "text": "j.message highquality @type boolean @description \"High quality option.\"",
                                     "varname": "highquality"
                                 }
@@ -1783,7 +1675,7 @@
                                     "maxclass": "outlet",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 778.0, 224.0, 25.0, 25.0 ]
+                                    "patching_rect": [ 20.0, 283.0, 25.0, 25.0 ]
                                 }
                             }
                         ],
@@ -1839,8 +1731,8 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-11", 0 ],
-                                    "source": [ "obj-5", 1 ],
-                                    "midpoints": [ 912.0, 212.0, 788.0, 212.0 ]
+                                    "midpoints": [ 1090.5, 275.7321213942308, 29.5, 275.7321213942308 ],
+                                    "source": [ "obj-5", 1 ]
                                 }
                             },
                             {
@@ -1892,7 +1784,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 214.0, 108.0, 692.0, 309.0 ],
+                        "rect": [ 214.0, 108.0, 646.0, 506.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -1903,7 +1795,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 3,
                                     "outlettype": [ "", "", "" ],
-                                    "patching_rect": [ 421.5, 187.0, 100.0, 21.0 ],
+                                    "patching_rect": [ 422.0, 273.0, 100.0, 22.0 ],
                                     "text": "j.receive duration"
                                 }
                             },
@@ -1912,14 +1804,14 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-94",
+                                    "linecount": 3,
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 408.0, 158.0, 223.0, 21.0 ],
+                                    "patching_rect": [ 408.0, 207.0, 153.0, 49.0 ],
                                     "text": "j.message loop/points/reset @type none",
-                                    "varname": "loop[6]",
-                                    "linecount": 3
+                                    "varname": "loop[6]"
                                 }
                             },
                             {
@@ -1931,7 +1823,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 408.0, 268.0, 102.0, 21.0 ],
+                                    "patching_rect": [ 408.0, 367.0, 102.0, 22.0 ],
                                     "text": "j.send loop/points",
                                     "varname": "dim[2]"
                                 }
@@ -1945,7 +1837,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 408.0, 242.0, 63.0, 21.0 ],
+                                    "patching_rect": [ 408.0, 333.0, 63.0, 22.0 ],
                                     "text": "prepend 0"
                                 }
                             },
@@ -1958,7 +1850,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "int" ],
-                                    "patching_rect": [ 408.0, 215.359131, 32.5, 21.0 ],
+                                    "patching_rect": [ 408.0, 301.0, 32.5, 22.0 ],
                                     "text": "i"
                                 }
                             },
@@ -1971,7 +1863,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 285.0, 176.0, 110.0, 21.0 ],
+                                    "patching_rect": [ 285.0, 204.0, 110.0, 22.0 ],
                                     "text": "prepend loopreport",
                                     "varname": "loop[4]"
                                 }
@@ -1986,7 +1878,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 285.0, 115.0, 212.0, 33.0 ],
+                                    "patching_rect": [ 285.0, 143.0, 212.0, 49.0 ],
                                     "text": "j.parameter loop/report @type boolean @description Loop start and loop end",
                                     "varname": "loop[5]"
                                 }
@@ -2000,7 +1892,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 160.0, 115.0, 111.0, 21.0 ],
+                                    "patching_rect": [ 160.0, 143.0, 111.0, 22.0 ],
                                     "text": "prepend looppoints",
                                     "varname": "loop[2]"
                                 }
@@ -2015,7 +1907,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 160.0, 54.0, 337.0, 33.0 ],
+                                    "patching_rect": [ 160.0, 82.0, 333.0, 49.0 ],
                                     "text": "j.parameter loop/points @type array @description \"List of low and high loop point values\" @range 0 100 @clipmode low",
                                     "varname": "loop[3]"
                                 }
@@ -2029,7 +1921,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 17.0, 115.0, 79.0, 21.0 ],
+                                    "patching_rect": [ 17.0, 143.0, 79.0, 22.0 ],
                                     "text": "prepend loop",
                                     "varname": "loop[1]"
                                 }
@@ -2047,7 +1939,7 @@
                                     "numoutlets": 3,
                                     "outlettype": [ "int", "", "" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 17.0, 86.0, 100.0, 21.0 ]
+                                    "patching_rect": [ 17.0, 114.0, 100.0, 22.0 ]
                                 }
                             },
                             {
@@ -2059,7 +1951,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 17.0, 54.0, 94.0, 21.0 ],
+                                    "patching_rect": [ 17.0, 82.0, 94.0, 22.0 ],
                                     "text": "prepend symbol"
                                 }
                             },
@@ -2068,14 +1960,14 @@
                                     "fontname": "Arial",
                                     "fontsize": 12.0,
                                     "id": "obj-1028",
+                                    "linecount": 3,
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 17.0, 16.0, 572.0, 21.0 ],
+                                    "patching_rect": [ 17.0, 16.0, 298.0, 49.0 ],
                                     "text": "j.parameter loop/mode @type string @description \"Set loop attribute.\" @range \"one shot\" loop palindrome",
-                                    "varname": "loop",
-                                    "linecount": 3
+                                    "varname": "loop"
                                 }
                             },
                             {
@@ -2086,7 +1978,7 @@
                                     "maxclass": "outlet",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 160.0, 228.0, 25.0, 25.0 ]
+                                    "patching_rect": [ 17.0, 417.0, 25.0, 25.0 ]
                                 }
                             }
                         ],
@@ -2212,7 +2104,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 455.0, 320.0, 33.0, 22.0 ],
+                                    "patching_rect": [ 471.0, 320.0, 33.0, 22.0 ],
                                     "text": "stop"
                                 }
                             },
@@ -2265,7 +2157,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 290.0, 20.0, 160.0, 49.0 ],
+                                    "patching_rect": [ 290.0, 20.0, 163.0, 49.0 ],
                                     "text": "j.message file/start @type none @description \"start the movie\"",
                                     "varname": "file/rate[4]"
                                 }
@@ -2347,7 +2239,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 470.0, 20.0, 160.0, 49.0 ],
+                                    "patching_rect": [ 470.0, 20.0, 162.0, 49.0 ],
                                     "text": "j.message file/stop @type none @description \"stop the movie\"",
                                     "varname": "file/rate[2]"
                                 }
@@ -2377,7 +2269,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 1004.0, 20.0, 176.0, 64.0 ],
+                                    "patching_rect": [ 1004.0, 20.0, 190.0, 62.0 ],
                                     "text": "j.message frame @type integer @range 0 100000 @clipmode low @repetitions/filter 0 @description \"Video frame direct access\"",
                                     "varname": "file/counter"
                                 }
@@ -2673,13 +2565,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-25",
+                    "linecount": 2,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 843.0, 238.0, 132.0, 35.0 ],
-                    "text": "j.model @description \"Read QT movie film.\"",
-                    "linecount": 2
+                    "text": "j.model @description \"Read QT movie film.\""
                 }
             },
             {
@@ -2839,8 +2731,8 @@
             {
                 "patchline": {
                     "destination": [ "obj-44", 0 ],
-                    "source": [ "obj-52", 0 ],
-                    "midpoints": [ 247.5, 306.0, 8.0, 306.0, 8.0, 166.0, 34.5, 166.0 ]
+                    "midpoints": [ 247.5, 306.0, 8.0, 306.0, 8.0, 166.0, 34.5, 166.0 ],
+                    "source": [ "obj-52", 0 ]
                 }
             },
             {
@@ -2852,8 +2744,8 @@
             {
                 "patchline": {
                     "destination": [ "obj-44", 0 ],
-                    "source": [ "obj-7", 0 ],
-                    "midpoints": [ 34.5, 298.0, 14.0, 298.0, 14.0, 172.0, 34.5, 172.0 ]
+                    "midpoints": [ 34.5, 298.0, 14.0, 298.0, 14.0, 172.0, 34.5, 172.0 ],
+                    "source": [ "obj-7", 0 ]
                 }
             },
             {

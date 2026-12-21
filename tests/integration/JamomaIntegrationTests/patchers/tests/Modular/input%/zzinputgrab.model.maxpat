@@ -92,50 +92,6 @@
 				"box": {
 					"fontname": "Arial",
 					"fontsize": 12.0,
-					"id": "obj-22",
-					"maxclass": "message",
-					"numinlets": 2,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						968.0,
-						162.5,
-						104.0,
-						22.0
-					],
-					"style": "",
-					"text": "output_texture $1"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"id": "obj-20",
-					"linecount": 6,
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"",
-						""
-					],
-					"patching_rect": [
-						968.0,
-						60.0,
-						178.0,
-						89.0
-					],
-					"style": "",
-					"text": "j.parameter output_texture @type boolean @description \"Flag determining whether camera image is passed out as a Jitter matrix or an OpenGL texture.\""
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-19",
 					"maxclass": "newobj",
 					"numinlets": 0,
@@ -2428,20 +2384,6 @@
 					"hidden": 0,
 					"source": [
 						"obj-2",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-22",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-20",
 						0
 					]
 				}
