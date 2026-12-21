@@ -10,8 +10,8 @@
 		"rect": [
 			7.0,
 			46.0,
-			690.0,
-			609.0
+			760.0,
+			679.0
 		],
 		"bglocked": 0,
 		"openinpresentation": 0,
@@ -64,7 +64,7 @@
 					"id": "obj-6",
 					"lockeddragscroll": 1,
 					"maxclass": "bpatcher",
-					"name": "input%.module.maxpat",
+					"name": "movie%.module.maxpat",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"outlettype": [
@@ -72,10 +72,10 @@
 						""
 					],
 					"patching_rect": [
-						19.0,
-						91.0,
+						25.0,
+						167.0,
 						300.0,
-						70.0
+						140.0
 					],
 					"presentation_rect": [
 						0.0,
@@ -83,7 +83,10 @@
 						300.0,
 						70.0
 					],
-					"varname": "/input%"
+					"varname": "bball",
+					"args": [
+						"bball"
+					]
 				}
 			},
 			{
@@ -97,10 +100,10 @@
 						""
 					],
 					"patching_rect": [
-						19.0,
-						329.0,
-						320.0,
-						240.0
+						25.0,
+						483.0,
+						240.0,
+						180.0
 					]
 				}
 			},
@@ -117,8 +120,8 @@
 						""
 					],
 					"patching_rect": [
-						19.0,
-						179.0,
+						25.0,
+						343.0,
 						300.0,
 						70.0
 					],
@@ -128,7 +131,10 @@
 						300.0,
 						70.0
 					],
-					"varname": "/rgb2gray%"
+					"varname": "rgb2grayhelp",
+					"args": [
+						"rgb2grayhelp"
+					]
 				}
 			},
 			{
@@ -142,8 +148,8 @@
 						""
 					],
 					"patching_rect": [
-						19.0,
-						285.0,
+						25.0,
+						435.0,
 						131.0,
 						22.0
 					],
@@ -159,28 +165,233 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						158.0,
-						286.0,
-						200.0,
+						164.0,
+						436.0,
+						330.0,
 						20.0
 					],
-					"text": "reads the texture back for the display",
+					"text": "reads the texture back, so that it can be shown here",
 					"fontname": "Arial",
 					"fontsize": 12.0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-l0",
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						39.0,
+						317.0,
+						37.0,
+						20.0
+					],
+					"text": "input"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-init",
+					"maxclass": "newobj",
+					"numinlets": 0,
+					"numoutlets": 0,
+					"patcher": {
+						"fileversion": 1,
+						"appversion": {
+							"major": 9,
+							"minor": 2,
+							"revision": 3,
+							"architecture": "x64",
+							"modernui": 1
+						},
+						"classnamespace": "box",
+						"rect": [
+							100.0,
+							100.0,
+							720.0,
+							140.0
+						],
+						"boxes": [
+							{
+								"box": {
+									"id": "obj-i0",
+									"maxclass": "newobj",
+									"numinlets": 0,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										20.0,
+										20.0,
+										180.0,
+										22.0
+									],
+									"text": "j.initialized /bball"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-m0",
+									"maxclass": "message",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										20.0,
+										50.0,
+										90.0,
+										22.0
+									],
+									"text": "bball"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-n0",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										20.0,
+										80.0,
+										210.0,
+										22.0
+									],
+									"text": "j.send /bball/preset:recall"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-i1",
+									"maxclass": "newobj",
+									"numinlets": 0,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										250.0,
+										20.0,
+										180.0,
+										22.0
+									],
+									"text": "j.initialized /rgb2grayhelp"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-m1",
+									"maxclass": "message",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										250.0,
+										50.0,
+										90.0,
+										22.0
+									],
+									"text": "luminosity"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-n1",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										250.0,
+										80.0,
+										210.0,
+										22.0
+									],
+									"text": "j.send /rgb2grayhelp/preset:recall"
+								}
+							}
+						],
+						"lines": [
+							{
+								"patchline": {
+									"source": [
+										"obj-i0",
+										0
+									],
+									"destination": [
+										"obj-m0",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-m0",
+										0
+									],
+									"destination": [
+										"obj-n0",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-i1",
+										0
+									],
+									"destination": [
+										"obj-m1",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-m1",
+										0
+									],
+									"destination": [
+										"obj-n1",
+										0
+									]
+								}
+							}
+						]
+					},
+					"patching_rect": [
+						25.0,
+						119.0,
+						81.0,
+						22.0
+					],
+					"text": "p Initialisation"
 				}
 			}
 		],
 		"lines": [
 			{
 				"patchline": {
-					"destination": [
-						"obj-21",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
 					"source": [
 						"obj-6",
+						0
+					],
+					"destination": [
+						"obj-21",
 						0
 					]
 				}

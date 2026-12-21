@@ -2,3 +2,23 @@
 # "edit a comment"
 data/bypass 0
 xfade 0
+
+
+- preset "first"
+xfade 0
+
+
+- preset "quarter"
+xfade 0.25
+
+
+- preset "half"
+xfade 0.5
+
+
+- preset "three_quarters"
+xfade 0.75
+
+
+- preset "second"
+xfade 1
