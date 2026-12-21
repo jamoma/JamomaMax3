@@ -420,7 +420,7 @@
 										280.0,
 										36.0
 									],
-									"text": "j.parameter rotate1 @type boolean @description \"Flip horizontally\"",
+									"text": "j.parameter rotate1 @type boolean @description \"Swap the x and y axes\"",
 									"varname": "rotate1[1]"
 								}
 							},

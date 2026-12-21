@@ -230,10 +230,10 @@
 					"presentation_rect": [
 						163.0,
 						23.0,
-						53.0,
+						80.0,
 						19.0
 					],
-					"text": "Rotate X"
+					"text": "Swap axes"
 				}
 			},
 			{
@@ -318,10 +318,10 @@
 					"presentation_rect": [
 						163.0,
 						43.0,
-						53.0,
+						80.0,
 						19.0
 					],
-					"text": "Rotate Y"
+					"text": "Flip vertical"
 				}
 			},
 			{
@@ -473,7 +473,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						213.0,
+						245.0,
 						63.0,
 						20.0,
 						20.0
@@ -499,7 +499,7 @@
 					"presentation_rect": [
 						163.0,
 						63.0,
-						42.0,
+						80.0,
 						19.0
 					],
 					"text": "Mirror"
@@ -523,7 +523,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						213.0,
+						245.0,
 						43.0,
 						20.0,
 						20.0
@@ -548,7 +548,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						213.0,
+						245.0,
 						23.0,
 						20.0,
 						20.0
