@@ -8,15 +8,6 @@ contrast 1
 saturation 1
 monochrome 0
 
-- preset "chateau de preset"
-# "edit a comment"
-data/active 1
-brightness 2.000000
-data/bypass 0
-contrast -2.000000
-monochrome 1
-saturation 2.000000
-
 
 - preset "top"
 # "edit a comment"
