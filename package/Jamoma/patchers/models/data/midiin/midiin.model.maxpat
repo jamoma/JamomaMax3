@@ -2097,8 +2097,8 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 1107.5, 431.0, 305.0, 35.0 ],
-                    "text": "j.model @tags control @description \"Use any MIDI device\""
+                    "patching_rect": [ 1107.5, 431.0, 305.0, 35.5 ],
+                    "text": "j.model @tags control @description \"Use any MIDI device\" @amenities none"
                 }
             },
             {

@@ -1011,13 +1011,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-2",
-                    "linecount": 2,
+                    "linecount": 3,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 722.0, 395.20000000000005, 173.0, 35.0 ],
-                    "text": "j.model @description \"Multiple source video player\""
+                    "patching_rect": [ 722.0, 395.20000000000005, 173.0, 49.0 ],
+                    "text": "j.model @description \"Multiple source video player\" @amenities none"
                 }
             },
             {

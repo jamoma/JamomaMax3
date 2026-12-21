@@ -318,11 +318,11 @@
 					"patching_rect": [
 						589.071411,
 						594.0,
-						200.0,
-						35.0
+						245.0,
+						35.5
 					],
 					"style": "",
-					"text": "j.model @description \"stereo 2nd order iir filter based on biquad~\""
+					"text": "j.model @description \"stereo 2nd order iir filter based on biquad~\" @amenities audio"
 				}
 			},
 			{

@@ -644,8 +644,9 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 20.0, 68.0, 223.0, 22.0 ],
-                    "text": "j.model @description \"noise generator\""
+                    "patching_rect": [ 20.0, 68.0, 223.0, 35.5 ],
+                    "text": "j.model @description \"noise generator\" @amenities none",
+                    "linecount": 2
                 }
             },
             {

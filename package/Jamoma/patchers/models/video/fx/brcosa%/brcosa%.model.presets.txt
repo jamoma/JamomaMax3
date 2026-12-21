@@ -1,7 +1,6 @@
 
 - preset "default"
 # "edit a comment"
-data/active 1
 data/bypass 0
 brightness 1
 contrast 1
@@ -11,7 +10,6 @@ monochrome 0
 
 - preset "top"
 # "edit a comment"
-data/active 1
 brightness 10.000000
 data/bypass 0
 contrast 0.000000
@@ -21,7 +19,6 @@ saturation 0.000000
 
 - preset "contrast"
 # "edit a comment"
-data/active 1
 brightness 135.000000
 data/bypass 0
 contrast 2.000000

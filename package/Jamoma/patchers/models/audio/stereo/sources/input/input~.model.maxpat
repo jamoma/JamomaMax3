@@ -138,11 +138,11 @@
 					"patching_rect": [
 						250.0,
 						70.0,
-						49.0,
+						152.0,
 						22.0
 					],
 					"style": "",
-					"text": "j.model"
+					"text": "j.model @amenities audio"
 				}
 			},
 			{

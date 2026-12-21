@@ -383,7 +383,7 @@
 						49.0
 					],
 					"style": "",
-					"text": "j.model @description \"Allows crossfades between 2 stereo sources. The first two inputs are the first source while the second 2 inputs are the second source\""
+					"text": "j.model @description \"Allows crossfades between 2 stereo sources. The first two inputs are the first source while the second 2 inputs are the second source\" @amenities audio"
 				}
 			},
 			{

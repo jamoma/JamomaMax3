@@ -22,8 +22,8 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 670.0, 421.0, 300.0, 35.0 ],
-                    "text": "j.model @tags video @description \"Choke chromakey 3 sources\"",
+                    "patching_rect": [ 670.0, 421.0, 300.0, 35.5 ],
+                    "text": "j.model @tags video @description \"Choke chromakey 3 sources\" @amenities none",
                     "varname": "j.model"
                 }
             },

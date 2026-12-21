@@ -1,7 +1,6 @@
 
 - preset "default"
 # "edit a comment"
-data/active 1
 border 1
 floating 0
 name my_context

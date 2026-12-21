@@ -2,7 +2,6 @@
 
 - preset "default"
 # "edit a comment"
-data/active 1
 window 1
 window_position 891.000000 100.000000
 window_size 320 240

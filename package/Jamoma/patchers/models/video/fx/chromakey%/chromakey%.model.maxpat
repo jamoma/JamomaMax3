@@ -55,13 +55,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-54",
-                    "linecount": 2,
+                    "linecount": 3,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 708.0, 364.0, 300.0, 35.0 ],
-                    "text": "j.model @tags video @description \"Simple 2-source chromakey : Keying based on chromatic distance\"",
+                    "patching_rect": [ 708.0, 364.0, 300.0, 49.0 ],
+                    "text": "j.model @tags video @description \"Simple 2-source chromakey : Keying based on chromatic distance\" @amenities none",
                     "varname": "j.model"
                 }
             },

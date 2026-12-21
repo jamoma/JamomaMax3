@@ -289,7 +289,7 @@
 					"fontname": "Arial",
 					"fontsize": 11.0,
 					"id": "obj-1",
-					"linecount": 2,
+					"linecount": 3,
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -301,9 +301,9 @@
 						266.0,
 						295.0,
 						213.0,
-						31.0
+						49.0
 					],
-					"text": "j.model @description \"Emulate the use of lower sample-rates and bit-resolution.\""
+					"text": "j.model @description \"Emulate the use of lower sample-rates and bit-resolution.\" @amenities audio"
 				}
 			}
 		],

@@ -2565,13 +2565,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-25",
-                    "linecount": 2,
+                    "linecount": 3,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 843.0, 238.0, 132.0, 35.0 ],
-                    "text": "j.model @description \"Read QT movie film.\""
+                    "patching_rect": [ 843.0, 238.0, 132.0, 49.0 ],
+                    "text": "j.model @description \"Read QT movie film.\" @amenities none"
                 }
             },
             {

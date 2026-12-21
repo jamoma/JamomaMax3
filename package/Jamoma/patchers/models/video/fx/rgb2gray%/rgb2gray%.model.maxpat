@@ -112,9 +112,9 @@
 						400.0,
 						411.0,
 						300.0,
-						36.0
+						35.5
 					],
-					"text": "j.model @description \"Change rgb to grayscale image.\""
+					"text": "j.model @description \"Change rgb to grayscale image.\" @amenities none"
 				}
 			},
 			{

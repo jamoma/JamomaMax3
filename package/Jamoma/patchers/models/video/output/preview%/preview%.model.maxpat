@@ -180,13 +180,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-53",
-                    "linecount": 3,
+                    "linecount": 4,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 24.76190476190476, 84.76190476190476, 310.0, 49.0 ],
-                    "text": "j.model @description \"An oscilloscope emulator for viewing waverforms or analyzing phase relationships.\" @presets preview%.model.presets.txt",
+                    "patching_rect": [ 24.76190476190476, 84.76190476190476, 310.0, 62.5 ],
+                    "text": "j.model @description \"An oscilloscope emulator for viewing waverforms or analyzing phase relationships.\" @presets preview%.model.presets.txt @amenities none",
                     "varname": "j.model[1]"
                 }
             },

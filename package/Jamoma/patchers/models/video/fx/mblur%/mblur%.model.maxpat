@@ -111,10 +111,10 @@
 					"patching_rect": [
 						400.0,
 						362.0,
-						300.0,
+						312.0,
 						49.0
 					],
-					"text": "j.model @tags video @description \"Create a Motion-Blur type of effect by using a brightness-based envelope follower\"",
+					"text": "j.model @tags video @description \"Create a Motion-Blur type of effect by using a brightness-based envelope follower\" @amenities none",
 					"varname": "j.model"
 				}
 			},

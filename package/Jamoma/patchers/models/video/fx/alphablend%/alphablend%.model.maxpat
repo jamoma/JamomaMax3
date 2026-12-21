@@ -30,13 +30,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-37",
-                    "linecount": 3,
+                    "linecount": 4,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 427.0, 364.0, 300.0, 49.0 ],
-                    "text": "j.model @tags video @description \"Blends two video sources, weighted by the alpha channel of the first. alpha/mode inverse swaps the weights.\"",
+                    "patching_rect": [ 427.0, 364.0, 300.0, 62.5 ],
+                    "text": "j.model @tags video @description \"Blends two video sources, weighted by the alpha channel of the first. alpha/mode inverse swaps the weights.\" @amenities none",
                     "varname": "j.model"
                 }
             },

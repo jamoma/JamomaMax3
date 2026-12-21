@@ -56,8 +56,8 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 31.0, 82.0, 298.0, 22.0 ],
-                    "text": "j.model @description \"Output information from mouse\"",
+                    "patching_rect": [ 31.0, 82.0, 411.0, 22.0 ],
+                    "text": "j.model @description \"Output information from mouse\" @amenities none",
                     "varname": "j.model"
                 }
             },

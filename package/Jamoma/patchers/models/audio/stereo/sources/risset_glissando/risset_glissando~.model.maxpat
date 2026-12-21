@@ -167,13 +167,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-48",
-                    "linecount": 3,
+                    "linecount": 4,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 546.0, 676.0, 169.0, 49.0 ],
-                    "text": "j.model @description \"Audio module generating Risset/Shepard glissando.\"",
+                    "patching_rect": [ 546.0, 676.0, 169.0, 62.5 ],
+                    "text": "j.model @description \"Audio module generating Risset/Shepard glissando.\" @amenities audio",
                     "varname": "j.model"
                 }
             },

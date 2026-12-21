@@ -59,8 +59,8 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 402.0, 340.0, 300.0, 35.0 ],
-                    "text": "j.model @description \"Crossfade between two video sources.\"",
+                    "patching_rect": [ 402.0, 340.0, 300.0, 35.5 ],
+                    "text": "j.model @description \"Crossfade between two video sources.\" @amenities none",
                     "varname": "xfade[2]"
                 }
             },

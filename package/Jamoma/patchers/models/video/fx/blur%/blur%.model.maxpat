@@ -112,9 +112,9 @@
 						400.0,
 						553.0,
 						300.0,
-						36.0
+						35.5
 					],
-					"text": "j.model @description \"Blur the image using the jit.fastblur algorithm.\"",
+					"text": "j.model @description \"Blur the image using the jit.fastblur algorithm.\" @amenities none",
 					"varname": "j.model"
 				}
 			},

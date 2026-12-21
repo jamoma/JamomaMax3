@@ -41,13 +41,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-20",
-                    "linecount": 2,
+                    "linecount": 3,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 536.0, 543.0, 187.0, 35.0 ],
-                    "text": "j.model @description \"crossfade a source to two outputs\"",
+                    "patching_rect": [ 536.0, 543.0, 187.0, 49.0 ],
+                    "text": "j.model @description \"crossfade a source to two outputs\" @amenities none",
                     "varname": "j.model"
                 }
             },

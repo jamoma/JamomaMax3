@@ -154,8 +154,8 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 507.0, 541.0, 296.0, 22.0 ],
-                    "text": "j.model @description \"Sample-accurate stereo delay.\"",
+                    "patching_rect": [ 507.0, 541.0, 412.0, 22.0 ],
+                    "text": "j.model @description \"Sample-accurate stereo delay.\" @amenities audio",
                     "varname": "j.hub"
                 }
             },

@@ -71,10 +71,10 @@
 					"patching_rect": [
 						400.0,
 						516.0,
-						263.0,
+						362.0,
 						22.0
 					],
-					"text": "j.model @description \"Simple image controls\""
+					"text": "j.model @description \"Simple image controls\" @amenities none"
 				}
 			},
 			{

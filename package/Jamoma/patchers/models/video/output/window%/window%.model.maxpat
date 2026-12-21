@@ -3067,7 +3067,7 @@
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-4",
-					"linecount": 3,
+					"linecount": 4,
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -3078,11 +3078,11 @@
 					"patching_rect": [
 						1160.0,
 						34.0,
-						126.0,
-						45.0
+						129.0,
+						62.5
 					],
 					"style": "",
-					"text": "j.model @description \"Output to an OpenGL window\" @priority 1"
+					"text": "j.model @description \"Output to an OpenGL window\" @priority 1 @amenities none"
 				}
 			},
 			{

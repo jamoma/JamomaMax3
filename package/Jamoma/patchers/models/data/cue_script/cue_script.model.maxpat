@@ -114,8 +114,9 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 39.0, 541.0, 295.0, 22.0 ],
-                    "text": "j.model @description \"Manage cue list in text format.\""
+                    "patching_rect": [ 39.0, 541.0, 295.0, 35.5 ],
+                    "text": "j.model @description \"Manage cue list in text format.\" @amenities none",
+                    "linecount": 2
                 }
             },
             {

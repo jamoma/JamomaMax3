@@ -847,7 +847,7 @@
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-1",
-					"linecount": 2,
+					"linecount": 3,
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -859,9 +859,9 @@
 						257.0,
 						291.0,
 						184.0,
-						33.0
+						49.0
 					],
-					"text": "j.model @description \"Panning  a mono sound source to stereo.\""
+					"text": "j.model @description \"Panning  a mono sound source to stereo.\" @amenities audio"
 				}
 			}
 		],

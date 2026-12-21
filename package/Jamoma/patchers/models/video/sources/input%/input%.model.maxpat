@@ -878,7 +878,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 20.0, 68.0, 160.0, 49.0 ],
-                    "text": "j.model @description \"Multiple source video player\"",
+                    "text": "j.model @description \"Multiple source video player\" @amenities none",
                     "linecount": 3
                 }
             },

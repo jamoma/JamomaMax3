@@ -149,7 +149,7 @@
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-18",
-					"linecount": 6,
+					"linecount": 7,
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -161,9 +161,9 @@
 						641.0,
 						68.5,
 						137.0,
-						87.0
+						103.0
 					],
-					"text": "j.model @description \"An oscilloscope emulator for viewing waverforms or analyzing phase relationships.\"",
+					"text": "j.model @description \"An oscilloscope emulator for viewing waverforms or analyzing phase relationships.\" @amenities audio",
 					"varname": "j.model"
 				}
 			},

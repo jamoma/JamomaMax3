@@ -110,10 +110,10 @@
 					"patching_rect": [
 						400.0,
 						336.0,
-						300.0,
+						365.0,
 						22.0
 					],
-					"text": "j.model @description \"Video posterize effect.\""
+					"text": "j.model @description \"Video posterize effect.\" @amenities none"
 				}
 			},
 			{

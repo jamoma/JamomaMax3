@@ -112,9 +112,9 @@
 						400.0,
 						494.0,
 						300.0,
-						36.0
+						35.5
 					],
-					"text": "j.model @description \"Orientation and size of video\"",
+					"text": "j.model @description \"Orientation and size of video\" @amenities none",
 					"varname": "j.model"
 				}
 			},

@@ -18,7 +18,6 @@ audio/bypass 0
 audio/gain 0.0
 audio/mix 100.0
 audio/mute 0
-data/active 1
 delay/max_size 1000000
 delay/left 0
 delay/right 15 ms
@@ -30,7 +29,6 @@ audio/bypass 0
 audio/gain 0.0
 audio/mix 100.0
 audio/mute 0
-data/active 1
 delay/max_size 1000000
 delay/left 15 ms
 delay/right 0
@@ -43,7 +41,6 @@ audio/bypass 0
 audio/gain 0.0
 audio/mix 100.0
 audio/mute 0
-data/active 1
 delay/max_size 1000000
 delay/left 0
 delay/right 0.6 ms
@@ -55,7 +52,6 @@ audio/bypass 0
 audio/gain 0.0
 audio/mix 100.0
 audio/mute 0
-data/active 1
 delay/max_size 1000000
 delay/left 0
 delay/right 45 ms
@@ -67,7 +63,6 @@ audio/bypass 0
 audio/gain 0.0
 audio/mix 50.0
 audio/mute 0
-data/active 1
 delay/max_size 1000000
 delay/left 25 ms
 delay/right 35 ms
@@ -79,7 +74,6 @@ audio/bypass 0
 audio/gain 0.0
 audio/mix 35.0
 audio/mute 0
-data/active 1
 delay/max_size 1000000
 delay/left 90 ms
 delay/right 90 ms
@@ -91,7 +85,6 @@ audio/bypass 0
 audio/gain 0.0
 audio/mix 50.0
 audio/mute 0
-data/active 1
 delay/max_size 1000000
 delay/left 1 ms
 delay/right 1 ms
@@ -103,7 +96,6 @@ audio/bypass 0
 audio/gain 0.0
 audio/mix 100.0
 audio/mute 0
-data/active 1
 delay/max_size 1000000
 delay/left 0
 delay/right 2.9 ms
@@ -115,7 +107,6 @@ audio/bypass 0
 audio/gain 0.0
 audio/mix 100.0
 audio/mute 0
-data/active 1
 delay/max_size 1000000
 delay/left 512
 delay/right 512

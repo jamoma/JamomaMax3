@@ -75,8 +75,8 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 346.0, 286.0, 300.0, 35.0 ],
-                    "text": "j.model @description \"Gives a texture as a Jitter matrix\""
+                    "patching_rect": [ 346.0, 286.0, 300.0, 35.5 ],
+                    "text": "j.model @description \"Gives a texture as a Jitter matrix\" @amenities none"
                 }
             },
             {

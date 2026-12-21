@@ -1268,13 +1268,13 @@
             {
                 "box": {
                     "id": "obj-9",
-                    "linecount": 3,
+                    "linecount": 4,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 1102.0, 330.0, 134.0, 49.0 ],
-                    "text": "j.model @description \"Stereo sound file player.\" @tags audio"
+                    "patching_rect": [ 1102.0, 330.0, 134.0, 62.5 ],
+                    "text": "j.model @description \"Stereo sound file player.\" @tags audio @amenities audio"
                 }
             },
             {
