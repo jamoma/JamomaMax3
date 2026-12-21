@@ -1,21 +1,21 @@
 
 - preset "default"
 # "edit a comment"
-/brcosa%/data/active 1
-/brcosa%/data/bypass 0
-/brcosa%/brightness 1.000000
-/brcosa%/contrast 2.000000
-/brcosa%/saturation 1.000000
-/brcosa%/monochrome 1
+data/active 1
+data/bypass 0
+brightness 1
+contrast 1
+saturation 1
+monochrome 0
 
 - preset "chateau de preset"
 # "edit a comment"
-/brcosa%/data/active 1
-/brcosa%/brightness 2.000000
-/brcosa%/data/bypass 0
-/brcosa%/contrast -2.000000
-/brcosa%/monochrome 1
-/brcosa%/saturation 2.000000
+data/active 1
+brightness 2.000000
+data/bypass 0
+contrast -2.000000
+monochrome 1
+saturation 2.000000
 
 
 - preset "top"
@@ -36,3 +36,80 @@ data/bypass 0
 contrast 2.000000
 monochrome 1
 saturation 1.000000
+
+
+- preset "neutral"
+brightness 1
+contrast 1
+saturation 1
+monochrome 0
+
+
+- preset "dark"
+brightness 0.6
+contrast 1
+saturation 1
+monochrome 0
+
+
+- preset "bright"
+brightness 1.4
+contrast 1
+saturation 1
+monochrome 0
+
+
+- preset "low_contrast"
+brightness 1
+contrast 0.6
+saturation 1
+monochrome 0
+
+
+- preset "high_contrast"
+brightness 1
+contrast 1.8
+saturation 1
+monochrome 0
+
+
+- preset "muted"
+brightness 1
+contrast 1
+saturation 0.4
+monochrome 0
+
+
+- preset "vivid"
+brightness 1
+contrast 1.2
+saturation 2
+monochrome 0
+
+
+- preset "faded"
+brightness 1.2
+contrast 0.7
+saturation 0.5
+monochrome 0
+
+
+- preset "bw"
+brightness 1
+contrast 1
+saturation 1
+monochrome 1
+
+
+- preset "bw_hard"
+brightness 1
+contrast 2
+saturation 1
+monochrome 1
+
+
+- preset "negative"
+brightness 1
+contrast -1
+saturation 1
+monochrome 0
