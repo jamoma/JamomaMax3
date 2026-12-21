@@ -10,8 +10,8 @@
 		"rect": [
 			105.0,
 			44.0,
-			673.0,
-			682.0
+			760.0,
+			714.0
 		],
 		"bglocked": 0,
 		"openinpresentation": 0,
@@ -61,51 +61,10 @@
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"id": "obj-4",
-					"maxclass": "message",
-					"numinlets": 2,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						91.0,
-						190.0,
-						63.0,
-						17.0
-					],
-					"text": "offset:inc"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"id": "obj-2",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"",
-						"bang"
-					],
-					"patching_rect": [
-						10.0,
-						166.0,
-						100.0,
-						19.0
-					],
-					"text": "t l b"
-				}
-			},
-			{
-				"box": {
 					"id": "obj-1",
 					"lockeddragscroll": 1,
 					"maxclass": "bpatcher",
-					"name": "input%.module.maxpat",
+					"name": "movie%.module.maxpat",
 					"numinlets": 1,
 					"numoutlets": 2,
 					"outlettype": [
@@ -113,16 +72,19 @@
 						""
 					],
 					"patching_rect": [
-						10.0,
-						91.0,
+						25.0,
+						167.0,
 						300.0,
-						70.0
+						140.0
 					],
 					"presentation_rect": [
 						0.0,
 						0.0,
 						300.0,
 						70.0
+					],
+					"args": [
+						"dozer"
 					]
 				}
 			},
@@ -137,10 +99,10 @@
 						""
 					],
 					"patching_rect": [
-						10.0,
-						402.0,
-						320.0,
-						240.0
+						25.0,
+						518.0,
+						240.0,
+						180.0
 					]
 				}
 			},
@@ -157,8 +119,8 @@
 						""
 					],
 					"patching_rect": [
-						10.0,
-						217.0,
+						25.0,
+						343.0,
 						300.0,
 						105.0
 					],
@@ -168,7 +130,10 @@
 						300.0,
 						105.0
 					],
-					"varname": "orsize%.module"
+					"varname": "orsizehelp",
+					"args": [
+						"orsizehelp"
+					]
 				}
 			},
 			{
@@ -182,8 +147,8 @@
 						""
 					],
 					"patching_rect": [
-						10.0,
-						358.0,
+						25.0,
+						470.0,
 						131.0,
 						22.0
 					],
@@ -199,80 +164,233 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						149.0,
-						359.0,
-						200.0,
+						164.0,
+						471.0,
+						330.0,
 						20.0
 					],
-					"text": "reads the texture back for the display",
+					"text": "reads the texture back, so that it can be shown here",
 					"fontname": "Arial",
 					"fontsize": 12.0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-l0",
+					"maxclass": "comment",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						39.0,
+						317.0,
+						37.0,
+						20.0
+					],
+					"text": "input"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-init",
+					"maxclass": "newobj",
+					"numinlets": 0,
+					"numoutlets": 0,
+					"patcher": {
+						"fileversion": 1,
+						"appversion": {
+							"major": 9,
+							"minor": 2,
+							"revision": 3,
+							"architecture": "x64",
+							"modernui": 1
+						},
+						"classnamespace": "box",
+						"rect": [
+							100.0,
+							100.0,
+							490.0,
+							140.0
+						],
+						"boxes": [
+							{
+								"box": {
+									"id": "obj-i0",
+									"maxclass": "newobj",
+									"numinlets": 0,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										20.0,
+										20.0,
+										180.0,
+										22.0
+									],
+									"text": "j.initialized /dozer"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-m0",
+									"maxclass": "message",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										20.0,
+										50.0,
+										90.0,
+										22.0
+									],
+									"text": "dozer"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-n0",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										20.0,
+										80.0,
+										210.0,
+										22.0
+									],
+									"text": "j.send /dozer/preset:recall"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-i2",
+									"maxclass": "newobj",
+									"numinlets": 0,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										250.0,
+										20.0,
+										180.0,
+										22.0
+									],
+									"text": "j.initialized /orsizehelp"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-m2",
+									"maxclass": "message",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										250.0,
+										50.0,
+										90.0,
+										22.0
+									],
+									"text": "tilted"
+								}
+							},
+							{
+								"box": {
+									"id": "obj-n2",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"outlettype": [
+										""
+									],
+									"patching_rect": [
+										250.0,
+										80.0,
+										210.0,
+										22.0
+									],
+									"text": "j.send /orsizehelp/preset:recall"
+								}
+							}
+						],
+						"lines": [
+							{
+								"patchline": {
+									"destination": [
+										"obj-m0",
+										0
+									],
+									"source": [
+										"obj-i0",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"destination": [
+										"obj-m2",
+										0
+									],
+									"source": [
+										"obj-i2",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"destination": [
+										"obj-n0",
+										0
+									],
+									"source": [
+										"obj-m0",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"destination": [
+										"obj-n2",
+										0
+									],
+									"source": [
+										"obj-m2",
+										0
+									]
+								}
+							}
+						]
+					},
+					"patching_rect": [
+						25.0,
+						119.0,
+						81.0,
+						22.0
+					],
+					"text": "p Initialisation"
 				}
 			}
 		],
 		"lines": [
 			{
 				"patchline": {
-					"destination": [
-						"obj-2",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
 					"source": [
 						"obj-1",
 						0
-					]
-				}
-			},
-			{
-				"patchline": {
+					],
 					"destination": [
 						"obj-29",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-2",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-4",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-2",
-						1
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-29",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"midpoints": [
-						100.5,
-						210.0,
-						21.0,
-						210.0,
-						21.0,
-						213.0,
-						19.5,
-						213.0
-					],
-					"source": [
-						"obj-4",
 						0
 					]
 				}
