@@ -414,6 +414,7 @@ to, and so is a value the function refuses. Choosing a function again starts fro
 - `yfade%` outputs a frame at both outputs for every frame in: at `yfade` 0 the second output is black, at 1 the first. The old model left that output at its last frame.
 - The video models have no custom colours, not even on Jamoma objects (`j.parameter`, `j.remote` and the others), and their text is size 12; the old ones had coloured Jamoma objects and size 10. The import cleaner (`tools/package/clean_patcher.py`) now does the same for every import.
 - `chromakey%`, `keyscreen%` and `alphablend%` output opaque pictures. In the old models the alpha plane was mixed or selected with the colours.
+- `keyscreen%` no longer compares the alpha of `target` with `tolerance` in mode 0. The old model (`jit.keyscreen`) did, so that mode 0 matched nothing in an opaque picture unless `tolerance` was 1.
 - `movie%` takes the size of a file that opens into `dim` only while `adapt` is on. Otherwise `dim`, from a preset for instance, stays as it is.
 - `movie%` always outputs textures. The old parameter `output_texture` is removed.
 - The `movie%` parameter `vol` is renamed `volume`, and the view has a control for it.

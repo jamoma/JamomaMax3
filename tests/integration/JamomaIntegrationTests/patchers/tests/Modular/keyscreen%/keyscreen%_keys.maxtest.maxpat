@@ -6454,7 +6454,7 @@
       150.6,
       22.0
      ],
-     "text": "p cells_alpha_is_off",
+     "text": "p cells_alpha_is_ignored",
      "patcher": {
       "fileversion": 1,
       "appversion": {
@@ -6540,7 +6540,7 @@
           265.6,
           22.0
          ],
-         "text": "r keyscreen%_keys_cells_alpha_is_off_begin"
+         "text": "r keyscreen%_keys_cells_alpha_is_ignored_begin"
         }
        },
        {
@@ -6642,7 +6642,7 @@
           265.6,
           22.0
          ],
-         "text": "s keyscreen%_keys_cells_alpha_is_off_begin"
+         "text": "s keyscreen%_keys_cells_alpha_is_ignored_begin"
         }
        },
        {
@@ -7602,7 +7602,7 @@
           132.2,
           22.0
          ],
-         "text": "expect 8 8 20 30 40"
+         "text": "expect 8 8 200 110 90"
         }
        },
        {
@@ -8494,7 +8494,7 @@
       415.2,
       22.0
      ],
-     "text": "test.assert Jamoma/Modular/keyscreen%/keys/cells_alpha_is_off"
+     "text": "test.assert Jamoma/Modular/keyscreen%/keys/cells_alpha_is_ignored"
     }
    },
    {
