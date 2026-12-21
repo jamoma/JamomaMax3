@@ -274,11 +274,11 @@
 					"patching_rect": [
 						615.0,
 						125.0,
-						85.0,
+						77.0,
 						19.0
 					],
-					"text": "j.remote ripple",
-					"varname": "ripple"
+					"text": "j.remote ring",
+					"varname": "ring"
 				}
 			},
 			{
@@ -298,11 +298,11 @@
 					"patching_rect": [
 						415.0,
 						125.0,
-						77.0,
+						85.0,
 						19.0
 					],
-					"text": "j.remote ring",
-					"varname": "ring"
+					"text": "j.remote ripple",
+					"varname": "ripple"
 				}
 			},
 			{
