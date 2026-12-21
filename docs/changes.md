@@ -416,3 +416,9 @@ to, and so is a value the function refuses. Choosing a function again starts fro
 - `chromakey%`, `keyscreen%` and `alphablend%` output opaque pictures. In the old models the alpha plane was mixed or selected with the colours.
 - `movie%` takes the size of a file that opens into `dim` only while `adapt` is on. Otherwise `dim`, from a preset for instance, stays as it is.
 - `movie%` always outputs textures. Its parameter `output_texture` is kept for old presets and switches nothing.
+
+- Differences of `rgb2gray%`, `posterize%`, `blur%`, `mblur%` and `orsize%` from the old models (all five process on the GPU, see above):
+  - `rgb2gray%`: `none` passes the picture unchanged (the old gave no output); the hue of pure red is 0 (the old 255). The output is grey in every colour plane.
+  - `posterize%`: no `mix` (video models have none).
+  - `blur%`: the kernel is the old one, written for the GPU; at the edge of the texture the edge pixel is repeated.
+  - `orsize%`: `mirror` and `rotate2` work (in the old patcher they never triggered anything, because of a cold inlet); `boundmode ignore` keeps what the effect output before, where the old gave black; the offset is a fraction of the picture, not pixels.

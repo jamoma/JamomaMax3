@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="blur%.model" module="" category="Jamoma">
+	<digest>Horizontal blur of video.</digest>
+	<description>Blurs a texture along the horizontal axis with a seven-point kernel set by the centre, ring and ripple weights.</description>
+	<metadatalist>
+		<metadata name="author">Jamoma</metadata>
+		<metadata name="tag">Jamoma</metadata>
+	</metadatalist>
+</c74object>

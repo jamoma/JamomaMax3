@@ -120,3 +120,42 @@ Old: `output/preview%/preview%.module.maxpat`; it has no model patcher, the `j.m
 
 New: the same, listening to `<model>/data/<in|out>.<instance>`, where the texture message arrives. `j.model` is told the name of its presets file (`@presets`), since it would otherwise
 look for one named after the module. An empty listing of the ports (the model has been deleted) no longer switches the preview off.
+
+## rgb2gray%
+
+Old: `fx/rgb2gray%/rgb2gray%.model.maxpat`. Parameter `trackChannel` (symbol): a `coll` maps `none` [0,0], `red` [1,1], `green` [2,1], `blue` [3,1], `hue` [1,2], `saturation` [2,2], `luminosity` [3,2], `alpha` [4,1] (plane, hsl flag);
+the picture goes through `jit.rgb2hsl` when the flag is 2, then `jit.unpack`/`jit.pack`/a switch to one plane. Output: a one-plane grey matrix; `none` gave no output. Preset `default`: `trackChannel red`.
+Measured (`jit.rgb2hsl`, char): (100,180,240) gives hue 146, saturation 208, luminosity 170; pure red hue 255 (wraps), saturation 255, luminosity 127.
+
+New: `jit.gl.pix`, a codebox with the channel number as `channel`; the HSL values are computed by hand (hue 0 for pure red, the old gave 255). Output is grey in all colour planes, alpha 1 except for `alpha`, which shows the alpha itself.
+
+## posterize%
+
+Old: `fx/posterize%/posterize%.model.maxpat`. Parameter `levels` (decimal, default 3). Per colour plane `floor(x * (L - 0.00001)) / (L - 1)` with x in 0..1, by `jit.op`; the alpha plane was left alone. A `j.receive data/mix` fed a `jit.xfade` that mixed the result with the input.
+Measured analytically from the old graph for (100,180,240): L 2 gives (0,255,255), L 3 (128,255,255), L 4 (85,170,255), L 15 (91,182,255). Preset `default`: `levels 3.000000`.
+
+New: `jit.gl.pix`. The `data/mix` of the old is not built: video models have no `mix`.
+
+## blur%
+
+Old: `fx/blur%/blur%.model.maxpat`. Parameters `center`, `ring`, `ripple` (decimals). `jit.fastblur @range 3 @mode row` with these as `center`, `ring`, `ripple`. Measured on a halves picture: the kernel is seven taps with the weights
+`[ring*ripple^2, ring*ripple, ring, center, ring, ring*ripple, ring*ripple^2]` divided by their sum; only the horizontal axis. Preset `default`: `center 0, ring 22, ripple 11`.
+
+New: `jit.gl.pix` with the same seven-tap kernel (`jit.fx.blur` only has `amt`, not these weights). A tap beyond the edge of the texture takes the edge pixel.
+
+## mblur%
+
+Old: `fx/mblur%/mblur%.model.maxpat`. Parameters `slide/up`, `slide/down` (decimals), into `jit.slide`. Preset `default`: `slide/down 8`, `slide/up 6`.
+Measured: `jit.slide` with up and down 10: black then white gives 25, then 47; slide 1 follows at once.
+
+New: `jit.fx.slide`; the alpha slides along with the colour, as in the old.
+
+## orsize%
+
+Old: `fx/orsize%/orsize%.model.maxpat`. Parameters `angle` (degrees), `boundmode` (symbol: ignore, clear, wrap, clip, fold), `offset` (two decimals), `zoom` (two decimals), `mirror`, `rotate1`, `rotate2` (toggles). `jit.dimmap` for the flips, `jit.rota` for the rest.
+`rotate1` (labelled "Flip horizontally") gave `map 1 0`, a transpose. A `pak invert 0 0` has the symbol as its hot left inlet and `mirror` and `rotate2` go to the cold inlets, so in the old patcher they never triggered an output.
+Measured: `invert 1 0` mirrors left and right, `invert 0 1` leaves a horizontal pair alone; `jit.rota` 180 turns the picture round, +90 degrees turns it counter-clockwise; `map 1 0` is a transpose; boundmodes 0, 1, 3, 5 give 0 outside, wrap and fold as expected.
+Preset `default`: `angle 0`, `boundmode fold`, `mirror 1`, `offset 0 57.9`, `rotate1 1`, `rotate2 1`, `zoom 0.2 0.2`.
+
+New: `jit.fx.dimmap` (`invert`, `map`) and `jit.fx.rota` after a second `j.fx_ready`. The angle is turned into radians and the sign changed to keep the old direction, the vertical offset changes sign (the texture's y axis points up), the anchor is set to the middle.
+The offset is a fraction of the picture, not pixels.
