@@ -426,3 +426,4 @@ to, and so is a value the function refuses. Choosing a function again starts fro
   - `posterize%`: no `mix` (video models have none).
   - `blur%`: the kernel is the old one, written for the GPU; at the edge of the texture the edge pixel is repeated.
   - `orsize%`: `mirror` and `rotate2` work (in the old patcher they never triggered anything, because of a cold inlet); `boundmode ignore` keeps what the effect output before, where the old gave black; the offset is a fraction of the picture, not pixels.
+- `op%` (on the GPU): values are those of the old model on 8-bit pictures. The output is opaque and a texture. An unknown operator passes the first input and posts an error. It has no `data/active`.

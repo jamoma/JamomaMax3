@@ -159,3 +159,16 @@ Preset `default`: `angle 0`, `boundmode fold`, `mirror 1`, `offset 0 57.9`, `rot
 
 New: `jit.fx.dimmap` (`invert`, `map`) and `jit.fx.rota` after a second `j.fx_ready`. The angle is turned into radians and the sign changed to keep the old direction, the vertical offset changes sign (the texture's y axis points up), the anchor is set to the middle.
 The offset is a fraction of the picture, not pixels.
+
+## op%
+
+Old: `fx/op%/op%.model.maxpat`. Parameters `op` (string) and `opValue` (decimal). `jit.op` with input 1 at its left inlet, and input 2 or `opValue` at its right: whichever came last wins. Preset `default`: `op min`, `opValue 0.6`.
+Measured on 8-bit pictures, with `a` the value of input 1 and `b` that of input 2, or `opValue` taken as `trunc(255 * opValue)`, limited to 0-255:
+
+- `pass` a; `*` `(a * b) >> 8`; `/` whole `a / b`, 0 if `b` is 0; `+`, `-` limited to 0-255; `+m`, `-m` modulo 256; `%` `a mod b`, `a` if `b` is 0; `min`, `max`; `abs` a; `avg` `(a + b) >> 1`; `absdiff`.
+- `!pass` b; `!/`, `!-`, `!%` the same with `a` and `b` exchanged.
+- `&`, `|`, `^` by bit; `~` `255 - a`. `>>`, `<<` shift by `b` read as a signed byte: a negative amount shifts the other way, 8 or more gives 0.
+- `&&`, `||`, `!` and the comparisons give 255 or 0; `>p`, `<p`, `>=p`, `<=p`, `==p`, `!=p` give `a` where the comparison holds, else 0.
+- `sin` to `trunc` leave an 8-bit picture unchanged; `ignore` writes nothing, so the last picture stays.
+
+New: one `jit.gl.pix`, on whole numbers 0-255, with the operator as a number; `p operator` in the model translates the name and chooses between the second picture and `opValue`.
