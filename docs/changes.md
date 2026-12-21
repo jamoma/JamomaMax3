@@ -417,6 +417,7 @@ to, and so is a value the function refuses. Choosing a function again starts fro
 - `movie%` takes the size of a file that opens into `dim` only while `adapt` is on. Otherwise `dim`, from a preset for instance, stays as it is.
 - `movie%` always outputs textures. The old parameter `output_texture` is removed.
 - The `movie%` parameter `vol` is renamed `volume`, and the view has a control for it.
+- `j.send` can send `preset:recall` to a model, as `<model>:preset:recall`, `<model>/preset:recall` or `<model>/preset/recall`, with a preset name or a position from 1, as the old `j.send` did.
 
 - Differences of `rgb2gray%`, `posterize%`, `blur%`, `mblur%` and `orsize%` from the old models (all five process on the GPU, see above):
   - `rgb2gray%`: `none` passes the picture unchanged (the old gave no output); the hue of pure red is 0 (the old 255). The output is grey in every colour plane.

@@ -265,6 +265,31 @@ TEST_CASE("a model's preset:new is reached through its address")
     CHECK_FALSE(s.send(Value{})); // no name
 }
 
+/** A model address with `preset:recall` recalls a preset, by name or position (the old objects also wrote it `<model>/preset/recall`). */
+TEST_CASE("a model's preset:recall is reached through its address")
+{
+    Namespace ns;
+    Model m(ns, Address::parse("/m"));
+    Param a(ns, "/m/a");
+    a.data.command(Value{f(10.0)});
+    m.presets().new_preset("foo");
+    a.data.command(Value{f(20.0)});
+    m.presets().new_preset("bar");
+    for (const char* text : {"/m:preset:recall", "/m/preset:recall", "/m/preset/recall"}) {
+        CAPTURE(text);
+        Sender s(ns);
+        s.set_address(Address::parse(text));
+        REQUIRE(s.send(Value{Atom("foo")}));
+        CHECK(a.data.value() == Value{f(10.0)});
+        REQUIRE(s.send(Value{Atom(std::int64_t(2))})); // a position, counted from 1
+        CHECK(a.data.value() == Value{f(20.0)});
+        CHECK_FALSE(s.send(Value{Atom("missing")}));
+        CHECK_FALSE(s.send(Value{}));
+        CHECK_FALSE(s.send(Value{Atom("foo"), Atom("bar")}));
+        CHECK(a.data.value() == Value{f(20.0)});
+    }
+}
+
 /** Keys and factors that are not finite numbers must neither be undefined behaviour nor turn values into NaN; a position of digits too long for any integer names nothing. */
 TEST_CASE("preset keys and factors that are not finite are refused or ignored")
 {
