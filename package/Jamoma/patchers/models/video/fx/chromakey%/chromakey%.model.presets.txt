@@ -10,3 +10,65 @@ key/max 1.000000
 key/min 0.000000
 tolerance 0.400000
 
+
+- preset "blue_screen"
+key/color 0.24 0.42 1.
+tolerance 0.3
+fade 0.15
+key/min 0
+key/max 1
+alphaignore 1
+
+
+- preset "sky"
+key/color 0.38 0.66 0.94
+tolerance 0.3
+fade 0.15
+key/min 0
+key/max 1
+alphaignore 1
+
+
+- preset "white"
+key/color 1. 1. 1.
+tolerance 0.15
+fade 0.05
+key/min 0
+key/max 1
+alphaignore 1
+
+
+- preset "black"
+key/color 0. 0. 0.
+tolerance 0.2
+fade 0.1
+key/min 0
+key/max 1
+alphaignore 1
+
+
+- preset "green_screen"
+key/color 0. 0.7 0.17
+tolerance 0.4
+fade 0.1
+key/min 0
+key/max 1
+alphaignore 1
+
+
+- preset "soft_edge"
+key/color 0.24 0.42 1.
+tolerance 0.3
+fade 0.6
+key/min 0
+key/max 1
+alphaignore 1
+
+
+- preset "inverted"
+key/color 0.24 0.42 1.
+tolerance 0.3
+fade 0.15
+key/min 1
+key/max 0
+alphaignore 1

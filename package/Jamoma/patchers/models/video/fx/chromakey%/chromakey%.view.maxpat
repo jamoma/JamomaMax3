@@ -720,7 +720,6 @@
 			{
 				"box": {
 					"annotation": "Chroma keying color (RGB in the range 0-1).",
-					"compatibility": 1,
 					"id": "obj-47",
 					"maxclass": "swatch",
 					"numinlets": 3,
