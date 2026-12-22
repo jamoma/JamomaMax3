@@ -208,3 +208,13 @@ Old: `fx/television%/television%.model.maxpat`. Parameters `noise/probability` (
 Measured: `jit.altern` leaves black with alpha 0 in the rows it covers; `jit.brcosa @saturation 1.4` gives 255/229/91/22 for 255/200/100/50; `jit.repos` in mode 1 reads from the cell at position plus offset, truncated
 towards zero, and wraps with `@boundmode 2`; `jit.convolve` repeats the edge cells.
 
+## record%
+
+Old: `output/record%/record%.model.maxpat`. Parameters `codec` and `quality` (string), `framerate` (decimal), `realtime` and `interp` (boolean), `dim` (array); messages `write` (a path, or none for the file dialog) and `stop`;
+returns `codeclist` and `dump`. `write` is sent to `jit.record` with framerate, codec and quality. `j.passmatrixinfo%` (planecount and dim on change) set the recorded size from the input. Preset: `default`
+(photojpeg, 640 x 480, 25 fps, high).
+
+Measured in Max 9 (engine `avf`): `jit.record` records at the size of its input whatever `@dim` says while `adapt` is 1; `h264`, `jpeg`, `prores422` and `prores4444` are recorded as named, every other codec name
+(`photojpeg` too) as `prores4444`; `quality` makes no difference to file size; `getcodeclist` is refused with a console error; `realtime 1` times the frames by the clock. New: the picture is read back with
+`j.texture_readback`, resized to `dim` by a `jit.matrix`, and recorded; `j.video_size` gives the size of the input.
+
