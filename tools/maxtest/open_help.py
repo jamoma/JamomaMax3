@@ -25,7 +25,10 @@ def quit_driver() -> dict:
     """The driver patcher without the test run: it only quits Max on /quit."""
     driver = r.make_driver([])
     boxes = [b for b in driver["patcher"]["boxes"] if b["box"]["id"] not in ("obj-2", "obj-3")]
-    lines = [l for l in driver["patcher"]["lines"] if l["patchline"]["source"][0] not in ("obj-1", "obj-2")]
+    kept = {b["box"]["id"] for b in boxes}
+    lines = [l for l in driver["patcher"]["lines"] if {l["patchline"]["source"][0], l["patchline"]["destination"][0]} <= kept]
+    boxes = [b for b in boxes if b["box"]["id"] not in ("obj-1", "obj-7")]  # nothing left for them to start
+    lines = [l for l in lines if l["patchline"]["source"][0] not in ("obj-1", "obj-7")]
     driver["patcher"]["boxes"], driver["patcher"]["lines"] = boxes, lines
     return driver
 
