@@ -4,6 +4,10 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
+- `record%` has presets for sharing, editing and mastering, and for the sizes HD and full HD.
+- The view of `record%` follows that of `record~`: a button that turns red while recording and shows the length of the movie so far, and menus for codec and quality.
+- `record%` returns `file/time` (the length of the movie in seconds, as `record~` does) and `file/recording`.
+- `television%` has presets for good reception, a weak signal, no signal, ghosting and a bad antenna.
 - Both views of `mapper` have hints on their controls, and two small misalignments are fixed.
 - New `osc_receive.module`, with a `default` preset.
 - `midiin.module` names its model after its argument, so several can be used side by side.

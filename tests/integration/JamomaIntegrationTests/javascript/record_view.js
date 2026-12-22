@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// SPDX-FileCopyrightText: 2026 The Jamoma Group, http://jamoma.org
+//
+// The record button in the view of record%.module.
+//   make          adds a record%.module named viewfx to the patcher, fed by the object with the scripting name up
+//   on            outlet 0: the value of the button (1 while it is on)
+//   shows <text>  outlet 0: 1 if that text is on the button, else 0
+//   press n       sets the button as a click does, so that it outputs
+outlets = 1;
+
+var module = null;
+
+function make() {
+    module = this.patcher.newdefault(600, 600, "bpatcher", "@name", "record%.module.maxpat", "@args", "viewfx");
+    this.patcher.connect(this.patcher.getnamed("up"), 0, module, 0);
+}
+
+function find(patcher, test) {
+    for (var o = patcher.firstobject; o !== null; o = o.nextobject) {
+        if (test(o)) {
+            return o;
+        }
+        var sub = o.subpatcher();
+        var inner = sub ? find(sub, test) : null;
+        if (inner !== null) {
+            return inner;
+        }
+    }
+    return null;
+}
+
+function button() {
+    return find(module.subpatcher(), function (o) { return o.maxclass === "live.text" && o.varname === "record% record"; });
+}
+
+function on() {
+    outlet(0, Number(button().getvalueof()));
+}
+
+function shows(text) {
+    outlet(0, String(button().getattr("texton")) === text ? 1 : 0);
+}
+
+function press(n) {
+    button().message("int", n);
+}

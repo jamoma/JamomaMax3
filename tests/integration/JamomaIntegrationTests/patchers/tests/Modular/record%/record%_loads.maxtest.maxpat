@@ -3955,27 +3955,7 @@
       "boxes": [
        {
         "box": {
-         "id": "world",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 3,
-         "outlettype": [
-          "",
-          "",
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          20.0,
-          196.0,
-          22.0
-         ],
-         "text": "jit.world @visible 0 @enable 1"
-        }
-       },
-       {
-        "box": {
-         "id": "rc_interp",
+         "id": "rc_codec",
          "maxclass": "newobj",
          "numinlets": 1,
          "numoutlets": 1,
@@ -3983,12 +3963,30 @@
           ""
          ],
          "patching_rect": [
-          751.2,
           20.0,
-          138.0,
+          272.0,
+          132.2,
           22.0
          ],
-         "text": "j.receive /fx/interp"
+         "text": "j.receive /fx/codec"
+        }
+       },
+       {
+        "box": {
+         "id": "rc_framerate",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          155.4,
+          22.0
+         ],
+         "text": "j.receive /fx/framerate"
         }
        },
        {
@@ -4009,7 +4007,23 @@
        },
        {
         "box": {
-         "id": "send_interp",
+         "id": "s_framerate",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          20.0,
+          84.0,
+          103.2,
+          22.0
+         ],
+         "text": "s is_framerate"
+        }
+       },
+       {
+        "box": {
+         "id": "send_dim",
          "maxclass": "newobj",
          "numinlets": 1,
          "numoutlets": 1,
@@ -4017,30 +4031,12 @@
           ""
          ],
          "patching_rect": [
-          20.0,
-          462.0,
-          120.6,
+          675.8,
+          210.0,
+          103.2,
           22.0
          ],
-         "text": "j.send /fx/interp"
-        }
-       },
-       {
-        "box": {
-         "id": "r_codec",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          337.19999999999993,
-          146.0,
-          85.8,
-          22.0
-         ],
-         "text": "r set_codec"
+         "text": "j.send /fx/dim"
         }
        },
        {
@@ -4053,7 +4049,7 @@
           ""
          ],
          "patching_rect": [
-          491.99999999999994,
+          337.19999999999993,
           146.0,
           143.8,
           22.0
@@ -4063,25 +4059,23 @@
        },
        {
         "box": {
-         "id": "rc_codec",
+         "id": "s_dim",
          "maxclass": "newobj",
          "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
+         "numoutlets": 0,
+         "outlettype": [],
          "patching_rect": [
-          20.0,
-          272.0,
-          132.2,
+          745.4,
+          336.0,
+          68.4,
           22.0
          ],
-         "text": "j.receive /fx/codec"
+         "text": "s is_dim"
         }
        },
        {
         "box": {
-         "id": "send_realtime",
+         "id": "rc_realtime",
          "maxclass": "newobj",
          "numinlets": 1,
          "numoutlets": 1,
@@ -4089,12 +4083,82 @@
           ""
          ],
          "patching_rect": [
-          20.0,
-          210.0,
-          132.2,
+          848.0,
+          146.0,
+          149.6,
           22.0
          ],
-         "text": "j.send /fx/realtime"
+         "text": "j.receive /fx/realtime"
+        }
+       },
+       {
+        "box": {
+         "id": "r_codec",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          521.0,
+          146.0,
+          85.8,
+          22.0
+         ],
+         "text": "r set_codec"
+        }
+       },
+       {
+        "box": {
+         "id": "rc_dim",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          745.4,
+          272.0,
+          120.6,
+          22.0
+         ],
+         "text": "j.receive /fx/dim"
+        }
+       },
+       {
+        "box": {
+         "id": "r_quality",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          232.8,
+          20.0,
+          97.4,
+          22.0
+         ],
+         "text": "r set_quality"
+        }
+       },
+       {
+        "box": {
+         "id": "s_codec",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          20.0,
+          336.0,
+          80.0,
+          22.0
+         ],
+         "text": "s is_codec"
         }
        },
        {
@@ -4118,55 +4182,7 @@
        },
        {
         "box": {
-         "id": "s_quality",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          491.99999999999994,
-          210.0,
-          91.6,
-          22.0
-         ],
-         "text": "s is_quality"
-        }
-       },
-       {
-        "box": {
-         "id": "s_codec",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          20.0,
-          336.0,
-          80.0,
-          22.0
-         ],
-         "text": "s is_codec"
-        }
-       },
-       {
-        "box": {
-         "id": "s_dim",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          745.4,
-          336.0,
-          68.4,
-          22.0
-         ],
-         "text": "s is_dim"
-        }
-       },
-       {
-        "box": {
-         "id": "rc_framerate",
+         "id": "rc_codeclist",
          "maxclass": "newobj",
          "numinlets": 1,
          "numoutlets": 1,
@@ -4174,30 +4190,30 @@
           ""
          ],
          "patching_rect": [
-          256.0,
-          20.0,
+          550.0,
+          272.0,
           155.4,
           22.0
          ],
-         "text": "j.receive /fx/framerate"
+         "text": "j.receive /fx/codeclist"
         }
        },
        {
         "box": {
-         "id": "r_interp",
+         "id": "rc_interp",
          "maxclass": "newobj",
-         "numinlets": 0,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
          ],
          "patching_rect": [
+          751.2,
           20.0,
-          398.0,
-          91.6,
+          138.0,
           22.0
          ],
-         "text": "r set_interp"
+         "text": "j.receive /fx/interp"
         }
        },
        {
@@ -4220,6 +4236,112 @@
        },
        {
         "box": {
+         "id": "send_codec",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          521.0,
+          210.0,
+          114.8,
+          22.0
+         ],
+         "text": "j.send /fx/codec"
+        }
+       },
+       {
+        "box": {
+         "id": "world",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 3,
+         "outlettype": [
+          "",
+          "",
+          ""
+         ],
+         "patching_rect": [
+          515.2,
+          20.0,
+          196.0,
+          22.0
+         ],
+         "text": "jit.world @visible 0 @enable 1"
+        }
+       },
+       {
+        "box": {
+         "id": "s_quality",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          337.19999999999993,
+          210.0,
+          91.6,
+          22.0
+         ],
+         "text": "s is_quality"
+        }
+       },
+       {
+        "box": {
+         "id": "r_realtime",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          146.0,
+          103.2,
+          22.0
+         ],
+         "text": "r set_realtime"
+        }
+       },
+       {
+        "box": {
+         "id": "r_interp",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          398.0,
+          91.6,
+          22.0
+         ],
+         "text": "r set_interp"
+        }
+       },
+       {
+        "box": {
+         "id": "s_realtime",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          848.0,
+          210.0,
+          97.4,
+          22.0
+         ],
+         "text": "s is_realtime"
+        }
+       },
+       {
+        "box": {
          "id": "s_codeclist",
          "maxclass": "newobj",
          "numinlets": 1,
@@ -4236,7 +4358,7 @@
        },
        {
         "box": {
-         "id": "send_dim",
+         "id": "send_quality",
          "maxclass": "newobj",
          "numinlets": 1,
          "numoutlets": 1,
@@ -4244,51 +4366,17 @@
           ""
          ],
          "patching_rect": [
-          675.8,
-          210.0,
-          103.2,
-          22.0
-         ],
-         "text": "j.send /fx/dim"
-        }
-       },
-       {
-        "box": {
-         "id": "r_dim",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          675.8,
-          146.0,
-          74.2,
-          22.0
-         ],
-         "text": "r set_dim"
-        }
-       },
-       {
-        "box": {
-         "id": "s_framerate",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          256.0,
+          232.8,
           84.0,
-          103.2,
+          126.4,
           22.0
          ],
-         "text": "s is_framerate"
+         "text": "j.send /fx/quality"
         }
        },
        {
         "box": {
-         "id": "send_codec",
+         "id": "send_interp",
          "maxclass": "newobj",
          "numinlets": 1,
          "numoutlets": 1,
@@ -4296,48 +4384,12 @@
           ""
          ],
          "patching_rect": [
-          337.19999999999993,
-          210.0,
-          114.8,
+          20.0,
+          462.0,
+          120.6,
           22.0
          ],
-         "text": "j.send /fx/codec"
-        }
-       },
-       {
-        "box": {
-         "id": "rc_realtime",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          848.0,
-          146.0,
-          149.6,
-          22.0
-         ],
-         "text": "j.receive /fx/realtime"
-        }
-       },
-       {
-        "box": {
-         "id": "rc_codeclist",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          550.0,
-          272.0,
-          155.4,
-          22.0
-         ],
-         "text": "j.receive /fx/codeclist"
+         "text": "j.send /fx/interp"
         }
        },
        {
@@ -4360,23 +4412,25 @@
        },
        {
         "box": {
-         "id": "s_realtime",
+         "id": "send_realtime",
          "maxclass": "newobj",
          "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
          "patching_rect": [
-          848.0,
+          20.0,
           210.0,
-          97.4,
+          132.2,
           22.0
          ],
-         "text": "s is_realtime"
+         "text": "j.send /fx/realtime"
         }
        },
        {
         "box": {
-         "id": "r_quality",
+         "id": "r_dim",
          "maxclass": "newobj",
          "numinlets": 0,
          "numoutlets": 1,
@@ -4384,66 +4438,12 @@
           ""
          ],
          "patching_rect": [
-          468.8,
-          20.0,
-          97.4,
-          22.0
-         ],
-         "text": "r set_quality"
-        }
-       },
-       {
-        "box": {
-         "id": "send_quality",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          468.8,
-          84.0,
-          126.4,
-          22.0
-         ],
-         "text": "j.send /fx/quality"
-        }
-       },
-       {
-        "box": {
-         "id": "rc_dim",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          745.4,
-          272.0,
-          120.6,
-          22.0
-         ],
-         "text": "j.receive /fx/dim"
-        }
-       },
-       {
-        "box": {
-         "id": "r_realtime",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
+          675.8,
           146.0,
-          103.2,
+          74.2,
           22.0
          ],
-         "text": "r set_realtime"
+         "text": "r set_dim"
         }
        }
       ],

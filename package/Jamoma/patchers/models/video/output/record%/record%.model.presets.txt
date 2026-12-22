@@ -4,8 +4,35 @@
 # "edit a comment"
 data/bypass 0
 codec photojpeg
-dim 640 480
 framerate 25
 interp 0
 quality high
 realtime 0
+
+
+- preset "share"
+codec h264
+framerate 30
+realtime 1
+
+
+- preset "edit"
+codec prores422
+framerate 25
+realtime 0
+
+
+- preset "master"
+codec prores4444
+framerate 25
+realtime 0
+
+
+- preset "hd"
+dim 1280 720
+interp 1
+
+
+- preset "full hd"
+dim 1920 1080
+interp 1
