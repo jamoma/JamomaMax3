@@ -4,6 +4,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
+- Both views of `mapper` have hints on their controls, and two small misalignments are fixed.
 - New `osc_receive.module`, with a `default` preset.
 - `midiin.module` names its model after its argument, so several can be used side by side.
 - The views of `mouse` and `osc_receive` have labels or hints, `View` in `cue_script` is now `View Script`, and `qmetro.module` has no dark border.
