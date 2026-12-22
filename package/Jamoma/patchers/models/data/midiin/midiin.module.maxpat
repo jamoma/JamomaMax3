@@ -45,13 +45,13 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 45.0, 188.0, 113.0, 22.0 ],
-                    "text": "midiin.model midiin"
+                    "text": "midiin.model #1"
                 }
             },
             {
                 "box": {
                     "annotation": "none",
-                    "args": [ "midiin" ],
+                    "args": [ "#1" ],
                     "bgmode": 0,
                     "border": 0,
                     "clickthrough": 0,

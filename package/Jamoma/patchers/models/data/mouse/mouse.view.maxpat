@@ -48,9 +48,11 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 294.0, 62.0, 100.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 8.0, 34.0, 49.0, 20.0 ],
+                    "presentation_rect": [ 68.0, 23.0, 49.0, 20.0 ],
                     "text": "Off",
-                    "texton": "On"
+                    "texton": "On",
+                    "hint": "Turn polling of the mouse on or off.",
+                    "annotation": "Turn polling of the mouse on or off."
                 }
             },
             {
@@ -187,7 +189,7 @@
                     "allowdrag": 0,
                     "fontname": "Arial",
                     "fontsize": 12.0,
-                    "hint": "Reference",
+                    "hint": "Positions relative to the whole screen, or to where the mouse button was pressed (click).",
                     "id": "obj-5",
                     "items": [ "screen", ",", "click" ],
                     "labelclick": 1,
@@ -198,8 +200,9 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 294.0, 180.0, 88.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 65.5, 33.0, 73.0, 22.0 ],
-                    "varname": "mouse_menu"
+                    "presentation_rect": [ 68.0, 45.0, 73.0, 22.0 ],
+                    "varname": "mouse_menu",
+                    "annotation": "Positions relative to the whole screen, or to where the mouse button was pressed (click)."
                 }
             },
             {
@@ -214,6 +217,34 @@
                     "patching_rect": [ 12.0, 167.0, 73.0, 22.0 ],
                     "text": "j.view",
                     "varname": "j.model"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-lbl-active",
+                    "maxclass": "comment",
+                    "text": "polling",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 400.0, 62.0, 70.0, 18.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 3.0, 24.0, 50.0, 18.0 ],
+                    "fontname": "Arial",
+                    "fontsize": 10.0
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-lbl-ref",
+                    "maxclass": "comment",
+                    "text": "reference",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 400.0, 180.0, 70.0, 18.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 3.0, 47.0, 60.0, 18.0 ],
+                    "fontname": "Arial",
+                    "fontsize": 10.0
                 }
             }
         ],

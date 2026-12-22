@@ -4,6 +4,9 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
+- New `osc_receive.module`, with a `default` preset.
+- `midiin.module` names its model after its argument, so several can be used side by side.
+- The views of `mouse` and `osc_receive` have labels or hints, `View` in `cue_script` is now `View Script`, and `qmetro.module` has no dark border.
 - `midiin` behaves like the `midiin` object: it receives from port `a` until told otherwise, and `device` takes a device name, a port letter or `none`; a letter is replaced by the name of its device. The menu of the view fills at load and shows the input in use; `Init` is now `refresh`.
 - The device menu of `hi` starts with `Select device`, shows a chosen device that is missing as `Not connected`, follows the `device` parameter and ticks the current device. No device is polled until one is chosen.
 - Fix: `hi.module` did not pass its name to `hi.model`. A comment bubble covering the view in its help patcher is removed.

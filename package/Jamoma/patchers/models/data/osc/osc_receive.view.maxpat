@@ -95,7 +95,9 @@
                     },
                     "text": "OFF",
                     "texton": "ON",
-                    "varname": "printreceiv[1]"
+                    "varname": "printreceiv[1]",
+                    "hint": "Post the received messages in the Max console.",
+                    "annotation": "Post the received messages in the Max console."
                 }
             },
             {
@@ -120,7 +122,9 @@
                             "parameter_unitstyle": 0
                         }
                     },
-                    "varname": "port[1]"
+                    "varname": "port[1]",
+                    "hint": "UDP port to receive OSC messages on.",
+                    "annotation": "UDP port to receive OSC messages on."
                 }
             },
             {

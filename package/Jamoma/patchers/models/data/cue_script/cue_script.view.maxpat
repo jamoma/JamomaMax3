@@ -72,7 +72,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 355.0, 580.5, 94.0, 24.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 157.705032, 23.0, 68.0, 19.0 ],
+                    "presentation_rect": [ 172.0, 23.0, 57.0, 19.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
@@ -100,7 +100,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 355.0, 479.0, 95.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 104.166489, 23.0, 49.0, 20.0 ],
+                    "presentation_rect": [ 103.0, 23.0, 66.0, 20.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
@@ -111,7 +111,7 @@
                             "parameter_type": 2
                         }
                     },
-                    "text": "View",
+                    "text": "View Script",
                     "varname": "live.text[3]",
                     "hint": "Show the current cue script in a text window.",
                     "annotation": "Show the current cue script in a text window."
@@ -184,7 +184,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 355.0, 38.0, 102.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 230.243576, 23.0, 62.666687, 19.0 ],
+                    "presentation_rect": [ 232.0, 23.0, 61.0, 19.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
