@@ -439,8 +439,8 @@
 							"parameter_longname": "live.numbox[4]",
 							"parameter_shortname": "live.numbox[4]",
 							"parameter_type": 0,
-							"parameter_mmin": -48.0,
-							"parameter_mmax": 48.0,
+							"parameter_mmin": -24.0,
+							"parameter_mmax": 24.0,
 							"parameter_unitstyle": 4
 						}
 					},
@@ -477,8 +477,8 @@
 							"parameter_longname": "live.numbox[2]",
 							"parameter_shortname": "live.numbox",
 							"parameter_type": 0,
-							"parameter_mmin": 0.001,
-							"parameter_mmax": 8.0,
+							"parameter_mmin": 0.1,
+							"parameter_mmax": 10.0,
 							"parameter_unitstyle": 9,
 							"parameter_units": "Octaves"
 						}

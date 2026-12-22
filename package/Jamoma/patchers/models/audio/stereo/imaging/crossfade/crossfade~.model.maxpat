@@ -454,7 +454,7 @@
 						62.0
 					],
 					"style": "",
-					"text": "j.parameter position @type decimal @range 1. 2. @ramp/drive max @description \"Set the position of the crossfade.  1 is entirely source 1 - 2 is entirely source 2 - positions in the middle are a location between source one and two.\"",
+					"text": "j.parameter position @type decimal @range 1. 2. @ramp/drive max @description \"Set the position of the crossfade.  1 is entirely source 1 - 2 is entirely source 2 - positions in the middle are a location between source one and two.\" @clipmode both",
 					"varname": "position"
 				}
 			},

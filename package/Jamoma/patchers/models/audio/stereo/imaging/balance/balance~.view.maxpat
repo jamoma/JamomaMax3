@@ -185,13 +185,14 @@
                 "box": {
                     "id": "obj-10",
                     "maxclass": "live.dial",
+                    "needlemode": 2,
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "float" ],
                     "parameter_enable": 1,
                     "patching_rect": [ 52.0, 444.0, 44.0, 54.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 1.0, 19.0, 43.0, 50.0 ],
+                    "presentation_rect": [ 1.0, 20.5, 43.0, 47.0 ],
                     "prototypename": "pan",
                     "saved_attribute_attributes": {
                         "valueof": {
@@ -208,7 +209,6 @@
                             "parameter_unitstyle": 6
                         }
                     },
-                    "triangle": 1,
                     "varname": "Balance"
                 }
             },

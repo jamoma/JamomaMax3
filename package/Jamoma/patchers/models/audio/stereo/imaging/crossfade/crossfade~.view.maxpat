@@ -63,7 +63,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 377.0, 383.0, 100.0, 15.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 50.0, 44.5, 75.0, 15.0 ],
+                    "presentation_rect": [ 47.0, 44.5, 87.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "fastMode", "precisionMode" ],
@@ -88,7 +88,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 377.0, 271.0, 100.0, 15.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 50.0, 27.5, 75.0, 15.0 ],
+                    "presentation_rect": [ 47.0, 27.5, 87.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "equalPowerFade", "linearPowerFade", "squareRootFade" ],
@@ -188,13 +188,14 @@
                 "box": {
                     "id": "obj-10",
                     "maxclass": "live.dial",
+                    "needlemode": 2,
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "float" ],
                     "parameter_enable": 1,
                     "patching_rect": [ 141.0, 393.0, 44.0, 54.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 1.0, 19.0, 49.0, 50.0 ],
+                    "presentation_rect": [ 1.0, 20.5, 46.0, 47.0 ],
                     "prototypename": "pan",
                     "saved_attribute_attributes": {
                         "valueof": {
@@ -211,7 +212,6 @@
                             "parameter_unitstyle": 6
                         }
                     },
-                    "triangle": 1,
                     "varname": "Crossfade"
                 }
             },
@@ -277,7 +277,7 @@
                     "outlettype": [ "float", "int" ],
                     "patching_rect": [ 463.0, 26.0, 15.0, 42.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 138.0, 24.0, 5.0, 40.0 ],
+                    "presentation_rect": [ 143.0, 24.0, 5.0, 40.0 ],
                     "slidercolor": [ 0.07934807936557703, 0.07934804057876954, 0.0793480505472888, 1.0 ]
                 }
             },
@@ -290,7 +290,7 @@
                     "outlettype": [ "float", "int" ],
                     "patching_rect": [ 308.0, 28.0, 15.0, 42.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 131.0, 24.0, 5.0, 40.0 ],
+                    "presentation_rect": [ 136.0, 24.0, 5.0, 40.0 ],
                     "slidercolor": [ 0.07934807936557703, 0.07934804057876954, 0.0793480505472888, 1.0 ]
                 }
             },

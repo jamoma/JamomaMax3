@@ -4,6 +4,8 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
+- `risset_glissando~`: no more blips when an oscillator wraps from one end of the range to the other. The window now reaches silence at both ends, whatever `rolloff` is.
+- Stereo audio views: the dials and menus of `balance~`, `crossfade~` and `panning~` fit inside their views, `risset_glissando~` has a range slider for its range and sliders for spacing, rate and rolloff, and the number boxes of `filter~` take the ranges of their parameters. `note` of `sine~` has the MIDI range, and `speed` and `originaltempo` of `soundfile~`, `testtone/frequency` of `input~`, `range` of `risset_glissando~` and `position` of `crossfade~` have new or corrected ranges.
 - The views of the video effects use sliders for their numbers; `blur%`, `mblur%` and `rgb2gray%` are half as wide. `brightness` of `brcosa%` has a range (0 to 4), `angle` of `orsize%` covers a full turn, and the key settings of `chromakey%` and the key colour of `keyscreen%` are clipped to what they accept.
 - New `j.video_size`: the largest width and the largest height of up to three pictures, sent as `dim w h` only when it changes. `xfade%`, `alphablend%`, `chromakey%` and `keyscreen%` use it, so their output has the size of the largest of their inputs (before, the size of the first).
 - Fixed: `j.in` and `j.out` stayed registered under the name a model had before it took the name given to it as an argument.

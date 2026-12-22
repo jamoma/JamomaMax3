@@ -138,7 +138,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 898.0, 80.0, 206.0, 62.0 ],
-                    "text": "j.parameter note @type decimal @range 0. 20000. @ramp/drive max @dataspace time @unit midinote @description \"Frequency used.\"",
+                    "text": "j.parameter note @type decimal @range 0. 127. @ramp/drive max @dataspace time @unit midinote @description \"Frequency used.\"",
                     "varname": "frequency"
                 }
             },

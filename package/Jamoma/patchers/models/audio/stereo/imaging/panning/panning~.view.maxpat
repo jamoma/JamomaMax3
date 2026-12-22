@@ -315,6 +315,7 @@
 				"box": {
 					"id": "obj-10",
 					"maxclass": "live.dial",
+					"needlemode": 2,
 					"numinlets": 1,
 					"numoutlets": 2,
 					"outlettype": [
@@ -330,10 +331,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						1.0,
-						19.0,
-						43.0,
-						50.0
+						1.0, 20.5, 43.0, 47.0
 					],
 					"prototypename": "pan",
 					"saved_attribute_attributes": {
@@ -352,7 +350,6 @@
 							"parameter_speedlim": 0.0
 						}
 					},
-					"triangle": 1,
 					"varname": "Pan"
 				}
 			},
