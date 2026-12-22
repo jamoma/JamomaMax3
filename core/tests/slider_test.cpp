@@ -157,6 +157,7 @@ void type_into(jamoma::SliderEntry& entry, const char* text)
 
 } // namespace
 
+/** Typing a number starts on a digit, a minus sign or a point, and on no other key. */
 TEST_CASE("slider_entry_starts_on_a_digit_minus_or_point_only", "[slider]")
 {
     for (const char first : {'0', '7', '-', '.'}) {
@@ -174,6 +175,7 @@ TEST_CASE("slider_entry_starts_on_a_digit_minus_or_point_only", "[slider]")
     }
 }
 
+/** While typing, a key that would not leave a well formed number is not taken. */
 TEST_CASE("slider_entry_keeps_a_number_well_formed_while_typing", "[slider]")
 {
     jamoma::SliderEntry entry;
@@ -187,6 +189,7 @@ TEST_CASE("slider_entry_keeps_a_number_well_formed_while_typing", "[slider]")
     CHECK(entry.text() == "-1.5");
 }
 
+/** Backspace takes back the last character typed. */
 TEST_CASE("slider_entry_takes_back_the_last_character", "[slider]")
 {
     jamoma::SliderEntry entry;
@@ -202,6 +205,7 @@ TEST_CASE("slider_entry_takes_back_the_last_character", "[slider]")
     CHECK(entry.text() == "4");
 }
 
+/** Return gives the typed number, limited to the range, and ends the typing. */
 TEST_CASE("slider_entry_gives_the_number_limited_to_the_range_and_closes", "[slider]")
 {
     jamoma::SliderEntry entry;
@@ -220,6 +224,7 @@ TEST_CASE("slider_entry_gives_the_number_limited_to_the_range_and_closes", "[sli
     CHECK(entry.commit(0.0, 1.0) == std::optional<double>(0.5));
 }
 
+/** Ending the typing without a complete number gives no value. */
 TEST_CASE("slider_entry_without_a_number_gives_nothing", "[slider]")
 {
     for (const char* text : {"-", ".", "-."}) {
@@ -233,6 +238,7 @@ TEST_CASE("slider_entry_without_a_number_gives_nothing", "[slider]")
     CHECK_FALSE(idle.commit(0.0, 1.0).has_value());
 }
 
+/** Cancelling ends the typing and gives no value. */
 TEST_CASE("slider_entry_cancel_closes_without_a_number", "[slider]")
 {
     jamoma::SliderEntry entry;
@@ -243,6 +249,7 @@ TEST_CASE("slider_entry_cancel_closes_without_a_number", "[slider]")
     CHECK_FALSE(entry.commit(0.0, 100.0).has_value());
 }
 
+/** No key is taken by a slider that does not have the keyboard. */
 TEST_CASE("slider_entry_takes_no_keys_without_the_keyboard", "[slider]")
 {
     jamoma::SliderEntry entry;
@@ -260,6 +267,7 @@ TEST_CASE("slider_entry_takes_no_keys_without_the_keyboard", "[slider]")
     CHECK_FALSE(entry.erase());
 }
 
+/** The first Escape cancels the typing, the second releases the slider. */
 TEST_CASE("slider_entry_escape_cancels_the_typing_first_and_releases_second", "[slider]")
 {
     jamoma::SliderEntry entry;

@@ -268,6 +268,7 @@ TEST_CASE("slider_colours_of_the_user_are_not_changed_on_a_patcher", "[colours]"
     CHECK(c.knob == mine.knob);
 }
 
+/** Text on a highlight is black or white, whichever reads better, whatever colour lies behind it. */
 TEST_CASE("colours_ink_on_a_highlight_is_the_better_of_black_and_white", "[colours]")
 {
     const jamoma::Rgba black{0, 0, 0, 1}, white{1, 1, 1, 1};

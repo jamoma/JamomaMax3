@@ -306,7 +306,7 @@ private:
 
     /**
      * `key` as Max calls it. Min has no message of that name, so maxclass_setup adds it.
-     * @param self The object. @param view The patcher view. @param keycode Max's code. @param modifiers The modifiers. @param character The text.
+     * @param self The object; the patcher view comes second and is not used. @param keycode Max's code. @param modifiers The modifiers. @param character The text.
      * @return 1 if the key was used.
      */
     static long key_method(c74::max::t_object* self, c74::max::t_object* /*view*/, long keycode, long modifiers, long character)
