@@ -130,6 +130,7 @@ Differences from the old behaviour, on top of the lists above. The old suite has
 - **Text and value** (29 November 2026): both are shown, the text left and the value right, each 10 pixels from the edge and centred from top to bottom. When they do not fit with 8 pixels between them, the text is shown, and the value in its place while the mouse is over the slider or drags it. `showvalue 0` hides the value (before, it kept the value from replacing the text).
 - **`textpos` is gone:** it placed the text by hand. A patcher that saved it opens as before and ignores it; the message `textpos` is not understood.
 - **Font:** the new attribute `fontsize` sets the size of the Arial text, 12 by default (before, always 10); a new slider is 22 pixels high. The patcher's default font and the Format palette do not set it (Max's own font attributes would take `textcolor` away).
+- **`fromzero`** is new (22 December 2026): the bar runs between zero and the value, to either side, for ranges around zero; off by default, when the bar fills from the left as before. The view of `emboss%` uses it for its three masks.
 - **`prepend`** is new: a symbol put in front of every value that is output; empty (the default) gives the value alone, as before. The new message `noprepend`, `prepend` without a value, or an emptied Inspector field removes it.
 - **Contrast:** an automatic background is shaded where it would be hard to tell from the patcher, and an automatic border is a grey that stands out on it.
 

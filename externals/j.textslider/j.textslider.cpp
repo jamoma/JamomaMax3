@@ -146,6 +146,10 @@ public:
     attribute<int> showvalue{this, "showvalue", 1, title{"Show Value"}, style::onoff,
         setter{MIN_FUNCTION { refresh(); return args; }}};
 
+    /** Whether the bar begins at zero instead of at the left, for ranges around zero. */
+    attribute<int> fromzero{this, "fromzero", 0, title{"Fill from Zero"}, style::onoff,
+        setter{MIN_FUNCTION { refresh(); return args; }}};
+
     /** The value of Control and a double click. */
     attribute<double> defaultvalue{this, "defaultvalue", 0.0, title{"Default value"}};
 
@@ -352,16 +356,16 @@ private:
         c74::max::jgraphics_set_line_width(g, 2.0);
         c74::max::jgraphics_rectangle(g, 0, 0, w, h);
         c74::max::jgraphics_stroke(g);
-        const double place = jamoma::slider_normalised(value_.load(), low(), high());
-        if (place > 0.0 && w > 3.0 && h > 2.0) {
-            const double position = (w - 3.0) * place + 1.0;
+        const jamoma::SliderBar bar = jamoma::slider_bar(value_.load(), low(), high(), static_cast<int>(fromzero.get()) != 0);
+        if (bar.shown && w > 3.0 && h > 2.0) {
+            const auto pixel = [w](double place) { return (w - 3.0) * place + 1.0; };
             colour(g, colours.bar);
-            c74::max::jgraphics_rectangle(g, 1.0, 1.0, position, h - 2.0);
+            c74::max::jgraphics_rectangle(g, pixel(bar.begin), 1.0, pixel(bar.end) - (bar.begin > 0.0 ? pixel(bar.begin) : 0.0), h - 2.0);
             c74::max::jgraphics_fill(g);
             colour(g, colours.knob);
             c74::max::jgraphics_set_line_width(g, 2.0);
-            c74::max::jgraphics_move_to(g, position, 1.0);
-            c74::max::jgraphics_line_to(g, position, h - 1.0);
+            c74::max::jgraphics_move_to(g, pixel(bar.line), 1.0);
+            c74::max::jgraphics_line_to(g, pixel(bar.line), h - 1.0);
             c74::max::jgraphics_stroke(g);
         }
         draw_texts(g, w, h, colours.text);

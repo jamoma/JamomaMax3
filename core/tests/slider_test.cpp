@@ -115,3 +115,44 @@ TEST_CASE("slider_layout_without_value_or_text_or_room", "[slider]")
     CHECK(tiny.text_width == 0.0);
     CHECK(tiny.value_width == 0.0);
 }
+
+/** The bar fills from the left to the value, with its line, and nothing is drawn at the low end. */
+TEST_CASE("slider_bar_fills_from_the_left", "[slider]")
+{
+    const jamoma::SliderBar half = jamoma::slider_bar(5.0, 0.0, 10.0, false);
+    CHECK(half.shown);
+    CHECK(half.begin == Approx(0.0));
+    CHECK(half.end == Approx(0.5));
+    CHECK(half.line == Approx(0.5));
+    CHECK_FALSE(jamoma::slider_bar(0.0, 0.0, 10.0, false).shown);
+}
+
+/** With fill from zero the bar runs between zero and the value, to either side, and the line marks the value. */
+TEST_CASE("slider_bar_fills_from_zero", "[slider]")
+{
+    const jamoma::SliderBar below = jamoma::slider_bar(-25.0, -100.0, 100.0, true);
+    CHECK(below.shown);
+    CHECK(below.begin == Approx(0.375));
+    CHECK(below.end == Approx(0.5));
+    CHECK(below.line == Approx(0.375));
+    const jamoma::SliderBar above = jamoma::slider_bar(25.0, -100.0, 100.0, true);
+    CHECK(above.begin == Approx(0.5));
+    CHECK(above.end == Approx(0.625));
+    CHECK(above.line == Approx(0.625));
+    const jamoma::SliderBar at_zero = jamoma::slider_bar(0.0, -100.0, 100.0, true);
+    CHECK(at_zero.shown); // the line is still there to show where the value is
+    CHECK(at_zero.begin == Approx(at_zero.end));
+    CHECK(at_zero.line == Approx(0.5));
+}
+
+/** A range without zero fills from the end nearest to it, and odd numbers give nothing that is not finite. */
+TEST_CASE("slider_bar_from_zero_outside_the_range", "[slider]")
+{
+    CHECK(jamoma::slider_bar(15.0, 10.0, 20.0, true).begin == Approx(0.0));
+    CHECK(jamoma::slider_bar(-15.0, -20.0, -10.0, true).begin == Approx(0.5));
+    CHECK(jamoma::slider_bar(-15.0, -20.0, -10.0, true).end == Approx(1.0));
+    const jamoma::SliderBar odd = jamoma::slider_bar(std::numeric_limits<double>::quiet_NaN(), -1.0, 1.0, true);
+    CHECK(std::isfinite(odd.begin));
+    CHECK(std::isfinite(odd.end));
+    CHECK(std::isfinite(odd.line));
+}

@@ -44,6 +44,22 @@ JAMOMA_API double slider_drag(double anchor, double pixels, double width, double
 /** @return The text that shows a value: three decimals and, if there is one, the unit. @param value The value. @param unit The unit. */
 JAMOMA_API std::string slider_value_text(double value, std::string_view unit);
 
+/** The bar of a slider, as parts of its width from the left (0 to 1). */
+struct SliderBar {
+    bool shown = false; /**< Whether the bar and its line are drawn. */
+    double begin = 0;   /**< Where the bar begins. */
+    double end = 0;     /**< Where the bar ends. */
+    double line = 0;    /**< Where the line that marks the value stands. */
+};
+
+/**
+ * @brief Where the bar of a value goes. From the left: the bar runs to the value and nothing is drawn at the low end. From zero (`fromzero`):
+ * the bar runs between zero (limited to the range) and the value, to either side, and the line is always drawn.
+ * @param value The value. @param low One end of the range. @param high The other end. @param from_zero Whether the bar begins at zero.
+ * @return The bar.
+ */
+JAMOMA_API SliderBar slider_bar(double value, double low, double high, bool from_zero);
+
 /** The room left at each side of the text and the value of a slider, in pixels. */
 constexpr double kSliderPadding = 10.0;
 /** The room left between the text and the value, in pixels. */

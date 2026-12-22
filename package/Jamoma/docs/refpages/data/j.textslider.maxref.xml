@@ -253,6 +253,14 @@
 				Which movement of the mouse moves the value: <m>horizontal</m> (the default), <m>vertical</m> or <m>both</m> (the larger one).
 			</description>
 		</attribute>
+		<attribute name="fromzero" get="1" set="1" type="int" size="1">
+			<digest>
+				Fill from zero
+			</digest>
+			<description>
+				When on, the bar runs between zero and the value, to the left or to the right, for ranges around zero; where the range does not hold zero it begins at the end nearest to it. When off (the default), the bar fills from the left.
+			</description>
+		</attribute>
 		<attribute name="clickjump" get="1" set="1" type="int" size="1">
 			<digest>
 				Jump to the value on a click

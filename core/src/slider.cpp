@@ -41,6 +41,18 @@ double slider_normalised(double value, double low, double high)
     return (limit(value, low, high) - low) / (high - low);
 }
 
+SliderBar slider_bar(double value, double low, double high, bool from_zero)
+{
+    SliderBar out;
+    const double place = slider_normalised(value, low, high);
+    const double origin = from_zero ? slider_normalised(0.0, low, high) : 0.0;
+    out.shown = from_zero || place > 0.0;
+    out.begin = std::min(origin, place);
+    out.end = std::max(origin, place);
+    out.line = place;
+    return out;
+}
+
 double slider_value_at(double x, double width, double low, double high)
 {
     tidy(low, high);
