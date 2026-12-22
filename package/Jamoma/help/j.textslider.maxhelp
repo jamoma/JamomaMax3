@@ -1011,8 +1011,8 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 25, 354, 380.0, 22.0 ],
-                                    "text": "Click the slider, type a number and press Return. Escape cancels.",
+                                    "patching_rect": [ 25, 354, 520.0, 22.0 ],
+                                    "text": "Click the slider, type a number and press Return, which also releases the slider. Escape cancels.",
                                     "fontname": "Arial",
                                     "fontsize": 12.0
                                 }
