@@ -1814,7 +1814,7 @@
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 308.0, 14.0, 127.0, 13.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 0.0, 19.75, 300.0, 50.5 ],
+                    "presentation_rect": [ 1.0, 19.75, 298.0, 49.25 ],
                     "types": [ "AIFF", "WAVE", "Sd2f" ]
                 }
             },
@@ -1933,7 +1933,7 @@
                 "box": {
                     "clipheight": 32.0,
                     "data": {
-                        "clips": []
+                        "clips": [  ]
                     },
                     "id": "obj-5",
                     "maxclass": "playlist~",

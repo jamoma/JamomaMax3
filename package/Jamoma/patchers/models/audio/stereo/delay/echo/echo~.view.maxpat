@@ -319,7 +319,7 @@
                                 }
                             }
                         ],
-                        "lines": []
+                        "lines": [  ]
                     },
                     "patching_rect": [ 149.0, 138.0, 100.0, 22.0 ],
                     "text": "p limiter+filter"
@@ -385,7 +385,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 72.0, 470.953796, 44.0, 48.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 0.0, 29.0, 44.0, 48.0 ],
+                    "presentation_rect": [ 1.0, 29.0, 43.0, 48.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_longname": "live.dial",

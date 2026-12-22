@@ -73,7 +73,7 @@
 					"numinlets": 1,
 					"numoutlets": 0,
 					"patching_rect": [
-						470.0,
+						560.0,
 						392.0,
 						150.0,
 						34.0
@@ -94,8 +94,8 @@
 						""
 					],
 					"patching_rect": [
-						270.0,
-						440.0,
+						193.0,
+						535.0,
 						54.0,
 						19.0
 					],
@@ -112,7 +112,7 @@
 						""
 					],
 					"patching_rect": [
-						390.65999999999997,
+						448.0,
 						324.0,
 						55.0,
 						19.0
@@ -155,7 +155,7 @@
 						""
 					],
 					"patching_rect": [
-						330.33,
+						368.0,
 						324.0,
 						55.0,
 						19.0
@@ -198,7 +198,7 @@
 						""
 					],
 					"patching_rect": [
-						270.0,
+						288.0,
 						324.0,
 						55.0,
 						19.0
@@ -243,17 +243,17 @@
 					],
 					"parameter_enable": 0,
 					"patching_rect": [
-						270.0,
-						390.0,
-						140.0,
+						268.0,
+						452.0,
+						60.0,
 						24.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						94.0,
-						53.0,
-						54.0,
-						15.0
+						114.0,
+						44.0,
+						34.0,
+						24.0
 					]
 				}
 			},
@@ -308,7 +308,7 @@
 					"presentation": 1,
 					"presentation_rect": [
 						23.0,
-						51.0,
+						50.0,
 						66.0,
 						19.0
 					],
@@ -385,8 +385,8 @@
 						""
 					],
 					"patching_rect": [
-						270.0,
-						490.0,
+						420.0,
+						555.0,
 						80.0,
 						19.0
 					],
@@ -413,7 +413,7 @@
 					"presentation_rect": [
 						4.0,
 						36.0,
-						144.0,
+						108.0,
 						15.0
 					],
 					"fontsize": 10.0,
@@ -541,9 +541,9 @@
 						""
 					],
 					"patching_rect": [
-						210.0,
+						193.0,
 						280.0,
-						200.0,
+						254.0,
 						22.0
 					],
 					"text": "p show_color",
@@ -897,23 +897,396 @@
 						]
 					}
 				}
-			}
-		],
-		"lines": [
+			},
 			{
-				"patchline": {
-					"destination": [
-						"obj-58",
-						0
+				"box": {
+					"id": "sub-to_swatch",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 2,
+					"patching_rect": [
+						193.0,
+						420.0,
+						94.0,
+						19.0
 					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-12",
-						0
+					"text": "p to_swatch",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"patcher": {
+						"fileversion": 1,
+						"appversion": {
+							"major": 9,
+							"minor": 2,
+							"revision": 2,
+							"architecture": "x64",
+							"modernui": 1
+						},
+						"classnamespace": "box",
+						"rect": [
+							200.0,
+							200.0,
+							360.0,
+							310.0
+						],
+						"gridsize": [
+							5.0,
+							5.0
+						],
+						"boxes": [
+							{
+								"box": {
+									"id": "in",
+									"maxclass": "inlet",
+									"numinlets": 0,
+									"numoutlets": 1,
+									"patching_rect": [
+										20.0,
+										20.0,
+										30.0,
+										30.0
+									],
+									"comment": "set <red> <green> <blue>",
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "in2",
+									"maxclass": "inlet",
+									"numinlets": 0,
+									"numoutlets": 1,
+									"patching_rect": [
+										170.0,
+										20.0,
+										30.0,
+										30.0
+									],
+									"comment": "colour from the sliders",
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "pre",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"patching_rect": [
+										170.0,
+										70.0,
+										70.0,
+										19.0
+									],
+									"text": "prepend set",
+									"fontname": "Arial",
+									"fontsize": 12.0,
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "trig",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 4,
+									"patching_rect": [
+										20.0,
+										110.0,
+										300.0,
+										19.0
+									],
+									"text": "t b b l b",
+									"fontname": "Arial",
+									"fontsize": 12.0,
+									"outlettype": [
+										"",
+										"",
+										"",
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "open",
+									"maxclass": "message",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"patching_rect": [
+										20.0,
+										160.0,
+										30.0,
+										19.0
+									],
+									"text": "1",
+									"fontname": "Arial",
+									"fontsize": 12.0,
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "sat",
+									"maxclass": "message",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"patching_rect": [
+										113.7,
+										160.0,
+										80.0,
+										19.0
+									],
+									"text": "saturation 1.",
+									"fontname": "Arial",
+									"fontsize": 12.0,
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "close",
+									"maxclass": "message",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"patching_rect": [
+										301.0,
+										160.0,
+										30.0,
+										19.0
+									],
+									"text": "0",
+									"fontname": "Arial",
+									"fontsize": 12.0,
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "outg",
+									"maxclass": "outlet",
+									"numinlets": 1,
+									"numoutlets": 0,
+									"patching_rect": [
+										20.0,
+										230.0,
+										30.0,
+										30.0
+									],
+									"comment": "gate on the output of the swatch"
+								}
+							},
+							{
+								"box": {
+									"id": "outs",
+									"maxclass": "outlet",
+									"numinlets": 1,
+									"numoutlets": 0,
+									"patching_rect": [
+										207.3,
+										230.0,
+										30.0,
+										30.0
+									],
+									"comment": "to the swatch"
+								}
+							}
+						],
+						"lines": [
+							{
+								"patchline": {
+									"source": [
+										"in",
+										0
+									],
+									"destination": [
+										"trig",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"in2",
+										0
+									],
+									"destination": [
+										"pre",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"pre",
+										0
+									],
+									"destination": [
+										"trig",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"trig",
+										3
+									],
+									"destination": [
+										"close",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"trig",
+										2
+									],
+									"destination": [
+										"outs",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"trig",
+										1
+									],
+									"destination": [
+										"sat",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"trig",
+										0
+									],
+									"destination": [
+										"open",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"open",
+										0
+									],
+									"destination": [
+										"outg",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"close",
+										0
+									],
+									"destination": [
+										"outg",
+										0
+									],
+									"midpoints": [
+										310.5,
+										200.0,
+										29.5,
+										200.0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"sat",
+										0
+									],
+									"destination": [
+										"outs",
+										0
+									],
+									"midpoints": [
+										123.2,
+										215.0,
+										216.8,
+										215.0
+									]
+								}
+							}
+						]
+					},
+					"outlettype": [
+						"",
+						""
 					]
 				}
 			},
+			{
+				"box": {
+					"id": "obj-pak",
+					"maxclass": "newobj",
+					"numinlets": 3,
+					"numoutlets": 1,
+					"patching_rect": [
+						273.0,
+						390.0,
+						174.0,
+						19.0
+					],
+					"text": "pak 0. 0. 0.",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-gate",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						193.0,
+						500.0,
+						64.0,
+						19.0
+					],
+					"text": "gate 1 1",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"outlettype": [
+						""
+					]
+				}
+			}
+		],
+		"lines": [
 			{
 				"patchline": {
 					"destination": [
@@ -1072,48 +1445,6 @@
 			},
 			{
 				"patchline": {
-					"destination": [
-						"obj-12",
-						2
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-7",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-12",
-						1
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-8",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-12",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-9",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
 					"source": [
 						"obj-17",
 						1
@@ -1123,54 +1454,14 @@
 						0
 					],
 					"midpoints": [
-						299.8333333333333,
-						517.0,
-						194.0,
-						517.0,
-						194.0,
+						449.833,
+						586.0,
+						180.0,
+						586.0,
+						180.0,
 						268.0,
-						219.5,
+						202.5,
 						268.0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"obj-12",
-						0
-					],
-					"destination": [
-						"sub-show_color",
-						1
-					],
-					"midpoints": [
-						279.5,
-						426.0,
-						460.0,
-						426.0,
-						460.0,
-						268.0,
-						400.5,
-						268.0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"sub-show_color",
-						0
-					],
-					"destination": [
-						"obj-12",
-						0
-					],
-					"midpoints": [
-						219.5,
-						370.0,
-						279.5,
-						370.0
 					]
 				}
 			},
@@ -1207,6 +1498,190 @@
 					"destination": [
 						"obj-7",
 						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-9",
+						0
+					],
+					"destination": [
+						"obj-pak",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-8",
+						0
+					],
+					"destination": [
+						"obj-pak",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-7",
+						0
+					],
+					"destination": [
+						"obj-pak",
+						2
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-pak",
+						0
+					],
+					"destination": [
+						"obj-17",
+						0
+					],
+					"midpoints": [
+						282.5,
+						415.0,
+						429.5,
+						415.0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-pak",
+						0
+					],
+					"destination": [
+						"sub-to_swatch",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"sub-show_color",
+						0
+					],
+					"destination": [
+						"sub-to_swatch",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"sub-to_swatch",
+						0
+					],
+					"destination": [
+						"obj-gate",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"sub-to_swatch",
+						1
+					],
+					"destination": [
+						"obj-12",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-12",
+						0
+					],
+					"destination": [
+						"obj-gate",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-gate",
+						0
+					],
+					"destination": [
+						"obj-58",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-gate",
+						0
+					],
+					"destination": [
+						"sub-show_color",
+						1
+					],
+					"midpoints": [
+						202.5,
+						527.0,
+						530.0,
+						527.0,
+						530.0,
+						268.0,
+						437.5,
+						268.0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"sub-show_color",
+						1
+					],
+					"destination": [
+						"obj-pak",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"sub-show_color",
+						2
+					],
+					"destination": [
+						"obj-pak",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"sub-show_color",
+						3
+					],
+					"destination": [
+						"obj-pak",
+						2
 					]
 				}
 			}

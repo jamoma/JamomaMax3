@@ -743,7 +743,7 @@
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 470.5, 138.0, 165.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 0.0, 18.0, 300.0, 51.0 ],
+                    "presentation_rect": [ 1.0, 19.0, 298.0, 50.0 ],
                     "rounded": 0.0
                 }
             }

@@ -133,9 +133,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						0.0,
+						1.0,
 						51.5,
-						56.0,
+						55.0,
 						47.0
 					],
 					"saved_attribute_attributes": {

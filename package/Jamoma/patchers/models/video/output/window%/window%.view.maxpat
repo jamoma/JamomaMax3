@@ -74,7 +74,7 @@
 					"presentation_rect": [
 						261.0,
 						21.0,
-						39.0,
+						38.0,
 						19.0
 					],
 					"text": "name"
@@ -1096,7 +1096,7 @@
 					"presentation_rect": [
 						250.0,
 						65.363632,
-						50.0,
+						49.0,
 						19.0
 					],
 					"text": "position"

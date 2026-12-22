@@ -113,7 +113,7 @@
 					"parameter_enable" : 0,
 					"patching_rect" : [ 284.0, 167.0, 45.0, 21.0 ],
 					"presentation" : 1,
-					"presentation_rect" : [ 102.47171, 48.411854, 45.0, 21.0 ],
+					"presentation_rect" : [ 102.47171, 48.0, 45.0, 21.0 ],
 					"style" : "",
 					"triangle" : 0,
 					"triscale" : 0.9,
@@ -131,7 +131,7 @@
 					"numoutlets" : 0,
 					"patching_rect" : [ 284.0, 141.0, 100.0, 19.0 ],
 					"presentation" : 1,
-					"presentation_rect" : [ 1.0, 51.411854, 100.0, 19.0 ],
+					"presentation_rect" : [ 1.0, 50.0, 100.0, 19.0 ],
 					"style" : "",
 					"text" : "Randomness (ms)"
 				}

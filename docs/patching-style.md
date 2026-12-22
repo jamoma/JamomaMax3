@@ -510,6 +510,11 @@ Blocks are found by structure, not by name: the smallest connected group of boxe
 
 **Rule 48.** **In a view the `j.ui` is in the background.** The `j.ui` has the attribute **Include in Background** (`"background": 1`) and is the **first box** of the patcher (Send to Back). Then every control stands in front of it. A `j.ui` in front of them covers the controls and they no longer react to the mouse (`texture2matrix%.view`, found 20 December 2026: moving the `j.ui` to the back of the box order was not enough, only the attribute made the controls work in Max). The layout tool keeps the order and the attributes of the boxes, so it never fixes this; it only reports it (`layout_style.py --check`).
 
+**Rule 49.** **In a view every widget is inside the `j.ui`.** In Presentation Mode all widgets lie fully within the area of the `j.ui`. None hides
+its outer border, or the widgets that the `j.ui` draws in its menubar (the preset circle, the address and the buttons and dials). This is a rule
+for the presentation, so it is followed by hand: the layout tool does not move presentation rectangles (rule 36). What counts is what Max
+draws, which for some objects is larger than the presentation rectangle: look at the view in Max.
+
 ## Checks (run by the tool; a failure blocks the commit)
 
 | Check | Pass condition |

@@ -194,7 +194,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 141.0, 393.0, 44.0, 54.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 0.0, 17.5, 50.0, 54.0 ],
+                    "presentation_rect": [ 1.0, 19.0, 49.0, 50.0 ],
                     "prototypename": "pan",
                     "saved_attribute_attributes": {
                         "valueof": {

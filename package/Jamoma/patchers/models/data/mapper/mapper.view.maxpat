@@ -393,7 +393,7 @@
                     "numoutlets": 0,
                     "patching_rect": [ 1119.0, 588.0, 58.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ -1.166626, 77.0, 58.0, 20.0 ],
+                    "presentation_rect": [ 1.0, 77.0, 56.0, 20.0 ],
                     "text": "Function:"
                 }
             },

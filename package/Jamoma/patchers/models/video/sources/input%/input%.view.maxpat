@@ -53,7 +53,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 638.0, 65.5, 53.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 254.0, 44.0, 46.0, 22.0 ],
+                    "presentation_rect": [ 254.0, 44.0, 45.0, 22.0 ],
                     "triangle": 0
                 }
             },
@@ -239,7 +239,7 @@
                     "offset": [ 0.0, 0.0 ],
                     "patching_rect": [ 379.166656, 107.5, 72.0, 34.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 4.0, 21.0, 178.0, 49.0 ],
+                    "presentation_rect": [ 4.0, 21.0, 178.0, 48.0 ],
                     "viewvisibility": 1
                 }
             }

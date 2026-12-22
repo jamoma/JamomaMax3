@@ -330,10 +330,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						0.0,
-						17.5,
-						44.0,
-						53.0
+						1.0,
+						19.0,
+						43.0,
+						50.0
 					],
 					"prototypename": "pan",
 					"saved_attribute_attributes": {

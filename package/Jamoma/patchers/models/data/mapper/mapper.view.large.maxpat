@@ -12661,7 +12661,7 @@
 				}
 			},
 			{
-				"box": {"background": 1, "domain": 1.0, "grid": 3, "gridstep_x": 1.0, "gridstep_y": 1.0, "hidden": 1, "id": "obj-29", "legend": 0, "linethickness": 0.96, "maxclass": "function", "mode": 1, "mousereport": 1, "numinlets": 1, "numoutlets": 4, "outlettype": ["float", "", "", "bang"], "parameter_enable": 0, "patching_rect": [2310.833252, 692.8, 122.166687, 54.5], "presentation": 1, "presentation_rect": [22.333344, 147.0, 474.0, 474.0], "style": "", "varname": "function_parameter_bpf", "bgcolor": [0.898039, 0.898039, 0.898039, 1.0], "gridcolor": [0.501961, 0.501961, 0.501961, 0.0], "linecolor": [0.333333, 0.333333, 0.333333, 1.0], "pointcolor": [0.333333, 0.333333, 0.333333, 1.0], "saved_attribute_attributes": {"bgcolor": {"expression": "themecolor.live_surface_bg"}, "linecolor": {"expression": "themecolor.theme_textcolor"}, "pointcolor": {"expression": "themecolor.theme_textcolor"}}}
+				"box": {"background": 1, "domain": 1.0, "grid": 3, "gridstep_x": 1.0, "gridstep_y": 1.0, "hidden": 1, "id": "obj-29", "legend": 0, "linethickness": 0.96, "maxclass": "function", "mode": 1, "mousereport": 1, "numinlets": 1, "numoutlets": 4, "outlettype": ["float", "", "", "bang"], "parameter_enable": 0, "patching_rect": [2310.833252, 692.8, 122.166687, 54.5], "presentation": 1, "presentation_rect": [ 1.0, 147.0, 56.0, 474.0 ], "style": "", "varname": "function_parameter_bpf", "bgcolor": [0.898039, 0.898039, 0.898039, 1.0], "gridcolor": [0.501961, 0.501961, 0.501961, 0.0], "linecolor": [0.333333, 0.333333, 0.333333, 1.0], "pointcolor": [0.333333, 0.333333, 0.333333, 1.0], "saved_attribute_attributes": {"bgcolor": {"expression": "themecolor.live_surface_bg"}, "linecolor": {"expression": "themecolor.theme_textcolor"}, "pointcolor": {"expression": "themecolor.theme_textcolor"}}}
 			},
 			{
 				"box": {
@@ -14574,12 +14574,7 @@
 						21.0
 					],
 					"presentation": 1,
-					"presentation_rect": [
-						2.0,
-						20.0,
-						900.0,
-						61.0
-					],
+					"presentation_rect": [ 2.0, 20.0, 899.0, 61.0 ],
 					"proportion": 0.39,
 					"rounded": 0,
 					"style": "",

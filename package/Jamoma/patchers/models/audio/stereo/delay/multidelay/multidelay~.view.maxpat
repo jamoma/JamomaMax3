@@ -37,7 +37,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 610.0, 394.5, 44.0, 15.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 9.0, 90.0, 64.0, 15.0 ],
+                    "presentation_rect": [ 9.0, 89.0, 64.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
@@ -112,7 +112,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 476.0, 297.0, 100.0, 15.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 9.0, 75.0, 64.0, 15.0 ],
+                    "presentation_rect": [ 9.0, 74.0, 64.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "stereo", "pingpong", "pingright", "pingleft" ],

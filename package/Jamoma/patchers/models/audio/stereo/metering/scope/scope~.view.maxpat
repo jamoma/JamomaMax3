@@ -130,7 +130,7 @@
 					"presentation": 1,
 					"presentation_rect": [
 						8.0,
-						46.5,
+						48.0,
 						58.0,
 						15.0
 					],
@@ -1216,7 +1216,7 @@
 					"presentation_linecount": 2,
 					"presentation_rect": [
 						8.0,
-						17.5,
+						19.0,
 						58.0,
 						29.0
 					],
@@ -1268,7 +1268,7 @@
 					"presentation_rect": [
 						74.0,
 						46.5,
-						226.0,
+						225.0,
 						121.5
 					],
 					"prototypename": "M4L.yellow",

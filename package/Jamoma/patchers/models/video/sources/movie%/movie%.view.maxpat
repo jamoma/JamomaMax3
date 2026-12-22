@@ -415,7 +415,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 1062.0, 365.0, 109.304077, 21.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 152.0, 79.5, 54.0, 20.0 ],
+                    "presentation_rect": [ 152.0, 76.5, 54.0, 20.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "Jitter Matrix", "OpenGL texture" ],
@@ -452,7 +452,7 @@
                     "numoutlets": 0,
                     "patching_rect": [ 7.224548, 104.5, 34.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 7.0, 104.5, 34.0, 20.0 ],
+                    "presentation_rect": [ 7.0, 101.5, 34.0, 20.0 ],
                     "text": "Rate"
                 }
             },
@@ -466,7 +466,7 @@
                     "numoutlets": 0,
                     "patching_rect": [ 11.25, 24.5, 35.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 7.0, 23.0, 35.0, 20.0 ],
+                    "presentation_rect": [ 7.0, 20.0, 35.0, 20.0 ],
                     "text": "Loop"
                 }
             },
@@ -480,7 +480,7 @@
                     "numoutlets": 0,
                     "patching_rect": [ 7.224548, 79.5, 30.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 7.0, 79.5, 30.0, 20.0 ],
+                    "presentation_rect": [ 7.0, 76.5, 30.0, 20.0 ],
                     "text": "Dim"
                 }
             },
@@ -494,7 +494,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 374.0, 48.0, 15.0, 15.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 7.224548, 46.5, 15.0, 15.0 ],
+                    "presentation_rect": [ 7.224548, 43.5, 15.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "off", "on" ],
@@ -518,7 +518,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 618.0, 718.0, 15.0, 15.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 7.224548, 62.5, 15.0, 15.0 ],
+                    "presentation_rect": [ 7.224548, 59.5, 15.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "off", "on" ],
@@ -606,7 +606,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 1153.0, 54.0, 51.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 99.0, 104.5, 49.0, 20.0 ],
+                    "presentation_rect": [ 99.0, 101.5, 49.0, 20.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "reverse", "normal" ],
@@ -633,7 +633,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 648.0, 205.0, 40.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 243.25, 46.5, 49.0, 20.0 ],
+                    "presentation_rect": [ 243.25, 43.5, 49.0, 20.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
@@ -660,7 +660,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 803.0, 59.0, 40.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 243.25, 70.0, 49.0, 20.0 ],
+                    "presentation_rect": [ 243.25, 67.0, 49.0, 20.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
@@ -686,7 +686,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 648.0, 59.0, 40.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 243.25, 24.0, 49.0, 20.0 ],
+                    "presentation_rect": [ 243.25, 21.0, 49.0, 20.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
@@ -1180,7 +1180,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 618.0, 853.0, 157.0, 19.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 27.354858, 65.0, 209.395142, 10.0 ],
+                    "presentation_rect": [ 27.354858, 62.0, 209.395142, 10.0 ],
                     "size": 6000.0,
                     "style": "default"
                 }
@@ -1318,7 +1318,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 1041.0, 53.0, 56.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 45.0, 102.5, 49.0, 22.0 ],
+                    "presentation_rect": [ 45.0, 99.5, 49.0, 22.0 ],
                     "prototypename": "Live",
                     "triscale": 0.75
                 }
@@ -1350,7 +1350,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 373.0, 604.0, 40.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 99.0, 23.0, 49.0, 22.0 ],
+                    "presentation_rect": [ 99.0, 20.0, 49.0, 22.0 ],
                     "prototypename": "Live",
                     "triscale": 0.75
                 }
@@ -1368,7 +1368,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 373.0, 604.0, 40.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 45.0, 23.0, 49.0, 22.0 ],
+                    "presentation_rect": [ 45.0, 20.0, 49.0, 22.0 ],
                     "prototypename": "Live",
                     "triscale": 0.75
                 }
@@ -1424,7 +1424,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 870.0, 390.0, 40.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 99.0, 79.5, 49.0, 22.0 ],
+                    "presentation_rect": [ 99.0, 76.5, 49.0, 22.0 ],
                     "prototypename": "Live",
                     "triscale": 0.75
                 }
@@ -1442,7 +1442,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 816.0, 390.0, 40.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 45.0, 79.5, 49.0, 22.0 ],
+                    "presentation_rect": [ 45.0, 76.5, 49.0, 22.0 ],
                     "prototypename": "Live",
                     "triscale": 0.75
                 }
@@ -1528,7 +1528,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 373.0, 132.0, 86.195923, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 152.0, 23.0, 84.0, 22.0 ]
+                    "presentation_rect": [ 152.0, 20.0, 84.0, 22.0 ]
                 }
             },
             {
@@ -1615,7 +1615,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 373.0, 329.0, 167.0, 19.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 27.354858000000036, 47.0, 209.395142, 14.0 ],
+                    "presentation_rect": [ 27.354858000000036, 44.0, 209.395142, 14.0 ],
                     "size": 6000.0,
                     "style": "default"
                 }
@@ -1630,7 +1630,7 @@
                     "numoutlets": 0,
                     "patching_rect": [ 870.0, 785.0, 187.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 7.0, 122.0, 266.0, 20.0 ],
+                    "presentation_rect": [ 7.0, 119.0, 266.0, 20.0 ],
                     "text": "No file selected"
                 }
             },
@@ -1643,7 +1643,7 @@
                     "fontsize": 12.0,
                     "patching_rect": [ 1260.0, 24.0, 50.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 152.0, 104.5, 50.0, 20.0 ],
+                    "presentation_rect": [ 152.0, 101.5, 50.0, 20.0 ],
                     "text": "Volume"
                 }
             },
@@ -1666,7 +1666,7 @@
                     "annotation": "Volume of the video",
                     "patching_rect": [ 1260.0, 53.0, 56.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 204.0, 102.5, 49.0, 22.0 ]
+                    "presentation_rect": [ 204.0, 99.5, 49.0, 22.0 ]
                 }
             },
             {
