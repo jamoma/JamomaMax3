@@ -10,7 +10,7 @@
 		"rect": [
 			272.0,
 			578.0,
-			1100.0,
+			1180.0,
 			560.0
 		],
 		"bglocked": 0,
@@ -58,7 +58,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-56",
 					"maxclass": "comment",
@@ -72,9 +72,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						261.0,
-						21.0,
-						38.0,
+						266.0,
+						22.0,
+						31.0,
 						19.0
 					],
 					"text": "name"
@@ -128,9 +128,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						153.979446,
-						21.0,
-						115.0,
+						174.0,
+						22.0,
+						90.0,
 						19.0
 					],
 					"text": "my_context"
@@ -436,7 +436,7 @@
 				"box": {
 					"annotation": "ascii reference of the key that toggle fullscreen on/off",
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"id": "obj-53",
 					"maxclass": "number",
 					"numinlets": 1,
@@ -454,10 +454,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						180.0,
-						83.909088,
-						32.0,
-						19.0
+						174.0,
+						83.0,
+						28.0,
+						18.0
 					],
 					"triangle": 0
 				}
@@ -465,7 +465,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-50",
 					"maxclass": "comment",
@@ -479,10 +479,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						15.0,
-						84.909088,
-						39.0,
-						19.0
+						19.0,
+						86.0,
+						64.0,
+						18.0
 					],
 					"text": "interp"
 				}
@@ -506,17 +506,17 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						72.0,
-						74.727264,
-						15.0,
-						15.0
+						86.0,
+						75.0,
+						13.0,
+						13.0
 					]
 				}
 			},
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-43",
 					"maxclass": "comment",
@@ -530,10 +530,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						85.0,
-						72.545441,
-						33.0,
-						19.0
+						101.0,
+						72.5,
+						72.0,
+						18.0
 					],
 					"text": "sync"
 				}
@@ -541,7 +541,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-42",
 					"maxclass": "comment",
@@ -555,10 +555,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						85.0,
-						59.363632,
-						45.0,
-						19.0
+						101.0,
+						59.0,
+						72.0,
+						18.0
 					],
 					"text": "shared"
 				}
@@ -566,7 +566,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-40",
 					"maxclass": "comment",
@@ -580,10 +580,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						15.0,
-						58.545456,
-						35.0,
-						19.0
+						19.0,
+						59.0,
+						64.0,
+						18.0
 					],
 					"text": "grow"
 				}
@@ -591,7 +591,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 8.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-38",
 					"maxclass": "comment",
@@ -605,10 +605,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						214.0,
-						86.909088,
-						73.0,
-						16.0
+						203.0,
+						83.0,
+						94.0,
+						18.0
 					],
 					"text": "fullscreen/shortcut"
 				}
@@ -616,7 +616,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-37",
 					"maxclass": "comment",
@@ -630,10 +630,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						15.0,
-						45.36364,
-						60.0,
-						19.0
+						19.0,
+						45.5,
+						64.0,
+						18.0
 					],
 					"text": "fullscreen"
 				}
@@ -641,7 +641,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-36",
 					"maxclass": "comment",
@@ -655,10 +655,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						15.0,
-						71.727272,
-						65.0,
-						19.0
+						19.0,
+						72.5,
+						64.0,
+						18.0
 					],
 					"text": "fsmenubar"
 				}
@@ -666,7 +666,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-35",
 					"maxclass": "comment",
@@ -680,10 +680,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						85.0,
-						21.0,
-						31.0,
-						19.0
+						101.0,
+						18.5,
+						72.0,
+						18.0
 					],
 					"text": "fsaa"
 				}
@@ -691,7 +691,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-33",
 					"maxclass": "comment",
@@ -705,10 +705,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						15.0,
-						32.181816,
-						47.0,
-						19.0
+						19.0,
+						32.0,
+						64.0,
+						18.0
 					],
 					"text": "floating"
 				}
@@ -716,7 +716,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-32",
 					"maxclass": "comment",
@@ -730,10 +730,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						85.0,
-						47.363632,
-						75.0,
-						19.0
+						101.0,
+						45.5,
+						72.0,
+						18.0
 					],
 					"text": "doublebuffer"
 				}
@@ -741,7 +741,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-31",
 					"maxclass": "comment",
@@ -755,10 +755,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						85.0,
-						34.181808,
-						69.0,
-						19.0
+						101.0,
+						32.0,
+						72.0,
+						18.0
 					],
 					"text": "depthbuffer"
 				}
@@ -766,7 +766,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-30",
 					"maxclass": "comment",
@@ -780,10 +780,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						15.0,
 						19.0,
-						43.0,
-						19.0
+						18.5,
+						64.0,
+						18.0
 					],
 					"text": "border"
 				}
@@ -807,10 +807,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						72.0,
-						61.727264,
-						15.0,
-						15.0
+						86.0,
+						61.5,
+						13.0,
+						13.0
 					]
 				}
 			},
@@ -833,10 +833,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						72.0,
-						47.909088,
-						15.0,
-						15.0
+						86.0,
+						48.0,
+						13.0,
+						13.0
 					]
 				}
 			},
@@ -859,10 +859,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						72.0,
-						34.909088,
-						15.0,
-						15.0
+						86.0,
+						34.5,
+						13.0,
+						13.0
 					]
 				}
 			},
@@ -885,10 +885,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						72.0,
-						21.909088,
-						15.0,
-						15.0
+						86.0,
+						21.0,
+						13.0,
+						13.0
 					]
 				}
 			},
@@ -910,10 +910,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						2.0,
-						86.0,
-						15.0,
-						15.0
+						4.0,
+						88.5,
+						13.0,
+						13.0
 					]
 				}
 			},
@@ -936,10 +936,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						2.0,
-						73.0,
-						15.0,
-						15.0
+						4.0,
+						75.0,
+						13.0,
+						13.0
 					]
 				}
 			},
@@ -962,10 +962,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						2.0,
-						60.0,
-						15.0,
-						15.0
+						4.0,
+						61.5,
+						13.0,
+						13.0
 					]
 				}
 			},
@@ -988,10 +988,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						2.0,
-						47.0,
-						15.0,
-						15.0
+						4.0,
+						48.0,
+						13.0,
+						13.0
 					]
 				}
 			},
@@ -1014,10 +1014,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						2.0,
-						34.0,
-						15.0,
-						15.0
+						4.0,
+						34.5,
+						13.0,
+						13.0
 					]
 				}
 			},
@@ -1040,10 +1040,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						2.0,
+						4.0,
 						21.0,
-						15.0,
-						15.0
+						13.0,
+						13.0
 					]
 				}
 			},
@@ -1080,7 +1080,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-2",
 					"maxclass": "comment",
@@ -1094,10 +1094,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						250.0,
-						65.363632,
-						49.0,
-						19.0
+						257.0,
+						63.0,
+						42.0,
+						18.0
 					],
 					"text": "position"
 				}
@@ -1105,7 +1105,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 8.0,
+					"fontsize": 10.0,
 					"id": "obj-3",
 					"maxclass": "number",
 					"numinlets": 1,
@@ -1123,10 +1123,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						202.0,
-						65.363632,
-						47.0,
-						16.0
+						216.0,
+						63.0,
+						40.0,
+						18.0
 					],
 					"triangle": 0
 				}
@@ -1157,7 +1157,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 8.0,
+					"fontsize": 10.0,
 					"id": "obj-10",
 					"maxclass": "number",
 					"numinlets": 1,
@@ -1175,10 +1175,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						153.979446,
-						65.363632,
-						47.0,
-						16.0
+						174.0,
+						63.0,
+						40.0,
+						18.0
 					],
 					"triangle": 0
 				}
@@ -1216,7 +1216,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 12.0,
+					"fontsize": 10.0,
 					"frgb": 0.0,
 					"id": "obj-52",
 					"maxclass": "comment",
@@ -1230,10 +1230,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						250.0,
-						43.363632,
-						30.0,
-						19.0
+						257.0,
+						43.0,
+						42.0,
+						18.0
 					],
 					"text": "size"
 				}
@@ -1241,7 +1241,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 8.0,
+					"fontsize": 10.0,
 					"id": "obj-11",
 					"maxclass": "number",
 					"numinlets": 1,
@@ -1259,10 +1259,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						202.0,
-						43.363632,
-						47.0,
-						16.0
+						216.0,
+						43.0,
+						40.0,
+						18.0
 					],
 					"triangle": 0
 				}
@@ -1293,7 +1293,7 @@
 			{
 				"box": {
 					"fontname": "Arial",
-					"fontsize": 8.0,
+					"fontsize": 10.0,
 					"id": "obj-62",
 					"maxclass": "number",
 					"numinlets": 1,
@@ -1311,10 +1311,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						153.979446,
-						43.363632,
-						47.0,
-						16.0
+						174.0,
+						43.0,
+						40.0,
+						18.0
 					],
 					"triangle": 0
 				}
@@ -1362,6 +1362,135 @@
 						20.0
 					],
 					"text": "j.remote fullscreen/shortcut"
+				}
+			},
+			{
+				"box": {
+					"id": "obj-scr-m",
+					"maxclass": "umenu",
+					"items": [
+						"left",
+						",",
+						"right",
+						",",
+						1,
+						",",
+						2,
+						",",
+						3,
+						",",
+						4
+					],
+					"fontname": "Arial",
+					"fontsize": 10.0,
+					"numinlets": 1,
+					"numoutlets": 3,
+					"outlettype": [
+						"int",
+						"",
+						""
+					],
+					"parameter_enable": 0,
+					"patching_rect": [
+						1000.0,
+						66.0,
+						70.0,
+						18.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						86.0,
+						86.0,
+						45.0,
+						18.0
+					],
+					"hint": "Screen of the window: left, right, or a number counted from the left.",
+					"annotation": "Screen of the window: left, right, or a number counted from the left."
+				}
+			},
+			{
+				"box": {
+					"id": "obj-scr-r",
+					"maxclass": "newobj",
+					"text": "j.remote screen",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1000.0,
+						118.0,
+						95.0,
+						20.0
+					],
+					"fontname": "Arial",
+					"fontsize": 12.0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-scr-s",
+					"maxclass": "newobj",
+					"text": "prepend setsymbol",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						1000.0,
+						180.0,
+						105.0,
+						20.0
+					],
+					"fontname": "Arial",
+					"fontsize": 12.0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-scr-c",
+					"maxclass": "comment",
+					"text": "screen",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"fontname": "Arial",
+					"fontsize": 10.0,
+					"patching_rect": [
+						1080.0,
+						66.0,
+						42.0,
+						18.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						132.0,
+						86.0,
+						40.0,
+						18.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-scr-t",
+					"maxclass": "newobj",
+					"text": "route set",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						1000.0,
+						148.0,
+						62.0,
+						20.0
+					],
+					"fontname": "Arial",
+					"fontsize": 12.0
 				}
 			}
 		],
@@ -2113,6 +2242,64 @@
 						28,
 						794.5,
 						28
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-scr-m",
+						1
+					],
+					"destination": [
+						"obj-scr-r",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-scr-r",
+						0
+					],
+					"destination": [
+						"obj-scr-t",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-scr-s",
+						0
+					],
+					"destination": [
+						"obj-scr-m",
+						0
+					],
+					"midpoints": [
+						1009.5,
+						215.0,
+						1140.0,
+						215.0,
+						1140.0,
+						50.0,
+						1009.5,
+						50.0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-scr-t",
+						0
+					],
+					"destination": [
+						"obj-scr-s",
+						0
 					]
 				}
 			}

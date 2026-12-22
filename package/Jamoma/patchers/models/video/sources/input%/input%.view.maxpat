@@ -53,7 +53,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 638.0, 65.5, 53.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 254.0, 44.0, 45.0, 22.0 ],
+                    "presentation_rect": [ 256.0, 45.0, 41.0, 22.0 ],
                     "triangle": 0
                 }
             },
@@ -84,7 +84,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 571.0, 65.5, 53.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 205.979446, 44.0, 46.0, 22.0 ],
+                    "presentation_rect": [ 212.0, 45.0, 41.0, 22.0 ],
                     "triangle": 0
                 }
             },
@@ -112,14 +112,15 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 259.0, 303.5, 20.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 278.0, 20.0, 20.0, 20.0 ]
+                    "presentation_rect": [ 282.0, 24.0, 16.0, 16.0 ],
+                    "hint": "framemotor: output frames continuously"
                 }
             },
             {
                 "box": {
                     "annotation": "none",
                     "fontname": "Arial",
-                    "fontsize": 12.0,
+                    "fontsize": 10.0,
                     "id": "obj-58",
                     "maxclass": "number",
                     "minimum": 0,
@@ -129,8 +130,9 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 259.0, 262.0, 54.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 179.0, 21.0, 33.0, 22.0 ],
-                    "triangle": 0
+                    "presentation_rect": [ 256.0, 23.0, 25.0, 19.0 ],
+                    "triangle": 0,
+                    "hint": "Frames per second"
                 }
             },
             {
@@ -167,7 +169,7 @@
                     "annotation": "Choose between 'cam', 'file' , 'noise' as input",
                     "autopopulate": 1,
                     "fontname": "Arial",
-                    "fontsize": 12.0,
+                    "fontsize": 10.0,
                     "hint": "",
                     "id": "obj-8",
                     "items": [ "file", ",", "cam", ",", "noise" ],
@@ -179,7 +181,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 327.0, 25.5, 76.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 215.0, 21.0, 62.0, 22.0 ],
+                    "presentation_rect": [ 186.0, 23.0, 48.0, 18.0 ],
                     "varname": "source_mode"
                 }
             },
@@ -241,6 +243,32 @@
                     "presentation": 1,
                     "presentation_rect": [ 4.0, 21.0, 178.0, 48.0 ],
                     "viewvisibility": 1
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-lbl-fps",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 900.0, 20.0, 24.0, 18.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 234.0, 23.0, 23.0, 18.0 ],
+                    "fontsize": 10.0,
+                    "text": "fps"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-lbl-dim",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 940.0, 20.0, 28.0, 18.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 186.0, 47.0, 26.0, 18.0 ],
+                    "fontsize": 10.0,
+                    "text": "dim"
                 }
             }
         ],

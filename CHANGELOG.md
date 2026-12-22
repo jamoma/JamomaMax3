@@ -4,6 +4,9 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
+- `window%` has a `screen` parameter: `left`, `right`, or a number counted from the left, whatever the resolutions are. The view has a menu for it, and the presets `fullscreen_left` and `fullscreen_right` use it.
+- `window%` has presets for the common video frame sizes up to 4K, and `overlay`, `fullscreen` and `windowed`.
+- Views of `input%`, `window%` and `grab%`: nothing is cut off or crowded against the border, the fields have labels, and the buttons that refresh the camera lists explain themselves on hover.
 - `risset_glissando~`: no more blips when an oscillator wraps from one end of the range to the other. The window now reaches silence at both ends, whatever `rolloff` is.
 - Stereo audio views: the dials and menus of `balance~`, `crossfade~` and `panning~` fit inside their views, `risset_glissando~` has a range slider for its range and sliders for spacing, rate and rolloff, and the number boxes of `filter~` take the ranges of their parameters. `note` of `sine~` has the MIDI range, and `speed` and `originaltempo` of `soundfile~`, `testtone/frequency` of `input~`, `range` of `risset_glissando~` and `position` of `crossfade~` have new or corrected ranges.
 - The views of the video effects use sliders for their numbers; `blur%`, `mblur%` and `rgb2gray%` are half as wide. `brightness` of `brcosa%` has a range (0 to 4), `angle` of `orsize%` covers a full turn, and the key settings of `chromakey%` and the key colour of `keyscreen%` are clipped to what they accept.

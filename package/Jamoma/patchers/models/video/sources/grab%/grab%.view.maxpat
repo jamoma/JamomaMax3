@@ -35,7 +35,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 780.0, 154.5, 65.0, 15.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 171.0, 21.0, 76.0, 22.0 ],
+                    "presentation_rect": [ 185.0, 21.0, 76.0, 22.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
@@ -66,7 +66,7 @@
             {
                 "box": {
                     "fontname": "Arial",
-                    "fontsize": 12.0,
+                    "fontsize": 10.0,
                     "id": "obj-59",
                     "linecount": 2,
                     "maxclass": "comment",
@@ -74,7 +74,7 @@
                     "numoutlets": 0,
                     "patching_rect": [ 521.333313, 88.5, 18.0, 33.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 251.0, 45.0, 28.0, 20.0 ],
+                    "presentation_rect": [ 185.0, 46.0, 26.0, 18.0 ],
                     "text": "dim"
                 }
             },
@@ -92,7 +92,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 456.166626, 88.5, 37.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 210.0, 44.0, 37.0, 22.0 ],
+                    "presentation_rect": [ 256.0, 44.0, 41.0, 22.0 ],
                     "triangle": 0,
                     "triscale": 0.9
                 }
@@ -110,7 +110,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 405.166626, 88.5, 37.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 171.0, 44.0, 37.0, 22.0 ],
+                    "presentation_rect": [ 212.0, 44.0, 41.0, 22.0 ],
                     "triangle": 0,
                     "triscale": 0.9
                 }
@@ -214,7 +214,8 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 177.0, 245.0, 20.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 5.0, 44.0, 22.0, 22.0 ]
+                    "presentation_rect": [ 4.0, 46.0, 16.0, 16.0 ],
+                    "hint": "Refresh the list of camera inputs"
                 }
             },
             {
@@ -227,7 +228,8 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 177.0, 331.517212, 20.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 5.0, 22.0, 22.0, 22.0 ]
+                    "presentation_rect": [ 4.0, 23.0, 16.0, 16.0 ],
+                    "hint": "Refresh the list of camera devices"
                 }
             },
             {
@@ -300,7 +302,7 @@
                 "box": {
                     "fontface": 0,
                     "fontname": "Arial",
-                    "fontsize": 12.0,
+                    "fontsize": 10.0,
                     "id": "obj-12",
                     "items": "None",
                     "maxclass": "umenu",
@@ -310,7 +312,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 496.166626, 382.508606, 56.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 28.0, 44.0, 128.0, 22.0 ]
+                    "presentation_rect": [ 54.0, 44.0, 130.0, 20.0 ]
                 }
             },
             {
@@ -450,7 +452,7 @@
                 "box": {
                     "fontface": 0,
                     "fontname": "Arial",
-                    "fontsize": 12.0,
+                    "fontsize": 10.0,
                     "id": "obj-17",
                     "items": "None",
                     "maxclass": "umenu",
@@ -460,7 +462,33 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 332.166626, 382.508606, 56.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 28.0, 21.0, 128.0, 22.0 ]
+                    "presentation_rect": [ 54.0, 21.0, 130.0, 20.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-lbl-device",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 900.0, 20.0, 42.0, 18.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 20.0, 22.0, 34.0, 18.0 ],
+                    "fontsize": 10.0,
+                    "text": "device"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-lbl-input",
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 950.0, 20.0, 36.0, 18.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 20.0, 45.0, 34.0, 18.0 ],
+                    "fontsize": 10.0,
+                    "text": "input"
                 }
             }
         ],

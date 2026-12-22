@@ -382,14 +382,15 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						71.579376,
+						64.0,
 						1.0,
-						39.5,
+						40.0,
 						18.0
 					],
 					"style": "",
 					"text": "inverse",
-					"texton": "reverse"
+					"texton": "reverse",
+					"fontsize": 10.0
 				}
 			},
 			{
@@ -554,13 +555,14 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						35.553665,
+						31.0,
 						1.0,
-						36.0,
-						19.0
+						32.0,
+						18.0
 					],
 					"style": "",
-					"text": "eject"
+					"text": "eject",
+					"fontsize": 10.0
 				}
 			},
 			{
@@ -584,13 +586,14 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						-1.446335,
+						0.0,
 						1.0,
-						36.0,
-						19.0
+						30.0,
+						18.0
 					],
 					"style": "",
-					"text": "read"
+					"text": "read",
+					"fontsize": 10.0
 				}
 			},
 			{
@@ -650,12 +653,13 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						113.854828,
-						0.0,
-						63.093399,
-						21.0
+						105.0,
+						1.0,
+						72.0,
+						18.0
 					],
-					"style": ""
+					"style": "",
+					"fontsize": 10.0
 				}
 			},
 			{
@@ -865,12 +869,13 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						-1.020554,
-						146.5,
-						13.5,
-						13.5
+						1.0,
+						147.0,
+						14.0,
+						14.0
 					],
-					"style": ""
+					"style": "",
+					"hint": "Refresh the list of camera inputs"
 				}
 			},
 			{
@@ -890,12 +895,13 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						-1.020554,
-						126.5,
-						13.5,
-						13.5
+						1.0,
+						126.0,
+						14.0,
+						14.0
 					],
-					"style": ""
+					"style": "",
+					"hint": "Refresh the list of camera devices"
 				}
 			},
 			{
@@ -1029,12 +1035,13 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						12.479446,
-						143.5,
-						100.0,
-						21.0
+						18.0,
+						144.0,
+						116.0,
+						20.0
 					],
-					"style": ""
+					"style": "",
+					"fontsize": 10.0
 				}
 			},
 			{
@@ -1084,12 +1091,13 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						12.479446,
-						123.5,
-						100.0,
-						21.0
+						18.0,
+						123.0,
+						130.0,
+						20.0
 					],
-					"style": ""
+					"style": "",
+					"fontsize": 10.0
 				}
 			},
 			{
@@ -1132,7 +1140,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						-1.020554,
+						1.0,
 						63.5,
 						44.0,
 						20.0
@@ -1188,9 +1196,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						43.979446,
+						46.0,
 						63.5,
-						29.0,
+						34.0,
 						22.0
 					],
 					"style": "",
@@ -1630,10 +1638,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						113.0,
-						143.5,
-						20.0,
-						20.0
+						152.0,
+						123.0,
+						18.0,
+						18.0
 					],
 					"parameter_enable": 0
 				}
@@ -1651,15 +1659,15 @@
 						65.0,
 						22.0
 					],
-					"text": "camera on",
+					"text": "camera",
 					"presentation": 1,
 					"presentation_rect": [
-						134.0,
-						143.5,
-						65.0,
-						20.0
+						139.0,
+						145.0,
+						39.0,
+						18.0
 					],
-					"fontsize": 12.0
+					"fontsize": 10.0
 				}
 			},
 			{

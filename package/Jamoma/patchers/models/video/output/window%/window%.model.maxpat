@@ -1477,7 +1477,7 @@
 						"rect": [
 							840.0,
 							184.0,
-							1025.0,
+							1705.0,
 							760.0
 						],
 						"bglocked": 0,
@@ -1743,7 +1743,7 @@
 									"numoutlets": 0,
 									"patching_rect": [
 										19.5,
-										938.0,
+										988.0,
 										25.0,
 										25.0
 									],
@@ -2176,13 +2176,245 @@
 									"varname": "fullscreen[1]",
 									"linecount": 3
 								}
+							},
+							{
+								"box": {
+									"id": "obj-scr",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"patching_rect": [
+										19.5,
+										938.0,
+										60.0,
+										22.0
+									],
+									"outlettype": [
+										""
+									],
+									"text": "p screen",
+									"patcher": {
+										"fileversion": 1,
+										"appversion": {
+											"major": 7,
+											"minor": 1,
+											"revision": 0,
+											"architecture": "x86",
+											"modernui": 1
+										},
+										"rect": [
+											200.0,
+											200.0,
+											420.0,
+											300.0
+										],
+										"bglocked": 0,
+										"openinpresentation": 0,
+										"default_fontsize": 12.0,
+										"default_fontface": 0,
+										"default_fontname": "Arial",
+										"gridonopen": 1,
+										"gridsize": [
+											15.0,
+											15.0
+										],
+										"gridsnaponopen": 1,
+										"objectsnaponopen": 1,
+										"statusbarvisible": 2,
+										"toolbarvisible": 1,
+										"lefttoolbarpinned": 0,
+										"toptoolbarpinned": 0,
+										"righttoolbarpinned": 0,
+										"bottomtoolbarpinned": 0,
+										"toolbars_unpinned_last_save": 0,
+										"tallnewobj": 0,
+										"boxanimatetime": 200,
+										"enablehscroll": 1,
+										"enablevscroll": 1,
+										"devicewidth": 0.0,
+										"description": "",
+										"digest": "",
+										"tags": "",
+										"style": "",
+										"subpatcher_template": "",
+										"boxes": [
+											{
+												"box": {
+													"id": "obj-1",
+													"maxclass": "inlet",
+													"numinlets": 0,
+													"numoutlets": 1,
+													"patching_rect": [
+														20.0,
+														20.0,
+														25.0,
+														25.0
+													],
+													"comment": "messages to the window, and screen <left, right or a number>",
+													"outlettype": [
+														""
+													]
+												}
+											},
+											{
+												"box": {
+													"id": "obj-2",
+													"maxclass": "newobj",
+													"numinlets": 2,
+													"numoutlets": 2,
+													"patching_rect": [
+														20.0,
+														110.0,
+														125.0,
+														22.0
+													],
+													"outlettype": [
+														"",
+														""
+													],
+													"text": "js window_screen.js"
+												}
+											},
+											{
+												"box": {
+													"id": "obj-3",
+													"maxclass": "newobj",
+													"numinlets": 1,
+													"numoutlets": 2,
+													"patching_rect": [
+														180.0,
+														170.0,
+														70.0,
+														22.0
+													],
+													"outlettype": [
+														"",
+														""
+													],
+													"text": "jit.displays"
+												}
+											},
+											{
+												"box": {
+													"id": "obj-4",
+													"maxclass": "outlet",
+													"numinlets": 1,
+													"numoutlets": 0,
+													"patching_rect": [
+														20.0,
+														240.0,
+														25.0,
+														25.0
+													],
+													"comment": "to the window"
+												}
+											}
+										],
+										"lines": [
+											{
+												"patchline": {
+													"source": [
+														"obj-1",
+														0
+													],
+													"destination": [
+														"obj-2",
+														0
+													]
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-2",
+														0
+													],
+													"destination": [
+														"obj-4",
+														0
+													]
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-2",
+														1
+													],
+													"destination": [
+														"obj-3",
+														0
+													]
+												}
+											},
+											{
+												"patchline": {
+													"source": [
+														"obj-3",
+														0
+													],
+													"destination": [
+														"obj-2",
+														1
+													],
+													"midpoints": [
+														189.5,
+														215.0,
+														290.0,
+														215.0,
+														290.0,
+														80.0,
+														135.5,
+														80.0
+													]
+												}
+											}
+										]
+									}
+								}
+							},
+							{
+								"box": {
+									"id": "obj-scr-p",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"patching_rect": [
+										1045.0,
+										100.0,
+										620.0,
+										22.0
+									],
+									"outlettype": [
+										""
+									],
+									"text": "j.parameter screen @type string @repetitions/filter 0 @description \"Screen of the window: left, right, or a number counted from the left\""
+								}
+							},
+							{
+								"box": {
+									"id": "obj-scr-c",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"patching_rect": [
+										1045.0,
+										160.0,
+										95.0,
+										22.0
+									],
+									"outlettype": [
+										""
+									],
+									"text": "prepend screen"
+								}
 							}
 						],
 						"lines": [
 							{
 								"patchline": {
 									"destination": [
-										"obj-63",
+										"obj-scr",
 										0
 									],
 									"disabled": 0,
@@ -2252,7 +2484,7 @@
 							{
 								"patchline": {
 									"destination": [
-										"obj-63",
+										"obj-scr",
 										0
 									],
 									"disabled": 0,
@@ -2266,7 +2498,7 @@
 							{
 								"patchline": {
 									"destination": [
-										"obj-63",
+										"obj-scr",
 										0
 									],
 									"disabled": 0,
@@ -2280,7 +2512,7 @@
 							{
 								"patchline": {
 									"destination": [
-										"obj-63",
+										"obj-scr",
 										0
 									],
 									"disabled": 0,
@@ -2308,7 +2540,7 @@
 							{
 								"patchline": {
 									"destination": [
-										"obj-63",
+										"obj-scr",
 										0
 									],
 									"disabled": 0,
@@ -2336,7 +2568,7 @@
 							{
 								"patchline": {
 									"destination": [
-										"obj-63",
+										"obj-scr",
 										0
 									],
 									"disabled": 0,
@@ -2392,7 +2624,7 @@
 							{
 								"patchline": {
 									"destination": [
-										"obj-63",
+										"obj-scr",
 										0
 									],
 									"disabled": 0,
@@ -2434,7 +2666,7 @@
 							{
 								"patchline": {
 									"destination": [
-										"obj-63",
+										"obj-scr",
 										0
 									],
 									"disabled": 0,
@@ -2462,7 +2694,7 @@
 							{
 								"patchline": {
 									"destination": [
-										"obj-63",
+										"obj-scr",
 										0
 									],
 									"disabled": 0,
@@ -2470,6 +2702,48 @@
 									"source": [
 										"obj-8",
 										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-scr",
+										0
+									],
+									"destination": [
+										"obj-63",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-scr-p",
+										0
+									],
+									"destination": [
+										"obj-scr-c",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"obj-scr-c",
+										0
+									],
+									"destination": [
+										"obj-scr",
+										0
+									],
+									"midpoints": [
+										1054.5,
+										915.0,
+										29.0,
+										915.0
 									]
 								}
 							}

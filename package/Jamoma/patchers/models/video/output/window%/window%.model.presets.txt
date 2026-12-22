@@ -17,3 +17,126 @@ sync 0
 size 320 240
 position 0.000000 45.000000
 
+
+#################################
+- preset "480p 4:3"
+# Purpose: VGA and standard definition with square pixels.
+#################################
+
+size 640 480
+
+
+#################################
+- preset "NTSC"
+# Purpose: standard definition, NTSC frame size.
+#################################
+
+size 720 480
+
+
+#################################
+- preset "PAL"
+# Purpose: standard definition, PAL frame size.
+#################################
+
+size 720 576
+
+
+#################################
+- preset "480p 16:9"
+# Purpose: widescreen 480p.
+#################################
+
+size 854 480
+
+
+#################################
+- preset "720p"
+# Purpose: HD.
+#################################
+
+size 1280 720
+
+
+#################################
+- preset "1080p"
+# Purpose: Full HD.
+#################################
+
+size 1920 1080
+
+
+#################################
+- preset "1440p"
+# Purpose: Quad HD.
+#################################
+
+size 2560 1440
+
+
+#################################
+- preset "4K UHD"
+# Purpose: 4K television.
+#################################
+
+size 3840 2160
+
+
+#################################
+- preset "4K DCI"
+# Purpose: 4K cinema.
+#################################
+
+size 4096 2160
+
+
+#################################
+- preset "overlay"
+# Purpose: a small monitor that stays on top of other windows.
+#################################
+
+border 0
+floating 1
+size 320 240
+
+
+#################################
+- preset "fullscreen"
+# Purpose: performance or projection; the fullscreen shortcut (Esc by default) leaves it.
+#################################
+
+fsmenubar 0
+fullscreen 1
+
+
+#################################
+- preset "windowed"
+# Purpose: back to an ordinary window after overlay or fullscreen.
+#################################
+
+fullscreen 0
+floating 0
+border 1
+fsmenubar 1
+
+
+#################################
+- preset "fullscreen_left"
+# Purpose: fullscreen on the leftmost screen, whatever its resolution.
+# Only works as intended when two screens are available: with one screen, left and right are the same.
+#################################
+
+screen left
+fsmenubar 0
+fullscreen 1
+
+
+#################################
+- preset "fullscreen_right"
+# Purpose: fullscreen on the rightmost screen, whatever its resolution.
+# Only works as intended when two screens are available: with one screen, left and right are the same.
+#################################
+
+screen right
+fsmenubar 0
+fullscreen 1

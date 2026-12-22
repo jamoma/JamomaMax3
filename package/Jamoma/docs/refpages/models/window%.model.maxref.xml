@@ -2,7 +2,7 @@
 <?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
 <c74object name="window%.model" module="" category="Jamoma">
 	<digest>Video in a window.</digest>
-	<description>Shows a texture or a matrix in a window of its own. The name of the window is also the name of an OpenGL context for the patch.</description>
+	<description>Shows a texture or a matrix in a window of its own. The name of the window is also the name of an OpenGL context for the patch. screen moves the window to a screen chosen by where it is, whatever the resolutions are: left, right, or a number counted from the left. A fullscreen window follows. The presets fullscreen_left and fullscreen_right only work as intended when two screens are available.</description>
 	<metadatalist>
 		<metadata name="author">Jamoma</metadata>
 		<metadata name="tag">Jamoma</metadata>
