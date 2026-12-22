@@ -28,32 +28,17 @@
             },
             {
                 "box": {
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "id": "obj-2",
-                    "maxclass": "comment",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "patching_rect": [ 20.0, 134.0, 150.0, 20.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 10.0, 35.0, 45.0, 20.0 ],
-                    "text": "Levels"
-                }
-            },
-            {
-                "box": {
-                    "fontname": "Arial",
-                    "fontsize": 12.0,
-                    "format": 6,
                     "id": "obj-28",
-                    "maxclass": "flonum",
-                    "numinlets": 1,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "bang" ],
-                    "parameter_enable": 0,
                     "patching_rect": [ 146.0, 208.0, 95.0, 22.0 ],
+                    "maxclass": "j.textslider",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
                     "presentation": 1,
-                    "presentation_rect": [ 55.0, 35.0, 55.0, 22.0 ]
+                    "presentation_rect": [ 7.0, 34.0, 136.0, 24.0 ],
+                    "text": "levels",
+                    "range": [ 1.001, 15.0 ],
+                    "defaultvalue": 3.0
                 }
             },
             {

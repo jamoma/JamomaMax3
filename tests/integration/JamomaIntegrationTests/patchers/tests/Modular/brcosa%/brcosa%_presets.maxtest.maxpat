@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   889.2,
-   669.0
+   560.0,
+   618.0
   ],
   "boxes": [
    {
@@ -47,7 +47,7 @@
      "patching_rect": [
       30.0,
       64.0,
-      75.0,
+      79.6,
       22.0
      ],
      "text": "p set",
@@ -64,7 +64,7 @@
       "rect": [
        34.0,
        96.0,
-       269.0,
+       271.0,
        562.0
       ],
       "boxes": [
@@ -95,7 +95,7 @@
           ""
          ],
          "patching_rect": [
-          140.0,
+          142.0,
           380.0,
           109.0,
           22.0
@@ -113,7 +113,7 @@
           ""
          ],
          "patching_rect": [
-          73.2,
+          76.0,
           424.0,
           85.8,
           22.0
@@ -131,7 +131,7 @@
           ""
          ],
          "patching_rect": [
-          73.2,
+          76.0,
           468.0,
           51.0,
           22.0
@@ -162,7 +162,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          73.2,
+          76.0,
           512.0,
           30.0,
           30.0
@@ -545,9 +545,9 @@
       ""
      ],
      "patching_rect": [
-      86.0,
+      90.6,
       152.0,
-      300.0,
+      292.2,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/brcosa%/presets/set"
@@ -566,10 +566,10 @@
      "patching_rect": [
       30.0,
       198.0,
-      92.0,
+      75.0,
       22.0
      ],
-     "text": "p top",
+     "text": "p muted",
      "patcher": {
       "fileversion": 1,
       "appversion": {
@@ -583,7 +583,7 @@
       "rect": [
        34.0,
        96.0,
-       269.0,
+       271.0,
        474.0
       ],
       "boxes": [
@@ -614,7 +614,7 @@
           ""
          ],
          "patching_rect": [
-          140.0,
+          142.0,
           292.0,
           109.0,
           22.0
@@ -632,7 +632,7 @@
           ""
          ],
          "patching_rect": [
-          73.2,
+          76.0,
           336.0,
           85.8,
           22.0
@@ -650,12 +650,12 @@
           ""
          ],
          "patching_rect": [
-          73.2,
+          76.0,
           380.0,
           51.0,
           22.0
          ],
-         "text": "== 0."
+         "text": "== 0.4"
         }
        },
        {
@@ -681,7 +681,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          73.2,
+          76.0,
           424.0,
           30.0,
           30.0
@@ -738,7 +738,7 @@
           120.6,
           22.0
          ],
-         "text": "preset:recall top"
+         "text": "preset:recall muted"
         }
        },
        {
@@ -1007,9 +1007,10 @@
       86.0,
       286.0,
       300.0,
-      22.0
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/presets/top"
+     "text": "test.assert Jamoma/Modular/brcosa%/presets/muted",
+     "linecount": 2
     }
    },
    {
@@ -1024,11 +1025,11 @@
      ],
      "patching_rect": [
       30.0,
-      332.0,
+      345.0,
       130.2,
       22.0
      ],
-     "text": "p contrast",
+     "text": "p vivid",
      "patcher": {
       "fileversion": 1,
       "appversion": {
@@ -1042,7 +1043,7 @@
       "rect": [
        34.0,
        96.0,
-       292.0,
+       290.0,
        474.0
       ],
       "boxes": [
@@ -1073,7 +1074,7 @@
           ""
          ],
          "patching_rect": [
-          140.0,
+          142.0,
           292.0,
           109.0,
           22.0
@@ -1091,7 +1092,7 @@
           ""
          ],
          "patching_rect": [
-          73.2,
+          76.0,
           336.0,
           85.8,
           22.0
@@ -1109,12 +1110,12 @@
           ""
          ],
          "patching_rect": [
-          73.2,
+          76.0,
           380.0,
           51.0,
           22.0
          ],
-         "text": "== 1."
+         "text": "== 2."
         }
        },
        {
@@ -1140,7 +1141,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          73.2,
+          76.0,
           424.0,
           30.0,
           30.0
@@ -1197,7 +1198,7 @@
           149.6,
           22.0
          ],
-         "text": "preset:recall contrast"
+         "text": "preset:recall vivid"
         }
        },
        {
@@ -1463,12 +1464,12 @@
       ""
      ],
      "patching_rect": [
-      86.0,
-      420.0,
+      141.2,
+      433.0,
       300.0,
       35.5
      ],
-     "text": "test.assert Jamoma/Modular/brcosa%/presets/contrast",
+     "text": "test.assert Jamoma/Modular/brcosa%/presets/vivid",
      "linecount": 2
     }
    },
@@ -1481,7 +1482,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      479.0,
+      492.0,
       103.2,
       22.0
      ],
@@ -1499,7 +1500,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      86.0,
+      90.6,
       108.0,
       24.0,
       24.0
@@ -1535,8 +1536,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      86.0,
-      376.0,
+      141.2,
+      389.0,
       24.0,
       24.0
      ]
@@ -1551,7 +1552,7 @@
      "numoutlets": 0,
      "patching_rect": [
       30.0,
-      545.0,
+      566.0,
       70.0,
       22.0
      ],

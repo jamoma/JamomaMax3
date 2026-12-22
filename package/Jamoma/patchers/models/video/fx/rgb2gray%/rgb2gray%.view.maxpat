@@ -21,9 +21,9 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
+                    "patching_rect": [ 0.0, 0.0, 150.0, 70.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
+                    "presentation_rect": [ 0.0, 0.0, 150.0, 70.0 ]
                 }
             },
             {
@@ -36,7 +36,7 @@
                     "numoutlets": 0,
                     "patching_rect": [ 102.0, 182.0, 89.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 10.0, 35.0, 89.0, 20.0 ],
+                    "presentation_rect": [ 4.0, 22.0, 142.0, 20.0 ],
                     "text": "Channel to use"
                 }
             },
@@ -103,7 +103,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 196.0, 182.0, 100.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 95.0, 35.0, 100.0, 22.0 ]
+                    "presentation_rect": [ 4.0, 43.0, 142.0, 22.0 ]
                 }
             }
         ],

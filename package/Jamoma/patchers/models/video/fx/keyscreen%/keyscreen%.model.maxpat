@@ -298,7 +298,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
                                     "patching_rect": [ 20.0, 20.0, 300.0, 49.0 ],
-                                    "text": "j.parameter key/red @repetitions/filter 1 @type decimal @range 0. 1. @description \"red level of the chromakey\"",
+                                    "text": "j.parameter key/red @repetitions/filter 1 @type decimal @range 0. 1. @clipmode both @description \"red level of the chromakey\"",
                                     "varname": "key/red"
                                 }
                             },
@@ -324,7 +324,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
                                     "patching_rect": [ 336.0, 20.0, 300.0, 49.0 ],
-                                    "text": "j.parameter key/green @repetitions/filter 1 @type decimal @range 0. 1. @description \"green level of the chromakey\"",
+                                    "text": "j.parameter key/green @repetitions/filter 1 @type decimal @range 0. 1. @clipmode both @description \"green level of the chromakey\"",
                                     "varname": "key/green"
                                 }
                             },
@@ -350,7 +350,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
                                     "patching_rect": [ 652.0, 20.0, 300.0, 49.0 ],
-                                    "text": "j.parameter key/blue @repetitions/filter 1 @type decimal @range 0. 1. @description \"blue level of the chromakey\"",
+                                    "text": "j.parameter key/blue @repetitions/filter 1 @type decimal @range 0. 1. @clipmode both @description \"blue level of the chromakey\"",
                                     "varname": "key/blue"
                                 }
                             },

@@ -79,8 +79,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						224.5,
-						28.0,
+						26.0,
+						114.0,
 						50.0,
 						19.0
 					],
@@ -105,8 +105,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						204.5,
-						28.0,
+						4.0,
+						113.0,
 						20.0,
 						20.0
 					]
@@ -150,7 +150,7 @@
 					],
 					"patching_rect": [
 						780.0,
-						568.0,
+						608.0,
 						104.0,
 						22.0
 					],
@@ -181,7 +181,7 @@
 					],
 					"patching_rect": [
 						200.0,
-						534.0,
+						574.0,
 						599.0,
 						22.0
 					],
@@ -223,7 +223,7 @@
 					],
 					"patching_rect": [
 						200.0,
-						434.0,
+						474.0,
 						135.0,
 						22.0
 					],
@@ -232,34 +232,34 @@
 			},
 			{
 				"box": {
-					"annotation": "minkey of the chromakey",
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-25",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						406.0,
 						248.0,
 						35.0,
 						22.0
 					],
+					"varname": "minkey",
+					"annotation": "minkey of the chromakey",
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
 					"presentation": 1,
 					"presentation_rect": [
-						78.0,
-						67.0,
-						35.0,
-						19.0
+						4.0,
+						53.0,
+						144.0,
+						15.0
 					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "minkey"
+					"text": "minimum",
+					"range": [
+						0.0,
+						10.0
+					],
+					"defaultvalue": 0.0
 				}
 			},
 			{
@@ -281,8 +281,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						78.0,
-						109.0,
+						52.0,
+						92.0,
 						15.0,
 						15.0
 					],
@@ -291,170 +291,131 @@
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-27",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						316.0,
-						500.0,
+						540.0,
 						28.0,
 						22.0
 					],
+					"varname": "B",
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
 					"presentation": 1,
 					"presentation_rect": [
-						259.0,
-						78.0,
-						33.0,
-						19.0
+						152.0,
+						53.0,
+						144.0,
+						15.0
 					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "B"
+					"text": "blue",
+					"range": [
+						0.0,
+						1.0
+					],
+					"defaultvalue": 0.0,
+					"fgcolor": [
+						0.29,
+						0.5,
+						0.88,
+						0.45
+					],
+					"knobcolor": [
+						0.3,
+						0.54,
+						0.96,
+						1.0
+					]
 				}
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-28",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						258.0,
-						500.0,
+						540.0,
 						29.0,
 						22.0
 					],
+					"varname": "G",
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
 					"presentation": 1,
 					"presentation_rect": [
-						198.0,
-						78.0,
-						34.0,
-						19.0
+						152.0,
+						36.0,
+						144.0,
+						15.0
 					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "G"
+					"text": "green",
+					"range": [
+						0.0,
+						1.0
+					],
+					"defaultvalue": 0.0,
+					"fgcolor": [
+						0.29,
+						0.68,
+						0.33,
+						0.45
+					],
+					"knobcolor": [
+						0.24,
+						0.66,
+						0.3,
+						1.0
+					]
 				}
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-29",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						200.0,
-						500.0,
+						540.0,
 						29.0,
 						22.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						148.0,
-						78.0,
-						34.0,
-						19.0
-					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "R"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-30",
-					"maxclass": "comment",
+					"varname": "R",
+					"maxclass": "j.textslider",
 					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						291.0,
-						501.0,
-						17.0,
-						20.0
+					"numoutlets": 1,
+					"outlettype": [
+						""
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						243.0,
-						77.0,
-						17.0,
-						19.0
+						152.0,
+						19.0,
+						144.0,
+						15.0
 					],
-					"text": "B"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-31",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						232.0,
-						501.0,
-						18.0,
-						20.0
+					"text": "red",
+					"range": [
+						0.0,
+						1.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						182.0,
-						78.0,
-						18.0,
-						19.0
+					"defaultvalue": 0.0,
+					"fgcolor": [
+						0.85,
+						0.29,
+						0.29,
+						0.45
 					],
-					"text": "G"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-32",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						175.0,
-						501.0,
-						17.0,
-						20.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						129.0,
-						78.0,
-						17.0,
-						19.0
-					],
-					"text": "R"
+					"knobcolor": [
+						0.93,
+						0.33,
+						0.33,
+						1.0
+					]
 				}
 			},
 			{
@@ -474,8 +435,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						11.0,
-						108.0,
+						4.0,
+						90.0,
 						46.0,
 						19.0
 					],
@@ -484,141 +445,66 @@
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-34",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						540.0,
-						204.0,
-						67.0,
-						20.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						11.0,
-						88.0,
-						67.0,
-						19.0
-					],
-					"text": "Maximum :"
-				}
-			},
-			{
-				"box": {
-					"annotation": "maxkey of the chromakey",
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-35",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						540.0,
 						248.0,
 						35.0,
 						22.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						78.0,
-						87.0,
-						35.0,
-						19.0
-					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "maxkey"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-36",
-					"maxclass": "comment",
+					"varname": "maxkey",
+					"annotation": "maxkey of the chromakey",
+					"maxclass": "j.textslider",
 					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						406.0,
-						204.0,
-						64.0,
-						20.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						11.0,
-						68.0,
-						64.0,
-						19.0
-					],
-					"text": "Minimum :"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-37",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						291.0,
-						204.0,
-						43.0,
-						20.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						11.0,
-						48.0,
-						43.0,
-						19.0
-					],
-					"text": "Fade :"
-				}
-			},
-			{
-				"box": {
-					"annotation": "fade of the chromakey",
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"id": "obj-38",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
+					"numoutlets": 1,
 					"outlettype": [
-						"float",
-						"bang"
+						""
 					],
-					"parameter_enable": 0,
+					"presentation": 1,
+					"presentation_rect": [
+						4.0,
+						70.0,
+						144.0,
+						15.0
+					],
+					"text": "maximum",
+					"range": [
+						0.0,
+						10.0
+					],
+					"defaultvalue": 1.0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-38",
 					"patching_rect": [
 						291.0,
 						248.0,
 						35.0,
 						22.0
 					],
+					"varname": "fade",
+					"annotation": "fade of the chromakey",
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
 					"presentation": 1,
 					"presentation_rect": [
-						78.0,
-						47.0,
-						35.0,
-						19.0
+						4.0,
+						36.0,
+						144.0,
+						15.0
 					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "fade"
+					"text": "fade",
+					"range": [
+						0.0,
+						10.0
+					],
+					"defaultvalue": 0.1
 				}
 			},
 			{
@@ -737,37 +623,12 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						131.0,
-						99.0,
-						161.0,
-						33.0
+						152.0,
+						72.0,
+						144.0,
+						62.0
 					],
 					"varname": "color"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-50",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						150.0,
-						204.0,
-						69.0,
-						20.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						11.0,
-						28.0,
-						69.0,
-						19.0
-					],
-					"text": "Tolerance :"
 				}
 			},
 			{
@@ -851,34 +712,34 @@
 			},
 			{
 				"box": {
-					"annotation": "Tolerance of the chromakey",
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-62",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						150.0,
 						248.0,
 						35.0,
 						22.0
 					],
+					"varname": "tol",
+					"annotation": "Tolerance of the chromakey",
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
 					"presentation": 1,
 					"presentation_rect": [
-						78.0,
-						27.0,
-						35.0,
-						19.0
+						4.0,
+						19.0,
+						144.0,
+						15.0
 					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "tol"
+					"text": "tolerance",
+					"range": [
+						0.0,
+						1.0
+					],
+					"defaultvalue": 0.4
 				}
 			},
 			{
@@ -898,10 +759,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						130.0,
-						29.0,
-						57.0,
-						42.0
+						84.0,
+						90.0,
+						60.0,
+						45.0
 					]
 				}
 			},
@@ -918,14 +779,14 @@
 					],
 					"patching_rect": [
 						20.0,
-						506.0,
+						546.0,
 						56.0,
 						48.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						130.0,
-						28.0,
+						84.0,
+						90.0,
 						60.0,
 						45.0
 					],
@@ -944,11 +805,378 @@
 					],
 					"patching_rect": [
 						20.0,
-						462.0,
+						502.0,
 						139.5,
 						22.0
 					],
 					"text": "jit.matrix @adapt 1"
+				}
+			},
+			{
+				"box": {
+					"id": "sub-to_swatch",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 2,
+					"patching_rect": [
+						244.0,
+						356.0,
+						94.0,
+						19.0
+					],
+					"text": "p to_swatch",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"patcher": {
+						"fileversion": 1,
+						"appversion": {
+							"major": 9,
+							"minor": 2,
+							"revision": 2,
+							"architecture": "x64",
+							"modernui": 1
+						},
+						"classnamespace": "box",
+						"rect": [
+							200.0,
+							200.0,
+							360.0,
+							310.0
+						],
+						"gridsize": [
+							5.0,
+							5.0
+						],
+						"boxes": [
+							{
+								"box": {
+									"id": "in",
+									"maxclass": "inlet",
+									"numinlets": 0,
+									"numoutlets": 1,
+									"patching_rect": [
+										20.0,
+										20.0,
+										30.0,
+										30.0
+									],
+									"comment": "set <red> <green> <blue>",
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "in2",
+									"maxclass": "inlet",
+									"numinlets": 0,
+									"numoutlets": 1,
+									"patching_rect": [
+										170.0,
+										20.0,
+										30.0,
+										30.0
+									],
+									"comment": "colour from the sliders",
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "pre",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"patching_rect": [
+										170.0,
+										70.0,
+										70.0,
+										19.0
+									],
+									"text": "prepend set",
+									"fontname": "Arial",
+									"fontsize": 12.0,
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "trig",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 4,
+									"patching_rect": [
+										20.0,
+										110.0,
+										300.0,
+										19.0
+									],
+									"text": "t b b l b",
+									"fontname": "Arial",
+									"fontsize": 12.0,
+									"outlettype": [
+										"",
+										"",
+										"",
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "open",
+									"maxclass": "message",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"patching_rect": [
+										20.0,
+										160.0,
+										30.0,
+										19.0
+									],
+									"text": "1",
+									"fontname": "Arial",
+									"fontsize": 12.0,
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "sat",
+									"maxclass": "message",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"patching_rect": [
+										113.7,
+										160.0,
+										80.0,
+										19.0
+									],
+									"text": "saturation 1.",
+									"fontname": "Arial",
+									"fontsize": 12.0,
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "close",
+									"maxclass": "message",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"patching_rect": [
+										301.0,
+										160.0,
+										30.0,
+										19.0
+									],
+									"text": "0",
+									"fontname": "Arial",
+									"fontsize": 12.0,
+									"outlettype": [
+										""
+									]
+								}
+							},
+							{
+								"box": {
+									"id": "outg",
+									"maxclass": "outlet",
+									"numinlets": 1,
+									"numoutlets": 0,
+									"patching_rect": [
+										20.0,
+										230.0,
+										30.0,
+										30.0
+									],
+									"comment": "gate on the output of the swatch"
+								}
+							},
+							{
+								"box": {
+									"id": "outs",
+									"maxclass": "outlet",
+									"numinlets": 1,
+									"numoutlets": 0,
+									"patching_rect": [
+										207.3,
+										230.0,
+										30.0,
+										30.0
+									],
+									"comment": "to the swatch"
+								}
+							}
+						],
+						"lines": [
+							{
+								"patchline": {
+									"source": [
+										"in",
+										0
+									],
+									"destination": [
+										"trig",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"in2",
+										0
+									],
+									"destination": [
+										"pre",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"pre",
+										0
+									],
+									"destination": [
+										"trig",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"trig",
+										3
+									],
+									"destination": [
+										"close",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"trig",
+										2
+									],
+									"destination": [
+										"outs",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"trig",
+										1
+									],
+									"destination": [
+										"sat",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"trig",
+										0
+									],
+									"destination": [
+										"open",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"open",
+										0
+									],
+									"destination": [
+										"outg",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"close",
+										0
+									],
+									"destination": [
+										"outg",
+										0
+									],
+									"midpoints": [
+										310.5,
+										200.0,
+										29.5,
+										200.0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"sat",
+										0
+									],
+									"destination": [
+										"outs",
+										0
+									],
+									"midpoints": [
+										123.2,
+										215.0,
+										216.8,
+										215.0
+									]
+								}
+							}
+						]
+					},
+					"outlettype": [
+						"",
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-gate",
+					"maxclass": "newobj",
+					"numinlets": 2,
+					"numoutlets": 1,
+					"patching_rect": [
+						200.0,
+						420.0,
+						64.0,
+						19.0
+					],
+					"text": "gate 1 1",
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"outlettype": [
+						""
+					]
 				}
 			}
 		],
@@ -981,13 +1209,13 @@
 					],
 					"midpoints": [
 						325.5,
-						606.0,
+						646.0,
 						908.0,
-						606.0,
+						646.0,
 						908.0,
-						494.0,
+						534.0,
 						325.5,
-						494.0
+						534.0
 					]
 				}
 			},
@@ -1005,13 +1233,13 @@
 					],
 					"midpoints": [
 						267.5,
-						616.0,
+						656.0,
 						920.0,
-						616.0,
+						656.0,
 						920.0,
-						486.0,
+						526.0,
 						267.5,
-						486.0
+						526.0
 					]
 				}
 			},
@@ -1029,13 +1257,13 @@
 					],
 					"midpoints": [
 						209.5,
-						626.0,
+						666.0,
 						932.0,
-						626.0,
+						666.0,
 						932.0,
-						478.0,
+						518.0,
 						209.5,
-						478.0
+						518.0
 					]
 				}
 			},
@@ -1306,20 +1534,6 @@
 			{
 				"patchline": {
 					"destination": [
-						"obj-23",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-47",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
 						"obj-47",
 						0
 					],
@@ -1345,37 +1559,13 @@
 					],
 					"midpoints": [
 						789.5,
-						598.0,
+						638.0,
 						896.0,
-						598.0,
+						638.0,
 						896.0,
-						524.0,
+						564.0,
 						789.5,
-						524.0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-47",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-5",
-						1
-					],
-					"midpoints": [
-						817.8333333333334,
-						594.0,
-						944.0,
-						594.0,
-						944.0,
-						378.0,
-						209.5,
-						378.0
+						564.0
 					]
 				}
 			},
@@ -1465,6 +1655,86 @@
 					],
 					"destination": [
 						"obj-4",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-5",
+						1
+					],
+					"destination": [
+						"sub-to_swatch",
+						1
+					],
+					"midpoints": [
+						817.8333333333334,
+						646.0,
+						915.0,
+						646.0,
+						915.0,
+						348.0,
+						328.5,
+						348.0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"sub-to_swatch",
+						0
+					],
+					"destination": [
+						"obj-gate",
+						0
+					],
+					"midpoints": [
+						253.5,
+						382.0,
+						240.0,
+						382.0,
+						240.0,
+						414.0,
+						209.5,
+						414.0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"sub-to_swatch",
+						1
+					],
+					"destination": [
+						"obj-47",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-47",
+						0
+					],
+					"destination": [
+						"obj-gate",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-gate",
+						0
+					],
+					"destination": [
+						"obj-23",
 						0
 					]
 				}

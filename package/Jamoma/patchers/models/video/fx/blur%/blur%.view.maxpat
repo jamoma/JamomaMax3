@@ -48,14 +48,14 @@
 					"patching_rect": [
 						0.0,
 						0.0,
-						300.0,
+						150.0,
 						70.0
 					],
 					"presentation": 1,
 					"presentation_rect": [
 						0.0,
 						0.0,
-						300.0,
+						150.0,
 						70.0
 					],
 					"text": "/noModelAddress",
@@ -88,173 +88,96 @@
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-5",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						458.0,
-						95.0,
-						40.0,
-						19.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						104.0,
-						23.0,
-						37.0,
-						19.0
-					],
-					"text": "ripple"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-6",
-					"maxclass": "flonum",
-					"minimum": 0.0,
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						415.0,
 						94.0,
 						35.0,
 						19.0
 					],
+					"varname": "Ripple",
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
 					"presentation": 1,
 					"presentation_rect": [
-						138.0,
-						23.0,
-						35.0,
-						19.0
+						4.0,
+						53.0,
+						142.0,
+						15.0
 					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "Ripple"
+					"text": "ripple",
+					"range": [
+						-1.0,
+						1.0
+					],
+					"defaultvalue": 0.0,
+					"fromzero": 1
 				}
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-17",
-					"maxclass": "flonum",
-					"minimum": 0.0,
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						215.0,
 						94.0,
 						35.0,
 						19.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						51.0,
-						23.0,
-						35.0,
-						19.0
-					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "Center"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-18",
-					"maxclass": "comment",
+					"varname": "Center",
+					"maxclass": "j.textslider",
 					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						258.0,
-						95.0,
-						42.0,
-						19.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						14.0,
-						23.0,
-						40.0,
-						19.0
-					],
-					"text": "center"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"id": "obj-19",
-					"maxclass": "flonum",
-					"minimum": 0.0,
-					"numinlets": 1,
-					"numoutlets": 2,
+					"numoutlets": 1,
 					"outlettype": [
-						"float",
-						"bang"
+						""
 					],
-					"parameter_enable": 0,
+					"presentation": 1,
+					"presentation_rect": [
+						4.0,
+						19.0,
+						142.0,
+						15.0
+					],
+					"text": "center",
+					"range": [
+						0.0,
+						1.0
+					],
+					"defaultvalue": 1.0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-19",
 					"patching_rect": [
 						615.0,
 						94.0,
 						35.0,
 						19.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						51.0,
-						44.0,
-						35.0,
-						19.0
-					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "Ring"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-20",
-					"maxclass": "comment",
+					"varname": "Ring",
+					"maxclass": "j.textslider",
 					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						658.0,
-						95.0,
-						30.0,
-						19.0
+					"numoutlets": 1,
+					"outlettype": [
+						""
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						14.0,
-						46.0,
-						28.0,
-						19.0
+						4.0,
+						36.0,
+						142.0,
+						15.0
 					],
-					"text": "ring"
+					"text": "ring",
+					"range": [
+						0.0,
+						1.0
+					],
+					"defaultvalue": 0.0
 				}
 			},
 			{

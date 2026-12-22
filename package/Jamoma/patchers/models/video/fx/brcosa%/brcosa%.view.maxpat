@@ -103,8 +103,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						109.0,
-						42.0,
+						190.0,
+						35.0,
 						79.0,
 						19.0
 					],
@@ -129,8 +129,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						185.0,
-						43.0,
+						272.0,
+						36.0,
 						17.0,
 						17.0
 					]
@@ -162,171 +162,95 @@
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-17",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						431.0,
 						178.0,
 						35.0,
 						22.0
 					],
+					"varname": "saturation",
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
 					"presentation": 1,
 					"presentation_rect": [
-						71.0,
-						43.0,
-						35.0,
-						19.0
+						4.0,
+						53.0,
+						180.0,
+						15.0
 					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "saturation"
+					"text": "saturation",
+					"range": [
+						0.0,
+						4.0
+					],
+					"defaultvalue": 1.0
 				}
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-18",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						297.0,
 						178.0,
 						35.0,
 						22.0
 					],
+					"varname": "contrast",
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
 					"presentation": 1,
 					"presentation_rect": [
-						167.0,
-						23.0,
-						35.0,
-						19.0
+						4.0,
+						36.0,
+						180.0,
+						15.0
 					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "contrast"
+					"text": "contrast",
+					"range": [
+						0.0,
+						4.0
+					],
+					"defaultvalue": 1.0
 				}
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-19",
-					"maxclass": "flonum",
-					"minimum": 0.0,
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						150.0,
 						178.0,
 						35.0,
 						22.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						71.0,
-						23.0,
-						35.0,
-						19.0
-					],
-					"triangle": 0,
-					"triscale": 0.9,
-					"varname": "brightness"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-20",
-					"maxclass": "comment",
+					"varname": "brightness",
+					"maxclass": "j.textslider",
 					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						431.0,
-						134.0,
-						61.0,
-						20.0
+					"numoutlets": 1,
+					"outlettype": [
+						""
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						9.0,
-						42.0,
-						61.0,
-						19.0
+						4.0,
+						19.0,
+						180.0,
+						15.0
 					],
-					"text": "saturation"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-21",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						297.0,
-						134.0,
-						51.0,
-						20.0
+					"text": "brightness",
+					"range": [
+						0.0,
+						4.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						109.0,
-						24.0,
-						51.0,
-						19.0
-					],
-					"text": "contrast"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-22",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						150.0,
-						134.0,
-						64.0,
-						20.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						8.0,
-						24.0,
-						64.0,
-						19.0
-					],
-					"text": "brightness"
+					"defaultvalue": 1.0
 				}
 			},
 			{

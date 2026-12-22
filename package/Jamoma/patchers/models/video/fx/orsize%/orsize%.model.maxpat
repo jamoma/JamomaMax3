@@ -836,7 +836,7 @@
 										230.0,
 										62.0
 									],
-									"text": "j.parameter angle @type integer @ramp/drive max @repetitions/filter 1 @range 0 90 @clipmode none @description \"Rotate image - in degrees\"",
+									"text": "j.parameter angle @type decimal @ramp/drive max @repetitions/filter 1 @range 0. 360. @clipmode none @description \"Rotate image - in degrees\"",
 									"varname": "angle[1]"
 								}
 							},

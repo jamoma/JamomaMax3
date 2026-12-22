@@ -49,7 +49,7 @@
 					"presentation_rect": [
 						0.0,
 						0.0,
-						300.0,
+						150.0,
 						70.0
 					],
 					"text": "/noModelAddress",
@@ -57,119 +57,71 @@
 					"patching_rect": [
 						0.0,
 						0.0,
-						300.0,
+						150.0,
 						70.0
 					]
 				}
 			},
 			{
 				"box": {
-					"annotation": "The slide up factor - meaning how quickly (in frames) colors move from dark up to bright",
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-11",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						215.0,
 						94.0,
 						50.0,
 						20.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						80.0,
-						23.0,
-						50.0,
-						20.0
-					],
-					"triangle": 0
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-12",
-					"maxclass": "comment",
+					"annotation": "The slide up factor - meaning how quickly (in frames) colors move from dark up to bright",
+					"maxclass": "j.textslider",
 					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						273.0,
-						95.0,
-						50.0,
-						19.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						14.0,
-						23.0,
-						50.0,
-						19.0
-					],
-					"text": "slide up"
-				}
-			},
-			{
-				"box": {
-					"annotation": "The slide down factor - meaning how quickly (in frames) colors move from bright to dark",
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"id": "obj-13",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
+					"numoutlets": 1,
 					"outlettype": [
-						"float",
-						"bang"
+						""
 					],
-					"parameter_enable": 0,
+					"presentation": 1,
+					"presentation_rect": [
+						4.0,
+						25.0,
+						142.0,
+						17.0
+					],
+					"text": "slide up",
+					"range": [
+						1.0,
+						100.0
+					],
+					"defaultvalue": 1.0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-13",
 					"patching_rect": [
 						415.0,
 						94.0,
 						50.0,
 						20.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						80.0,
-						44.0,
-						50.0,
-						20.0
-					],
-					"triangle": 0
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-14",
-					"maxclass": "comment",
+					"annotation": "The slide down factor - meaning how quickly (in frames) colors move from bright to dark",
+					"maxclass": "j.textslider",
 					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						473.0,
-						95.0,
-						65.0,
-						19.0
+					"numoutlets": 1,
+					"outlettype": [
+						""
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						14.0,
-						44.0,
-						65.0,
-						19.0
+						4.0,
+						46.0,
+						142.0,
+						17.0
 					],
-					"text": "slide down"
+					"text": "slide down",
+					"range": [
+						1.0,
+						100.0
+					],
+					"defaultvalue": 1.0
 				}
 			},
 			{

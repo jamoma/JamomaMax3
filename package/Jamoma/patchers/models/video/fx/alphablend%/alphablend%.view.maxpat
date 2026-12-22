@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 2,
+            "revision": 3,
             "architecture": "x64",
             "modernui": 1
         },
@@ -15,15 +15,15 @@
         "boxes": [
             {
                 "box": {
-                    "id": "obj-16",
                     "background": 1,
+                    "id": "obj-16",
                     "maxclass": "j.ui",
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
+                    "presentation_rect": [ 0.0, 0.0, 150.0, 70.0 ]
                 }
             },
             {
@@ -36,7 +36,7 @@
                     "numoutlets": 0,
                     "patching_rect": [ 150.0, 178.0, 109.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 15.0, 30.0, 109.0, 20.0 ],
+                    "presentation_rect": [ 16.0, 21.0, 109.0, 20.0 ],
                     "text": "Alpha blend mode:"
                 }
             },
@@ -55,7 +55,7 @@
                     "parameter_enable": 0,
                     "patching_rect": [ 267.0, 178.0, 87.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 120.0, 30.0, 87.0, 22.0 ]
+                    "presentation_rect": [ 27.0, 43.0, 87.0, 22.0 ]
                 }
             },
             {

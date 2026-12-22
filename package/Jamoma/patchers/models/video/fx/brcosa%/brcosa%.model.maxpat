@@ -380,7 +380,7 @@
 										300.0,
 										36.0
 									],
-									"text": "j.parameter brightness @type decimal @ramp/drive max @repetitions/filter 1 @range 0 @default 1",
+									"text": "j.parameter brightness @type decimal @ramp/drive max @repetitions/filter 1 @range 0. 4. @clipmode none @default 1 @description \"Brightness of image - 1 is default\"",
 									"varname": "brightness[1]",
 									"linecount": 2
 								}

@@ -125,13 +125,13 @@
 					"patching_rect": [
 						25.0,
 						343.0,
-						300.0,
+						150.0,
 						70.0
 					],
 					"presentation_rect": [
 						0.0,
 						0.0,
-						300.0,
+						150.0,
 						70.0
 					],
 					"varname": "blurhelp"

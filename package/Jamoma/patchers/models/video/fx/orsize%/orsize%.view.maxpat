@@ -99,61 +99,64 @@
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-4",
-					"maxclass": "flonum",
-					"minimum": 0.0,
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						275.0,
 						325.0,
 						35.0,
 						19.0
 					],
+					"varname": "zoom[2]",
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
 					"presentation": 1,
 					"presentation_rect": [
-						111.0,
-						43.0,
-						45.0,
-						19.0
+						4.0,
+						70.0,
+						144.0,
+						15.0
 					],
-					"triscale": 0.9,
-					"varname": "zoom[2]"
+					"text": "zoom y",
+					"range": [
+						0.0,
+						10.0
+					],
+					"defaultvalue": 1.0
 				}
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-3",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						605.0,
 						325.0,
 						50.0,
 						19.0
 					],
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
 					"presentation": 1,
 					"presentation_rect": [
-						111.0,
-						23.0,
-						45.0,
-						19.0
-					]
+						4.0,
+						36.0,
+						144.0,
+						15.0
+					],
+					"text": "offset y",
+					"range": [
+						-1.0,
+						1.0
+					],
+					"defaultvalue": 0.0,
+					"fromzero": 1
 				}
 			},
 			{
@@ -203,9 +206,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						138.0,
-						83.0,
-						74.0,
+						150.0,
+						81.0,
+						76.0,
 						19.0
 					],
 					"text": "Bound mode"
@@ -228,8 +231,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						163.0,
-						23.0,
+						162.0,
+						21.0,
 						80.0,
 						19.0
 					],
@@ -292,9 +295,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						213.0,
-						83.0,
-						75.0,
+						227.0,
+						81.0,
+						69.0,
 						19.0
 					]
 				}
@@ -316,8 +319,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						163.0,
-						43.0,
+						162.0,
+						40.0,
 						80.0,
 						19.0
 					],
@@ -326,30 +329,33 @@
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-7",
-					"maxclass": "flonum",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						545.0,
 						325.0,
 						50.0,
 						19.0
 					],
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
 					"presentation": 1,
 					"presentation_rect": [
-						63.0,
-						23.0,
-						45.0,
-						19.0
-					]
+						4.0,
+						19.0,
+						144.0,
+						15.0
+					],
+					"text": "offset x",
+					"range": [
+						-1.0,
+						1.0
+					],
+					"defaultvalue": 0.0,
+					"fromzero": 1
 				}
 			},
 			{
@@ -402,57 +408,33 @@
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-16",
-					"maxclass": "number",
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"int",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						215.0,
 						129.0,
 						30.0,
 						19.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						63.0,
-						63.0,
-						45.0,
-						19.0
-					],
-					"triscale": 0.9,
-					"varname": "angle"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-17",
-					"maxclass": "comment",
+					"varname": "angle",
+					"maxclass": "j.textslider",
 					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						253.0,
-						130.0,
-						38.0,
-						19.0
+					"numoutlets": 1,
+					"outlettype": [
+						""
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						3.0,
-						63.0,
-						38.0,
-						19.0
+						4.0,
+						87.0,
+						144.0,
+						15.0
 					],
-					"text": "Angle"
+					"text": "angle",
+					"range": [
+						0.0,
+						360.0
+					],
+					"defaultvalue": 0.0
 				}
 			},
 			{
@@ -473,10 +455,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						245.0,
-						63.0,
-						20.0,
-						20.0
+						270.0,
+						59.0,
+						17.0,
+						17.0
 					]
 				}
 			},
@@ -497,8 +479,8 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						163.0,
-						63.0,
+						162.0,
+						59.0,
 						80.0,
 						19.0
 					],
@@ -523,10 +505,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						245.0,
-						43.0,
-						20.0,
-						20.0
+						270.0,
+						40.0,
+						17.0,
+						17.0
 					]
 				}
 			},
@@ -548,10 +530,10 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						245.0,
-						23.0,
-						20.0,
-						20.0
+						270.0,
+						21.0,
+						17.0,
+						17.0
 					]
 				}
 			},
@@ -605,83 +587,33 @@
 			},
 			{
 				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
 					"id": "obj-30",
-					"maxclass": "flonum",
-					"minimum": 0.0,
-					"numinlets": 1,
-					"numoutlets": 2,
-					"outlettype": [
-						"float",
-						"bang"
-					],
-					"parameter_enable": 0,
 					"patching_rect": [
 						215.0,
 						325.0,
 						35.0,
 						19.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						63.0,
-						43.0,
-						45.0,
-						19.0
-					],
-					"triscale": 0.9,
-					"varname": "zoom"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-31",
-					"maxclass": "comment",
+					"varname": "zoom",
+					"maxclass": "j.textslider",
 					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						545.0,
-						297.0,
-						65.0,
-						19.0
+					"numoutlets": 1,
+					"outlettype": [
+						""
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						3.0,
-						23.0,
-						65.0,
-						19.0
+						4.0,
+						53.0,
+						144.0,
+						15.0
 					],
-					"text": "Offset (xy)"
-				}
-			},
-			{
-				"box": {
-					"fontname": "Arial",
-					"fontsize": 12.0,
-					"frgb": 0.0,
-					"id": "obj-32",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						215.0,
-						297.0,
-						63.0,
-						19.0
+					"text": "zoom x",
+					"range": [
+						0.0,
+						10.0
 					],
-					"presentation": 1,
-					"presentation_rect": [
-						3.0,
-						43.0,
-						63.0,
-						19.0
-					],
-					"text": "Zoom (xy)"
+					"defaultvalue": 1.0
 				}
 			},
 			{

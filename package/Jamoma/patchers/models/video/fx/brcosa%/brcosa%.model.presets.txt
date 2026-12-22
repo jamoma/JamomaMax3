@@ -8,24 +8,6 @@ saturation 1
 monochrome 0
 
 
-- preset "top"
-# "edit a comment"
-brightness 10.000000
-data/bypass 0
-contrast 0.000000
-monochrome 1
-saturation 0.000000
-
-
-- preset "contrast"
-# "edit a comment"
-brightness 135.000000
-data/bypass 0
-contrast 2.000000
-monochrome 1
-saturation 1.000000
-
-
 - preset "neutral"
 brightness 1
 contrast 1

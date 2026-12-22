@@ -4,6 +4,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
+- The views of the video effects use sliders for their numbers; `blur%`, `mblur%` and `rgb2gray%` are half as wide. `brightness` of `brcosa%` has a range (0 to 4), `angle` of `orsize%` covers a full turn, and the key settings of `chromakey%` and the key colour of `keyscreen%` are clipped to what they accept.
 - New `j.video_size`: the largest width and the largest height of up to three pictures, sent as `dim w h` only when it changes. `xfade%`, `alphablend%`, `chromakey%` and `keyscreen%` use it, so their output has the size of the largest of their inputs (before, the size of the first).
 - Fixed: `j.in` and `j.out` stayed registered under the name a model had before it took the name given to it as an argument.
 - New model `texture2matrix%`: reads a texture back as a Jitter matrix, at its own size or another, synchronously or without waiting for the GPU.

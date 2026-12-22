@@ -3,9 +3,9 @@
 - preset "default"
 # "edit a comment"
 data/bypass 0
-center 0.000000
-ring 22.000000
-ripple 11.000000
+center 1
+ring 0.25
+ripple 0
 
 
 - preset "off"
@@ -36,12 +36,6 @@ ripple 1
 center 0
 ring 1
 ripple 0
-
-
-- preset "ghost"
-center 1
-ring 0.01
-ripple 10
 
 
 - preset "ringing"

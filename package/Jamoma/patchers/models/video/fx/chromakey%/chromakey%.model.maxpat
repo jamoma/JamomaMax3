@@ -410,7 +410,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
                                     "patching_rect": [ 20.0, 20.0, 300.0, 49.0 ],
-                                    "text": "j.parameter key/min @repetitions/filter 1 @type decimal @range 0. 10. @description \"minkey of the chromakey\"",
+                                    "text": "j.parameter key/min @repetitions/filter 1 @type decimal @range 0. 10. @clipmode low @description \"minkey of the chromakey\"",
                                     "varname": "minkey[1]"
                                 }
                             },
@@ -436,7 +436,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
                                     "patching_rect": [ 336.0, 20.0, 300.0, 49.0 ],
-                                    "text": "j.parameter key/max @repetitions/filter 1 @type decimal @range 0. 10. @description \"maxkey of the chromakey\"",
+                                    "text": "j.parameter key/max @repetitions/filter 1 @type decimal @range 0. 10. @clipmode low @description \"maxkey of the chromakey\"",
                                     "varname": "maxkey[1]"
                                 }
                             },
@@ -525,7 +525,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
                                     "patching_rect": [ 20.0, 20.0, 300.0, 49.0 ],
-                                    "text": "j.parameter tolerance @repetitions/filter 1 @type decimal @range 0. 1. @description \"Tolerance of the chromakey\"",
+                                    "text": "j.parameter tolerance @repetitions/filter 1 @type decimal @range 0. 1. @clipmode low @description \"Tolerance of the chromakey\"",
                                     "varname": "tolerance"
                                 }
                             },
@@ -551,7 +551,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
                                     "patching_rect": [ 336.0, 20.0, 300.0, 49.0 ],
-                                    "text": "j.parameter fade @repetitions/filter 1 @type decimal @range 0. 10. @description \"fade of the chromakey\"",
+                                    "text": "j.parameter fade @repetitions/filter 1 @type decimal @range 0. 10. @clipmode low @description \"fade of the chromakey\"",
                                     "varname": "fade[1]"
                                 }
                             },
