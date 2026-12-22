@@ -28,7 +28,6 @@
             },
             {
                 "box": {
-                    "clickjump": 0,
                     "id": "obj-9",
                     "maxclass": "j.textslider",
                     "numinlets": 1,

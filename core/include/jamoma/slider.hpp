@@ -3,7 +3,7 @@
 
 /**
  * @file slider.hpp
- * @brief The arithmetic of `j.textslider`: where the bar ends, what a click and a drag give, and the text that shows the value.
+ * @brief The arithmetic of `j.textslider`: where the bar ends, what a drag and typing give, and the text that shows the value.
  *
  * The rules are those of the old object (docs/inventory/j.textslider.md). A range whose ends are equal, reversed ends and numbers that are not
  * finite never divide by zero or give anything that is not finite.
@@ -11,6 +11,7 @@
 
 #pragma once
 
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -24,13 +25,6 @@ namespace jamoma {
  * @return 0 at the low end to 1 at the high end, limited to that; 0.5 if the ends are equal.
  */
 JAMOMA_API double slider_normalised(double value, double low, double high);
-
-/**
- * @brief The value a click picks (`clickjump`).
- * @param x The position in the box, in pixels from the left. @param width The width of the box. @param low The low end. @param high The high end.
- * @return The value under the pointer, limited to the range (the low end if the numbers make no sense).
- */
-JAMOMA_API double slider_value_at(double x, double width, double low, double high);
 
 /**
  * @brief The value after a drag: the pointer moved, the value moves by a part of the range.
@@ -83,5 +77,57 @@ struct SliderLayout {
  * @return The places.
  */
 JAMOMA_API SliderLayout slider_layout(double width, double text_width, double value_width, bool show_value, bool pointing);
+
+/**
+ * @brief The keyboard of a slider and the number being typed into it. A slider takes keys only between focus() and release(). Then typing a
+ * digit, a minus sign or a point opens the entry; it is closed by taking the number (commit) or by giving it up (cancel). The decimal
+ * separator is the point, as in Max.
+ */
+class JAMOMA_API SliderEntry {
+public:
+    /** @return Whether the slider takes keys. */
+    bool focused() const { return focused_; }
+
+    /** @brief The slider takes keys from now on. */
+    void focus() { focused_ = true; }
+
+    /** @brief The slider takes no more keys; what was typed and not committed is forgotten. */
+    void release();
+
+    /** @brief Escape: cancels the typing, or releases the slider if nothing is being typed. @return Whether the key was for the slider. */
+    bool escape();
+
+    /** @return Whether a number is being typed. */
+    bool active() const { return active_; }
+
+    /** @return What has been typed so far. */
+    const std::string& text() const { return text_; }
+
+    /**
+     * @brief Takes a typed character.
+     * @param character Its code.
+     * @return Whether the entry took it: a digit, a minus sign or a point opens the entry, and while it is open every printable character is
+     * taken, though one that would not keep the text a number is not added.
+     */
+    bool type(long character);
+
+    /** @brief Removes the last character. @return Whether the entry is open (the key was for it). */
+    bool erase();
+
+    /** @brief Closes the entry and forgets what was typed. */
+    void cancel();
+
+    /**
+     * @brief Closes the entry.
+     * @param low One end of the range. @param high The other end.
+     * @return The number typed, limited to the range; nothing if the entry was closed or did not hold a number.
+     */
+    std::optional<double> commit(double low, double high);
+
+private:
+    bool focused_ = false; /**< Whether the slider takes keys. */
+    bool active_ = false;  /**< Whether a number is being typed. */
+    std::string text_;    /**< What has been typed. */
+};
 
 } // namespace jamoma

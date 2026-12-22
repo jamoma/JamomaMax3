@@ -84,7 +84,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "mask horizontal",
 					"range": [
@@ -141,7 +140,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "tint blue",
 					"range": [
@@ -209,7 +207,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "mask vertical",
 					"range": [
@@ -242,7 +239,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "mask diagonal",
 					"range": [
@@ -323,7 +319,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "tint red",
 					"range": [
@@ -367,7 +362,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "tint green",
 					"range": [

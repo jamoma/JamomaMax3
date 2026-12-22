@@ -127,6 +127,12 @@ Differences from the old behaviour, on top of the lists above. The old suite has
 
 - **Colours:** the old object had fixed light colours (a grey track, a near-white bar, black text). The new defaults follow the colour theme of Max (see `CHANGELOG.md`); where a theme gives no colour, the defaults are a dark set. A patcher that saved the old colours keeps them as chosen colours. A colour set to exactly the new default value counts as the default and follows the theme.
 - The pointer stays visible while dragging and is not put back at the knob on release.
+- **A click no longer moves the value** (22 December 2026): `clickjump` is gone, so that an accidental click during a performance cannot make, for
+  instance, a gain jump. A drag starts from the current value. A patcher that saved `clickjump` opens as before and ignores it.
+- **Typed values** are new: click the slider, type a number (digits, minus, point) and press Return or Tab, or click elsewhere. The number is
+  limited to `range`; Escape cancels. Return or Tab also releases the slider: it takes no more keys until it is clicked again (so does Escape when nothing is typed).
+  While the slider has the keyboard it has a frame in `knobcolor`, and its value is highlighted until something is
+  typed.
 - **Text and value** (29 November 2026): both are shown, the text left and the value right, each 10 pixels from the edge and centred from top to bottom. When they do not fit with 8 pixels between them, the text is shown, and the value in its place while the mouse is over the slider or drags it. `showvalue 0` hides the value (before, it kept the value from replacing the text).
 - **`textpos` is gone:** it placed the text by hand. A patcher that saved it opens as before and ignores it; the message `textpos` is not understood.
 - **Font:** the new attribute `fontsize` sets the size of the Arial text, 12 by default (before, always 10); a new slider is 22 pixels high. The patcher's default font and the Format palette do not set it (Max's own font attributes would take `textcolor` away).

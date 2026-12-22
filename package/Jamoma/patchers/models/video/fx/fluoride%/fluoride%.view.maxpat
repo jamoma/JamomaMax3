@@ -124,7 +124,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "glow blue",
 					"range": [
@@ -168,7 +167,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "glow green",
 					"range": [
@@ -212,7 +210,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "glow red",
 					"range": [
@@ -340,7 +337,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "luminance",
 					"range": [
@@ -420,7 +416,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "tolerance",
 					"range": [

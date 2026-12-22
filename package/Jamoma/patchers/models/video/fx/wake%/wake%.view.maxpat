@@ -166,7 +166,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "bleed",
 					"range": [
@@ -198,7 +197,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "gain",
 					"range": [
@@ -278,7 +276,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "feedforward",
 					"range": [
@@ -310,7 +307,6 @@
 						144.0,
 						15.0
 					],
-					"clickjump": 0,
 					"fontsize": 10.0,
 					"text": "feedback",
 					"range": [

@@ -81,6 +81,12 @@ double contrast_ratio(const Rgba& one, const Rgba& other)
     return (std::max(a, b) + 0.05) / (std::min(a, b) + 0.05);
 }
 
+Rgba ink_on(const Rgba& behind)
+{
+    const Rgba black{0.0, 0.0, 0.0, 1.0}, white{1.0, 1.0, 1.0, 1.0};
+    return contrast_ratio(black, behind) >= contrast_ratio(white, behind) ? black : white;
+}
+
 SliderColours readable_colours(const SliderColours& wanted, const Adjustable& adjustable)
 {
     SliderColours out = wanted;

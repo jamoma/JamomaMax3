@@ -267,3 +267,16 @@ TEST_CASE("slider_colours_of_the_user_are_not_changed_on_a_patcher", "[colours]"
     CHECK(c.text == mine.text);
     CHECK(c.knob == mine.knob);
 }
+
+TEST_CASE("colours_ink_on_a_highlight_is_the_better_of_black_and_white", "[colours]")
+{
+    const jamoma::Rgba black{0, 0, 0, 1}, white{1, 1, 1, 1};
+    CHECK(jamoma::ink_on({0.594, 0.721, 0.928, 1.0}) == black); // the default line colour
+    CHECK(jamoma::ink_on(white) == black);
+    CHECK(jamoma::ink_on(black) == white);
+    CHECK(jamoma::ink_on({0.1, 0.1, 0.5, 1.0}) == white);
+    for (double v = 0.0; v <= 1.0; v += 0.05) {
+        const jamoma::Rgba behind{v, v, v, 1.0};
+        CHECK(jamoma::contrast_ratio(jamoma::ink_on(behind), behind) >= jamoma::kTextContrast);
+    }
+}

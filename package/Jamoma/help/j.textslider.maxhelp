@@ -936,8 +936,8 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 25, 90, 419.0, 22.0 ],
-                                    "text": "Drag to change the value. Shift drags finely, Command gives whole numbers.",
+                                    "patching_rect": [ 25, 90, 600.0, 22.0 ],
+                                    "text": "Drag to change the value; a click alone does not move it. Shift drags finely, Command gives whole numbers.",
                                     "fontname": "Arial",
                                     "fontsize": 12.0
                                 }
@@ -1011,45 +1011,8 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 25, 354, 392.0, 22.0 ],
-                                    "text": "Turn clickjump off, so that a click does not move the value to the mouse.",
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-308",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "patching_rect": [ 25, 380, 89.0, 22.0 ],
-                                    "text": "loadmess set 1",
-                                    "outlettype": [ "" ],
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-309",
-                                    "maxclass": "toggle",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "patching_rect": [ 25, 414, 22.0, 22.0 ],
-                                    "parameter_enable": 0,
-                                    "outlettype": [ "int" ]
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-310",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "patching_rect": [ 25, 448, 75.0, 22.0 ],
-                                    "text": "clickjump $1",
-                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 25, 354, 380.0, 22.0 ],
+                                    "text": "Click the slider, type a number and press Return. Escape cancels.",
                                     "fontname": "Arial",
                                     "fontsize": 12.0
                                 }
@@ -1060,9 +1023,10 @@
                                     "maxclass": "j.textslider",
                                     "numinlets": 1,
                                     "numoutlets": 1,
-                                    "patching_rect": [ 25, 500, 200.0, 22.0 ],
+                                    "patching_rect": [ 25, 380, 200.0, 22.0 ],
                                     "text": "textslider",
-                                    "outlettype": [ "" ]
+                                    "outlettype": [ "" ],
+                                    "range": [ 0.0, 100.0 ]
                                 }
                             },
                             {
@@ -1071,7 +1035,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 25, 556, 153.0, 22.0 ],
+                                    "patching_rect": [ 25, 488, 153.0, 22.0 ],
                                     "text": "Choose which way to drag.",
                                     "fontname": "Arial",
                                     "fontsize": 12.0
@@ -1083,7 +1047,7 @@
                                     "maxclass": "message",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "patching_rect": [ 25, 582, 106.0, 22.0 ],
+                                    "patching_rect": [ 25, 514, 106.0, 22.0 ],
                                     "text": "tracking horizontal",
                                     "outlettype": [ "" ],
                                     "fontname": "Arial",
@@ -1096,7 +1060,7 @@
                                     "maxclass": "message",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "patching_rect": [ 170, 582, 92.0, 22.0 ],
+                                    "patching_rect": [ 170, 514, 92.0, 22.0 ],
                                     "text": "tracking vertical",
                                     "outlettype": [ "" ],
                                     "fontname": "Arial",
@@ -1109,7 +1073,7 @@
                                     "maxclass": "message",
                                     "numinlets": 2,
                                     "numoutlets": 1,
-                                    "patching_rect": [ 305, 582, 77.0, 22.0 ],
+                                    "patching_rect": [ 305, 514, 77.0, 22.0 ],
                                     "text": "tracking both",
                                     "outlettype": [ "" ],
                                     "fontname": "Arial",
@@ -1122,9 +1086,20 @@
                                     "maxclass": "j.textslider",
                                     "numinlets": 1,
                                     "numoutlets": 1,
-                                    "patching_rect": [ 25, 660, 200.0, 22.0 ],
+                                    "patching_rect": [ 25, 592, 200.0, 22.0 ],
                                     "text": "textslider",
                                     "outlettype": [ "" ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-317",
+                                    "maxclass": "flonum",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 25, 432, 50.0, 22.0 ]
                                 }
                             }
                         ],
@@ -1149,24 +1124,6 @@
                             },
                             {
                                 "patchline": {
-                                    "source": [ "obj-308", 0 ],
-                                    "destination": [ "obj-309", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-309", 0 ],
-                                    "destination": [ "obj-310", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "source": [ "obj-310", 0 ],
-                                    "destination": [ "obj-311", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "source": [ "obj-313", 0 ],
                                     "destination": [ "obj-316", 0 ]
                                 }
@@ -1181,6 +1138,12 @@
                                 "patchline": {
                                     "source": [ "obj-315", 0 ],
                                     "destination": [ "obj-316", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "source": [ "obj-311", 0 ],
+                                    "destination": [ "obj-317", 0 ]
                                 }
                             }
                         ]

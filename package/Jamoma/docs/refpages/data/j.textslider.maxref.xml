@@ -2,10 +2,10 @@
 <?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
 <c74object name="j.textslider" module="" category="Jamoma">
 	<digest>
-		Slider with a text and a value display
+		Slider with a text and a value display: drag, or click and type a value
 	</digest>
 	<description>
-		A horizontal slider that shows a text on the left and its value on the right, centred from top to bottom. When there is not room for both, it shows the text, and the value while the mouse is over it. A click or a drag changes the value; with the Command key the values are whole numbers, with the Shift key the drag is fine, and a double click with the Control key gives <m>defaultvalue</m>. Its colors follow the Max theme and stand out on the patcher unless you set them; its text is Arial in the size of <m>fontsize</m>.
+		A horizontal slider that shows a text on the left and its value on the right, centred from top to bottom. When there is not room for both, it shows the text, and the value while the mouse is over it. A drag changes the value from where it is; a click alone never does. To enter a value, click the slider, type the number and press Return (Escape cancels): while the slider takes keys it has a frame, and its value is highlighted until something is typed. With the Command key the values are whole numbers, with the Shift key the drag is fine, and a double click with the Control key gives <m>defaultvalue</m>. Its colors follow the Max theme and stand out on the patcher unless you set them; its text is Arial in the size of <m>fontsize</m>.
 	</description>
 	<metadatalist>
 		<metadata name="author">
@@ -107,7 +107,7 @@
 				Start a change
 			</digest>
 			<description>
-				A click; with <m>clickjump</m> on, the value moves to the position of the mouse.
+				A click selects the slider for typing and starts a drag; the value does not change. It takes a number that was being typed.
 			</description>
 		</method>
 		<method name="mousedrag">
@@ -117,6 +117,33 @@
 			</digest>
 			<description>
 				A drag moves the value.
+			</description>
+		</method>
+		<method name="key">
+			<arglist />
+			<digest>
+				Type a value
+			</digest>
+			<description>
+				A digit, a minus sign or a point typed after a click opens the entry, shown in place of the value; the decimal separator is the point. Return or Tab, or a click elsewhere, sets the number limited to <m>range</m> and outputs it; Escape cancels. After Return or Tab the slider takes no more keys until it is clicked again; Escape with nothing typed does the same.
+			</description>
+		</method>
+		<method name="focusgained">
+			<arglist />
+			<digest>
+				Take the keyboard
+			</digest>
+			<description>
+				Sent by Max when a click gives the slider the keyboard.
+			</description>
+		</method>
+		<method name="focuslost">
+			<arglist />
+			<digest>
+				Take the typed value
+			</digest>
+			<description>
+				Sent by Max when the keyboard goes elsewhere: a number that was being typed is set.
 			</description>
 		</method>
 		<method name="mouseup">
@@ -259,14 +286,6 @@
 			</digest>
 			<description>
 				When on, the bar runs between zero and the value, to the left or to the right, for ranges around zero; where the range does not hold zero it begins at the end nearest to it. When off (the default), the bar fills from the left.
-			</description>
-		</attribute>
-		<attribute name="clickjump" get="1" set="1" type="int" size="1">
-			<digest>
-				Jump to the value on a click
-			</digest>
-			<description>
-				When on (the default), a click moves the value to the position of the mouse.
 			</description>
 		</attribute>
 		<attribute name="defaultvalue" get="1" set="1" type="float" size="1">

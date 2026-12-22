@@ -63,6 +63,9 @@ JAMOMA_API double contrast_ratio(const Rgba& one, const Rgba& other);
  */
 JAMOMA_API SliderColours readable_colours(const SliderColours& wanted, const Adjustable& adjustable = Adjustable());
 
+/** @return Black or white, whichever reads better on a colour: the text on a highlight. @param behind The colour under the text. */
+JAMOMA_API Rgba ink_on(const Rgba& behind);
+
 /** The contrast the bar keeps with the track, so that it is easy to tell from it. */
 constexpr double kBarSeparation = 1.3;
 /** The contrast an automatic header (j.ui) and an automatic slider background keep with what they lie on. */
