@@ -20,6 +20,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 - The video models `xfade%`, `yfade%` and `alphablend%` are back, on the GPU.
 - The video models `chromakey%` and `keyscreen%` are back, on the GPU.
 - The video model `op%` is back, on the GPU.
+- The video models `emboss%`, `fluoride%` and `wake%` are back, on the GPU.
 - The header of `j.ui` shows mute, freeze and bypass buttons for a video model, and `j.ui` takes the message `freeze`.
 - A model with a `j.in` or `j.out` marked `@tags video` has the parameters `video/mute` and `video/freeze`, and with such an input also `video/bypass`.
 - A `j.in` or `j.out` marked `@tags video` is now the node `video/in.N` or `video/out.N` of its model instead of `data/in.N` or `data/out.N`.

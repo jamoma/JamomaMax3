@@ -1,0 +1,58 @@
+
+- preset "default"
+# "edit a comment"
+data/bypass 0
+feedforward 0.1
+feedback 0.6
+bleed 0.15
+gain 1.0
+normalize 0
+
+
+- preset "trail"
+feedforward 0.3
+feedback 0.7
+bleed 0.0
+gain 1.0
+normalize 0
+
+
+- preset "echo"
+feedforward 0.1
+feedback 0.9
+bleed 0.0
+gain 1.0
+normalize 0
+
+
+- preset "smear"
+feedforward 0.25
+feedback 0.5
+bleed 0.2
+gain 1.0
+normalize 0
+
+
+- preset "washout"
+feedforward 0.2
+feedback 0.7
+bleed 0.15
+gain 1.0
+normalize 0
+
+
+- preset "ghost"
+feedforward 0.05
+feedback 0.95
+bleed 0.0
+gain 1.0
+normalize 0
+
+
+- preset "off"
+feedforward 1.0
+feedback 0.0
+bleed 0.0
+gain 1.0
+normalize 0
+

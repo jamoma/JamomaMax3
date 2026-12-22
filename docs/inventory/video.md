@@ -172,3 +172,27 @@ Measured on 8-bit pictures, with `a` the value of input 1 and `b` that of input 
 - `sin` to `trunc` leave an 8-bit picture unchanged; `ignore` writes nothing, so the last picture stays.
 
 New: one `jit.gl.pix`, on whole numbers 0-255, with the operator as a number; `p operator` in the model translates the name and chooses between the second picture and `opValue`.
+
+## emboss%
+
+Old: `fx/emboss%/emboss%.model.maxpat`. `jit.brass`; parameters `mask/red`, `mask/green`, `mask/blue`, `tint/red`, `tint/green`, `tint/blue` (decimals). Preset `default`: masks -25, tints 0.5.
+Measured on 8-bit pictures (all pixels exact, borders repeat the edge pixel). The four mask values are -2 and `int()` of mask/red, green, blue, and weigh four directions d = (-1,-1), (0,-1), (1,-1), (-1,0), not three colours:
+
+- per plane p (A, R, G, B) `e_p = floor(sum_d m_d * (I_p(x+d) - I_p(x-d)) / 16)`
+- `base = clamp(floor(sum_p e_p / 4) + 128)`
+- every output plane is `clamp(base + int(tint * 256) - 128)` of its own tint: the picture is grey before the tint.
+
+## fluoride%
+
+Old: `fx/fluoride%/fluoride%.model.maxpat`. `jit.fluoride`; parameters `mode` (boolean), `glow` (colour), `luminance`, `tolerance`. Preset `default`: glow 0.003922 1. 0.660161, luminance 0.63, mode 0, tolerance 0.4.
+Measured: `L = floor(.299 r + .587 g + .114 b)`; `src` is the colour in mode 1, else `L`; `L = 0` gives `src`. With `lm`, `tl`, `g` = `floor(255 *` luminance, tolerance, glow`)`:
+
+- `L <= lm`: `w = max(0, 1 - (lm - L) / tl)` (0 if `tl = 0`), out = `floor(src (1 - w)) + floor(g w)`
+- `L > lm`: `m = min(tl, 255 - lm)`, `w = min(1, (255 - L) / m)` (1 if `m = 0`), out = `floor(g w)`
+
+One pixel of 945 differed by 1. Alpha is kept by the old object.
+
+## wake%
+
+Old: `fx/wake%/wake%.model.maxpat`. `jit.wake`; parameters `normalize` (boolean), `bleed`, `gain`, `feedback`, `feedforward`. Preset `default`: bleed 0.15, feedback 0.6, feedforward 0.1, gain 1, normalize 0.
+Measured: `state = ff * in + fb * (state + bleed * (left + right + up + down))`, computed in place in raster order (left and up are already those of the new frame), edges repeat the edge pixel; output `gain * state`, clipped at 255. The state itself runs on past 255, up to 4095. Negative values wrap around. With `normalize` the state is computed the same way and only the output changes: `gain * state * 255 / peak`, where `peak` is the largest colour value (one for all three, alpha not counted) of the frame before, if that is over 255. A picture within white is left as it is, so the effect shows only once feedback has built up.
