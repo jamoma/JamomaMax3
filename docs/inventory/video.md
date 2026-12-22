@@ -196,3 +196,15 @@ One pixel of 945 differed by 1. Alpha is kept by the old object.
 
 Old: `fx/wake%/wake%.model.maxpat`. `jit.wake`; parameters `normalize` (boolean), `bleed`, `gain`, `feedback`, `feedforward`. Preset `default`: bleed 0.15, feedback 0.6, feedforward 0.1, gain 1, normalize 0.
 Measured: `state = ff * in + fb * (state + bleed * (left + right + up + down))`, computed in place in raster order (left and up are already those of the new frame), edges repeat the edge pixel; output `gain * state`, clipped at 255. The state itself runs on past 255, up to 4095. Negative values wrap around. With `normalize` the state is computed the same way and only the output changes: `gain * state * 255 / peak`, where `peak` is the largest colour value (one for all three, alpha not counted) of the frame before, if that is over 255. A picture within white is left as it is, so the effect shows only once feedback has built up.
+
+## television%
+
+Old: `fx/television%/television%.model.maxpat`. Parameters `noise/probability` (decimal, 0-1, default 0.1), `noise/granularity.x` and `.y` (integer, from 0 to 100, default 5), `fade` (decimal, 0-1, default 0.35),
+`updaterate` (integer, from 1, default 33) and `stability` (integer, from 1, default 100). Chain: the picture drawn into a 320 x 240 matrix with a border of 4 cells; `jit.altern @yinterval 3 @rowheight 2`
+(every third row black); `jit.repos` with an offset per row made by two `jit.poke~` from noise and a slow ramp; `jit.sprinkle` (the snow); `jit.xfade` with the frame shown before; `jit.brcosa @saturation 1.4`;
+`jit.convolve` with a 3 x 3 kernel of 0.17. So `fade` is a feedback amount, the picture gains brightness (the kernel sums to 1.53) and washes out at high `fade`, and `stability` multiplies the offsets
+(high is unstable; at 100 the picture rolls about 30 rows a second). The audio engine was started only to run the signals. Preset: `default`.
+
+Measured: `jit.altern` leaves black with alpha 0 in the rows it covers; `jit.brcosa @saturation 1.4` gives 255/229/91/22 for 255/200/100/50; `jit.repos` in mode 1 reads from the cell at position plus offset, truncated
+towards zero, and wraps with `@boundmode 2`; `jit.convolve` repeats the edge cells.
+
