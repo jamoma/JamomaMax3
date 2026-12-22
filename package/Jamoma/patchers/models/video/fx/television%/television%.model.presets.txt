@@ -8,3 +8,48 @@ noise/granularity.y 5
 noise/probability 0.100000
 stability 100
 updaterate 33
+
+
+- preset "good reception"
+fade 0.2
+noise/granularity.x 2
+noise/granularity.y 1
+noise/probability 0.02
+stability 5
+updaterate 30
+
+
+- preset "weak signal"
+fade 0.35
+noise/granularity.x 12
+noise/granularity.y 1
+noise/probability 0.5
+stability 30
+updaterate 30
+
+
+- preset "no signal"
+fade 0.2
+noise/granularity.x 60
+noise/granularity.y 60
+noise/probability 0.95
+stability 10
+updaterate 30
+
+
+- preset "ghosting"
+fade 0.6
+noise/granularity.x 3
+noise/granularity.y 3
+noise/probability 0.05
+stability 10
+updaterate 30
+
+
+- preset "bad antenna"
+fade 0.35
+noise/granularity.x 30
+noise/granularity.y 0
+noise/probability 0.2
+stability 100
+updaterate 6
