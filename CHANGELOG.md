@@ -4,6 +4,10 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
+- `midiin` behaves like the `midiin` object: it receives from port `a` until told otherwise, and `device` takes a device name, a port letter or `none`; a letter is replaced by the name of its device. The menu of the view fills at load and shows the input in use; `Init` is now `refresh`.
+- The device menu of `hi` starts with `Select device`, shows a chosen device that is missing as `Not connected`, follows the `device` parameter and ticks the current device. No device is polled until one is chosen.
+- Fix: `hi.module` did not pass its name to `hi.model`. A comment bubble covering the view in its help patcher is removed.
+- The views of `midiin`, `qmetro` and `cue_script` have clearer labels and hints.
 - `window%` has a `screen` parameter: `left`, `right`, or a number counted from the left, whatever the resolutions are. The view has a menu for it, and the presets `fullscreen_left` and `fullscreen_right` use it.
 - `window%` has presets for the common video frame sizes up to 4K, and `overlay`, `fullscreen` and `windowed`.
 - Views of `input%`, `window%` and `grab%`: nothing is cut off or crowded against the border, the fields have labels, and the buttons that refresh the camera lists explain themselves on hover.

@@ -2,8 +2,7 @@
 
 
 - preset "default"
-  device 0
-  normalizeMidi 1
+  device a
 
   
 

@@ -84,7 +84,9 @@
                         }
                     },
                     "text": "Edit with",
-                    "varname": "live.text[4]"
+                    "varname": "live.text[4]",
+                    "hint": "Edit the current cue script in your preferred editor.",
+                    "annotation": "Edit the current cue script in your preferred editor."
                 }
             },
             {
@@ -110,7 +112,9 @@
                         }
                     },
                     "text": "View",
-                    "varname": "live.text[3]"
+                    "varname": "live.text[3]",
+                    "hint": "Show the current cue script in a text window.",
+                    "annotation": "Show the current cue script in a text window."
                 }
             },
             {
@@ -136,7 +140,9 @@
                         }
                     },
                     "text": "Save Script As...",
-                    "varname": "live.text[2]"
+                    "varname": "live.text[2]",
+                    "hint": "Save the cue script to a new file, and watch that file.",
+                    "annotation": "Save the cue script to a new file, and watch that file."
                 }
             },
             {
@@ -162,7 +168,9 @@
                         }
                     },
                     "text": "Load Cue Script",
-                    "varname": "live.text[1]"
+                    "varname": "live.text[1]",
+                    "hint": "Load a cue script from a file. The file is watched and reloaded when it changes.",
+                    "annotation": "Load a cue script from a file. The file is watched and reloaded when it changes."
                 }
             },
             {
@@ -188,7 +196,9 @@
                         }
                     },
                     "text": "Get State",
-                    "varname": "live.text"
+                    "varname": "live.text",
+                    "hint": "Get the state of all modules and show it in a text window.",
+                    "annotation": "Get the state of all modules and show it in a text window."
                 }
             },
             {
@@ -613,7 +623,9 @@
                     "patching_rect": [ 718.666687, 385.0, 56.0, 20.0 ],
                     "presentation": 1,
                     "presentation_rect": [ 104.166489, 46.0, 188.743774, 20.0 ],
-                    "varname": "CueMenu"
+                    "varname": "CueMenu",
+                    "hint": "Recall a cue from the script.",
+                    "annotation": "Recall a cue from the script."
                 }
             },
             {

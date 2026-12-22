@@ -11,8 +11,8 @@
 		"rect": [
 			336.0,
 			207.0,
-			300.0,
-			70.0
+			960.0,
+			230.0
 		],
 		"bglocked": 0,
 		"openinpresentation": 1,
@@ -227,8 +227,8 @@
 						""
 					],
 					"patching_rect": [
-						207.0,
-						78.0,
+						740.0,
+						20.0,
 						35.0,
 						22.0
 					],
@@ -257,8 +257,8 @@
 						""
 					],
 					"patching_rect": [
-						59.0,
-						78.0,
+						600.0,
+						20.0,
 						121.0,
 						21.0
 					],
@@ -551,8 +551,8 @@
 					],
 					"parameter_enable": 0,
 					"patching_rect": [
-						93.0,
-						104.0,
+						600.0,
+						175.0,
 						149.0,
 						22.0
 					],
@@ -588,8 +588,8 @@
 						""
 					],
 					"patching_rect": [
-						158.0,
-						131.0,
+						820.0,
+						20.0,
 						89.0,
 						21.0
 					],
@@ -655,6 +655,68 @@
 					],
 					"style": ""
 				}
+			},
+			{
+				"box": {
+					"id": "obj-m-route",
+					"maxclass": "newobj",
+					"text": "route set",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						820.0,
+						55.0,
+						62.0,
+						22.0
+					],
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"outlettype": [
+						"",
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m-pre",
+					"maxclass": "newobj",
+					"text": "prepend device",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						820.0,
+						90.0,
+						95.0,
+						22.0
+					],
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"outlettype": [
+						""
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-m-js",
+					"maxclass": "newobj",
+					"text": "js hi_device_menu.js",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"patching_rect": [
+						600.0,
+						130.0,
+						130.0,
+						22.0
+					],
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"outlettype": [
+						"",
+						""
+					]
+				}
 			}
 		],
 		"lines": [
@@ -668,58 +730,6 @@
 					"hidden": 0,
 					"source": [
 						"obj-1",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-13",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-10",
-						1
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-10",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-11",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-10",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"midpoints": [
-						167.5,
-						157.0,
-						80.0,
-						157.0,
-						80.0,
-						99.0,
-						102.5,
-						99.0
-					],
-					"source": [
-						"obj-13",
 						0
 					]
 				}
@@ -787,20 +797,6 @@
 					"source": [
 						"obj-19",
 						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"destination": [
-						"obj-10",
-						0
-					],
-					"disabled": 0,
-					"hidden": 0,
-					"source": [
-						"obj-2",
-						1
 					]
 				}
 			},
@@ -923,6 +919,122 @@
 					"source": [
 						"obj-8",
 						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-2",
+						1
+					],
+					"destination": [
+						"obj-m-js",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-11",
+						0
+					],
+					"destination": [
+						"obj-m-js",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-13",
+						0
+					],
+					"destination": [
+						"obj-m-route",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m-route",
+						0
+					],
+					"destination": [
+						"obj-m-pre",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m-pre",
+						0
+					],
+					"destination": [
+						"obj-m-js",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m-js",
+						0
+					],
+					"destination": [
+						"obj-10",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-10",
+						0
+					],
+					"destination": [
+						"obj-m-js",
+						0
+					],
+					"midpoints": [
+						609.5,
+						205.0,
+						575.0,
+						205.0,
+						575.0,
+						120.0,
+						609.5,
+						120.0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"obj-m-js",
+						1
+					],
+					"destination": [
+						"obj-13",
+						0
+					],
+					"midpoints": [
+						720.5,
+						162.0,
+						940.0,
+						162.0,
+						940.0,
+						10.0,
+						829.5,
+						10.0
 					]
 				}
 			}

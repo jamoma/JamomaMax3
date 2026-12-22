@@ -531,7 +531,8 @@
                     "numoutlets": 1,
                     "outlettype": [ "int" ],
                     "patching_rect": [ 31.0, 192.0, 42.0, 22.0 ],
-                    "text": "midiin"
+                    "text": "midiin",
+                    "varname": "midiin"
                 }
             },
             {
@@ -1926,148 +1927,6 @@
             },
             {
                 "box": {
-                    "id": "obj-20",
-                    "maxclass": "message",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 34.5, 106.0, 35.0, 22.0 ],
-                    "text": "clear"
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-55",
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patcher": {
-                        "fileversion": 1,
-                        "appversion": {
-                            "major": 9,
-                            "minor": 2,
-                            "revision": 2,
-                            "architecture": "x64",
-                            "modernui": 1
-                        },
-                        "classnamespace": "box",
-                        "rect": [ 59.0, 104.0, 640.0, 480.0 ],
-                        "boxes": [
-                            {
-                                "box": {
-                                    "id": "obj-2",
-                                    "maxclass": "button",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "bang" ],
-                                    "parameter_enable": 0,
-                                    "patching_rect": [ 49.0, 109.0, 24.0, 24.0 ]
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-20",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "" ],
-                                    "patching_rect": [ 98.0, 120.0, 70.0, 22.0 ],
-                                    "text": "j.init"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 11.0,
-                                    "id": "obj-34",
-                                    "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "int" ],
-                                    "patching_rect": [ 79.0, 156.0, 31.0, 21.0 ],
-                                    "text": "t -1"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "fontname": "Arial",
-                                    "fontsize": 12.0,
-                                    "id": "obj-36",
-                                    "maxclass": "newobj",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 49.0, 204.0, 59.0, 22.0 ],
-                                    "text": "midiinfo"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "comment": "",
-                                    "id": "obj-53",
-                                    "index": 1,
-                                    "maxclass": "inlet",
-                                    "numinlets": 0,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 79.0, 48.0, 25.0, 25.0 ]
-                                }
-                            },
-                            {
-                                "box": {
-                                    "comment": "",
-                                    "id": "obj-54",
-                                    "index": 1,
-                                    "maxclass": "outlet",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 50.0, 278.0, 25.0, 25.0 ]
-                                }
-                            }
-                        ],
-                        "lines": [
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-34", 0 ],
-                                    "source": [ "obj-2", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-34", 0 ],
-                                    "midpoints": [ 107.5, 150.0, 88.5, 150.0 ],
-                                    "source": [ "obj-20", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-36", 1 ],
-                                    "source": [ "obj-34", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-54", 0 ],
-                                    "source": [ "obj-36", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-34", 0 ],
-                                    "source": [ "obj-53", 0 ]
-                                }
-                            }
-                        ]
-                    },
-                    "patching_rect": [ 138.166672, 85.0, 110.0, 22.0 ],
-                    "text": "p init_midi_devices"
-                }
-            },
-            {
-                "box": {
                     "comment": "",
                     "id": "obj-52",
                     "index": 0,
@@ -2695,18 +2554,6 @@
                     },
                     "text": "p norm-midi_0-127",
                     "varname": "touchin_connect"
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-45",
-                    "linecount": 2,
-                    "maxclass": "newobj",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 16.0, 50.0, 91.0, 35.0 ],
-                    "text": "prepend symbol"
                 }
             },
             {
@@ -3344,21 +3191,6 @@
             },
             {
                 "box": {
-                    "allowdrag": 0,
-                    "id": "obj-35",
-                    "items": [ "IAC Driver Bus 1", ",", "IAC Driver Bus 2", ",", "IAC Driver Bus 3", ",", "IAC Driver Bus 4", ",", "virtual1", ",", "virtual2", ",", "to Max 1", ",", "to Max 2" ],
-                    "labelclick": 1,
-                    "maxclass": "umenu",
-                    "numinlets": 1,
-                    "numoutlets": 3,
-                    "outlettype": [ "int", "", "" ],
-                    "parameter_enable": 0,
-                    "patching_rect": [ 16.0, 154.0, 147.0, 22.0 ],
-                    "varname": "midiDeviceMenu"
-                }
-            },
-            {
-                "box": {
                     "id": "obj-1008",
                     "linecount": 4,
                     "maxclass": "newobj",
@@ -3377,7 +3209,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 138.166672, 47.0, 520.0, 22.0 ],
+                    "patching_rect": [ 138.166672, 56.0, 520.0, 22.0 ],
                     "text": "j.message initDevice @type none @clipmode none @description \"Initialization of midi devices\"",
                     "varname": "j.parameter[3]"
                 }
@@ -3389,9 +3221,73 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 16.0, 19.0, 601.0, 22.0 ],
-                    "text": "j.parameter device @type string @priority 2 @clipmode none @description \"Choose which MIDI device to use\"",
+                    "patching_rect": [ 16.0, 28.0, 601.0, 22.0 ],
+                    "text": "j.parameter device @type string @default a @priority 2 @clipmode none @description \"MIDI input as midiin takes it: a device name, a port letter (a-z), or none (a letter is replaced by the device name)\"",
                     "varname": "device_menu[1]"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-d-reg",
+                    "maxclass": "newobj",
+                    "text": "zl reg",
+                    "numinlets": 2,
+                    "numoutlets": 2,
+                    "patching_rect": [ 16.0, 95.0, 45.0, 22.0 ],
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "outlettype": [ "", "" ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-d-port",
+                    "maxclass": "newobj",
+                    "text": "js midiin_port.js",
+                    "numinlets": 1,
+                    "numoutlets": 2,
+                    "patching_rect": [ 16.0, 135.0, 101.0, 22.0 ],
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "outlettype": [ "", "" ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-d-defer",
+                    "maxclass": "newobj",
+                    "text": "deferlow",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "patching_rect": [ 107.0, 165.0, 54.0, 22.0 ],
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "outlettype": [ "" ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-d-s",
+                    "maxclass": "newobj",
+                    "text": "s #0_port_name",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 107.0, 195.0, 95.0, 22.0 ],
+                    "fontname": "Arial",
+                    "fontsize": 12.0
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-d-r",
+                    "maxclass": "newobj",
+                    "text": "r #0_port_name",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "patching_rect": [ 16.0, 3.0, 93.0, 22.0 ],
+                    "fontname": "Arial",
+                    "fontsize": 12.0,
+                    "outlettype": [ "" ]
                 }
             }
         ],
@@ -3427,18 +3323,6 @@
                 "patchline": {
                     "destination": [ "obj-339", 0 ],
                     "source": [ "obj-1008", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-55", 0 ],
-                    "source": [ "obj-1011", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-45", 0 ],
-                    "source": [ "obj-1015", 0 ]
                 }
             },
             {
@@ -3511,12 +3395,6 @@
                 "patchline": {
                     "destination": [ "obj-26", 0 ],
                     "source": [ "obj-19", 0 ]
-                }
-            },
-            {
-                "patchline": {
-                    "destination": [ "obj-35", 0 ],
-                    "source": [ "obj-20", 0 ]
                 }
             },
             {
@@ -3639,12 +3517,6 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-12", 0 ],
-                    "source": [ "obj-35", 1 ]
-                }
-            },
-            {
-                "patchline": {
                     "destination": [ "obj-15", 0 ],
                     "midpoints": [ 921.5, 328.8, 25.5, 328.8 ],
                     "order": 4,
@@ -3684,12 +3556,6 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-35", 0 ],
-                    "source": [ "obj-45", 0 ]
-                }
-            },
-            {
-                "patchline": {
                     "destination": [ "obj-51", 0 ],
                     "source": [ "obj-48", 0 ]
                 }
@@ -3720,12 +3586,6 @@
             },
             {
                 "patchline": {
-                    "destination": [ "obj-35", 0 ],
-                    "source": [ "obj-55", 0 ]
-                }
-            },
-            {
-                "patchline": {
                     "destination": [ "obj-21", 1 ],
                     "source": [ "obj-7", 0 ]
                 }
@@ -3740,6 +3600,49 @@
                 "patchline": {
                     "destination": [ "obj-50", 0 ],
                     "source": [ "obj-9", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-1015", 0 ],
+                    "destination": [ "obj-d-reg", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-1011", 0 ],
+                    "destination": [ "obj-d-reg", 0 ],
+                    "midpoints": [ 147.5, 86.0, 25.5, 86.0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-d-reg", 0 ],
+                    "destination": [ "obj-d-port", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-d-port", 0 ],
+                    "destination": [ "obj-12", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-d-port", 1 ],
+                    "destination": [ "obj-d-defer", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-d-defer", 0 ],
+                    "destination": [ "obj-d-s", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-d-r", 0 ],
+                    "destination": [ "obj-1015", 0 ]
                 }
             }
         ],
