@@ -1,7 +1,7 @@
 {
 	"name": "Jamoma",
 	"displayname": "Jamoma",
-	"version": "3.0.0-alpha.1",
+	"version": "3.0.0-alpha.2",
 	"author": "The Jamoma Group",
 	"authors": [],
 	"description": "A modular framework for Max: models, parameters, presets and cues, addressed with OSC.",

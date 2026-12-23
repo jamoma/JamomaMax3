@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.25)
 project(JamomaMax3 VERSION 3.0.0 LANGUAGES CXX)
 # The pre-release label of the version (empty for a final release); it must equal the one in core/src/version.cpp and
 # package/Jamoma/package-info.json (tools/package/test_package_info.py checks this).
-set(JAMOMA_PRERELEASE "alpha.1")
+set(JAMOMA_PRERELEASE "alpha.2")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
