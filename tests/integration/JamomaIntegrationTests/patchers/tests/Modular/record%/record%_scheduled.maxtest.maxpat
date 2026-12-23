@@ -1003,7 +1003,7 @@
         "box": {
          "id": "c0_0",
          "maxclass": "newobj",
-         "numinlets": 2,
+         "numinlets": 1,
          "numoutlets": 1,
          "outlettype": [
           ""
@@ -1011,10 +1011,10 @@
          "patching_rect": [
           225.2,
           3020.0,
-          51.0,
+          180.0,
           22.0
          ],
-         "text": "== 2."
+         "text": "expr $f1 >= 1.5 && $f1 <= 2.01"
         }
        },
        {
@@ -1104,10 +1104,10 @@
         "box": {
          "id": "w0",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -1115,7 +1115,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -1193,10 +1193,10 @@
         "box": {
          "id": "w2",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -1204,7 +1204,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -1282,10 +1282,10 @@
         "box": {
          "id": "w4",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -1293,7 +1293,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -1371,10 +1371,10 @@
         "box": {
          "id": "w6",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -1382,7 +1382,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -1460,10 +1460,10 @@
         "box": {
          "id": "w8",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -1471,7 +1471,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -1549,10 +1549,10 @@
         "box": {
          "id": "w10",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -1560,7 +1560,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -1638,10 +1638,10 @@
         "box": {
          "id": "w12",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -1649,7 +1649,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -1727,10 +1727,10 @@
         "box": {
          "id": "w14",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -1738,7 +1738,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -1816,10 +1816,10 @@
         "box": {
          "id": "w16",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -1827,7 +1827,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -1905,10 +1905,10 @@
         "box": {
          "id": "w18",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -1916,7 +1916,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -1994,10 +1994,10 @@
         "box": {
          "id": "w20",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -2005,7 +2005,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -2083,10 +2083,10 @@
         "box": {
          "id": "w22",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -2094,7 +2094,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -2172,10 +2172,10 @@
         "box": {
          "id": "w24",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -2183,7 +2183,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -2261,10 +2261,10 @@
         "box": {
          "id": "w26",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -2272,7 +2272,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -2350,10 +2350,10 @@
         "box": {
          "id": "w28",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -2361,7 +2361,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -2439,10 +2439,10 @@
         "box": {
          "id": "w30",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -2450,7 +2450,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -2528,10 +2528,10 @@
         "box": {
          "id": "w32",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -2539,7 +2539,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -2617,10 +2617,10 @@
         "box": {
          "id": "w34",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -2628,7 +2628,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -2706,10 +2706,10 @@
         "box": {
          "id": "w36",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -2717,7 +2717,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -2795,10 +2795,10 @@
         "box": {
          "id": "w38",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 2,
          "numoutlets": 1,
          "outlettype": [
-          ""
+          "bang"
          ],
          "patching_rect": [
           172.0,
@@ -2806,7 +2806,7 @@
           68.4,
           22.0
          ],
-         "text": "deferlow"
+         "text": "delay 100"
         }
        },
        {
@@ -2963,6 +2963,306 @@
           20.0,
           3114.0,
           20.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame0",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          116.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame1",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          248.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame2",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          380.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame3",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          512.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame4",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          644.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame5",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          776.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame6",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          908.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame7",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          1040.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame8",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          1172.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame9",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          1304.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame10",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          1436.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame11",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          1568.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame12",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          1700.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame13",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          1832.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame14",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          1964.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame15",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          2096.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame16",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          2228.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame17",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          2360.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame18",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          2492.0,
+          130.0,
+          20.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "why_frame19",
+         "maxclass": "comment",
+         "text": "the recorder takes it",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          34.0,
+          2624.0,
+          130.0,
           20.0
          ]
         }
