@@ -1,7 +1,7 @@
 # Milestone 11 results
 
 **Headline:** 23 video models of the old package are back, processing on the GPU and passing textures, and `texture2matrix%` is new. **The full Max
-run passes 419 of 420 on macOS; it has not been made on Windows yet.**
+run passes 419 of 420 on macOS; on Windows 373 of 420 passed, the 47 failures being faults of the tests, since fixed.**
 
 ## Local checks, 23 December 2026
 
@@ -43,15 +43,23 @@ passes, and the `cue_script` tests passed 7 of 7 in six runs. The full run was n
 
 ## Full Max run, Windows
 
-Commit: ______________ . Preparation: [windows-setup.md](../windows-setup.md), step 9.
-Command: `python tools\maxtest\run_maxtests.py --all --end-hung-max --out build\maxtests-m11`
+Commit: `e839c66` , 23 December 2026, Windows 11. Preparation: [windows-setup.md](../windows-setup.md), step 9.
+Command: `python tools\maxtest\run_maxtests.py --all --end-hung-max --out build\run-all-e839c66`
 
 | Tests | Passed | Failed | Notes |
 |---|---|---|---|
-| | | | |
+| 420 | 373 | 47 | video tests that waited a fixed 1500 ms for their models, a fault of the tests (below) |
+
+A model is initialised later than that on Windows, so values the test had sent were overwritten by the defaults. The tests now wait for
+`j.initialized` (`0bcd2c1`, `92e62c1`). All 47 failing files were among those changed, and the changed tests passed when run again (73 of 73, and
+`alphablend%_keeps_alpha` 3 of 3). The full run was not repeated, neither after that nor after the later changes to `j.ui`, the texture read-back,
+the codec menu of `record%` and the video presets, for which only the related tests were run.
+
 
 ## For the author to check (the part no test can judge)
 
 - The video items of [windows-manual-checklist.md](../windows-manual-checklist.md), section 6, on both systems.
 - `record%`: press Record, then Cancel in the file dialog; the button should go off.
 - `record%` and `record~`: the views with the Record button at the right.
+
+On Windows the author had done all three by 23 December 2026. On macOS they are not recorded here.
