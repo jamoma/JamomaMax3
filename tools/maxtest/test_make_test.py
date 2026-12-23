@@ -7,7 +7,7 @@ import os
 import tempfile
 import unittest
 
-from make_test import TestPatcher, delay, expect, send, step, wait, watch
+from make_test import TestPatcher, delay, expect, ready, send, step, wait, watch
 
 
 def build():
@@ -301,6 +301,22 @@ class ChainTests(unittest.TestCase):
                 self.assertEqual(toggle["maxclass"], "toggle")
                 self.assertEqual(toggle["patching_rect"][0], b["patching_rect"][0])
                 self.assertLess(toggle["patching_rect"][1], b["patching_rect"][1])
+
+    def test_a_delay_for_set_up_is_refused(self):
+        for why in ("the model is made", "model and view are loaded", "the OpenGL context is made"):
+            with self.assertRaises(AssertionError, msg=why):
+                delay(1500, why)
+
+    def test_ready_starts_from_the_initialised_model(self):
+        self.assertEqual(ready("/fx"), ("j.initialized /fx", 0))
+
+    def test_a_test_with_a_model_that_opens_with_a_wait_is_not_saved(self):
+        t = TestPatcher()
+        t.obj("m", "j.model pm", 1, 2)
+        t.chain(("loadbang", 0), "Jamoma/Modular/j.model/x", [step("a", do=[delay(500, "the message arrives"), send("zz", 1)])], external=["zz"])
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(AssertionError):
+                t.save(os.path.join(d, "x.maxtest.maxpat"))
 
 
 if __name__ == "__main__":

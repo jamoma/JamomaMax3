@@ -14,7 +14,7 @@
 fed from an outlet (a toggle is put in front by add_toggles), `step_chain` a row of messages that fire one after the other (a delay between them) and a
 `test.terminate` at the end (only for tests that must wait for postponed work). `blocks` builds the usual shape: one trigger running a block for each
 assertion, with `receive` for the object under test. `chain` builds the shape for tests that must wait: a column of steps in subpatchers
-(`step`, with `send`, `wait`, `delay`, `watch` and `expect`), with `dut` for the objects under test. `save` adds the toggles, lays the patcher out (layout_patcher) and writes it as Max does.
+(`step`, with `send`, `wait`, `delay`, `watch` and `expect`), started from `ready(address)` for a test of a model, with `dut` for the objects under test. `save` adds the toggles, lays the patcher out (layout_patcher) and writes it as Max does.
 """
 
 import json
@@ -23,7 +23,9 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "package"))
 import add_toggles  # noqa: E402
+import check_waits  # noqa: E402
 import layout_patcher  # noqa: E402
 
 
@@ -38,9 +40,18 @@ def wait(times=1):
 
 
 def delay(ms, why):
-    """An action of a step: wait `ms` milliseconds, only for what takes real time (a ramp, the network, the scheduler). `why` is shown in the patcher."""
+    """An action of a step: wait `ms` milliseconds, only for what takes real time (a ramp, the network, the scheduler). `why` is shown in the patcher.
+
+    Never for set-up (something loads, is made or is initialised): start the chain from `ready(address)` instead.
+    """
     assert why, "a delay needs a reason"
+    assert not check_waits.SETUP.search(why), f"no delay for set-up ({why!r}): start the chain from ready(address)"
     return ("delay", ms, why)
+
+
+def ready(address):
+    """The start of a chain of steps for a test of a model: the bang that says the model at `address` is initialised (rule 27)."""
+    return (f"j.initialized {address}", 0)
 
 
 def watch(receive, *chain, hold="int 0", keep=False):
@@ -509,6 +520,8 @@ class TestPatcher:
         data = {"patcher": self.patcher()}
         add_toggles.add_toggles(data["patcher"])
         layout_patcher.layout(data["patcher"])
+        waits = check_waits.problems(data["patcher"])
+        assert not waits, f"a fixed wait for set-up: {waits}"
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=1)
             f.write("\n")

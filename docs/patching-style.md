@@ -367,6 +367,10 @@ over time** (a ramp, the network, a message handed to the scheduler thread). The
 box has a comment next to it that says why, and the time is worked out from the
 process (the ramp time plus a stated margin), not a round number found by trying.
 
+**Checked in tests.** `tools/package/check_waits.py` (the pre-commit hook and the tool tests, so CI) blocks a timed wait whose comment gives a
+set-up reason, and a test with a model that opens with a timed wait. A test of a model starts from `j.initialized /<model>`
+(`ready(address)` in the test builder). Tests that have no ready signal to wait for yet are listed in `tools/package/known_waits.txt`.
+
 **Rule 30.** **Opening and closing of patchers** (a test that loads, closes or recreates a patcher)
 waits for the event that says it is done, not for a time. Opening: the events of
 rule 27, the one that matches what the test needs (work that is deferred to the
@@ -533,7 +537,7 @@ draws, which for some objects is larger than the presentation rectangle: look at
 | Names | subpatcher names are lower case with underscores |
 | Size | more than `ENCAPSULATE_ABOVE` objects: reported, not blocked (encapsulation is a judgement) |
 | Straight cords | cords from a non-first outlet or to a non-first inlet that are nearly, but not exactly, vertical (within `STRAIGHT_TOLERANCE`) are reported |
-| Delays | every timed wait has a comment that says why; none that follows a ready or load signal and waits for set-up (reported for old patchers, blocked for new ones) |
+| Delays | every timed wait has a comment that says why; none that follows a ready or load signal and waits for set-up (reported for old patchers, blocked for new ones); in tests `check_waits.py` blocks it (rule 29) |
 | Patcher arguments read by an object | none in new patchers |
 | Send and receive | names with one end only: blocked; more than `MAX_SEND_RECEIVE` in a patcher: reported for old patchers, blocked for new ones |
 | Grid | all added objects on the `GRID` |

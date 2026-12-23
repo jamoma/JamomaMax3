@@ -44,10 +44,10 @@
      "patching_rect": [
       30.0,
       20.0,
-      68.4,
+      129.7,
       22.0
      ],
-     "text": "loadbang"
+     "text": "j.initialized /zzss"
     }
    },
    {
@@ -114,40 +114,6 @@
           30.0
          ]
         }
-       },
-       {
-        "box": {
-         "id": "w0",
-         "maxclass": "newobj",
-         "numinlets": 2,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          160.0,
-          72.0,
-          74.2,
-          22.0
-         ],
-         "text": "delay 800"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          20.0,
-          72.0,
-          132.2,
-          20.0
-         ],
-         "text": "the model registers"
-        }
        }
       ],
       "lines": [
@@ -155,18 +121,6 @@
         "patchline": {
          "source": [
           "in",
-          0
-         ],
-         "destination": [
-          "w0",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "w0",
           0
          ],
          "destination": [

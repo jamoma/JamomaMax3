@@ -4,4 +4,6 @@
 #
 # Blocks a commit of a patcher (.maxpat, .maxhelp) that breaks docs/patching-style.md: a new one must have no overlap, crossing or upward cord,
 # a changed one must not get worse. Turn it on once per clone with:  git config core.hooksPath .githooks
-exec python3 "$(git rev-parse --show-toplevel)/tools/package/check_layout_changed.py" --staged
+root="$(git rev-parse --show-toplevel)"
+python3 "$root/tools/package/check_layout_changed.py" --staged || exit 1
+exec python3 "$root/tools/package/check_waits.py" --staged

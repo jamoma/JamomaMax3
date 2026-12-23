@@ -28,10 +28,10 @@
      "patching_rect": [
       30.0,
       20.0,
-      68.4,
+      123.4,
       22.0
      ],
-     "text": "loadbang"
+     "text": "j.initialized /inp"
     }
    },
    {
@@ -171,40 +171,6 @@
        },
        {
         "box": {
-         "id": "w0",
-         "maxclass": "newobj",
-         "numinlets": 2,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          462.0,
-          72.0,
-          80.0,
-          22.0
-         ],
-         "text": "delay 8000"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          20.0,
-          72.0,
-          433.8,
-          20.0
-         ],
-         "text": "everything has loaded, the movie included, and nothing has been touched"
-        }
-       },
-       {
-        "box": {
          "id": "t1",
          "maxclass": "newobj",
          "numinlets": 1,
@@ -263,30 +229,6 @@
        {
         "patchline": {
          "source": [
-          "in",
-          0
-         ],
-         "destination": [
-          "w0",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "w0",
-          0
-         ],
-         "destination": [
-          "t1",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
           "t1",
           1
          ],
@@ -304,6 +246,18 @@
          ],
          "destination": [
           "done",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "in",
+          0
+         ],
+         "destination": [
+          "t1",
           0
          ]
         }
