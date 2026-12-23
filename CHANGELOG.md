@@ -6,6 +6,7 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 - `record%` has presets for sharing, editing and mastering, and for the sizes HD and full HD.
 - The view of `record%` follows that of `record~`: a button that turns red while recording and shows the length of the movie so far, and menus for codec and quality.
+- The codec menu of `record%` lists only common codecs that the computer offers: `jpeg`, `h264`, `prores422`, `prores4444`, `png` and `qtrle` (the last two not with the AVFoundation engine on macOS). Any other codec can still be set on the `codec` parameter, and the menu then shows it too.
 - `record%` returns `file/time` (the length of the movie in seconds, as `record~` does) and `file/recording`.
 - `television%` has presets for good reception, a weak signal, no signal, ghosting and a bad antenna.
 - Both views of `mapper` have hints on their controls, and two small misalignments are fixed.

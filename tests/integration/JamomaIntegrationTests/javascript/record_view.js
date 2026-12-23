@@ -44,3 +44,34 @@ function shows(text) {
 function press(n) {
     button().message("int", n);
 }
+
+// The codec menu of the view. take <name>: the module is the object with that scripting name, not one made here.
+//   offers <codec>...   outlet 0: 1 if the menu holds all of them, else 0
+//   only <codec>...     outlet 0: 1 if the menu holds nothing but these, else 0
+//   chosen <codec>      outlet 0: 1 if the menu shows that one, else 0
+function take(name) {
+    module = this.patcher.getnamed(name);
+}
+
+function codecs() {
+    return find(module.subpatcher(), function (o) { return o.varname === "record% codec"; });
+}
+
+function entries() {
+    return [].concat(codecs().getattr("_parameter_range")).map(String);
+}
+entries.local = 1;
+
+function offers() {
+    var have = entries();
+    outlet(0, arrayfromargs(arguments).every(function (name) { return have.indexOf(name) >= 0; }) ? 1 : 0);
+}
+
+function only() {
+    var wanted = arrayfromargs(arguments);
+    outlet(0, entries().every(function (name) { return wanted.indexOf(name) >= 0; }) ? 1 : 0);
+}
+
+function chosen(name) {
+    outlet(0, entries()[Number(codecs().getvalueof())] === name ? 1 : 0);
+}

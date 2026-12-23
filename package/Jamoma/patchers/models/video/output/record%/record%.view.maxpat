@@ -1086,7 +1086,7 @@
 					"numoutlets": 4,
 					"patching_rect": [
 						760.0,
-						300.0,
+						270.0,
 						138.0,
 						22.0
 					],
@@ -1107,14 +1107,32 @@
 					"numoutlets": 1,
 					"patching_rect": [
 						760.0,
-						330.0,
-						180.0,
+						300.0,
+						138.0,
 						22.0
 					],
 					"outlettype": [
 						""
 					],
-					"text": "prepend _parameter_range"
+					"text": "prepend codeclist"
+				}
+			},
+			{
+				"box": {
+					"id": "codecs",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						760.0,
+						340.0,
+						145.0,
+						22.0
+					],
+					"text": "js j.record_codecs.js"
 				}
 			},
 			{
@@ -1144,7 +1162,7 @@
 					"id": "old",
 					"maxclass": "newobj",
 					"numinlets": 1,
-					"numoutlets": 2,
+					"numoutlets": 1,
 					"patching_rect": [
 						920.0,
 						440.0,
@@ -1152,46 +1170,9 @@
 						22.0
 					],
 					"outlettype": [
-						"",
 						""
 					],
-					"text": "route photojpeg"
-				}
-			},
-			{
-				"box": {
-					"id": "jp",
-					"maxclass": "message",
-					"numinlets": 2,
-					"numoutlets": 1,
-					"patching_rect": [
-						890.0,
-						480.0,
-						40.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "jpeg"
-				}
-			},
-			{
-				"box": {
-					"id": "cs",
-					"maxclass": "newobj",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"patching_rect": [
-						920.0,
-						520.0,
-						131.0,
-						22.0
-					],
-					"outlettype": [
-						""
-					],
-					"text": "prepend setsymbol"
+					"text": "prepend codec"
 				}
 			},
 			{
@@ -1671,106 +1652,12 @@
 			{
 				"patchline": {
 					"source": [
-						"list",
-						1
-					],
-					"destination": [
-						"range",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"range",
-						0
-					],
-					"destination": [
-						"codec",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
 						"codec",
 						1
 					],
 					"destination": [
 						"rcodec",
 						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"rcodec",
-						1
-					],
-					"destination": [
-						"old",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"old",
-						0
-					],
-					"destination": [
-						"jp",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"jp",
-						0
-					],
-					"destination": [
-						"cs",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"old",
-						1
-					],
-					"destination": [
-						"cs",
-						0
-					]
-				}
-			},
-			{
-				"patchline": {
-					"source": [
-						"cs",
-						0
-					],
-					"destination": [
-						"codec",
-						0
-					],
-					"midpoints": [
-						929.5,
-						550.0,
-						746.0,
-						550.0,
-						746.0,
-						372.0,
-						769.5,
-						372.0
 					]
 				}
 			},
@@ -1841,6 +1728,76 @@
 					"destination": [
 						"out",
 						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"range",
+						0
+					],
+					"source": [
+						"list",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"codecs",
+						0
+					],
+					"source": [
+						"range",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"codec",
+						0
+					],
+					"source": [
+						"codecs",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"old",
+						0
+					],
+					"source": [
+						"rcodec",
+						1
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"codecs",
+						0
+					],
+					"source": [
+						"old",
+						0
+					],
+					"midpoints": [
+						929.5,
+						480.0,
+						746.0,
+						480.0,
+						746.0,
+						328.0,
+						769.5,
+						328.0
 					]
 				}
 			}
