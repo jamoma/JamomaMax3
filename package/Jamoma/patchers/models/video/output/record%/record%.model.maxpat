@@ -330,7 +330,7 @@
 						36.0
 					],
 					"style": "",
-					"text": "j.model @description \"Record video to QuickTime movie.\""
+					"text": "j.model @description \"Record video to QuickTime movie.\" @amenities none"
 				}
 			},
 			{
@@ -419,7 +419,7 @@
 									],
 									"patching_rect": [
 										20.0,
-										75.0,
+										110.0,
 										85.0,
 										22.0
 									],
@@ -435,7 +435,7 @@
 									"numoutlets": 0,
 									"patching_rect": [
 										20.0,
-										120.0,
+										160.0,
 										75.0,
 										22.0
 									],
@@ -535,6 +535,58 @@
 									],
 									"text": "s #0_scale"
 								}
+							},
+							{
+								"box": {
+									"id": "td",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 2,
+									"patching_rect": [
+										20.0,
+										68.0,
+										85.0,
+										22.0
+									],
+									"outlettype": [
+										"",
+										""
+									],
+									"text": "t l l"
+								}
+							},
+							{
+								"box": {
+									"id": "both",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"patching_rect": [
+										130.0,
+										110.0,
+										200.0,
+										22.0
+									],
+									"outlettype": [
+										""
+									],
+									"text": "if $f1 > 0. && $f2 > 0. then bang"
+								}
+							},
+							{
+								"box": {
+									"id": "sd",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 0,
+									"patching_rect": [
+										130.0,
+										150.0,
+										90.0,
+										22.0
+									],
+									"text": "s #0_dimset"
+								}
 							}
 						],
 						"lines": [
@@ -545,7 +597,7 @@
 										0
 									],
 									"destination": [
-										"obj-25",
+										"td",
 										0
 									]
 								}
@@ -606,6 +658,42 @@
 									],
 									"destination": [
 										"s3",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"td",
+										0
+									],
+									"destination": [
+										"obj-25",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"td",
+										1
+									],
+									"destination": [
+										"both",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"both",
+										0
+									],
+									"destination": [
+										"sd",
 										0
 									]
 								}
@@ -2792,6 +2880,433 @@
 						]
 					}
 				}
+			},
+			{
+				"box": {
+					"id": "once",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"patching_rect": [
+						361.0,
+						250.0,
+						85.0,
+						22.0
+					],
+					"outlettype": [
+						""
+					],
+					"text": "p size_once",
+					"patcher": {
+						"fileversion": 1,
+						"appversion": {
+							"major": 7,
+							"minor": 1,
+							"revision": 0,
+							"architecture": "x86",
+							"modernui": 1
+						},
+						"rect": [
+							120.0,
+							120.0,
+							520.0,
+							380.0
+						],
+						"bglocked": 0,
+						"openinpresentation": 0,
+						"default_fontsize": 12.0,
+						"default_fontface": 0,
+						"default_fontname": "Arial",
+						"gridonopen": 1,
+						"gridsize": [
+							5.0,
+							5.0
+						],
+						"gridsnaponopen": 1,
+						"objectsnaponopen": 1,
+						"statusbarvisible": 2,
+						"toolbarvisible": 1,
+						"lefttoolbarpinned": 0,
+						"toptoolbarpinned": 0,
+						"righttoolbarpinned": 0,
+						"bottomtoolbarpinned": 0,
+						"toolbars_unpinned_last_save": 0,
+						"tallnewobj": 0,
+						"boxanimatetime": 200,
+						"enablehscroll": 1,
+						"enablevscroll": 1,
+						"devicewidth": 0.0,
+						"description": "",
+						"digest": "",
+						"tags": "",
+						"style": "",
+						"subpatcher_template": "",
+						"boxes": [
+							{
+								"box": {
+									"id": "in",
+									"maxclass": "inlet",
+									"numinlets": 0,
+									"numoutlets": 1,
+									"patching_rect": [
+										40.0,
+										30.0,
+										25.0,
+										22.0
+									],
+									"outlettype": [
+										""
+									],
+									"comment": "dim from the size of the input"
+								}
+							},
+							{
+								"box": {
+									"id": "ds",
+									"maxclass": "newobj",
+									"numinlets": 0,
+									"numoutlets": 1,
+									"patching_rect": [
+										260.0,
+										30.0,
+										90.0,
+										22.0
+									],
+									"outlettype": [
+										""
+									],
+									"text": "r #0_dimset"
+								}
+							},
+							{
+								"box": {
+									"id": "rd",
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 2,
+									"patching_rect": [
+										40.0,
+										58.0,
+										65.0,
+										22.0
+									],
+									"outlettype": [
+										"",
+										""
+									],
+									"text": "route dim"
+								}
+							},
+							{
+								"box": {
+									"id": "ok",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"patching_rect": [
+										40.0,
+										86.0,
+										210.0,
+										22.0
+									],
+									"outlettype": [
+										""
+									],
+									"text": "if $i1 > 0 && $i2 > 0 then $i1 $i2"
+								}
+							},
+							{
+								"box": {
+									"id": "pd",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 1,
+									"patching_rect": [
+										40.0,
+										114.0,
+										80.0,
+										22.0
+									],
+									"outlettype": [
+										""
+									],
+									"text": "prepend dim"
+								}
+							},
+							{
+								"box": {
+									"id": "tr",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 2,
+									"patching_rect": [
+										40.0,
+										142.0,
+										90.0,
+										22.0
+									],
+									"outlettype": [
+										"",
+										""
+									],
+									"text": "t b l"
+								}
+							},
+							{
+								"box": {
+									"id": "g2",
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"patching_rect": [
+										260.0,
+										225.0,
+										55.0,
+										22.0
+									],
+									"outlettype": [
+										""
+									],
+									"text": "gate 1 1"
+								}
+							},
+							{
+								"box": {
+									"id": "g1",
+									"maxclass": "newobj",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"patching_rect": [
+										111.0,
+										315.0,
+										55.0,
+										22.0
+									],
+									"outlettype": [
+										""
+									],
+									"text": "gate 1 1"
+								}
+							},
+							{
+								"box": {
+									"id": "z",
+									"maxclass": "message",
+									"numinlets": 2,
+									"numoutlets": 1,
+									"patching_rect": [
+										260.0,
+										265.0,
+										30.0,
+										22.0
+									],
+									"outlettype": [
+										""
+									],
+									"text": "0"
+								}
+							},
+							{
+								"box": {
+									"id": "tt",
+									"maxclass": "newobj",
+									"numinlets": 1,
+									"numoutlets": 2,
+									"patching_rect": [
+										40.0,
+										180.0,
+										40.0,
+										22.0
+									],
+									"outlettype": [
+										"",
+										""
+									],
+									"text": "t 0 1"
+								}
+							},
+							{
+								"box": {
+									"id": "out",
+									"maxclass": "outlet",
+									"numinlets": 1,
+									"numoutlets": 0,
+									"patching_rect": [
+										147.0,
+										355.0,
+										25.0,
+										22.0
+									],
+									"comment": "dim to use"
+								}
+							}
+						],
+						"lines": [
+							{
+								"patchline": {
+									"source": [
+										"in",
+										0
+									],
+									"destination": [
+										"rd",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"rd",
+										0
+									],
+									"destination": [
+										"ok",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"ok",
+										0
+									],
+									"destination": [
+										"pd",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"pd",
+										0
+									],
+									"destination": [
+										"tr",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"tr",
+										1
+									],
+									"destination": [
+										"g1",
+										1
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"tr",
+										0
+									],
+									"destination": [
+										"tt",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"tt",
+										1
+									],
+									"destination": [
+										"g1",
+										0
+									],
+									"midpoints": [
+										70.5,
+										215.0,
+										120.5,
+										215.0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"tt",
+										0
+									],
+									"destination": [
+										"g2",
+										0
+									],
+									"midpoints": [
+										49.5,
+										210.0,
+										269.5,
+										210.0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"ds",
+										0
+									],
+									"destination": [
+										"g2",
+										1
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"g2",
+										0
+									],
+									"destination": [
+										"z",
+										0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"z",
+										0
+									],
+									"destination": [
+										"g1",
+										0
+									],
+									"midpoints": [
+										269.5,
+										300.0,
+										120.5,
+										300.0
+									]
+								}
+							},
+							{
+								"patchline": {
+									"source": [
+										"g1",
+										0
+									],
+									"destination": [
+										"out",
+										0
+									]
+								}
+							}
+						]
+					}
+				}
 			}
 		],
 		"lines": [
@@ -2900,7 +3415,7 @@
 			{
 				"patchline": {
 					"source": [
-						"size",
+						"once",
 						0
 					],
 					"destination": [
@@ -3001,6 +3516,18 @@
 					],
 					"destination": [
 						"obj-20",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"source": [
+						"size",
+						0
+					],
+					"destination": [
+						"once",
 						0
 					]
 				}

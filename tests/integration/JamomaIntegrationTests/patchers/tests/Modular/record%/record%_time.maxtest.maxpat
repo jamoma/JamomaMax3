@@ -8262,61 +8262,43 @@
       "boxes": [
        {
         "box": {
-         "id": "up",
+         "id": "send_write",
          "maxclass": "newobj",
          "numinlets": 1,
-         "numoutlets": 2,
+         "numoutlets": 1,
          "outlettype": [
-          "",
           ""
          ],
          "patching_rect": [
-          89.19999999999999,
-          84.0,
-          80.0,
+          215.4,
+          656.0,
+          114.8,
           22.0
          ],
-         "text": "jit.gl.pix"
+         "text": "j.send /fx/write"
         }
        },
        {
         "box": {
-         "id": "s_file_recording",
+         "id": "rc_file_time",
          "maxclass": "newobj",
          "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          503.6,
-          466.0,
-          132.2,
-          22.0
-         ],
-         "text": "s is_file_recording"
-        }
-       },
-       {
-        "box": {
-         "id": "rb",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 2,
+         "numoutlets": 1,
          "outlettype": [
-          "",
           ""
          ],
          "patching_rect": [
-          89.19999999999999,
-          212.0,
-          132.2,
+          20.0,
+          402.0,
+          155.4,
           22.0
          ],
-         "text": "jit.matrix @adapt 1"
+         "text": "j.receive /fx/file/time"
         }
        },
        {
         "box": {
-         "id": "file_r0",
+         "id": "runread",
          "maxclass": "newobj",
          "numinlets": 0,
          "numoutlets": 1,
@@ -8324,12 +8306,30 @@
           ""
          ],
          "patching_rect": [
-          728.0,
-          402.0,
-          56.8,
+          416.6,
+          592.0,
+          68.4,
           22.0
          ],
-         "text": "r file"
+         "text": "r unread"
+        }
+       },
+       {
+        "box": {
+         "id": "up_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          89.19999999999999,
+          20.0,
+          62.6,
+          22.0
+         ],
+         "text": "r pxsrc"
         }
        },
        {
@@ -8354,18 +8354,89 @@
        },
        {
         "box": {
-         "id": "nomovie",
+         "id": "r_stop",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          525.0,
+          592.0,
+          80.0,
+          22.0
+         ],
+         "text": "r set_stop"
+        }
+       },
+       {
+        "box": {
+         "id": "up",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          89.19999999999999,
+          84.0,
+          80.0,
+          22.0
+         ],
+         "text": "jit.gl.pix"
+        }
+       },
+       {
+        "box": {
+         "id": "s_file_time",
          "maxclass": "newobj",
          "numinlets": 1,
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          837.8,
-          530.0,
-          68.4,
+          20.0,
+          466.0,
+          103.2,
           22.0
          ],
-         "text": "s unread"
+         "text": "s is_file_time"
+        }
+       },
+       {
+        "box": {
+         "id": "sw",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          728.0,
+          530.0,
+          85.8,
+          22.0
+         ],
+         "text": "s set_write"
+        }
+       },
+       {
+        "box": {
+         "id": "send_stop",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          525.0,
+          656.0,
+          109.0,
+          22.0
+         ],
+         "text": "j.send /fx/stop"
         }
        },
        {
@@ -8386,107 +8457,34 @@
        },
        {
         "box": {
-         "id": "px",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 2,
-         "outlettype": [
-          "",
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          276.0,
-          126.4,
-          22.0
-         ],
-         "text": "js video_pixels.js"
-        }
-       },
-       {
-        "box": {
-         "id": "r_stop",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          525.0,
-          592.0,
-          80.0,
-          22.0
-         ],
-         "text": "r set_stop"
-        }
-       },
-       {
-        "box": {
-         "id": "up_r0",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          89.19999999999999,
-          20.0,
-          62.6,
-          22.0
-         ],
-         "text": "r pxsrc"
-        }
-       },
-       {
-        "box": {
-         "id": "rc_file_time",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          402.0,
-          155.4,
-          22.0
-         ],
-         "text": "j.receive /fx/file/time"
-        }
-       },
-       {
-        "box": {
-         "id": "file_s2",
+         "id": "nomovie",
          "maxclass": "newobj",
          "numinlets": 1,
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          930.2,
+          837.8,
           530.0,
           68.4,
           22.0
          ],
-         "text": "s fileok"
+         "text": "s unread"
         }
        },
        {
         "box": {
-         "id": "px_s0",
+         "id": "s_file_recording",
          "maxclass": "newobj",
          "numinlets": 1,
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          20.0,
-          340.0,
-          62.6,
+          503.6,
+          466.0,
+          132.2,
           22.0
          ],
-         "text": "s pxsrc"
+         "text": "s is_file_recording"
         }
        },
        {
@@ -8510,56 +8508,73 @@
        },
        {
         "box": {
-         "id": "send_write",
+         "id": "r_write",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 0,
          "numoutlets": 1,
          "outlettype": [
           ""
          ],
          "patching_rect": [
-          215.4,
-          656.0,
-          114.8,
+          215.39999999999998,
+          592.0,
+          85.8,
           22.0
          ],
-         "text": "j.send /fx/write"
+         "text": "r set_write"
         }
        },
        {
         "box": {
-         "id": "send_stop",
+         "id": "file_r0",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 0,
          "numoutlets": 1,
          "outlettype": [
           ""
          ],
          "patching_rect": [
-          525.0,
-          656.0,
-          109.0,
+          728.0,
+          402.0,
+          56.8,
           22.0
          ],
-         "text": "j.send /fx/stop"
+         "text": "r file"
         }
        },
        {
         "box": {
-         "id": "send_framerate",
+         "id": "px",
          "maxclass": "newobj",
          "numinlets": 1,
-         "numoutlets": 1,
+         "numoutlets": 2,
          "outlettype": [
+          "",
           ""
          ],
          "patching_rect": [
           20.0,
-          656.0,
-          138.0,
+          276.0,
+          126.4,
           22.0
          ],
-         "text": "j.send /fx/framerate"
+         "text": "js video_pixels.js"
+        }
+       },
+       {
+        "box": {
+         "id": "px_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          20.0,
+          340.0,
+          62.6,
+          22.0
+         ],
+         "text": "s pxsrc"
         }
        },
        {
@@ -8580,76 +8595,6 @@
           22.0
          ],
          "text": "jit.world @visible 0 @enable 1"
-        }
-       },
-       {
-        "box": {
-         "id": "runread",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          416.6,
-          592.0,
-          68.4,
-          22.0
-         ],
-         "text": "r unread"
-        }
-       },
-       {
-        "box": {
-         "id": "r_write",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          215.39999999999998,
-          592.0,
-          85.8,
-          22.0
-         ],
-         "text": "r set_write"
-        }
-       },
-       {
-        "box": {
-         "id": "rc_file_recording",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          503.6,
-          402.0,
-          184.4,
-          22.0
-         ],
-         "text": "j.receive /fx/file/recording"
-        }
-       },
-       {
-        "box": {
-         "id": "s_file_time",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          20.0,
-          466.0,
-          103.2,
-          22.0
-         ],
-         "text": "s is_file_time"
         }
        },
        {
@@ -8690,18 +8635,73 @@
        },
        {
         "box": {
-         "id": "sw",
+         "id": "rc_file_recording",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          503.6,
+          402.0,
+          184.4,
+          22.0
+         ],
+         "text": "j.receive /fx/file/recording"
+        }
+       },
+       {
+        "box": {
+         "id": "send_framerate",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          656.0,
+          138.0,
+          22.0
+         ],
+         "text": "j.send /fx/framerate"
+        }
+       },
+       {
+        "box": {
+         "id": "rb",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          89.19999999999999,
+          212.0,
+          132.2,
+          22.0
+         ],
+         "text": "jit.matrix @adapt 1"
+        }
+       },
+       {
+        "box": {
+         "id": "file_s2",
          "maxclass": "newobj",
          "numinlets": 1,
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          728.0,
+          930.2,
           530.0,
-          85.8,
+          68.4,
           22.0
          ],
-         "text": "s set_write"
+         "text": "s fileok"
         }
        }
       ],

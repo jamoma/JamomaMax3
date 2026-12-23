@@ -11998,43 +11998,6 @@
       "boxes": [
        {
         "box": {
-         "id": "px",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 2,
-         "outlettype": [
-          "",
-          ""
-         ],
-         "patching_rect": [
-          734.2,
-          64.0,
-          126.4,
-          22.0
-         ],
-         "text": "js video_pixels.js"
-        }
-       },
-       {
-        "box": {
-         "id": "px_r0",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          734.2,
-          20.0,
-          45.2,
-          22.0
-         ],
-         "text": "r px"
-        }
-       },
-       {
-        "box": {
          "id": "up",
          "maxclass": "newobj",
          "numinlets": 1,
@@ -12075,6 +12038,151 @@
        },
        {
         "box": {
+         "id": "px_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          734.2,
+          20.0,
+          45.2,
+          22.0
+         ],
+         "text": "r px"
+        }
+       },
+       {
+        "box": {
+         "id": "sw",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          540.6,
+          108.0,
+          138.0,
+          22.0
+         ],
+         "text": "j.send /viewfx/write"
+        }
+       },
+       {
+        "box": {
+         "id": "view_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          378.0,
+          20.0,
+          56.8,
+          22.0
+         ],
+         "text": "r view"
+        }
+       },
+       {
+        "box": {
+         "id": "view",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          378.0,
+          64.0,
+          120.6,
+          22.0
+         ],
+         "text": "js record_view.js"
+        }
+       },
+       {
+        "box": {
+         "id": "file_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          540.6,
+          20.0,
+          56.8,
+          22.0
+         ],
+         "text": "r file"
+        }
+       },
+       {
+        "box": {
+         "id": "px",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          734.2,
+          64.0,
+          126.4,
+          22.0
+         ],
+         "text": "js video_pixels.js"
+        }
+       },
+       {
+        "box": {
+         "id": "view_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          378.0,
+          108.0,
+          68.4,
+          22.0
+         ],
+         "text": "s viewok"
+        }
+       },
+       {
+        "box": {
+         "id": "file",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 3,
+         "outlettype": [
+          "",
+          "",
+          ""
+         ],
+         "patching_rect": [
+          540.6,
+          64.0,
+          149.6,
+          22.0
+         ],
+         "text": "js record_file.js view"
+        }
+       },
+       {
+        "box": {
          "id": "up_r0",
          "maxclass": "newobj",
          "numinlets": 0,
@@ -12105,114 +12213,6 @@
           22.0
          ],
          "text": "s pxsrc"
-        }
-       },
-       {
-        "box": {
-         "id": "file_r0",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          540.6,
-          20.0,
-          56.8,
-          22.0
-         ],
-         "text": "r file"
-        }
-       },
-       {
-        "box": {
-         "id": "view",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          378.0,
-          64.0,
-          120.6,
-          22.0
-         ],
-         "text": "js record_view.js"
-        }
-       },
-       {
-        "box": {
-         "id": "sw",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          540.6,
-          108.0,
-          138.0,
-          22.0
-         ],
-         "text": "j.send /viewfx/write"
-        }
-       },
-       {
-        "box": {
-         "id": "file",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 3,
-         "outlettype": [
-          "",
-          "",
-          ""
-         ],
-         "patching_rect": [
-          540.6,
-          64.0,
-          149.6,
-          22.0
-         ],
-         "text": "js record_file.js view"
-        }
-       },
-       {
-        "box": {
-         "id": "view_r0",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          378.0,
-          20.0,
-          56.8,
-          22.0
-         ],
-         "text": "r view"
-        }
-       },
-       {
-        "box": {
-         "id": "view_s0",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          378.0,
-          108.0,
-          68.4,
-          22.0
-         ],
-         "text": "s viewok"
         }
        }
       ],

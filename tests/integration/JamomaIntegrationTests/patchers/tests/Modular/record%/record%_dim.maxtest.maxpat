@@ -4711,76 +4711,20 @@
       "boxes": [
        {
         "box": {
-         "id": "up",
+         "id": "send_write",
          "maxclass": "newobj",
          "numinlets": 1,
-         "numoutlets": 2,
-         "outlettype": [
-          "",
-          ""
-         ],
-         "patching_rect": [
-          362.0,
-          258.0,
-          80.0,
-          22.0
-         ],
-         "text": "jit.gl.pix"
-        }
-       },
-       {
-        "box": {
-         "id": "movie_r0",
-         "maxclass": "newobj",
-         "numinlets": 0,
          "numoutlets": 1,
          "outlettype": [
           ""
          ],
          "patching_rect": [
-          20.0,
-          64.0,
-          62.6,
+          399.20000000000005,
+          540.0,
+          114.8,
           22.0
          ],
-         "text": "r movie"
-        }
-       },
-       {
-        "box": {
-         "id": "rb",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 2,
-         "outlettype": [
-          "",
-          ""
-         ],
-         "patching_rect": [
-          362.0,
-          346.0,
-          132.2,
-          22.0
-         ],
-         "text": "jit.matrix @adapt 1"
-        }
-       },
-       {
-        "box": {
-         "id": "file_r0",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          362.0,
-          20.0,
-          56.8,
-          22.0
-         ],
-         "text": "r file"
+         "text": "j.send /fx/write"
         }
        },
        {
@@ -4823,37 +4767,20 @@
        },
        {
         "box": {
-         "id": "px_s1",
+         "id": "up_r0",
          "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          128.0,
-          434.0,
-          56.8,
-          22.0
-         ],
-         "text": "s pxok"
-        }
-       },
-       {
-        "box": {
-         "id": "px",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 2,
+         "numinlets": 0,
+         "numoutlets": 1,
          "outlettype": [
-          "",
           ""
          ],
          "patching_rect": [
-          20.0,
-          390.0,
-          126.4,
+          362.0,
+          214.0,
+          62.6,
           22.0
          ],
-         "text": "js video_pixels.js"
+         "text": "r pxsrc"
         }
        },
        {
@@ -4876,52 +4803,87 @@
        },
        {
         "box": {
-         "id": "up_r0",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          362.0,
-          214.0,
-          62.6,
-          22.0
-         ],
-         "text": "r pxsrc"
-        }
-       },
-       {
-        "box": {
-         "id": "file_s2",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          486.8,
-          108.0,
-          68.4,
-          22.0
-         ],
-         "text": "s fileok"
-        }
-       },
-       {
-        "box": {
-         "id": "px_s0",
+         "id": "mpx",
          "maxclass": "newobj",
          "numinlets": 1,
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
           20.0,
-          434.0,
-          62.6,
+          152.0,
+          45.2,
           22.0
          ],
-         "text": "s pxsrc"
+         "text": "s px"
+        }
+       },
+       {
+        "box": {
+         "id": "up",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          362.0,
+          258.0,
+          80.0,
+          22.0
+         ],
+         "text": "jit.gl.pix"
+        }
+       },
+       {
+        "box": {
+         "id": "sw",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          362.0,
+          108.0,
+          85.8,
+          22.0
+         ],
+         "text": "s set_write"
+        }
+       },
+       {
+        "box": {
+         "id": "send_stop",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          554.0,
+          540.0,
+          109.0,
+          22.0
+         ],
+         "text": "j.send /fx/stop"
+        }
+       },
+       {
+        "box": {
+         "id": "px_s1",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          128.0,
+          434.0,
+          56.8,
+          22.0
+         ],
+         "text": "s pxok"
         }
        },
        {
@@ -4945,38 +4907,20 @@
        },
        {
         "box": {
-         "id": "send_write",
+         "id": "r_write",
          "maxclass": "newobj",
-         "numinlets": 1,
+         "numinlets": 0,
          "numoutlets": 1,
          "outlettype": [
           ""
          ],
          "patching_rect": [
           399.20000000000005,
-          540.0,
-          114.8,
+          496.0,
+          85.8,
           22.0
          ],
-         "text": "j.send /fx/write"
-        }
-       },
-       {
-        "box": {
-         "id": "send_stop",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          554.0,
-          540.0,
-          109.0,
-          22.0
-         ],
-         "text": "j.send /fx/stop"
+         "text": "r set_write"
         }
        },
        {
@@ -4996,6 +4940,59 @@
           22.0
          ],
          "text": "jit.movie @autostart 0 @output_texture 0"
+        }
+       },
+       {
+        "box": {
+         "id": "file_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          362.0,
+          20.0,
+          56.8,
+          22.0
+         ],
+         "text": "r file"
+        }
+       },
+       {
+        "box": {
+         "id": "px",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          390.0,
+          126.4,
+          22.0
+         ],
+         "text": "js video_pixels.js"
+        }
+       },
+       {
+        "box": {
+         "id": "px_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          20.0,
+          434.0,
+          62.6,
+          22.0
+         ],
+         "text": "s pxsrc"
         }
        },
        {
@@ -5020,40 +5017,6 @@
        },
        {
         "box": {
-         "id": "r_write",
-         "maxclass": "newobj",
-         "numinlets": 0,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          399.20000000000005,
-          496.0,
-          85.8,
-          22.0
-         ],
-         "text": "r set_write"
-        }
-       },
-       {
-        "box": {
-         "id": "mpx",
-         "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          20.0,
-          152.0,
-          45.2,
-          22.0
-         ],
-         "text": "s px"
-        }
-       },
-       {
-        "box": {
          "id": "px_r0",
          "maxclass": "newobj",
          "numinlets": 0,
@@ -5072,18 +5035,39 @@
        },
        {
         "box": {
-         "id": "sw",
+         "id": "movie_r0",
          "maxclass": "newobj",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
          "patching_rect": [
-          362.0,
-          108.0,
-          85.8,
+          20.0,
+          64.0,
+          62.6,
           22.0
          ],
-         "text": "s set_write"
+         "text": "r movie"
+        }
+       },
+       {
+        "box": {
+         "id": "rb",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          362.0,
+          346.0,
+          132.2,
+          22.0
+         ],
+         "text": "jit.matrix @adapt 1"
         }
        },
        {
@@ -5102,6 +5086,22 @@
           22.0
          ],
          "text": "r set_dim"
+        }
+       },
+       {
+        "box": {
+         "id": "file_s2",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          486.8,
+          108.0,
+          68.4,
+          22.0
+         ],
+         "text": "s fileok"
         }
        }
       ],
