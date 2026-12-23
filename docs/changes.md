@@ -410,7 +410,25 @@ to, and so is a value the function refuses. Choosing a function again starts fro
 - **Fixed:** a `j.in~` or `j.out~` that got an instance number because the ports of a submodel held its name for a moment takes its own name once it is free (as value objects do): the shifter `spectral_shift~`, which holds a `limiter~`, had `audio/out.1` and `audio/out.2` instead of `audio/out.L` and `audio/out.R`, so its view and that of `amogwai~` showed no returns. Checked by the `amogwai~` test.
 - **Fixed:** `soundfile~.view`: the import had removed the see-through background of the position slider, which then hid the waveform, and replaced the symbol fonts and colours of the play and loop buttons. All are the old ones again. Compared with the old view; no committed test.
 
-## Video models
+## Video models pass textures
+
+**What breaks:** a video model now outputs a `jit_gl_texture`, not a `jit_matrix`. A patch made of video models works as before. A patch that sends
+the output of a video model to a matrix object of its own no longer gets the matrix it needs.
+
+**The fix is one box**, `texture2matrix%`, between the model and the matrix object:
+
+```
+   old                        new
+
+   [brcosa%.model]            [brcosa%.model]
+          |                          |
+   [jit.op ...]               [texture2matrix%.model]
+                                     |
+                              [jit.op ...]
+```
+
+`texture2matrix%` reads the picture back from the graphics card, which costs time. Its `async` parameter avoids the waiting, at the price of a frame or so
+of delay.
 
 - Video models process on the GPU: they take a `jit_matrix` or a `jit_gl_texture` and output a `jit_gl_texture`. A patcher that needs the output as a matrix puts `texture2matrix%` after the model.
 - They need an OpenGL context to output anything: a `window%`, one of the video sources, or a `jit.world` in the patch.
@@ -439,7 +457,19 @@ to, and so is a value the function refuses. Choosing a function again starts fro
 - `wake%`: the neighbours used by `bleed` are those of the frame before (the old object used the new values of the left and upper ones), so a picture spreads a little differently. Negative results stop at 0 instead of wrapping around. After a change of size the held picture is stretched over the new one instead of being cleared. `normalize` works as before: the held picture, which runs on past white, is scaled down as it is shown, so that its largest value is white. The old object used the largest value of the frame before, the new one that of the frame shown. In pictures wider or higher than 2048 pixels not every pixel is read when looking for that value.
 - `emboss%`, `fluoride%`, `wake%`: every number parameter declares its range, which mappings use. Values are limited where one outside makes no sense: `luminance`, `tolerance` and `glow` to 0..1; `tint/*`, `feedforward`, `feedback`, `bleed` and `gain` not below 0 (above the range is allowed); `mask/*` (range -100..100) not at all. The old objects limited none of the parameters that had no range.
 - `television%` (on the GPU): the set is drawn on the same 320 x 240 grid as before and shown at the size of the incoming picture. It no longer starts the audio engine: the movements of the picture are computed in the shader, and resemble the old noise signals without repeating them exactly. `updaterate` is how often per second the movement is updated (before, the interval in ms was 1000 divided by it). `stability` keeps its name and meaning, although a higher value gives a less stable picture. The output is opaque and a texture, there is no `data/active`, and every number parameter declares its range.
-- `record%`: takes textures or matrices and passes them on to its outlet (before, the outlet gave what `jit.record` gave). The recorded size follows the incoming picture until `dim` is set, and a new input size replaces it again, as before. There is no `data/active`.
+- `record%`: takes textures or matrices and passes them on to its outlet (before, the outlet gave what `jit.record` gave). The recorded size follows the incoming picture until `dim` is set, and a new input size replaces it again, as before. A `dim` set before the first picture has arrived (by the `hd` preset, for instance) is kept. There is no `data/active`.
 - `record%` with the AVFoundation engine of Max (macOS): the codecs are `jpeg`, `h264`, `prores422` and `prores4444`; any other name records `prores4444`. `photojpeg` is recorded as `jpeg`, so that old presets keep working. `quality` is accepted but changes nothing, and `codeclist` gives the four codecs, since the engine has no list of its own.
 - `record%`: `file/recording` cannot tell that a `write` to a path that cannot be written has failed, since `jit.record` reports it only in the Max console; the length then stays at 0.
 - `record%`: the `default` preset no longer sets `dim` (it was 640 x 480), so the recording keeps the size of the incoming picture.
+- `preview%`: the parameters `monitoredModel`, `in|out`, `in|out_instance` and `colormode` are replaced by one, `monitored_port`, the address of
+  the port to show (for instance `/brcosa%/video/out.1`). Old patches and presets that set the old parameters no longer do anything.
+- `texture2matrix%` is a converter, not a video model: its ports are `data/in.1` and `data/out.1`, it has no `video/mute`, `video/freeze` or
+  `video/bypass`, and `j.namespace_menu @filter video` does not list it.
+
+### Presets of the video models
+
+- `brcosa%`: the old presets `chateau de preset`, `top` and `contrast` are replaced by new ones, and `default` is now neutral (`contrast` 1,
+  `monochrome` 0; before 2 and 1).
+- `default` has other values than before in `blur%` (`center`, `ring`, `ripple` 1, 0.25, 0; before 0, 22, 11), `orsize%` (no mirroring, rotation,
+  offset or zoom), `chromakey%` (`key/color` green, before grey), `movie%` (`dim` 320 240, before 640 480; `loop/points` is no longer set) and
+  `input%` (`movie/file/play` 1, before 0).

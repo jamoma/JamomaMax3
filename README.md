@@ -90,3 +90,5 @@ Pushing a `v*` tag builds, signs, notarises and publishes a release on GitHub; s
 | 7 | The menus of the panel, inspector, state editor, unsaved presets, namespace menu, mapper view | [m7](docs/conformance/m7-results.md) |
 | 8 | Cue scripts: the `cue_script` model and `j.cue_script` | [m8](docs/conformance/m8-results.md) |
 | 9 | `j.send~`, `j.xfade~` and the remaining audio models (not `vst~`) | [m9](docs/conformance/m9-results.md) |
+| 10 | Versions and releases | [releasing](docs/releasing.md) |
+| 11 | The video models, on the GPU | [m11](docs/conformance/m11-results.md) |

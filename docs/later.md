@@ -102,3 +102,12 @@ window**. Max's js has no list of windows: `max.frontpatcher.wind` and `next` re
 Windows a window opened by `fileload` and `vis` does not take the focus (a `front` after `vis` did not change that; measured 20 December 2026,
 10 runs each). A missing `vis` is therefore not caught by that test. A way to ask for the window of a given patcher, for instance an answer from
 `j.model` that says whether the window it opened is visible, would bring the check back.
+
+## Video models not ported (decided 17 December 2026)
+
+Milestone 11 ported the video models the author selected. Not ported:
+
+- `avg4%`, `edge%`, `plur%`, `fft%`, `ifft%`, `slitscan%`: not selected.
+- The models of the Musical Gestures Toolbox (`motion%`, `motion2%`, `motiongram%`, `foreground_mask%`, and probably `similarity%` and `background%`),
+  which continues as MGT-python.
+- `gl_videoplane` and the other OpenGL models, which belong together in a later milestone.

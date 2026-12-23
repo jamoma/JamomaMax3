@@ -137,6 +137,25 @@ $info = "C:\dev\max-test\package-info.json"
 
 The results database is `C:\dev\max-test\C--Program Files-Cycling '74-Max 9--maxtestresults.db3` (named after the folder of Max).
 
+### Before a run
+
+- Get the commit to test and build it, with Max closed:
+
+```powershell
+git fetch
+git switch milestone-11-jitter
+git pull
+git submodule update --init --recursive
+cmake --preset windows
+cmake --build --preset windows
+```
+
+- Switch **Overdrive on** (Options menu in Max), then quit Max. Many tests depend on it, and the runner does not check it.
+- Create `C:\tmp`: several tests write their files to `/tmp`.
+- Switch off sleep, **display sleep**, the lock screen and automatic updates for the night: OpenGL may stop drawing when the screen is off or locked.
+- For a run nobody watches, add `--end-hung-max`: a Max that does not quit is then ended and the run goes on. Only the Max that the runner started
+  is ended. Without the option the run stops at the first such Max.
+
 ### Running
 
 Max must be closed, and must stay closed until the run is over: the runner starts and quits it for each test, so windows come and go, and audio tests
@@ -162,7 +181,8 @@ What differs from macOS:
   is; the runner says so if it leads to another folder than the one of the runner's own repository, for example when it is run from a second worktree.
 - Max is asked to quit only when its RNBO server has connected (or after 2 minutes): a quit while that server was still starting left a Max
   without a window that did not end.
-- A Max that does not quit is **not** ended. The runner stops, leaves Max and its links, and says which to remove. Quit Max by hand.
+- A Max that does not quit is **not** ended, unless `--end-hung-max` is given. The runner stops, leaves Max and its links, and says which to remove.
+  Quit Max by hand.
 - Max keeps a recovery workspace also after it quits cleanly, and opens its patchers again at the next start. The runner removes it after each quit.
   What Max had left before a run is moved to `recovery-before-run` in the `--out` folder (`open_help.py`: `%TEMP%\jamoma-max-recovery`); to have
   Max open those patchers after all, move the files back to `%APPDATA%\Cycling '74\Max 9\Crash Recovery`.

@@ -115,6 +115,8 @@ a patcher with an embedded `coll`, so the tests run a copy that maps the source 
 
 ## preview%
 
+New: model, view and module, with the single parameter `monitored_port` (see `docs/changes.md`).
+
 Old: `output/preview%/preview%.module.maxpat`; it has no model patcher, the `j.model` is in the module. Parameters `monitoredModel`, `in|out`, `in|out_instance`, `window`, `window_size`,
 `window_position`, `colormode`. It listened with `j.receive` to `<model>/data/<in|out>.<instance>:signal` and read the frames into a `jit.matrix @adapt 1`.
 

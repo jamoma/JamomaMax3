@@ -63,7 +63,22 @@ Choose the audio device you will use (Options > Audio Status) and note it: _____
 
 Notes:
 
-## 6. Old patchers (priority 2)
+## 6. Video
+
+The models are in `package\Jamoma\patchers\models\video`; each has a help patcher next to it.
+
+- [ ] `movie%` into `brcosa%` into `window%`, with a movie of your own: it plays, and the controls of `brcosa%` change the picture.
+- [ ] `preview%` on `brcosa%` shows the same picture.
+- [ ] `texture2matrix%` into a `jit.pwindow` shows the picture, the right way up and with the right colours.
+- [ ] `grab%` (and `input%` with `cam`): the camera is listed by name, opens, and closes when another source is chosen.
+- [ ] `record%`: press Record and choose a file name ending in `.mov`: the button turns red and shows the length. Press it again; the file plays.
+- [ ] `record%`: press Record, then Cancel in the dialog: the button goes off again.
+- [ ] `record%`: each codec of the menu and the presets `share`, `edit`, `master`: note what the console says. The codec names were only checked on macOS.
+- [ ] `television%`: its presets look different from each other.
+
+Notes:
+
+## 7. Old patchers (priority 2)
 
 - [ ] Open three of your own old Jamoma patchers (name them): they open, objects are not dashed, they sound and behave as before.
       Patchers: ______________ , ______________ , ______________
@@ -71,7 +86,7 @@ Notes:
 
 Notes:
 
-## 7. If something is odd
+## 8. If something is odd
 
 - All externals must share one `jamoma_core.dll` (`docs/windows-setup.md`, section 8). A sign of split state: `j.receive` gets nothing from a model that is there.
 - Max writes errors to `%APPDATA%\Cycling '74\Max 9\Logs\Max.log` (` error]` lines).
