@@ -62,4 +62,10 @@ the codec menu of `record%` and the video presets, for which only the related te
 - `record%`: press Record, then Cancel in the file dialog; the button should go off.
 - `record%` and `record~`: the views with the Record button at the right.
 
-On Windows the author had done all three by 23 December 2026. On macOS they are not recorded here.
+On Windows the author had done all three by 23 December 2026. On macOS the author has done them too:
+everything in sections 1 to 6 of the checklist was checked by hand on 23 December 2026, at `1789151` or earlier, so before `6a2fd52` changed how
+`texture2matrix%` and `record%` read a texture back. After that change, at `d4e59c9`, the Max tests of those two pass on macOS, 14 of 14, the camera
+picture in `grab%`'s help patcher looks right, and so do the countdown movie in `record%`'s help patcher and the file recorded from it.
+
+Before the merge, at `2798806` on macOS: the video and `mapper` tests and the other test files changed since `e839c66` pass, 125 of 125
+(`--list`, out `build/maxtests-premerge`).
