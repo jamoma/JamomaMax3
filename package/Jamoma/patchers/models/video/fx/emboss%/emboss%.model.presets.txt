@@ -1,7 +1,6 @@
 
 - preset "default"
 # "edit a comment"
-data/bypass 0
 mask/red -25.0
 mask/green -25.0
 mask/blue -25.0

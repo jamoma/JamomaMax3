@@ -10,7 +10,6 @@ cam/input none
 cam/status none
 cam/framemotor 0
 cam/framemotor/fps 0
-data/bypass 0
 framemotor 1
 framemotor/fps 25
 movie/adapt 0

@@ -2,7 +2,6 @@
 
 - preset "default"
 # "edit a comment"
-data/bypass 0
 framemotor 1
 framemotor/fps 25
 dim 8 6

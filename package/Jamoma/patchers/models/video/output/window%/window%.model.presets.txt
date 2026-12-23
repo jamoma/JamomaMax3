@@ -8,7 +8,7 @@ fullscreen 0
 fullscreen/shortcut 27
 grow 1
 fsmenubar 1
-interp 0
+interpolate 0
 fsaa 0
 depthbuffer 1
 doublebuffer 1

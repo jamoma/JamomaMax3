@@ -1,7 +1,6 @@
 
 - preset "default"
 # "edit a comment"
-data/bypass 0
 slide/down 8.000000
 slide/up 6.000000
 

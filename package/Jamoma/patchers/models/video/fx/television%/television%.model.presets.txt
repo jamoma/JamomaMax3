@@ -1,7 +1,6 @@
 
 - preset "default"
 # "edit a comment
-data/bypass 0
 fade 0.350000
 noise/granularity.x 5
 noise/granularity.y 5

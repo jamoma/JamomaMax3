@@ -1,7 +1,6 @@
 
 - preset "default"
 # "edit a comment"
-data/bypass 0
 brightness 1
 contrast 1
 saturation 1

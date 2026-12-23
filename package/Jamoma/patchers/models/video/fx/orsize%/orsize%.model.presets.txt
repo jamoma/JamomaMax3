@@ -2,7 +2,6 @@
 
 - preset "default"
 # "edit a comment"
-data/bypass 0
 angle 0
 boundmode fold
 mirror 0

@@ -1,7 +1,6 @@
 
 - preset "default"
 # "edit a comment"
-data/bypass 0
 mode 0
 glow 0.003922 1. 0.660161
 luminance 0.63

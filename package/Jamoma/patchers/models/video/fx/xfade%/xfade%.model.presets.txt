@@ -1,6 +1,5 @@
 - preset "default"
 # "edit a comment"
-data/bypass 0
 xfade 0
 
 

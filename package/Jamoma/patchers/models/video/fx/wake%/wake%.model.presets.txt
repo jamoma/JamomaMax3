@@ -1,7 +1,6 @@
 
 - preset "default"
 # "edit a comment"
-data/bypass 0
 feedforward 0.1
 feedback 0.6
 bleed 0.15
