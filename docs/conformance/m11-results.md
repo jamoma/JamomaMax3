@@ -1,7 +1,7 @@
 # Milestone 11 results
 
 **Headline:** 23 video models of the old package are back, processing on the GPU and passing textures, and `texture2matrix%` is new. **The full Max
-run has not been made yet.**
+run passes 419 of 420 on macOS; it has not been made on Windows yet.**
 
 ## Local checks, 23 December 2026
 
@@ -15,7 +15,7 @@ macOS 27.2 arm64, Max 9, on the branch `milestone-11-jitter`.
 | Doxygen, reference pages and package references | no warnings, no differences |
 | The 24 video help patchers, opened with `scripts/check-help.sh` | all open |
 | The Max tests of `record%`, `op%` and `texture2matrix%`, after the fixes | 10, 6 and 3 pass |
-| CI on GitHub | run 51193289544 failed on both systems at `package_amenities`: `record%` had a `data/active` that did nothing. Fixed |
+| CI on GitHub | run 51193289544 failed on both systems at `package_amenities`: `record%` had a `data/active` that did nothing. Fixed. Run 51203944767, on `e839c66`, passes on both systems |
 
 ## The review and what was done
 
@@ -29,11 +29,17 @@ macOS 27.2 arm64, Max 9, on the branch `milestone-11-jitter`.
 
 ## Full Max run, macOS
 
-Commit: ______________ . Command: `scripts/run-maxtests.sh --all --out build/maxtests-m11`
+Commit: `e839c66` . Command: `scripts/run-maxtests.sh --all --out build/maxtests-m11`
 
 | Tests | Passed | Failed | Notes |
 |---|---|---|---|
-| | | | |
+| 420 | 419 | 1 | `cue_script_run`, `a_unit_with_a_ramp`: intermittent, a fault of the test (below) |
+
+`a_unit_with_a_ramp` reads the value of a 100 ms ramp 250 ms after the test sends `cue a`. The cue sometimes starts late (158 ms in the failing
+run that was logged), so the ramp ends after the check (17 ms after it, in that run). No C++ source changed on this branch. It was not run on `main`.
+
+Fixed afterwards: the test now counts the 250 ms from the first line of the cue. With `cue a` held back 200 ms the old test fails and the new one
+passes, and the `cue_script` tests passed 7 of 7 in six runs. The full run was not repeated.
 
 ## Full Max run, Windows
 

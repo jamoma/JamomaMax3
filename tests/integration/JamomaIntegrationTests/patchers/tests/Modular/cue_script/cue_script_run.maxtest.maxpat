@@ -633,7 +633,7 @@
        34.0,
        96.0,
        1084.0,
-       414.0
+       520.0
       ],
       "boxes": [
        {
@@ -646,7 +646,7 @@
           ""
          ],
          "patching_rect": [
-          320.0,
+          504.0,
           20.0,
           30.0,
           30.0
@@ -702,7 +702,7 @@
          ],
          "patching_rect": [
           20.0,
-          188.0,
+          276.0,
           51.0,
           22.0
          ],
@@ -720,7 +720,7 @@
          ],
          "patching_rect": [
           20.0,
-          232.0,
+          320.0,
           40.0,
           22.0
          ],
@@ -738,7 +738,7 @@
          ],
          "patching_rect": [
           284.0,
-          276.0,
+          364.0,
           51.0,
           22.0
          ],
@@ -792,7 +792,7 @@
          ],
          "patching_rect": [
           284.0,
-          320.0,
+          408.0,
           45.2,
           22.0
          ],
@@ -810,7 +810,7 @@
          ],
          "patching_rect": [
           594.0,
-          188.0,
+          276.0,
           68.4,
           22.0
          ],
@@ -828,7 +828,7 @@
          ],
          "patching_rect": [
           366.0,
-          232.0,
+          320.0,
           85.8,
           22.0
          ],
@@ -846,7 +846,7 @@
          ],
          "patching_rect": [
           366.0,
-          276.0,
+          364.0,
           51.0,
           22.0
          ],
@@ -864,7 +864,7 @@
          ],
          "patching_rect": [
           678.0,
-          188.0,
+          276.0,
           85.8,
           22.0
          ],
@@ -882,7 +882,7 @@
          ],
          "patching_rect": [
           466.0,
-          232.0,
+          320.0,
           85.8,
           22.0
          ],
@@ -900,7 +900,7 @@
          ],
          "patching_rect": [
           438.0,
-          276.0,
+          364.0,
           190.2,
           22.0
          ],
@@ -955,7 +955,7 @@
          ],
          "patching_rect": [
           780.0,
-          188.0,
+          276.0,
           40.0,
           22.0
          ],
@@ -973,7 +973,7 @@
          ],
          "patching_rect": [
           642.0,
-          232.0,
+          320.0,
           156.0,
           22.0
          ],
@@ -1027,7 +1027,7 @@
          ],
          "patching_rect": [
           642.0,
-          276.0,
+          364.0,
           45.2,
           22.0
          ],
@@ -1043,7 +1043,7 @@
          "outlettype": [],
          "patching_rect": [
           296.0,
-          364.0,
+          452.0,
           30.0,
           30.0
          ]
@@ -1058,7 +1058,7 @@
          "outlettype": [],
          "patching_rect": [
           334.0,
-          364.0,
+          452.0,
           30.0,
           30.0
          ]
@@ -1073,7 +1073,7 @@
          "outlettype": [],
          "patching_rect": [
           378.0,
-          364.0,
+          452.0,
           30.0,
           30.0
          ]
@@ -1088,7 +1088,7 @@
          "outlettype": [],
          "patching_rect": [
           438.0,
-          364.0,
+          452.0,
           30.0,
           30.0
          ]
@@ -1103,7 +1103,7 @@
          "outlettype": [],
          "patching_rect": [
           642.0,
-          364.0,
+          452.0,
           30.0,
           30.0
          ]
@@ -1114,19 +1114,18 @@
          "id": "t0",
          "maxclass": "newobj",
          "numinlets": 1,
-         "numoutlets": 3,
+         "numoutlets": 2,
          "outlettype": [
-          "",
-          "",
-          ""
+          "bang",
+          "bang"
          ],
          "patching_rect": [
-          320.0,
+          504.0,
           100.0,
-          284.0,
+          90.0,
           22.0
          ],
-         "text": "t b b b"
+         "text": "t b b"
         }
        },
        {
@@ -1154,7 +1153,7 @@
          "outlettype": [],
          "patching_rect": [
           504.0,
-          188.0,
+          276.0,
           74.2,
           22.0
          ],
@@ -1189,8 +1188,8 @@
           ""
          ],
          "patching_rect": [
-          222.0,
-          144.0,
+          320.0,
+          232.0,
           74.2,
           22.0
          ],
@@ -1205,12 +1204,12 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          288.0,
-          188.0,
-          207.6,
+          402.0,
+          232.0,
+          96.0,
           20.0
          ],
-         "text": "the ramp ends, the wait does not"
+         "text": "from the cue's first line"
         }
        },
        {
@@ -1228,11 +1227,67 @@
          ],
          "patching_rect": [
           188.0,
-          188.0,
+          276.0,
           85.8,
           22.0
          ],
          "text": "t b b b b b"
+        }
+       },
+       {
+        "box": {
+         "id": "first_x",
+         "maxclass": "newobj",
+         "text": "r zzcr_x",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          320.0,
+          100.0,
+          74.0,
+          22.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "first_sel",
+         "maxclass": "newobj",
+         "text": "sel 1.",
+         "numinlets": 2,
+         "numoutlets": 2,
+         "outlettype": [
+          "bang",
+          ""
+         ],
+         "patching_rect": [
+          320.0,
+          144.0,
+          51.0,
+          22.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "first_once",
+         "maxclass": "newobj",
+         "text": "onebang 1",
+         "numinlets": 2,
+         "numoutlets": 2,
+         "outlettype": [
+          "bang",
+          "bang"
+         ],
+         "patching_rect": [
+          320.0,
+          188.0,
+          74.0,
+          22.0
+         ]
         }
        }
       ],
@@ -1309,9 +1364,9 @@
          ],
          "midpoints": [
           176.0,
-          264.0,
+          352.0,
           326.0,
-          264.0
+          352.0
          ]
         }
        },
@@ -1511,7 +1566,7 @@
         "patchline": {
          "source": [
           "t0",
-          2
+          1
          ],
          "destination": [
           "s0_0",
@@ -1523,7 +1578,7 @@
         "patchline": {
          "source": [
           "t0",
-          1
+          0
          ],
          "destination": [
           "m0_1",
@@ -1539,18 +1594,6 @@
          ],
          "destination": [
           "s0_1",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "t0",
-          0
-         ],
-         "destination": [
-          "w0",
           0
          ]
         }
@@ -1579,9 +1622,9 @@
          ],
          "midpoints": [
           264.0,
-          264.0,
+          352.0,
           294.0,
-          264.0
+          352.0
          ]
         }
        },
@@ -1633,9 +1676,45 @@
          ],
          "midpoints": [
           198.0,
-          352.0,
+          440.0,
           306.0,
-          352.0
+          440.0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "first_x",
+          0
+         ],
+         "destination": [
+          "first_sel",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "first_sel",
+          0
+         ],
+         "destination": [
+          "first_once",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "first_once",
+          0
+         ],
+         "destination": [
+          "w0",
+          0
          ]
         }
        }
