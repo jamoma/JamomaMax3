@@ -1153,10 +1153,9 @@ private:
         const std::weak_ptr<int> alive = alive_.weak(); // the dialog runs its own event loop: this object may be deleted meanwhile
         const char* name = nullptr;
         const long answer = c74::max::jdialog_showtext("Provide a name for this Preset", "Ch\xc3\xa2teau de Preset", 0, &name);
+        // Do not free `name`: sysmem_freeptr on it ended Max on Windows. The SDK does not say who owns the text; the old j.ui and other
+        // externals do not free it either. Should it turn out to be the caller's, what is lost is one short string per new preset.
         const std::string wanted = name != nullptr ? name : "";
-        if (name != nullptr) {
-            c74::max::sysmem_freeptr(const_cast<char*>(name));
-        }
         if (!alive.expired() && answer == 1) {
             create_preset(wanted); // looks the model up again: the dialog runs its own event loop
         }
