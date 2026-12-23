@@ -2,7 +2,8 @@
 """A shipped model has the parameter `data/active`, and so the active button of j.ui, only if its patcher listens to it.
 
 The `data` amenity of j.model gives the parameter; it is part of `all`, the default. A model that listens (`j.receive data/active`) keeps it;
-every other shipped model says `@amenities none`, or `@amenities audio` to keep its audio controls (the video controls come from the ports' tag).
+every other shipped model says `@amenities none`, or `@amenities audio` to keep its audio controls. The video controls come from the ports' tag, so a
+model with tagged ports contains `j.video_controls`, which acts on them.
 
     python3 tools/package/check_amenities.py <package folder>
 """
@@ -34,6 +35,9 @@ def problem(patcher):
     models = [w for w in boxes if w[:1] == ["j.model"]]
     if not models:
         return None
+    video = any(w[:1] in (["j.in"], ["j.out"]) and "video" in w for w in boxes)
+    if video and not any(w[:1] == ["j.video_controls"] for w in boxes):
+        return "has video ports tagged but no j.video_controls, so video/mute and video/freeze would do nothing"
     listens = any(w[:2] == ["j.receive", "data/active"] for w in boxes)
     has = [has_parameter(w) for w in models]
     if listens and not any(has):

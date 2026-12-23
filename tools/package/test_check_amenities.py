@@ -32,6 +32,12 @@ class CheckAmenities(unittest.TestCase):
     def test_a_second_model_box_that_keeps_the_parameter_is_reported(self):
         self.assertIn("nothing listens", C.problem(patcher("j.model @amenities audio", inner=("j.model",))))
 
+    def test_video_ports_without_video_controls_are_reported(self):
+        self.assertIn("j.video_controls", C.problem(patcher("j.in 1 @tags video", "j.model @amenities none")))
+
+    def test_video_ports_with_video_controls_are_fine(self):
+        self.assertIsNone(C.problem(patcher("j.out 1 @tags video", "j.video_controls", "j.model @amenities none")))
+
 
 if __name__ == "__main__":
     unittest.main()

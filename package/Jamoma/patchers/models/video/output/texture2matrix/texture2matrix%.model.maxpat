@@ -31,7 +31,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 72.0, 95.0, 104.0, 22.0 ],
-                    "text": "j.in 1 @tags video"
+                    "text": "j.in 1"
                 }
             },
             {
@@ -53,7 +53,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 72.0, 320.0, 111.0, 22.0 ],
-                    "text": "j.out 1 @tags video"
+                    "text": "j.out 1"
                 }
             },
             {
