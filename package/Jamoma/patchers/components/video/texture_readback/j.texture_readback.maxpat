@@ -359,6 +359,25 @@
 						30.0
 					]
 				}
+			},
+			{
+				"box": {
+					"id": "obj-20",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"jit_gl_texture",
+						""
+					],
+					"patching_rect": [
+						30.0,
+						200.0,
+						125.0,
+						22.0
+					],
+					"text": "jit.gl.pix #0_context"
+				}
 			}
 		],
 		"lines": [
@@ -429,8 +448,8 @@
 						0
 					],
 					"destination": [
-						"obj-7",
-						1
+						"obj-20",
+						0
 					]
 				}
 			},
@@ -622,6 +641,18 @@
 					],
 					"destination": [
 						"obj-19",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-7",
+						1
+					],
+					"source": [
+						"obj-20",
 						0
 					]
 				}
