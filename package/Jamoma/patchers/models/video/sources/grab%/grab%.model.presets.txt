@@ -1,0 +1,33 @@
+
+
+- preset "default"
+# "edit a comment"
+framemotor 1
+framemotor/fps 25
+dim 640 480
+status open
+
+
+- preset "360p"
+dim 640 360
+status open
+
+
+- preset "720p"
+dim 1280 720
+status open
+
+
+- preset "1080p"
+dim 1920 1080
+status open
+
+
+- preset "720p30"
+framemotor/fps 30
+dim 1280 720
+status open
+
+
+- preset "closed"
+status close

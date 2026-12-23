@@ -46,6 +46,33 @@
 		"boxes": [
 			{
 				"box": {
+					"fontface": 0,
+					"id": "obj-46",
+					"background": 1,
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						0.0,
+						0.0,
+						300.0,
+						105.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						300.0,
+						105.0
+					],
+					"text": "/no_model_address"
+				}
+			},
+			{
+				"box": {
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-44",
@@ -473,9 +500,9 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						0.0,
+						1.0,
 						24.0,
-						44.0,
+						43.0,
 						47.0
 					],
 					"saved_attribute_attributes": {
@@ -794,32 +821,6 @@
 						26.0
 					],
 					"style": ""
-				}
-			},
-			{
-				"box": {
-					"fontface": 0,
-					"id": "obj-46",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						0.0,
-						0.0,
-						300.0,
-						105.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						300.0,
-						105.0
-					],
-					"text": "/no_model_address"
 				}
 			}
 		],

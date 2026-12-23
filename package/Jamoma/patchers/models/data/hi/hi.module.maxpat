@@ -83,7 +83,7 @@
 						96.0,
 						19.0
 					],
-					"text": "hi.model"
+					"text": "hi.model #1"
 				}
 			},
 			{

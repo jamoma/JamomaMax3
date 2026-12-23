@@ -1,0 +1,255 @@
+
+- preset "default"
+- description "something about this preset"
+# ###########################################
+# 
+dim 640.000000 480.000000
+cam/device none
+cam/dim 640.000000 480.000000
+cam/input none
+cam/status none
+cam/framemotor 0
+cam/framemotor/fps 0
+framemotor 1
+framemotor/fps 25
+movie/adapt 0
+movie/colormode argb
+movie/dim 640.000000 480.000000
+movie/file/path wheel.mov
+movie/file/play 1
+movie/framemotor 0
+movie/framemotor/fps 0
+movie/loop/mode loop
+movie/loop/points 0.000000 1000.000000
+movie/loop/report 0
+movie/rate 1.000000
+movie/unique 0
+movie/volume 0.000000
+noise/dim 640.000000 480.000000
+noise/framemotor 0
+noise/framemotor/fps 0
+noise/planes 4
+source file
+# 
+# ###########################################
+
+
+- preset "cam_480p"
+source cam
+framemotor/fps 25
+dim 640 480
+
+
+- preset "cam_360p"
+source cam
+framemotor/fps 25
+dim 640 360
+
+
+- preset "cam_720p"
+source cam
+framemotor/fps 25
+dim 1280 720
+
+
+- preset "cam_1080p"
+source cam
+framemotor/fps 25
+dim 1920 1080
+
+
+- preset "cam_720p30"
+source cam
+framemotor/fps 30
+dim 1280 720
+
+
+- preset "movie_bball"
+source file
+dim 320 240
+movie/file/path bball.mov
+movie/volume 0
+
+
+- preset "movie_blading"
+source file
+dim 320 240
+movie/file/path blading.mov
+movie/volume 0
+
+
+- preset "movie_chickens"
+source file
+dim 1920 1080
+movie/file/path chickens.mp4
+
+
+- preset "movie_countdown"
+source file
+dim 320 240
+movie/file/path countdown.mov
+
+
+- preset "movie_countdown15"
+source file
+dim 320 240
+movie/file/path countdown15.mov
+
+
+- preset "movie_crashtest"
+source file
+dim 320 240
+movie/file/path crashtest.mov
+movie/volume 0
+
+
+- preset "movie_dishes"
+source file
+dim 320 240
+movie/file/path dishes.mov
+
+
+- preset "movie_dozer"
+source file
+dim 320 240
+movie/file/path dozer.mov
+
+
+- preset "movie_dust"
+source file
+dim 1920 1080
+movie/file/path dust.mp4
+
+
+- preset "movie_dvducks"
+source file
+dim 640 480
+movie/file/path dvducks.mov
+
+
+- preset "movie_dvkite"
+source file
+dim 640 480
+movie/file/path dvkite.mov
+
+
+- preset "movie_garbage"
+source file
+dim 320 240
+movie/file/path garbage.mov
+
+
+- preset "movie_oh"
+source file
+dim 320 240
+movie/file/path oh.mov
+movie/volume 0
+
+
+- preset "movie_ozone"
+source file
+dim 360 240
+movie/file/path ozone.mov
+
+
+- preset "movie_rain"
+source file
+dim 320 240
+movie/file/path rain.mov
+
+
+- preset "movie_rca"
+source file
+dim 360 240
+movie/file/path rca.mov
+movie/volume 0
+
+
+- preset "movie_redball"
+source file
+dim 320 240
+movie/file/path redball.mov
+
+
+- preset "movie_sunflower"
+source file
+dim 1920 1080
+movie/file/path sunflower.mp4
+
+
+- preset "movie_track1"
+source file
+dim 320 240
+movie/file/path track1.mov
+
+
+- preset "movie_track2"
+source file
+dim 320 240
+movie/file/path track2.mov
+
+
+- preset "movie_traffic"
+source file
+dim 320 240
+movie/file/path traffic.mov
+
+
+- preset "movie_wheel"
+source file
+dim 320 240
+movie/file/path wheel.mov
+
+
+- preset "noise_8x6"
+source noise
+dim 8 6
+noise/planes 4
+
+
+- preset "noise_qvga"
+source noise
+dim 320 240
+noise/planes 4
+
+
+- preset "noise_vga"
+source noise
+dim 640 480
+noise/planes 4
+
+
+- preset "noise_720p"
+source noise
+dim 1280 720
+noise/planes 4
+
+
+- preset "noise_1080p"
+source noise
+dim 1920 1080
+noise/planes 4
+
+
+- preset "noise_4k"
+source noise
+dim 3840 2160
+noise/planes 4
+
+
+- preset "noise_bw"
+source noise
+dim 8 6
+noise/planes 1
+
+
+- preset "noise_bw_vga"
+source noise
+dim 640 480
+noise/planes 1
+
+
+- preset "noise_bw_1080p"
+source noise
+dim 1920 1080
+noise/planes 1

@@ -1,0 +1,8 @@
+
+
+- preset "default"
+# "edit a comment"
+window 1
+window_position 891.000000 100.000000
+window_size 320 240
+monitored_port /brcosa%/video/out.1

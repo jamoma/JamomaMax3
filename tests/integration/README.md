@@ -47,18 +47,22 @@ A test patcher is built so that it reads at a glance. It has one of two shapes.
 **A chain of steps**, for every other test: something has to wait, or a block would hold much logic (`j.view/j_view_late_model` is the model):
 
 1. One column from top to bottom: a comment that says what the test is about, `loadbang` or `j.init`, one subpatcher `p <step>` for each step, `test.terminate`.
-2. The left outlet of a step starts the next step when the step is done. Every other outlet is the result of one assertion, with its toggle and `test.assert` below it.
-3. The objects under test stand to the right, each with an `r` above it and an `s` below it, so that no cord goes to a step from them.
+2. The left outlet of a step starts the next step when the step is done. Every other outlet is the result of one assertion, with its toggle and `test.assert` below it **on the top level** (rule 38 of `docs/patching-style.md`): all assertions of a test are visible there.
+3. The objects under test, with the `r` above and the `s` below each of them, are embedded in one subpatcher `p fixture` below `test.terminate` (rule 42 of `docs/patching-style.md`), so that no cord goes to a step from them and the top level shows only the outcome.
 4. Inside a step, what it **does** is a column on the left (triggers, messages, `deferlow`), and what it **watches** is one column for each value to the right:
    `r`, the objects that pick the value out, a holder, the check, the outlet. At the start of the step every holder is given a value that fails the check
    (`r <test>_<step>_begin`), so an assertion is always made, and fails if what it waits for never happens. A value that arrives before the step keeps its holder.
 5. An assertion that something does **not** happen passes also when the step watches the wrong thing: check by hand that the watched path is right.
+
+**Size, scrolling and the fixture.** The layout rules for tests (what the top level shows, scrolling and padding, the order and size of the assertions) are rules 38 to 43 in the section "Test patchers" of `docs/patching-style.md`; the tools that apply them are `tools/package/encapsulate_fixture.py` and `tidy_test.py`, checked on every commit by `check_layout_changed.py`. They are not repeated here.
 
 Use no timed `delay` to order steps. Work that Max or an object has put off (binding at load, the reaction to a new or deleted object) is waited for with
 `deferlow`, one for each time the work is put off in a row. A `delay` is only for what takes real time (a ramp, the network, handing a message to the
 scheduler thread), and has a comment beside it that says why.
 
 **Audio.** `; dsp start` blocks the main thread of Max for about 0.7 s while the audio driver opens (Windows, measured), and with Overdrive on the delays of the test run on the scheduler thread meanwhile. A `delay` after `; dsp start` ends before audio runs, and the messages that go through the main thread (a `j.send` to a model, a parameter) arrive after the test has read its measurements. So a test that starts audio waits for the `dspstate~` of the patcher (`TestPatcher.audio` adds it as `au_<prefix>_state`): its left outlet sends 1 when audio runs, and `sel 1` and `onebang 1` after it start the next step (a test that makes or deletes signal objects while audio runs rebuilds the chain, and `dspstate~` then sends 1 again and again; `onebang` needs its argument 1 to let the first bang through). Never use a `delay` for it. This assumes audio is off when the test starts, as in a Max that the runner has launched; the tests end with `; dsp stop`.
+
+**Waiting for a level.** A step that waits for a gate, a filter or a ramp to reach a level uses the component `test.settle` (`patchers/components`) in place of a `delay`: `test.settle a <name> <expected> <tolerance> ...` (the prefix of the audio patcher, then up to four meters, each with the name the snapshot is sent under, the expected value and the tolerance; pad unused slots with `- 0 99999`). It restarts the meters, waits for a block of audio, takes the snapshots and checks them, again and again, and bangs when every value is within its tolerance, or after 60 rounds (then the assertion that follows fails, so the test cannot hang). It waits as long as the process needs, so a slow machine does not fail it. Max does not put the abstraction's arguments into an `expr`: the component uses `- <expected>`, `abs` and `< <tolerance>`.
 
 A `preset <name>` message loses its name on the way through `send` and `receive`; send the name alone and put `prepend preset` beside the model.
 
@@ -79,6 +83,13 @@ python3 tools/maxtest/add_toggles.py <path>/<name>.maxtest.maxpat
 ```
 
 and are then laid out as above (adding toggles twice changes nothing).
+
+## Video
+
+Jitter's GPU objects output nothing until Max has an OpenGL context: a test of them has a `jit.world @visible 0 @enable 1` of its own, and its first
+step waits with a `delay` while the context is made. After that no waiting is needed: a texture that goes into `jit.matrix @adapt 1` is read back at
+once. An effect's own attributes (`brightness` on `jit.fx.brcosa`) exist only after it has processed a first frame, so send one before setting them. Pictures are made and checked with `javascript/video_pixels.js` (its messages are at the top of the file);
+`Modular/video_pixels/video_pixels_harness` shows how it is patched.
 
 ## Tests that change themselves
 

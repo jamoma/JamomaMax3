@@ -1,0 +1,78 @@
+
+
+- preset "default"
+# "edit a comment"
+key/blue 0.168627
+key/green 0.701961
+key 3
+mask 1
+mode 1
+key/red 0.000000
+target 2
+tolerance 0.550000
+
+
+- preset "blue_screen"
+key/red 0.24
+key/green 0.42
+key/blue 1
+tolerance 0.15
+mode 0
+target 1
+key 2
+mask 3
+
+
+- preset "sky"
+key/red 0.38
+key/green 0.66
+key/blue 0.94
+tolerance 0.2
+mode 0
+target 1
+key 2
+mask 3
+
+
+- preset "white"
+key/red 1
+key/green 1
+key/blue 1
+tolerance 0.1
+mode 0
+target 1
+key 2
+mask 3
+
+
+- preset "black"
+key/red 0
+key/green 0
+key/blue 0
+tolerance 0.15
+mode 0
+target 1
+key 2
+mask 3
+
+
+- preset "green_screen"
+key/red 0
+key/green 0.7
+key/blue 0.17
+tolerance 0.3
+mode 0
+target 1
+key 2
+mask 3
+
+
+- preset "channel_mix"
+key/red 0.24
+key/green 0.42
+key/blue 1
+tolerance 0.55
+mode 1
+target 1
+key 2
+mask 3

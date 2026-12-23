@@ -40,6 +40,12 @@ bool Sender::send(const Value& value)
         nodes = ns_.find(address_.with_attribute("").parent());
         attribute = "preset:" + address_.attribute();
     }
+    // the old objects also wrote a recall with a slash: `/model/preset/recall`
+    const std::vector<Segment>& path = address_.path();
+    if (nodes.empty() && address_.attribute().empty() && path.size() >= 2 && path.back().name == "recall" && path[path.size() - 2].name == "preset") {
+        nodes = ns_.find(address_.parent().parent());
+        attribute = "preset:recall";
+    }
     bool reached = false;
     for (Node* node : nodes) {
         Object* object = node->object();
@@ -90,6 +96,12 @@ bool Sender::send(const Value& value)
                         position = p >= 1 ? static_cast<std::size_t>(p - 1) : 0;
                     }
                     reached = model->presets().new_preset(value[at].as_symbol(), position) || reached;
+                }
+            } else if (attribute == "preset:recall") {
+                // `preset:recall <name or position>`: as the message of the model
+                if (value.size() == 1 && (value[0].is_symbol() || value[0].is_number())) {
+                    const std::string key = value[0].is_symbol() ? value[0].as_symbol() : std::to_string(value[0].as_int());
+                    reached = model->presets().recall(key).found || reached;
                 }
             } else if (attribute == "value" && !value.empty() && value[0].is_symbol()) {
                 Node* member = ns_.lookup(model->address().append(Address::parse(value[0].as_symbol())));

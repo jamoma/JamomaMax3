@@ -16,8 +16,10 @@ For each batch of tests it writes a small driver patcher that sends ``;test.mast
 (max-test runs them in sequence and records every assertion in an sqlite database), launches Max 9 (on macOS
 through Launch Services), waits for Max's own log to say the run is complete, asks Max to quit through a UDP
 message, and reads the database. A killed Max restores its previous session on the next launch: if Max does not
-quit, the runner on Windows leaves it running, with the links in place, and stops; on macOS it kills Max and
-removes the recovery files.
+quit, the runner on Windows leaves it running, with the links in place, and stops (with --end-hung-max it ends the Max it started and goes on); on macOS it stops Max (first the polite
+signal, a hard one after 15 s) and removes the recovery files once Max is gone. The recovery files are also removed before every
+launch and after every quit: Max writes them while a test that ran out of time is still open, and would reopen that test beside
+the next one, where both answer to the same global sends.
 
 It temporarily links three packages into the Packages folder of Max 9 in Documents (symbolic links, junctions on
 Windows; only those that are not already there, and it removes only what it created): Jamoma (this repository's
@@ -85,19 +87,23 @@ def _box(box_id, text, inlets, outlets, x, y, maxclass="newobj"):
 
 
 def make_driver(names, quit_port=QUIT_PORT) -> dict:
-    """Builds the driver patcher: runs the named tests after launch and quits Max when it receives /quit by UDP."""
+    """Builds the driver patcher: runs the named tests as soon as test.master exists (polled every 50 ms by
+    wait_for_master.js, not after a fixed delay) and quits Max when it receives /quit by UDP."""
     boxes = [
         _box("obj-1", "loadbang", 1, 1, 20.0, 20.0),
-        _box("obj-2", "delay 2000", 2, 1, 20.0, 50.0),
-        _box("obj-3", ";test.master run " + " ".join(names), 2, 1, 20.0, 80.0, "message"),
+        _box("obj-2", "metro 50", 2, 1, 20.0, 50.0),
+        _box("obj-7", "js wait_for_master.js test.master 400", 1, 2, 20.0, 80.0),
+        _box("obj-3", ";test.master run " + " ".join(names), 2, 1, 20.0, 110.0, "message"),
         _box("obj-4", f"udpreceive {quit_port}", 1, 1, 320.0, 20.0),
         _box("obj-5", "route /quit", 1, 2, 320.0, 50.0),
         _box("obj-6", ";max quit", 2, 1, 320.0, 80.0, "message"),
     ]
-    lines = [(1, 2), (2, 3), (4, 5), (5, 6)]
+    lines = [(1, 2), (2, 7), (7, 3)]
+    lines += [(4, 5), (5, 6)]
+    stop = {"patchline": {"source": ["obj-7", 1], "destination": ["obj-2", 0]}}  # the js stops the metro when it has found test.master
     return {"patcher": {"fileversion": 1, "appversion": {"major": 9, "minor": 0, "revision": 0, "architecture": "x64", "modernui": 1},
                         "classnamespace": "box", "rect": [100.0, 100.0, 640.0, 200.0], "boxes": boxes,
-                        "lines": [{"patchline": {"source": [f"obj-{a}", 0], "destination": [f"obj-{b}", 0]}} for a, b in lines]}}
+                        "lines": [{"patchline": {"source": [f"obj-{a}", 0], "destination": [f"obj-{b}", 0]}} for a, b in lines] + [stop]}}
 
 
 def summarize(db_path, after_test_id, wanted) -> dict:
@@ -200,11 +206,16 @@ def max_running() -> bool:
     return subprocess.run(["pgrep", "-f", MAX_PROCESS], capture_output=True).returncode == 0
 
 
+launched_pid = None  # on Windows: the process id of the Max that launch() started last
+
+
 def launch(path) -> None:
     """Opens a patcher in Max, starting Max if it is not running."""
+    global launched_pid
     if WINDOWS:
-        subprocess.Popen([MAX_APP, str(path)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        process = subprocess.Popen([MAX_APP, str(path)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                          creationflags=subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP)
+        launched_pid = process.pid
     else:
         subprocess.run(["open", "-a", MAX_APP, str(path)], check=True)
 
@@ -243,10 +254,11 @@ def wait_until_quittable(launched: float) -> None:
         time.sleep(1)
 
 
-def quit_max() -> bool:
+def quit_max(end_hung: bool = False) -> bool:
     """Asks Max to quit and waits for it to be gone.
 
-    If it stays: on macOS it is killed and its recovery files are removed (True); on Windows it is left alone (False), for the user to quit.
+    If it stays: on macOS it is killed and its recovery files are removed (True); on Windows it is left alone (False), for the user to quit,
+    unless `end_hung` is true: then the process that launch() started, and its child processes, are ended. No other Max is ever ended.
     Max on Windows keeps a recovery workspace also when it quits cleanly, and would open its patchers (the driver) again at the next start:
     it is removed.
     """
@@ -258,11 +270,40 @@ def quit_max() -> bool:
             return True
         time.sleep(1)
     if WINDOWS:
+        if not end_hung or launched_pid is None:
+            return False
+        print(f"    note: Max did not quit; ending the Max this run started (process {launched_pid})", flush=True)
+        subprocess.run(["taskkill", "/PID", str(launched_pid), "/T", "/F"])
+        for _ in range(QUIT_WAIT):
+            if not max_running():
+                clear_recovery()
+                return True
+            time.sleep(1)
         return False
-    subprocess.run(["pkill", "-f", MAX_PROCESS])
-    time.sleep(2)
-    clear_recovery()
+    terminate_max(max_running, lambda force: subprocess.run(["pkill", "-9" if force else "-TERM", "-f", MAX_PROCESS]), time.sleep, clear_recovery)
     return True
+
+
+def terminate_max(running, kill, sleep, clear, wait=15) -> None:
+    """Stops a Max that did not quit, and only then removes its recovery files.
+
+    Max writes its recovery workspace while it shuts down, which with audio running takes seconds: a file removed too early is written again, and the next
+    Max restores the test that was killed beside the next one (both answer to the same global sends, so the next test can fail). First the polite signal,
+    then, if Max is still there after `wait` seconds, a hard one. `running`, `kill(force)`, `sleep(seconds)` and `clear()` are passed in so that this can be tested.
+    """
+    if running():
+        kill(False)
+        for _ in range(wait):
+            if not running():
+                break
+            sleep(1)
+        else:
+            kill(True)
+            for _ in range(wait):
+                if not running():
+                    break
+                sleep(1)
+    clear()
 
 
 def read_log(newer_than: float = 0.0, path=None) -> str:
@@ -359,12 +400,13 @@ class Links:
         self.created = []
 
 
-def run_batch(names, workdir, per_test_timeout, db_path) -> tuple:
+def run_batch(names, workdir, per_test_timeout, db_path, end_hung=False) -> tuple:
     """Launches Max once for the given test names; returns ({name: (status, detail)}, crashed, the console errors of the launch,
     stuck: True if Max is still running because it did not quit)."""
     before = last_test_id(db_path)
     patch = pathlib.Path(workdir) / "driver.maxpat"
     patch.write_text(json.dumps(make_driver(names)), encoding="utf-8")
+    clear_recovery()  # a recovery file that a killed Max wrote late would open the killed test beside this one
     launched = time.time()
     launch(patch)
     deadline = launched + per_test_timeout * len(names) + 15
@@ -376,7 +418,9 @@ def run_batch(names, workdir, per_test_timeout, db_path) -> tuple:
         time.sleep(1)
     wait_until_quittable(launched)
     log = read_log(launched)
-    stuck = not quit_max()
+    stuck = not quit_max(end_hung)
+    if not stuck:
+        clear_recovery()  # also after a quit that was not a kill: Max writes its workspace while a timed-out test is still open, and would reopen it for the next launch (or for you)
     results = summarize(db_path, before, names)
     if crashed:
         results = {n: (s, d + "; Max exited before the test finished (crash?)") if s != "PASS" else (s, d) for n, (s, d) in results.items()}
@@ -403,6 +447,8 @@ def main() -> int:
     p.add_argument("--fast", type=int, metavar="N", help="quick mode: N tests per Max launch, then every test that did not pass is run again alone "
                    "in a fresh Max and that result counts. Faster, with the same verdict for failures; run without --fast before a merge, "
                    "because a pass in a shared session could in principle depend on what ran before it")
+    p.add_argument("--end-hung-max", action="store_true", help="Windows: end a Max that does not quit, if this run started it, and go on; "
+                   "without this the run stops there (for runs nobody watches)")
     p.add_argument("--timeout", type=int, default=60, help="seconds per test")
     args = p.parse_args()
 
@@ -446,12 +492,12 @@ def main() -> int:
         step = args.fast or args.per_launch
         for i in range(0, len(ordered), step):
             batch = ordered[i:i + step]
-            results, crashed, errors, stuck = run_batch(batch, work, args.timeout, db_path)
+            results, crashed, errors, stuck = run_batch(batch, work, args.timeout, db_path, args.end_hung_max)
             if args.fast:
                 for name in needs_isolated_rerun(results):
                     if stuck:
                         break
-                    again, alone_crashed, alone_errors, stuck = run_batch([name], work, args.timeout, db_path)
+                    again, alone_crashed, alone_errors, stuck = run_batch([name], work, args.timeout, db_path, args.end_hung_max)
                     results[name] = again[name]
                     crashed = crashed or alone_crashed
                     errors += [f"{names[name]} alone: {e}" for e in alone_errors]

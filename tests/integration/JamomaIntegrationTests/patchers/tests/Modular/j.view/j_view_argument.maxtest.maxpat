@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   651.6,
+   509.0
   ],
   "boxes": [
    {
@@ -25,101 +25,11 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       416.4,
       20.0
      ],
      "text": "A view that was given a model waits again when the model is deleted."
-    }
-   },
-   {
-    "box": {
-     "id": "vw",
-     "maxclass": "newobj",
-     "text": "vc.view",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      1047.0,
-      94.0,
-      62.6,
-      22.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "vw_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      1047.0,
-      30.0,
-      114.8,
-      22.0
-     ],
-     "text": "r vw_arg_to_view"
-    }
-   },
-   {
-    "box": {
-     "id": "vw_s1",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      1047.0,
-      158.0,
-      126.4,
-      22.0
-     ],
-     "text": "s vw_arg_from_view"
-    }
-   },
-   {
-    "box": {
-     "id": "tp",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      1185.8,
-      94.0,
-      85.8,
-      22.0
-     ],
-     "text": "thispatcher"
-    }
-   },
-   {
-    "box": {
-     "id": "tp_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      1185.8,
-      30.0,
-      132.2,
-      22.0
-     ],
-     "text": "r vw_arg_to_patcher"
     }
    },
    {
@@ -133,7 +43,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -152,8 +62,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      501.0,
+      108.0,
+      130.2,
       22.0
      ],
      "text": "p create_and_delete",
@@ -170,8 +80,8 @@
       "rect": [
        34.0,
        96.0,
-       883.8,
-       930.0
+       913.8,
+       800.0
       ],
       "boxes": [
        {
@@ -239,7 +149,7 @@
           ""
          ],
          "patching_rect": [
-          420.8,
+          518.0,
           710.0,
           40.0,
           22.0
@@ -257,9 +167,9 @@
           ""
          ],
          "patching_rect": [
-          420.8,
+          447.4,
           750.0,
-          51.0,
+          89.6,
           22.0
          ],
          "text": "int 0"
@@ -324,7 +234,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          420.8,
+          447.4,
           870.0,
           30.0,
           30.0
@@ -344,7 +254,7 @@
          "patching_rect": [
           30.0,
           70.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -358,7 +268,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           110.0,
           207.6,
           22.0
@@ -415,7 +325,7 @@
          "patching_rect": [
           30.0,
           230.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -429,7 +339,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           310.0,
           132.2,
           22.0
@@ -447,7 +357,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          106.4,
           270.0,
           230.8,
           22.0
@@ -522,7 +432,7 @@
          "patching_rect": [
           30.0,
           470.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -536,7 +446,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           550.0,
           132.2,
           22.0
@@ -554,7 +464,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          106.4,
           510.0,
           114.8,
           22.0
@@ -644,7 +554,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          73.6,
           790.0,
           114.8,
           22.0
@@ -662,12 +572,27 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          73.6,
           750.0,
           45.2,
           22.0
          ],
          "text": "dump"
+        }
+       },
+       {
+        "box": {
+         "id": "scroll_padding",
+         "maxclass": "comment",
+         "text": "",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          20.0,
+          920.0,
+          20.0,
+          20.0
+         ]
         }
        }
       ],
@@ -1010,12 +935,13 @@
       ""
      ],
      "patching_rect": [
-      512.0,
-      194.0,
-      457.0,
-      22.0
+      141.2,
+      196.0,
+      416.8,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.view/argument/waits_after_the_model_is_deleted"
+     "text": "test.assert Jamoma/Modular/j.view/argument/waits_after_the_model_is_deleted",
+     "linecount": 2
     }
    },
    {
@@ -1027,7 +953,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      244.0,
+      255.0,
       103.2,
       22.0
      ],
@@ -1045,51 +971,177 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      512.0,
-      160.0,
+      141.2,
+      152.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      321.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       384.6,
+       150.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "vw",
+         "maxclass": "newobj",
+         "text": "vc.view",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          64.0,
+          62.6,
+          22.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "tp",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          232.4,
+          64.0,
+          85.8,
+          22.0
+         ],
+         "text": "thispatcher"
+        }
+       },
+       {
+        "box": {
+         "id": "tp_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          232.4,
+          20.0,
+          132.2,
+          22.0
+         ],
+         "text": "r vw_arg_to_patcher"
+        }
+       },
+       {
+        "box": {
+         "id": "vw_s1",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          64.0,
+          108.0,
+          126.4,
+          22.0
+         ],
+         "text": "s vw_arg_from_view"
+        }
+       },
+       {
+        "box": {
+         "id": "vw_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          114.8,
+          22.0
+         ],
+         "text": "r vw_arg_to_view"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "vw_r0",
+          0
+         ],
+         "destination": [
+          "vw",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "vw",
+          1
+         ],
+         "destination": [
+          "vw_s1",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "tp_r0",
+          0
+         ],
+         "destination": [
+          "tp",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "vw_r0",
-      0
-     ],
-     "destination": [
-      "vw",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "vw",
-      1
-     ],
-     "destination": [
-      "vw_s1",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "tp_r0",
-      0
-     ],
-     "destination": [
-      "tp",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

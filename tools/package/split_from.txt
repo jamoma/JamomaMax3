@@ -1,0 +1,5 @@
+# Tests that were split from a longer test (tools/package/split_test.py). check_layout_changed.py compares a piece that is not committed yet
+# with its parent, so the blocks it inherits are not counted as new findings. Format: new test = test it was split from.
+tests/integration/JamomaIntegrationTests/patchers/tests/Modular/j.xfade~/j_xfade~_shapes.maxtest.maxpat = tests/integration/JamomaIntegrationTests/patchers/tests/Modular/j.xfade~/j_xfade~_basic.maxtest.maxpat
+tests/integration/JamomaIntegrationTests/patchers/tests/Modular/j.xfade~/j_xfade~_channels.maxtest.maxpat = tests/integration/JamomaIntegrationTests/patchers/tests/Modular/j.xfade~/j_xfade~_basic.maxtest.maxpat
+tests/integration/JamomaIntegrationTests/patchers/tests/Modular/panning~/panning~_precision_and_controls.maxtest.maxpat = tests/integration/JamomaIntegrationTests/patchers/tests/Modular/panning~/panning~_basic.maxtest.maxpat

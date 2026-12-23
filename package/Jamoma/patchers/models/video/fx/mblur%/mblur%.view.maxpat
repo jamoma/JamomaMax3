@@ -1,0 +1,352 @@
+{
+	"patcher": {
+		"fileversion": 1,
+		"appversion": {
+			"major": 6,
+			"minor": 1,
+			"revision": 7,
+			"architecture": "x86"
+		},
+		"rect": [
+			204.0,
+			55.0,
+			598.0,
+			247.0
+		],
+		"bglocked": 0,
+		"openinpresentation": 1,
+		"default_fontsize": 12.0,
+		"default_fontface": 0,
+		"default_fontname": "Arial",
+		"gridonopen": 0,
+		"gridsize": [
+			5.0,
+			5.0
+		],
+		"gridsnaponopen": 0,
+		"statusbarvisible": 2,
+		"toolbarvisible": 1,
+		"boxanimatetime": 200,
+		"imprint": 0,
+		"enablehscroll": 1,
+		"enablevscroll": 1,
+		"devicewidth": 0.0,
+		"description": "",
+		"digest": "",
+		"tags": "",
+		"boxes": [
+			{
+				"box": {
+					"id": "obj-34",
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						150.0,
+						70.0
+					],
+					"text": "/noModelAddress",
+					"background": 1,
+					"patching_rect": [
+						0.0,
+						0.0,
+						150.0,
+						70.0
+					]
+				}
+			},
+			{
+				"box": {
+					"id": "obj-11",
+					"patching_rect": [
+						215.0,
+						94.0,
+						50.0,
+						20.0
+					],
+					"annotation": "The slide up factor - meaning how quickly (in frames) colors move from dark up to bright",
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						4.0,
+						25.0,
+						142.0,
+						17.0
+					],
+					"text": "slide up",
+					"range": [
+						1.0,
+						100.0
+					],
+					"defaultvalue": 1.0
+				}
+			},
+			{
+				"box": {
+					"id": "obj-13",
+					"patching_rect": [
+						415.0,
+						94.0,
+						50.0,
+						20.0
+					],
+					"annotation": "The slide down factor - meaning how quickly (in frames) colors move from bright to dark",
+					"maxclass": "j.textslider",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						4.0,
+						46.0,
+						142.0,
+						17.0
+					],
+					"text": "slide down",
+					"range": [
+						1.0,
+						100.0
+					],
+					"defaultvalue": 1.0
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-15",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 4,
+					"outlettype": [
+						"",
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						415.0,
+						126.0,
+						111.0,
+						19.0
+					],
+					"text": "j.remote slide/down",
+					"varname": "slide_down"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-16",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 4,
+					"outlettype": [
+						"",
+						"",
+						"",
+						""
+					],
+					"patching_rect": [
+						215.0,
+						126.0,
+						97.0,
+						19.0
+					],
+					"text": "j.remote slide/up",
+					"varname": "slide_up"
+				}
+			},
+			{
+				"box": {
+					"fontname": "Arial",
+					"fontsize": 12.0,
+					"id": "obj-19",
+					"maxclass": "newobj",
+					"numinlets": 1,
+					"numoutlets": 2,
+					"outlettype": [
+						"",
+						""
+					],
+					"patching_rect": [
+						25.0,
+						138.0,
+						40.0,
+						19.0
+					],
+					"text": "j.view",
+					"varname": "j.model"
+				}
+			},
+			{
+				"box": {
+					"comment": "",
+					"id": "obj-20",
+					"maxclass": "outlet",
+					"numinlets": 1,
+					"numoutlets": 0,
+					"patching_rect": [
+						25.0,
+						182.0,
+						25.0,
+						25.0
+					]
+				}
+			},
+			{
+				"box": {
+					"comment": "",
+					"id": "obj-21",
+					"maxclass": "inlet",
+					"numinlets": 0,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						25.0,
+						94.0,
+						25.0,
+						25.0
+					]
+				}
+			}
+		],
+		"lines": [
+			{
+				"patchline": {
+					"destination": [
+						"obj-16",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-11",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-15",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-13",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-13",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-15",
+						0
+					],
+					"midpoints": [
+						424.5,
+						151.0,
+						399,
+						151.0,
+						399,
+						88.0,
+						424.5,
+						88.0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-11",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-16",
+						0
+					],
+					"midpoints": [
+						224.5,
+						151.0,
+						199,
+						151.0,
+						199,
+						88.0,
+						224.5,
+						88.0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-20",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-19",
+						0
+					]
+				}
+			},
+			{
+				"patchline": {
+					"destination": [
+						"obj-19",
+						0
+					],
+					"disabled": 0,
+					"hidden": 0,
+					"source": [
+						"obj-21",
+						0
+					]
+				}
+			}
+		],
+		"dependency_cache": [
+			{
+				"name": "j.ui.mxo",
+				"type": "iLaX"
+			},
+			{
+				"name": "j.view.mxo",
+				"type": "iLaX"
+			},
+			{
+				"name": "j.remote.mxo",
+				"type": "iLaX"
+			}
+		]
+	}
+}

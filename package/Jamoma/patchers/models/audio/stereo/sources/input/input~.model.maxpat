@@ -138,11 +138,11 @@
 					"patching_rect": [
 						250.0,
 						70.0,
-						49.0,
+						152.0,
 						22.0
 					],
 					"style": "",
-					"text": "j.model"
+					"text": "j.model @amenities audio"
 				}
 			},
 			{
@@ -3675,7 +3675,7 @@
 														114.0
 													],
 													"style": "",
-													"text": "j.parameter testtone/frequency @type integer @ramp/drive max @range 0.2 16000. @clipmode both @dataspace time @unit Hz @description \"The Frequency of the test tone. in [Hz] by default.\"",
+													"text": "j.parameter testtone/frequency @type integer @ramp/drive max @range 1 16000 @clipmode both @dataspace time @unit Hz @description \"The Frequency of the test tone. in [Hz] by default.\"",
 													"varname": "ch_1[2]"
 												}
 											},

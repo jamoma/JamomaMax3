@@ -11,6 +11,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <locale>
+#include <sstream>
 #include <utility>
 
 namespace jamoma {
@@ -41,13 +43,16 @@ double slider_normalised(double value, double low, double high)
     return (limit(value, low, high) - low) / (high - low);
 }
 
-double slider_value_at(double x, double width, double low, double high)
+SliderBar slider_bar(double value, double low, double high, bool from_zero)
 {
-    tidy(low, high);
-    if (!std::isfinite(width) || width <= 3.0 || std::isnan(x))
-        return low;
-    const double pixel = std::clamp(x - 1.0, 0.0, width - 3.0); // the borders, as the old object counted them
-    return limit(pixel / (width - 2.0) * (high - low) + low, low, high);
+    SliderBar out;
+    const double place = slider_normalised(value, low, high);
+    const double origin = from_zero ? slider_normalised(0.0, low, high) : 0.0;
+    out.shown = from_zero || place > 0.0;
+    out.begin = std::min(origin, place);
+    out.end = std::max(origin, place);
+    out.line = place;
+    return out;
 }
 
 double slider_drag(double anchor, double pixels, double width, double low, double high, double fineness)
@@ -89,6 +94,70 @@ SliderLayout slider_layout(double width, double text_width, double value_width, 
         out.text_width = inner;
     }
     return out;
+}
+
+bool SliderEntry::type(long character)
+{
+    if (!focused_)
+        return false;
+    const bool digit = character >= '0' && character <= '9';
+    if (!active_ && !digit && character != '-' && character != '.')
+        return false;
+    if (character < ' ' || character == 127)
+        return false;
+    active_ = true;
+    const bool fits = digit || (character == '-' && text_.empty()) || (character == '.' && text_.find('.') == std::string::npos);
+    if (fits)
+        text_ += static_cast<char>(character);
+    return true;
+}
+
+void SliderEntry::release()
+{
+    cancel();
+    focused_ = false;
+}
+
+bool SliderEntry::escape()
+{
+    if (!focused_)
+        return false;
+    if (active_)
+        cancel();
+    else
+        focused_ = false;
+    return true;
+}
+
+bool SliderEntry::erase()
+{
+    if (!active_)
+        return false;
+    if (!text_.empty())
+        text_.pop_back();
+    return true;
+}
+
+void SliderEntry::cancel()
+{
+    active_ = false;
+    text_.clear();
+}
+
+std::optional<double> SliderEntry::commit(double low, double high)
+{
+    const bool typed = active_ && text_.find_first_of("0123456789") != std::string::npos;
+    std::istringstream stream(text_);
+    cancel();
+    if (!typed)
+        return std::nullopt;
+    stream.imbue(std::locale::classic()); // the point, whatever the system's language
+    double value = 0.0;
+    stream >> value;
+    tidy(low, high);
+    if (stream.fail()) // too large for a number
+        value = value < 0.0 ? low : high;
+    return limit(value, low, high);
 }
 
 } // namespace jamoma

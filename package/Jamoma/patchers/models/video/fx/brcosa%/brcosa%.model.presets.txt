@@ -1,0 +1,84 @@
+
+- preset "default"
+# "edit a comment"
+brightness 1
+contrast 1
+saturation 1
+monochrome 0
+
+
+- preset "neutral"
+brightness 1
+contrast 1
+saturation 1
+monochrome 0
+
+
+- preset "dark"
+brightness 0.6
+contrast 1
+saturation 1
+monochrome 0
+
+
+- preset "bright"
+brightness 1.4
+contrast 1
+saturation 1
+monochrome 0
+
+
+- preset "low_contrast"
+brightness 1
+contrast 0.6
+saturation 1
+monochrome 0
+
+
+- preset "high_contrast"
+brightness 1
+contrast 1.8
+saturation 1
+monochrome 0
+
+
+- preset "muted"
+brightness 1
+contrast 1
+saturation 0.4
+monochrome 0
+
+
+- preset "vivid"
+brightness 1
+contrast 1.2
+saturation 2
+monochrome 0
+
+
+- preset "faded"
+brightness 1.2
+contrast 0.7
+saturation 0.5
+monochrome 0
+
+
+- preset "bw"
+brightness 1
+contrast 1
+saturation 1
+monochrome 1
+
+
+- preset "bw_hard"
+brightness 1
+contrast 2
+saturation 1
+monochrome 1
+
+
+- preset "negative"
+brightness 1
+contrast -1
+saturation 1
+monochrome 0

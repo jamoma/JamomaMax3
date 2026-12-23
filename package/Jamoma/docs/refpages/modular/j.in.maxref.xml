@@ -93,7 +93,7 @@ When <at>
 			<description>
 				An argument set to <o>j.in</o> sets an instance name to subscribe input in the model namespace. The full address of this node will be <b>
 					<i>&lt;model name&gt;/data/in.&lt;argument&gt;</i>
-				</b>
+				</b>, or <b><i>&lt;model name&gt;/video/in.&lt;argument&gt;</i></b> with <at>tags</at> video
 				<br />
 				<br />It also sets the name of a <o>j.out</o> to pair with
 			</description>

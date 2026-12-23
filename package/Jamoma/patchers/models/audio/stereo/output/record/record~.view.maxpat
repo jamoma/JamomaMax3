@@ -15,6 +15,19 @@
         "boxes": [
             {
                 "box": {
+                    "id": "obj-95",
+                    "background": 1,
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
+                }
+            },
+            {
+                "box": {
                     "id": "obj-1",
                     "maxclass": "newobj",
                     "numinlets": 1,
@@ -71,7 +84,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 433.999969, 87.0, 100.0, 15.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 223.0, 45.0, 63.0, 15.0 ],
+                    "presentation_rect": [ 8.0, 45.0, 72.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "int8", "int16", "int24", "int32", "float32", "float64", "mulaw", "alaw" ],
@@ -95,7 +108,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 433.999969, 22.0, 100.0, 15.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 223.0, 27.75, 63.0, 15.0 ],
+                    "presentation_rect": [ 8.0, 27.75, 72.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "aiff", "au", "raw", "wave", "sd2" ],
@@ -173,7 +186,7 @@
                     "outlettype": [ "float", "int" ],
                     "patching_rect": [ 277.5, 401.0, 13.0, 84.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 14.0, 24.0, 5.0, 40.0 ],
+                    "presentation_rect": [ 93.0, 24.0, 5.0, 40.0 ],
                     "slidercolor": [ 0.07934807936557703, 0.07934804057876954, 0.0793480505472888, 1.0 ]
                 }
             },
@@ -187,7 +200,7 @@
                     "outlettype": [ "float", "int" ],
                     "patching_rect": [ 140.5, 401.0, 13.0, 84.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 7.0, 24.0, 5.0, 40.0 ],
+                    "presentation_rect": [ 86.0, 24.0, 5.0, 40.0 ],
                     "slidercolor": [ 0.07934807936557703, 0.07934804057876954, 0.0793480505472888, 1.0 ]
                 }
             },
@@ -230,7 +243,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 433.999969, 320.0, 63.0, 21.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 38.25, 31.75, 70.0, 24.5 ],
+                    "presentation_rect": [ 222.0, 32.0, 70.0, 24.0 ],
                     "saved_attribute_attributes": {
                         "activebgoncolor": {
                             "expression": "themecolor.live_record"
@@ -589,18 +602,6 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 45.0, 180.0, 24.0, 24.0 ]
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-95",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 1.0, 0.0, 300.0, 70.0 ]
                 }
             }
         ],

@@ -37,6 +37,26 @@
 		"boxes": [
 			{
 				"box": {
+					"id": "obj-31",
+					"background": 1,
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						300.0,
+						70.0
+					],
+					"text": "/no_model_address"
+				}
+			},
+			{
+				"box": {
 					"id": "obj-9",
 					"maxclass": "live.dial",
 					"numinlets": 1,
@@ -362,25 +382,6 @@
 						25.0,
 						25.0
 					]
-				}
-			},
-			{
-				"box": {
-					"id": "obj-31",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						300.0,
-						70.0
-					],
-					"text": "/no_model_address"
 				}
 			}
 		],

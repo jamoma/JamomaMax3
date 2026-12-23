@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   698.0
+   909.0,
+   800.0
   ],
   "boxes": [
    {
@@ -25,7 +25,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       259.8,
       20.0
      ],
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1151.4,
       30.0,
+      770.0,
       80.0,
       22.0
      ],
@@ -62,8 +62,8 @@
       ""
      ],
      "patching_rect": [
-      1255.4,
-      94.0,
+      140.0,
+      834.0,
       242.4,
       22.0
      ],
@@ -81,8 +81,8 @@
       ""
      ],
      "patching_rect": [
-      1255.4,
-      30.0,
+      140.0,
+      770.0,
       103.2,
       22.0
      ],
@@ -97,8 +97,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1255.4,
-      158.0,
+      140.0,
+      898.0,
       114.8,
       22.0
      ],
@@ -116,8 +116,8 @@
       ""
      ],
      "patching_rect": [
-      1382.6,
-      30.0,
+      412.4,
+      770.0,
       242.4,
       22.0
      ],
@@ -136,8 +136,8 @@
       ""
      ],
      "patching_rect": [
-      1649.0,
-      94.0,
+      684.8,
+      834.0,
       51.0,
       22.0
      ],
@@ -154,8 +154,8 @@
       ""
      ],
      "patching_rect": [
-      1649.0,
-      30.0,
+      684.8,
+      770.0,
       114.8,
       22.0
      ],
@@ -170,8 +170,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1649.0,
-      158.0,
+      716.8,
+      898.0,
       132.2,
       22.0
      ],
@@ -190,7 +190,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       56.8,
       22.0
      ],
@@ -208,9 +208,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      124.0,
-      477.8,
+      67.8,
+      108.0,
+      92.6,
       22.0
      ],
      "text": "p text_file",
@@ -278,7 +278,7 @@
          "patching_rect": [
           1594.8,
           150.0,
-          68.4,
+          182.4,
           22.0
          ],
          "text": "float 0."
@@ -622,7 +622,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          57.3,
           190.0,
           114.8,
           22.0
@@ -640,12 +640,27 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          57.3,
           150.0,
           80.0,
           22.0
          ],
          "text": "recall one"
+        }
+       },
+       {
+        "box": {
+         "id": "scroll_padding",
+         "maxclass": "comment",
+         "text": "",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          1908.6,
+          20.0,
+          20.0,
+          20.0
+         ]
         }
        }
       ],
@@ -940,9 +955,9 @@
       ""
      ],
      "patching_rect": [
-      488.8,
-      194.0,
-      433.8,
+      141.4,
+      196.0,
+      465.8,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.cue/files/a_written_text_file_is_read_back"
@@ -959,9 +974,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      244.0,
-      472.0,
+      67.8,
+      255.0,
+      116.2,
       22.0
      ],
      "text": "p xml_file",
@@ -1027,9 +1042,9 @@
           ""
          ],
          "patching_rect": [
-          1388.6,
+          1363.6,
           150.0,
-          68.4,
+          170.8,
           22.0
          ],
          "text": "float 0."
@@ -1081,7 +1096,7 @@
           ""
          ],
          "patching_rect": [
-          1388.6,
+          1363.6,
           190.0,
           51.0,
           22.0
@@ -1112,7 +1127,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          1388.6,
+          1363.6,
           270.0,
           30.0,
           30.0
@@ -1338,7 +1353,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          57.7,
           190.0,
           114.8,
           22.0
@@ -1356,12 +1371,27 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          57.7,
           150.0,
           80.0,
           22.0
          ],
          "text": "recall two"
+        }
+       },
+       {
+        "box": {
+         "id": "scroll_padding",
+         "maxclass": "comment",
+         "text": "",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          1696.6,
+          20.0,
+          20.0,
+          20.0
+         ]
         }
        }
       ],
@@ -1632,9 +1662,9 @@
       ""
      ],
      "patching_rect": [
-      483.0,
-      314.0,
-      428.0,
+      141.4,
+      343.0,
+      465.8,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.cue/files/a_written_xml_file_is_read_back"
@@ -1651,9 +1681,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      364.0,
-      553.2,
+      67.8,
+      402.0,
+      104.2,
       22.0
      ],
      "text": "p missing_file",
@@ -1756,9 +1786,9 @@
           ""
          ],
          "patching_rect": [
-          621.2,
+          683.2,
           190.0,
-          51.0,
+          101.2,
           22.0
          ],
          "text": "int 0"
@@ -1823,7 +1853,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          621.2,
+          683.2,
           310.0,
           30.0,
           30.0
@@ -1875,7 +1905,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          66.8,
           230.0,
           114.8,
           22.0
@@ -1893,7 +1923,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          66.8,
           190.0,
           230.8,
           22.0
@@ -2061,12 +2091,13 @@
       ""
      ],
      "patching_rect": [
-      564.2,
-      434.0,
-      509.2,
-      22.0
+      141.4,
+      490.0,
+      465.8,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.cue/files/a_missing_file_is_reported_on_the_dump_outlet"
+     "text": "test.assert Jamoma/Modular/j.cue/files/a_missing_file_is_reported_on_the_dump_outlet",
+     "linecount": 2
     }
    },
    {
@@ -2080,9 +2111,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      484.0,
-      390.8,
+      67.8,
+      549.0,
+      130.2,
       22.0
      ],
      "text": "p cues_stay",
@@ -2148,9 +2179,9 @@
           ""
          ],
          "patching_rect": [
-          607.0,
+          640.0,
           150.0,
-          68.4,
+          112.8,
           22.0
          ],
          "text": "float 0."
@@ -2202,7 +2233,7 @@
           ""
          ],
          "patching_rect": [
-          607.0,
+          640.0,
           190.0,
           51.0,
           22.0
@@ -2233,7 +2264,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          607.0,
+          640.0,
           270.0,
           30.0,
           30.0
@@ -2302,7 +2333,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          63.4,
           190.0,
           114.8,
           22.0
@@ -2320,7 +2351,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          63.4,
           150.0,
           80.0,
           22.0
@@ -2488,9 +2519,9 @@
       ""
      ],
      "patching_rect": [
-      401.8,
-      554.0,
-      346.8,
+      141.4,
+      637.0,
+      465.8,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.cue/files/and_the_cues_stay"
@@ -2504,8 +2535,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
-      604.0,
+      67.8,
+      696.0,
       103.2,
       22.0
      ],
@@ -2523,8 +2554,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      488.8,
-      160.0,
+      141.4,
+      152.0,
       24.0,
       24.0
      ]
@@ -2541,8 +2572,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      483.0,
-      280.0,
+      141.4,
+      299.0,
       24.0,
       24.0
      ]
@@ -2559,8 +2590,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      564.2,
-      400.0,
+      141.4,
+      446.0,
       24.0,
       24.0
      ]
@@ -2577,10 +2608,25 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      401.8,
-      520.0,
+      141.4,
+      593.0,
       24.0,
       24.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "scroll_padding",
+     "maxclass": "comment",
+     "text": "",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      940.0,
+      20.0,
+      20.0
      ]
     }
    }

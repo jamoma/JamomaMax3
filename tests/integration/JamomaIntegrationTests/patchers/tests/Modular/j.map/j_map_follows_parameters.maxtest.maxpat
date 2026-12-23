@@ -27,7 +27,7 @@
       ""
      ],
      "patching_rect": [
-      685.8,
+      630.8,
       158.0,
       80.0,
       22.0
@@ -46,8 +46,8 @@
       ""
      ],
      "patching_rect": [
-      1287.8,
-      222.0,
+      224.4000000000001,
+      732.0,
       265.6,
       22.0
      ],
@@ -65,7 +65,7 @@
       ""
      ],
      "patching_rect": [
-      789.8,
+      730.8,
       158.0,
       265.6,
       22.0
@@ -84,8 +84,8 @@
       ""
      ],
      "patching_rect": [
-      1079.4,
-      158.0,
+      20.0,
+      668.0,
       184.4,
       22.0
      ],
@@ -102,8 +102,8 @@
       ""
      ],
      "patching_rect": [
-      1287.8,
-      158.0,
+      224.4000000000001,
+      668.0,
       68.4,
       22.0
      ],
@@ -121,7 +121,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       30.0,
       56.8,
       22.0
@@ -140,9 +140,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       94.0,
-      51.0,
+      130.2,
       22.0
      ],
      "text": "t b b"
@@ -156,7 +156,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
+      20.0,
       606.0,
       103.2,
       22.0
@@ -175,9 +175,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       158.0,
-      56.8,
+      95.4,
       22.0
      ],
      "text": "t b 15"
@@ -191,7 +191,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
+      96.4,
       222.0,
       68.4,
       22.0
@@ -209,9 +209,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       286.0,
-      68.4,
+      122.4,
       22.0
      ],
      "text": "float 0."
@@ -227,7 +227,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       350.0,
       190.2,
       22.0
@@ -245,12 +245,13 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       478.0,
-      607.8,
-      22.0
+      590.8,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.map/follows_parameters/maps_one_parameter_onto_another_with_their_ranges"
+     "text": "test.assert Jamoma/Modular/j.map/follows_parameters/maps_one_parameter_onto_another_with_their_ranges",
+     "linecount": 2
     }
    },
    {
@@ -264,10 +265,41 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      30.0,
+      20.0,
       414.0,
       24.0,
       24.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "fixture_note",
+     "maxclass": "comment",
+     "text": "The objects under test stay on this level, in the area below, because they are wired to the steps and the assertions.",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20,
+      774.0,
+      640.0,
+      20.0
+     ],
+     "linecount": 1
+    }
+   },
+   {
+    "box": {
+     "id": "scroll_padding",
+     "maxclass": "comment",
+     "text": "",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      814.0,
+      20.0,
+      20.0
      ]
     }
    }

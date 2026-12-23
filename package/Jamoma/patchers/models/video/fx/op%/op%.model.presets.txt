@@ -1,0 +1,59 @@
+
+
+- preset "default"
+# "edit a comment"
+op min
+opValue 0.600000
+
+
+- preset "invert"
+op ~
+
+
+- preset "brighten"
+op +
+opValue 0.25
+
+
+- preset "darken"
+op -
+opValue 0.25
+
+
+- preset "solarize"
+op +m
+opValue 0.5
+
+
+- preset "threshold"
+op >
+opValue 0.5
+
+
+- preset "posterize"
+op &
+opValue 0.75
+
+
+- preset "add"
+op +
+
+
+- preset "difference"
+op absdiff
+
+
+- preset "multiply"
+op *
+
+
+- preset "average"
+op avg
+
+
+- preset "lighten"
+op max
+
+
+- preset "keep_darkest"
+op min

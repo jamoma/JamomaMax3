@@ -7,8 +7,8 @@
  *
  * One inlet, one outlet (the value, after the symbol of `prepend` if there is one; `noprepend` removes it). The arithmetic is jamoma/slider.hpp, the behaviour that of the old object (docs/inventory/j.textslider.md):
  * `int` and `float` give a value that is output as it is and drawn limited to the range, `set` the same without output, `bang` outputs it.
- * A click jumps to the position (`clickjump`), a drag moves it (Command: whole numbers; Shift: fine), Control and a double click give
- * `defaultvalue`. Values are accepted on any thread and output on it; drawing happens on the main thread.
+ * A click selects the slider without changing the value, a drag moves it from where it is (Command: whole numbers; Shift: fine), typing a
+ * number and Return sets it, Control and a double click give `defaultvalue`. Values are accepted on any thread and output on it; drawing happens on the main thread.
  *
  * The text is on the left and the value on the right, both centred from top to bottom; when there is not room for both, the text is shown and the
  * value takes its place while the mouse is over the slider (jamoma::slider_layout). The font is Arial in the size of `fontsize` (12). Max's own font
@@ -19,8 +19,10 @@
  * the slider stands out on the patcher and the text can be read (jamoma/readable_colours.hpp). A colour the user sets is used as it is.
  */
 
+#include <algorithm>
 #include <atomic>
 #include <cmath>
+#include <optional>
 #include <string>
 
 #include "c74_min.h"
@@ -39,6 +41,7 @@ class j_textslider : public c74::min::object<j_textslider>, public c74::min::ui_
     std::atomic<double> value_{0.0};   /**< The value last given (not limited to the range). */
     std::atomic<bool> over_{false};    /**< Whether the mouse is over the box. */
     bool dragging_ = false;            /**< Whether the mouse button is held after a click on the box. */
+    jamoma::SliderEntry entry_;        /**< The keyboard and the number being typed. */
     double anchor_ = 0.0;              /**< The value the drag moves. */
     double last_x_ = 0.0;              /**< Where the pointer was across at the last drag step. */
     double last_y_ = 0.0;              /**< Where the pointer was down at the last drag step. */
@@ -133,17 +136,19 @@ public:
             c74::max::object_method(attribute_of_class, c74::max::gensym("setmethod"), c74::max::gensym("set"),
                 reinterpret_cast<c74::max::method>(set_prepend));
         }
+        c74::max::class_addmethod(c, reinterpret_cast<c74::max::method>(key_method), "key", c74::max::A_CANT, 0);
         return {};
     }};
 
     /** Which movement of the mouse moves the value: horizontal, vertical or both (the larger one). */
     attribute<symbol> tracking{this, "tracking", "horizontal", title{"Mouse Tracking"}, range{"horizontal", "vertical", "both"}};
 
-    /** Whether a click jumps to the value under the pointer. */
-    attribute<int> clickjump{this, "clickjump", 1, title{"Jump to Value on Mouse Down"}, style::onoff};
-
     /** Whether the value is shown: beside the text, or in its place while the mouse is over a box without room for both. */
     attribute<int> showvalue{this, "showvalue", 1, title{"Show Value"}, style::onoff,
+        setter{MIN_FUNCTION { refresh(); return args; }}};
+
+    /** Whether the bar begins at zero instead of at the left, for ranges around zero. */
+    attribute<int> fromzero{this, "fromzero", 0, title{"Fill from Zero"}, style::onoff,
         setter{MIN_FUNCTION { refresh(); return args; }}};
 
     /** The value of Control and a double click. */
@@ -182,19 +187,15 @@ public:
         return {};
     }};
 
-    /** A click: jumps to the position if clickjump is on, and starts a drag. */
+    /** A click: takes a number that was being typed, and starts a drag from the value. The value does not move. */
     message<> mousedown{this, "mousedown", MIN_FUNCTION {
         event e{args};
         last_x_ = e.x();
         last_y_ = e.y();
         dragging_ = true;
-        if (static_cast<int>(clickjump.get()) != 0) {
-            double v = jamoma::slider_value_at(e.x(), e.target().width(), low(), high());
-            if (e.is_command_key_down()) {
-                v = std::trunc(v);
-            }
-            give(v);
-        }
+        commit_entry();
+        entry_.focus(); // again, after Return: Max does not say that the box, which kept Max's focus, has it
+        redraw();
         anchor_ = std::min(std::max(value_.load(), low()), high());
         return {};
     }};
@@ -230,6 +231,21 @@ public:
         return {};
     }};
 
+    /** The box gets the keyboard (a click in a locked patcher): the frame and the highlight show it. */
+    message<> focusgained{this, "focusgained", MIN_FUNCTION {
+        entry_.focus();
+        redraw();
+        return {};
+    }};
+
+    /** The keyboard goes elsewhere: a number that was being typed is taken. */
+    message<> focuslost{this, "focuslost", MIN_FUNCTION {
+        commit_entry();
+        entry_.release();
+        redraw();
+        return {};
+    }};
+
     /** The pointer arrives: a box without room for text and value shows the value. */
     message<> mouseenter{this, "mouseenter", MIN_FUNCTION {
         over_ = true;
@@ -245,6 +261,62 @@ public:
     }};
 
 private:
+    /**
+     * A key while the box has the keyboard. Return and Tab take the number and release the slider; Escape cancels the typing, then releases.
+     * @param keycode Max's code of the key. @param character The character it types.
+     * @return Whether the slider used the key; Max passes on one that it did not.
+     */
+    bool key_pressed(long keycode, long character)
+    {
+        if (!entry_.focused()) {
+            return false;
+        }
+        if (keycode == c74::max::JKEY_RETURN || keycode == c74::max::JKEY_TAB) { // done: the slider lets go of the keys
+            commit_entry();
+            entry_.release();
+            redraw();
+            return true;
+        }
+        if (keycode == c74::max::JKEY_ESC) {
+            entry_.escape();
+            redraw();
+            return true;
+        }
+        const bool erases = keycode == c74::max::JKEY_BACKSPACE || keycode == c74::max::JKEY_DELETE;
+        const bool used = erases ? entry_.erase() : entry_.type(character);
+        if (used) {
+            redraw();
+        }
+        return used;
+    }
+
+    /** Sets and outputs the number that was being typed, if there is one. */
+    void commit_entry()
+    {
+        if (!entry_.active()) {
+            return;
+        }
+        if (const std::optional<double> v = entry_.commit(low(), high())) {
+            anchor_ = *v;
+            give(*v);
+        } else {
+            redraw();
+        }
+    }
+
+    /**
+     * `key` as Max calls it. Min has no message of that name, so maxclass_setup adds it.
+     * @param self The object; the patcher view comes second and is not used. @param keycode Max's code. @param modifiers The modifiers. @param character The text.
+     * @return 1 if the key was used.
+     */
+    static long key_method(c74::max::t_object* self, c74::max::t_object* /*view*/, long keycode, long modifiers, long character)
+    {
+        if ((modifiers & (c74::max::eCommandKey | c74::max::eControlKey)) != 0) {
+            return 0; // a shortcut
+        }
+        return reinterpret_cast<c74::min::minwrap<j_textslider>*>(self)->m_min_object.key_pressed(keycode, character) ? 1 : 0;
+    }
+
     /** @return The low end of the range. */
     double low() { return range_attribute.get().empty() ? 0.0 : range_attribute.get()[0]; }
     /** @return The high end of the range. */
@@ -352,29 +424,39 @@ private:
         c74::max::jgraphics_set_line_width(g, 2.0);
         c74::max::jgraphics_rectangle(g, 0, 0, w, h);
         c74::max::jgraphics_stroke(g);
-        const double place = jamoma::slider_normalised(value_.load(), low(), high());
-        if (place > 0.0 && w > 3.0 && h > 2.0) {
-            const double position = (w - 3.0) * place + 1.0;
+        const jamoma::SliderBar bar = jamoma::slider_bar(value_.load(), low(), high(), static_cast<int>(fromzero.get()) != 0);
+        if (bar.shown && w > 3.0 && h > 2.0) {
+            const auto pixel = [w](double place) { return (w - 3.0) * place + 1.0; };
             colour(g, colours.bar);
-            c74::max::jgraphics_rectangle(g, 1.0, 1.0, position, h - 2.0);
+            c74::max::jgraphics_rectangle(g, pixel(bar.begin), 1.0, pixel(bar.end) - (bar.begin > 0.0 ? pixel(bar.begin) : 0.0), h - 2.0);
             c74::max::jgraphics_fill(g);
             colour(g, colours.knob);
             c74::max::jgraphics_set_line_width(g, 2.0);
-            c74::max::jgraphics_move_to(g, position, 1.0);
-            c74::max::jgraphics_line_to(g, position, h - 1.0);
+            c74::max::jgraphics_move_to(g, pixel(bar.line), 1.0);
+            c74::max::jgraphics_line_to(g, pixel(bar.line), h - 1.0);
             c74::max::jgraphics_stroke(g);
         }
-        draw_texts(g, w, h, colours.text);
+        draw_texts(g, w, h, colours);
+        if (entry_.focused()) { // the frame that says where the keys go
+            colour(g, colours.knob);
+            c74::max::jgraphics_set_line_width(g, 2.0);
+            c74::max::jgraphics_rectangle(g, 1.0, 1.0, w - 2.0, h - 2.0);
+            c74::max::jgraphics_stroke(g);
+        }
     }
 
-    /** Draws the text and the value where jamoma::slider_layout puts them. @param g The graphics context. @param w The width of the box.
-     * @param h Its height. @param c The colour of the text. */
-    void draw_texts(c74::max::t_jgraphics* g, double w, double h, const jamoma::Rgba& c)
+    /** Draws the text and the value where jamoma::slider_layout puts them; while the box has the keyboard and nothing is typed yet, the value
+     * stands on a highlight, as selected text does: typing replaces it. @param g The graphics context. @param w The width of the box.
+     * @param h Its height. @param colours The colours. */
+    void draw_texts(c74::max::t_jgraphics* g, double w, double h, const jamoma::SliderColours& colours)
     {
+        const jamoma::Rgba c = colours.text;
         c74::max::t_jfont* font = c74::max::jfont_create("Arial", c74::max::JGRAPHICS_FONT_SLANT_NORMAL, c74::max::JGRAPHICS_FONT_WEIGHT_NORMAL,
             static_cast<double>(fontsize.get()));
         const std::string name = static_cast<symbol>(text_attribute.get()).c_str();
-        const std::string number = jamoma::slider_value_text(value_.load(), static_cast<symbol>(unit.get()).c_str());
+        const std::string number = entry_.active()
+            ? entry_.text() + "|"
+            : jamoma::slider_value_text(value_.load(), static_cast<symbol>(unit.get()).c_str());
         const auto width_of = [font](const std::string& s) {
             double width = 0.0, height = 0.0;
             if (!s.empty()) {
@@ -384,12 +466,12 @@ private:
             return width;
         };
         const jamoma::SliderLayout places = jamoma::slider_layout(
-            w, width_of(name), width_of(number), static_cast<int>(showvalue.get()) != 0, over_ || dragging_);
-        const c74::max::t_jrgba ink{c.r, c.g, c.b, c.a};
-        const auto write = [&](const std::string& s, double left, double room, int side) {
+            w, width_of(name), width_of(number), static_cast<int>(showvalue.get()) != 0 || entry_.focused(), over_ || dragging_ || entry_.focused());
+        const auto write = [&](const std::string& s, double left, double room, int side, const jamoma::Rgba& in) {
             if (s.empty() || room <= 0.0) {
                 return;
             }
+            const c74::max::t_jrgba ink{in.r, in.g, in.b, in.a};
             c74::max::t_jtextlayout* layout = c74::max::jtextlayout_create();
             c74::max::jtextlayout_settextcolor(layout, const_cast<c74::max::t_jrgba*>(&ink));
             c74::max::jtextlayout_set(layout, s.c_str(), font, left, 0.0, room, h,
@@ -399,11 +481,21 @@ private:
             c74::max::jtextlayout_destroy(layout);
         };
         if (places.text) {
-            write(name, places.text_left, places.text_width, c74::max::JGRAPHICS_TEXT_JUSTIFICATION_LEFT);
+            write(name, places.text_left, places.text_width, c74::max::JGRAPHICS_TEXT_JUSTIFICATION_LEFT, c);
         }
         if (places.value) { // alone, the value stands where the text would
+            jamoma::Rgba in = c;
+            if (entry_.focused() && !entry_.active()) { // nothing typed yet: the highlight says that typing replaces the value
+                const double shown = std::min(width_of(number), places.value_width);
+                const double left = places.text ? places.value_left + places.value_width - shown : places.value_left;
+                const double high = std::min(static_cast<double>(fontsize.get()) + 4.0, h - 4.0);
+                colour(g, colours.knob);
+                c74::max::jgraphics_rectangle(g, left - 2.0, (h - high) / 2.0, shown + 4.0, high);
+                c74::max::jgraphics_fill(g);
+                in = jamoma::ink_on(colours.knob);
+            }
             write(number, places.value_left, places.value_width,
-                places.text ? c74::max::JGRAPHICS_TEXT_JUSTIFICATION_RIGHT : c74::max::JGRAPHICS_TEXT_JUSTIFICATION_LEFT);
+                places.text ? c74::max::JGRAPHICS_TEXT_JUSTIFICATION_RIGHT : c74::max::JGRAPHICS_TEXT_JUSTIFICATION_LEFT, in);
         }
         c74::max::jfont_destroy(font);
     }

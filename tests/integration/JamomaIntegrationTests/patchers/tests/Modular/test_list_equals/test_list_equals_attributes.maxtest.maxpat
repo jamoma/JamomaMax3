@@ -12,7 +12,7 @@
   "rect": [
    34.0,
    96.0,
-   842.2,
+   872.2,
    530.0
   ],
   "boxes": [
@@ -100,10 +100,11 @@
      "patching_rect": [
       30.0,
       350.0,
-      578.8,
-      22.0
+      485.6,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/test_list_equals/attributes_apply_before_the_first_comparison"
+     "text": "test.assert Jamoma/Modular/test_list_equals/attributes_apply_before_the_first_comparison",
+     "linecount": 2
     }
    },
    {
@@ -157,6 +158,37 @@
       286.0,
       24.0,
       24.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "fixture_note",
+     "maxclass": "comment",
+     "text": "The objects under test stay on this level, in the area below, because they are wired to the steps and the assertions.",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      520.0,
+      640.0,
+      20.0
+     ],
+     "linecount": 1
+    }
+   },
+   {
+    "box": {
+     "id": "scroll_padding",
+     "maxclass": "comment",
+     "text": "",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      560.0,
+      20.0,
+      20.0
      ]
     }
    }

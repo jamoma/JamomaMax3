@@ -138,7 +138,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 898.0, 80.0, 206.0, 62.0 ],
-                    "text": "j.parameter note @type decimal @range 0. 20000. @ramp/drive max @dataspace time @unit midinote @description \"Frequency used.\"",
+                    "text": "j.parameter note @type decimal @range 0. 127. @ramp/drive max @dataspace time @unit midinote @description \"Frequency used.\"",
                     "varname": "frequency"
                 }
             },
@@ -147,13 +147,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-19",
-                    "linecount": 3,
+                    "linecount": 4,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 263.0, 430.0, 164.0, 49.0 ],
-                    "text": "j.model @description \"Play sine tones - square - triangle waves etc.\"",
+                    "patching_rect": [ 263.0, 430.0, 164.0, 62.5 ],
+                    "text": "j.model @description \"Play sine tones - square - triangle waves etc.\" @amenities audio",
                     "varname": "j.model"
                 }
             },

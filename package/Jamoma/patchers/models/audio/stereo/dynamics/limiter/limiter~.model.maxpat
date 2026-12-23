@@ -108,7 +108,7 @@
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-41",
-					"linecount": 2,
+					"linecount": 3,
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -120,9 +120,9 @@
 						224.5,
 						175.5,
 						150.0,
-						33.0
+						49.0
 					],
-					"text": "j.model @description \"A stereo limiter\"",
+					"text": "j.model @description \"A stereo limiter\" @amenities audio",
 					"varname": "j.hub"
 				}
 			},

@@ -14,6 +14,19 @@
         "boxes": [
             {
                 "box": {
+                    "background": 1,
+                    "id": "obj-34",
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 150.0, 70.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 150.0, 70.0 ]
+                }
+            },
+            {
+                "box": {
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-24",
@@ -172,13 +185,14 @@
                 "box": {
                     "id": "obj-10",
                     "maxclass": "live.dial",
+                    "needlemode": 2,
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "float" ],
                     "parameter_enable": 1,
                     "patching_rect": [ 52.0, 444.0, 44.0, 54.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 0.0, 17.5, 44.0, 54.0 ],
+                    "presentation_rect": [ 1.0, 20.5, 43.0, 47.0 ],
                     "prototypename": "pan",
                     "saved_attribute_attributes": {
                         "valueof": {
@@ -195,7 +209,6 @@
                             "parameter_unitstyle": 6
                         }
                     },
-                    "triangle": 1,
                     "varname": "Balance"
                 }
             },
@@ -303,19 +316,6 @@
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 20.0, 122.0, 63.0, 22.0 ],
                     "text": "j.view"
-                }
-            },
-            {
-                "box": {
-                    "background": 1,
-                    "id": "obj-34",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 150.0, 70.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 150.0, 70.0 ]
                 }
             }
         ],

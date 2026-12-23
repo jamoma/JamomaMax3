@@ -1,0 +1,28 @@
+
+- preset "default"
+# "edit a comment"
+levels 3.000000
+
+
+- preset "threshold"
+levels 1.5
+
+
+- preset "two"
+levels 2
+
+
+- preset "four"
+levels 4
+
+
+- preset "six"
+levels 6
+
+
+- preset "eight"
+levels 8
+
+
+- preset "subtle"
+levels 15

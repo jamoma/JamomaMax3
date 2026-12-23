@@ -311,7 +311,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 0,
                                     "patching_rect": [ 323.0, 113.0, 414.0, 60.0 ],
-                                    "text": "USAGE\r1. Click on init to refresh the menu with the connected devices. \r2. Select device to use\r"
+                                    "text": "USAGE\rThe menu shows the MIDI input in use. Choose another one,\ror None to stop receiving.\rClick on refresh after connecting a device.\r"
                                 }
                             }
                         ],

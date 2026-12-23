@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   578.0
+   627.8,
+   800.0
   ],
   "boxes": [
    {
@@ -25,137 +25,11 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      30.0,
+      20.0,
       439.6,
       20.0
      ],
      "text": "A view binds to a model that appears later and waits again when it goes."
-    }
-   },
-   {
-    "box": {
-     "id": "vw",
-     "maxclass": "newobj",
-     "text": "vb.view",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      1023.8,
-      94.0,
-      62.6,
-      22.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "vw_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      1023.8,
-      30.0,
-      114.8,
-      22.0
-     ],
-     "text": "r vw_lat_to_view"
-    }
-   },
-   {
-    "box": {
-     "id": "vw_s1",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      1023.8,
-      158.0,
-      126.4,
-      22.0
-     ],
-     "text": "s vw_lat_from_view"
-    }
-   },
-   {
-    "box": {
-     "id": "rv",
-     "maxclass": "newobj",
-     "text": "j.receive /vb/a",
-     "numinlets": 1,
-     "numoutlets": 3,
-     "outlettype": [
-      "",
-      "",
-      ""
-     ],
-     "patching_rect": [
-      1162.6,
-      30.0,
-      109.0,
-      22.0
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "rv_s0",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "outlettype": [],
-     "patching_rect": [
-      1162.6,
-      94.0,
-      132.2,
-      22.0
-     ],
-     "text": "s vw_lat_from_param"
-    }
-   },
-   {
-    "box": {
-     "id": "tp",
-     "maxclass": "newobj",
-     "numinlets": 1,
-     "numoutlets": 2,
-     "outlettype": [
-      "",
-      ""
-     ],
-     "patching_rect": [
-      1318.8,
-      94.0,
-      85.8,
-      22.0
-     ],
-     "text": "thispatcher"
-    }
-   },
-   {
-    "box": {
-     "id": "tp_r0",
-     "maxclass": "newobj",
-     "numinlets": 0,
-     "numoutlets": 1,
-     "outlettype": [
-      ""
-     ],
-     "patching_rect": [
-      1295.6,
-      30.0,
-      132.2,
-      22.0
-     ],
-     "text": "r vw_lat_to_patcher"
     }
    },
    {
@@ -169,7 +43,7 @@
      ],
      "patching_rect": [
       30.0,
-      60.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -188,8 +62,8 @@
      ],
      "patching_rect": [
       30.0,
-      124.0,
-      489.4,
+      108.0,
+      104.2,
       22.0
      ],
      "text": "p model_appears",
@@ -292,9 +166,9 @@
           ""
          ],
          "patching_rect": [
-          420.8,
+          350.2,
           510.0,
-          51.0,
+          89.6,
           22.0
          ],
          "text": "int 0"
@@ -359,7 +233,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          420.8,
+          350.2,
           630.0,
           30.0,
           30.0
@@ -379,7 +253,7 @@
          "patching_rect": [
           30.0,
           70.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -393,7 +267,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           110.0,
           184.4,
           22.0
@@ -450,7 +324,7 @@
          "patching_rect": [
           30.0,
           230.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -464,7 +338,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           310.0,
           132.2,
           22.0
@@ -482,7 +356,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          106.4,
           270.0,
           230.8,
           22.0
@@ -572,7 +446,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          73.6,
           550.0,
           114.8,
           22.0
@@ -590,7 +464,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          73.6,
           510.0,
           40.0,
           22.0
@@ -866,12 +740,13 @@
       ""
      ],
      "patching_rect": [
-      500.4,
-      194.0,
-      445.4,
-      22.0
+      115.2,
+      196.0,
+      413.6,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.view/late_model/binds_when_the_model_appears"
+     "text": "test.assert Jamoma/Modular/j.view/late_model/binds_when_the_model_appears",
+     "linecount": 2
     }
    },
    {
@@ -886,8 +761,8 @@
      ],
      "patching_rect": [
       30.0,
-      244.0,
-      425.6,
+      255.0,
+      113.4,
       22.0
      ],
      "text": "p reports",
@@ -1009,9 +884,9 @@
           ""
          ],
          "patching_rect": [
-          470.4,
+          532.4,
           230.0,
-          51.0,
+          101.2,
           22.0
          ],
          "text": "int 0"
@@ -1076,7 +951,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          470.4,
+          532.4,
           350.0,
           30.0,
           30.0
@@ -1128,7 +1003,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          66.8,
           270.0,
           114.8,
           22.0
@@ -1146,7 +1021,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          66.8,
           230.0,
           45.2,
           22.0
@@ -1326,9 +1201,9 @@
       ""
      ],
      "patching_rect": [
-      436.6,
-      314.0,
-      381.6,
+      115.2,
+      343.0,
+      413.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.view/late_model/reports_its_model"
@@ -1346,8 +1221,8 @@
      ],
      "patching_rect": [
       30.0,
-      364.0,
-      414.0,
+      402.0,
+      130.2,
       22.0
      ],
      "text": "p model_goes",
@@ -1433,7 +1308,7 @@
           ""
          ],
          "patching_rect": [
-          505.2,
+          602.4,
           310.0,
           40.0,
           22.0
@@ -1451,9 +1326,9 @@
           ""
          ],
          "patching_rect": [
-          505.2,
+          531.8,
           350.0,
-          51.0,
+          89.6,
           22.0
          ],
          "text": "int 0"
@@ -1518,7 +1393,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          505.2,
+          531.8,
           470.0,
           30.0,
           30.0
@@ -1569,7 +1444,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           150.0,
           132.2,
           22.0
@@ -1587,7 +1462,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           110.0,
           114.8,
           22.0
@@ -1677,7 +1552,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          73.6,
           390.0,
           114.8,
           22.0
@@ -1695,7 +1570,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          73.6,
           350.0,
           45.2,
           22.0
@@ -1935,9 +1810,9 @@
       ""
      ],
      "patching_rect": [
-      425.0,
-      434.0,
-      370.0,
+      115.2,
+      490.0,
+      413.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.view/late_model/reports_waiting"
@@ -1952,7 +1827,7 @@
      "outlettype": [],
      "patching_rect": [
       30.0,
-      484.0,
+      549.0,
       103.2,
       22.0
      ],
@@ -1970,8 +1845,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      500.4,
-      160.0,
+      115.2,
+      152.0,
       24.0,
       24.0
      ]
@@ -1988,8 +1863,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      436.6,
-      280.0,
+      115.2,
+      299.0,
       24.0,
       24.0
      ]
@@ -2006,63 +1881,225 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      425.0,
-      400.0,
+      115.2,
+      446.0,
       24.0,
       24.0
      ]
     }
+   },
+   {
+    "box": {
+     "id": "fixture",
+     "maxclass": "newobj",
+     "text": "p fixture",
+     "numinlets": 0,
+     "numoutlets": 0,
+     "patching_rect": [
+      30.0,
+      615.0,
+      70.0,
+      22.0
+     ],
+     "patcher": {
+      "fileversion": 1,
+      "appversion": {
+       "major": 9,
+       "minor": 2,
+       "revision": 2,
+       "architecture": "x64",
+       "modernui": 1
+      },
+      "classnamespace": "box",
+      "rect": [
+       100.0,
+       100.0,
+       554.8,
+       150.0
+      ],
+      "boxes": [
+       {
+        "box": {
+         "id": "vw_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          20.0,
+          114.8,
+          22.0
+         ],
+         "text": "r vw_lat_to_view"
+        }
+       },
+       {
+        "box": {
+         "id": "tp_r0",
+         "maxclass": "newobj",
+         "numinlets": 0,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          402.6,
+          20.0,
+          132.2,
+          22.0
+         ],
+         "text": "r vw_lat_to_patcher"
+        }
+       },
+       {
+        "box": {
+         "id": "tp",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          402.6,
+          64.0,
+          85.8,
+          22.0
+         ],
+         "text": "thispatcher"
+        }
+       },
+       {
+        "box": {
+         "id": "rv_s0",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          232.4,
+          64.0,
+          132.2,
+          22.0
+         ],
+         "text": "s vw_lat_from_param"
+        }
+       },
+       {
+        "box": {
+         "id": "vw",
+         "maxclass": "newobj",
+         "text": "vb.view",
+         "numinlets": 1,
+         "numoutlets": 2,
+         "outlettype": [
+          "",
+          ""
+         ],
+         "patching_rect": [
+          20.0,
+          64.0,
+          62.6,
+          22.0
+         ]
+        }
+       },
+       {
+        "box": {
+         "id": "vw_s1",
+         "maxclass": "newobj",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "outlettype": [],
+         "patching_rect": [
+          64.0,
+          108.0,
+          126.4,
+          22.0
+         ],
+         "text": "s vw_lat_from_view"
+        }
+       },
+       {
+        "box": {
+         "id": "rv",
+         "maxclass": "newobj",
+         "text": "j.receive /vb/a",
+         "numinlets": 1,
+         "numoutlets": 3,
+         "outlettype": [
+          "",
+          "",
+          ""
+         ],
+         "patching_rect": [
+          232.4,
+          20.0,
+          109.0,
+          22.0
+         ]
+        }
+       }
+      ],
+      "lines": [
+       {
+        "patchline": {
+         "source": [
+          "vw_r0",
+          0
+         ],
+         "destination": [
+          "vw",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "vw",
+          1
+         ],
+         "destination": [
+          "vw_s1",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "rv",
+          0
+         ],
+         "destination": [
+          "rv_s0",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "tp_r0",
+          0
+         ],
+         "destination": [
+          "tp",
+          0
+         ]
+        }
+       }
+      ]
+     }
+    }
    }
   ],
   "lines": [
-   {
-    "patchline": {
-     "source": [
-      "vw_r0",
-      0
-     ],
-     "destination": [
-      "vw",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "vw",
-      1
-     ],
-     "destination": [
-      "vw_s1",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "rv",
-      0
-     ],
-     "destination": [
-      "rv_s0",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "tp_r0",
-      0
-     ],
-     "destination": [
-      "tp",
-      0
-     ]
-    }
-   },
    {
     "patchline": {
      "source": [

@@ -1,0 +1,32 @@
+
+- preset "default"
+# "edit a comment"
+trackChannel red
+
+
+- preset "none"
+trackChannel none
+
+
+- preset "red"
+trackChannel red
+
+
+- preset "green"
+trackChannel green
+
+
+- preset "blue"
+trackChannel blue
+
+
+- preset "hue"
+trackChannel hue
+
+
+- preset "saturation"
+trackChannel saturation
+
+
+- preset "luminosity"
+trackChannel luminosity

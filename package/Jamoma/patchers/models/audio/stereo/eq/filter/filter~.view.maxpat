@@ -46,6 +46,33 @@
 		"boxes": [
 			{
 				"box": {
+					"fontface": 0,
+					"id": "obj-44",
+					"background": 1,
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						0.0,
+						0.0,
+						300.0,
+						105.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						300.0,
+						105.0
+					],
+					"text": "/no_model_address"
+				}
+			},
+			{
+				"box": {
 					"bubble": 1,
 					"bubbleside": 3,
 					"id": "obj-38",
@@ -412,8 +439,8 @@
 							"parameter_longname": "live.numbox[4]",
 							"parameter_shortname": "live.numbox[4]",
 							"parameter_type": 0,
-							"parameter_mmin": -48.0,
-							"parameter_mmax": 48.0,
+							"parameter_mmin": -24.0,
+							"parameter_mmax": 24.0,
 							"parameter_unitstyle": 4
 						}
 					},
@@ -450,8 +477,8 @@
 							"parameter_longname": "live.numbox[2]",
 							"parameter_shortname": "live.numbox",
 							"parameter_type": 0,
-							"parameter_mmin": 0.001,
-							"parameter_mmax": 8.0,
+							"parameter_mmin": 0.1,
+							"parameter_mmax": 10.0,
 							"parameter_unitstyle": 9,
 							"parameter_units": "Octaves"
 						}
@@ -1038,32 +1065,6 @@
 					"style": "",
 					"text": "j.view",
 					"varname": "j.model"
-				}
-			},
-			{
-				"box": {
-					"fontface": 0,
-					"id": "obj-44",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						0.0,
-						0.0,
-						300.0,
-						105.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						300.0,
-						105.0
-					],
-					"text": "/no_model_address"
 				}
 			},
 			{

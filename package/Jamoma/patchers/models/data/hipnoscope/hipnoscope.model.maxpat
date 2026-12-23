@@ -989,11 +989,11 @@
 					"patching_rect": [
 						814.0,
 						145.0,
-						49.0,
+						148.0,
 						22.0
 					],
 					"style": "",
-					"text": "j.model"
+					"text": "j.model @amenities none"
 				}
 			},
 			{

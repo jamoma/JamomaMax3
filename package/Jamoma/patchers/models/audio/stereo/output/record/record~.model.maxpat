@@ -117,7 +117,7 @@
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-15",
-					"linecount": 2,
+					"linecount": 3,
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -129,9 +129,9 @@
 						161.0,
 						123.0,
 						162.0,
-						33.0
+						49.0
 					],
-					"text": "j.model @description \"Record stereo sound files.\""
+					"text": "j.model @description \"Record stereo sound files.\" @amenities audio"
 				}
 			},
 			{

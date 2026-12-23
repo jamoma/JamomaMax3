@@ -27,7 +27,7 @@
       ""
      ],
      "patching_rect": [
-      1132.8,
+      998.4000000000001,
       222.0,
       51.0,
       22.0
@@ -46,7 +46,7 @@
       ""
      ],
      "patching_rect": [
-      1132.8,
+      1030.4,
       286.0,
       149.6,
       22.0
@@ -64,7 +64,7 @@
       ""
      ],
      "patching_rect": [
-      1132.8,
+      998.4000000000001,
       158.0,
       68.4,
       22.0
@@ -82,7 +82,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       30.0,
       68.4,
       22.0
@@ -102,7 +102,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       94.0,
       62.6,
       22.0
@@ -118,7 +118,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
+      20.0,
       606.0,
       103.2,
       22.0
@@ -137,9 +137,9 @@
       ""
      ],
      "patching_rect": [
-      581.4,
+      507.2,
       158.0,
-      51.0,
+      95.4,
       22.0
      ],
      "text": "t b 0"
@@ -153,7 +153,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      581.4,
+      583.5999999999999,
       222.0,
       68.4,
       22.0
@@ -171,9 +171,9 @@
       ""
      ],
      "patching_rect": [
-      581.4,
+      507.2,
       286.0,
-      68.4,
+      122.4,
       22.0
      ],
      "text": "float 0."
@@ -189,7 +189,7 @@
       ""
      ],
      "patching_rect": [
-      581.4,
+      507.2,
       350.0,
       51.0,
       22.0
@@ -207,12 +207,13 @@
       ""
      ],
      "patching_rect": [
-      581.4,
+      548.6,
       478.0,
-      503.4,
-      22.0
+      468.6,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.map/thresholds/going_down_is_told_at_the_low_threshold"
+     "text": "test.assert Jamoma/Modular/j.map/thresholds/going_down_is_told_at_the_low_threshold",
+     "linecount": 2
     }
    },
    {
@@ -226,9 +227,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       158.0,
-      62.6,
+      95.4,
       22.0
      ],
      "text": "t b 0.5"
@@ -242,7 +243,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
+      96.4,
       222.0,
       68.4,
       22.0
@@ -260,9 +261,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       286.0,
-      68.4,
+      122.4,
       22.0
      ],
      "text": "float 0."
@@ -278,7 +279,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       350.0,
       51.0,
       22.0
@@ -296,12 +297,13 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       478.0,
-      503.4,
-      22.0
+      468.6,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.map/thresholds/and_told_again_when_the_input_leaves_it"
+     "text": "test.assert Jamoma/Modular/j.map/thresholds/and_told_again_when_the_input_leaves_it",
+     "linecount": 2
     }
    },
    {
@@ -315,7 +317,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      581.4,
+      548.6,
       414.0,
       24.0,
       24.0
@@ -333,10 +335,41 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      30.0,
+      20.0,
       414.0,
       24.0,
       24.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "fixture_note",
+     "maxclass": "comment",
+     "text": "The objects under test stay on this level, in the area below, because they are wired to the steps and the assertions.",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20,
+      648.0,
+      640.0,
+      20.0
+     ],
+     "linecount": 1
+    }
+   },
+   {
+    "box": {
+     "id": "scroll_padding",
+     "maxclass": "comment",
+     "text": "",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      688.0,
+      20.0,
+      20.0
      ]
     }
    }

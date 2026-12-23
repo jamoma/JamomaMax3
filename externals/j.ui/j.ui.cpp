@@ -38,6 +38,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cctype>
 #include <cmath>
 #include <cstdint>
 #include <memory>
@@ -68,7 +69,7 @@ class j_ui : public c74::min::object<j_ui>, public c74::min::ui_operator<300, 70
     jamoma_max::Settle settle_;                        /**< Redraws once for a burst of attribute changes. */
     std::string model_;                                /**< The address of the model the panel is bound to (empty: waiting). */
     std::unique_ptr<jamoma::Receiver> active_watch_;   /**< Follows `data/active` of the model so that the button shows its value. */
-    std::array<std::unique_ptr<jamoma::Receiver>, 4> audio_watches_; /**< Follow audio/gain, mix, mute and bypass, in that order. */
+    std::array<std::unique_ptr<jamoma::Receiver>, 7> audio_watches_; /**< Follow the controls of kWatched, in that order. */
     jamoma::HeaderPart dragged_ = jamoma::HeaderPart::Nothing; /**< The dial being dragged. */
     double drag_value_ = 0.0;                          /**< Its value at the last step. */
     double drag_y_ = 0.0;                              /**< The mouse there. */
@@ -97,6 +98,7 @@ public:
         jamoma_max::defer_call(maxobj(), alive_.weak(), [this] {
             bind();
             watch_.start([this] { bind(); });
+            fit_host();
         });
     }
 
@@ -188,6 +190,7 @@ public:
         case jamoma::HeaderPart::Panel: toggle_panel(); break;
         case jamoma::HeaderPart::Mute: set_control("mute", -1.0); break;
         case jamoma::HeaderPart::Bypass: set_control("bypass", -1.0); break;
+        case jamoma::HeaderPart::Freeze: set_control("freeze", -1.0); break;
         case jamoma::HeaderPart::Mix: break;  // a dial is dragged, see mousedown
         case jamoma::HeaderPart::Gain: break;
         case jamoma::HeaderPart::Nothing: break;
@@ -264,6 +267,11 @@ public:
     /** `mute [0|1]`: sets audio/mute (no argument: the other way round). */
     message<> m_mute{this, "mute", MIN_FUNCTION {
         set_control("mute", args.empty() ? -1.0 : (static_cast<double>(args[0]) != 0.0 ? 1.0 : 0.0));
+        return {};
+    }};
+    /** `freeze [0|1]`: sets video/freeze (no argument: the other way round). */
+    message<> m_freeze{this, "freeze", MIN_FUNCTION {
+        set_control("freeze", args.empty() ? -1.0 : (static_cast<double>(args[0]) != 0.0 ? 1.0 : 0.0));
         return {};
     }};
     /** `bypass [0|1]`: sets audio/bypass (no argument: the other way round). */
@@ -358,7 +366,9 @@ private:
     static constexpr double kHeader = jamoma::kHeaderHeight; /**< The height of the header. */
     static constexpr double kButtonsFrom = 40.0; /**< A panel narrower than this shows nothing in its header. */
     static constexpr double kActiveRadius = 6.5; /**< The radius of the active button. */
-    static constexpr const char* kAudio[4] = {"gain", "mix", "mute", "bypass"}; /**< The audio controls. */
+    static constexpr const char* kAudio[5] = {"gain", "mix", "mute", "freeze", "bypass"}; /**< The controls of audio and video. */
+    /** The parameters the header follows. */
+    static constexpr const char* kWatched[7] = {"audio/gain", "audio/mix", "audio/mute", "audio/bypass", "video/mute", "video/freeze", "video/bypass"};
 
     /** Asks for a redraw once the new value of an attribute is stored (Max itself redraws only for some colour attributes). */
     void refresh()
@@ -440,7 +450,7 @@ private:
             }
             for (std::size_t i = 0; i < audio_watches_.size(); ++i) {
                 if (audio_watches_[i]) {
-                    audio_watches_[i]->set_address(address.empty() ? jamoma::Address() : jamoma::Address::parse(address + "/audio/" + kAudio[i]));
+                    audio_watches_[i]->set_address(address.empty() ? jamoma::Address() : jamoma::Address::parse(address + "/" + kWatched[i]));
                 }
             }
         }
@@ -463,16 +473,21 @@ private:
         return data != nullptr && data->service() == jamoma::Service::Parameter ? data : nullptr;
     }
 
-    /** @param name A control: gain, mix, mute or bypass. @return The parameter `audio/<name>` of the model, or null. */
+    /** @param name A control: gain, mix, mute, freeze or bypass. @return The parameter `audio/<name>` of the model, else `video/<name>`, or null. */
     jamoma::Data* audio_data(const char* name) const
     {
         if (model_.empty()) {
             return nullptr;
         }
-        jamoma::Node* node = jamoma::Registry::instance().names().lookup(jamoma::Address::parse(model_ + "/audio/" + name));
-        auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
-        // A model may have a message or return of the same name (output~ has audio/active): only the parameters are controls.
-        return data != nullptr && data->service() == jamoma::Service::Parameter ? data : nullptr;
+        for (const char* medium : {"/audio/", "/video/"}) {
+            jamoma::Node* node = jamoma::Registry::instance().names().lookup(jamoma::Address::parse(model_ + medium + name));
+            auto* data = node != nullptr ? dynamic_cast<jamoma::Data*>(node->object()) : nullptr;
+            // A model may have a message or return of the same name (output~ has audio/active): only the parameters are controls.
+            if (data != nullptr && data->service() == jamoma::Service::Parameter) {
+                return data;
+            }
+        }
+        return nullptr;
     }
 
     /** @param name A control. @return Its value as a number, 0 without it. */
@@ -491,7 +506,7 @@ private:
             return;
         }
         jamoma::Value v;
-        if (name == "mute" || name == "bypass") {
+        if (name == "mute" || name == "freeze" || name == "bypass") {
             v.emplace_back(static_cast<std::int64_t>(value < 0.0 ? (control_value(name.c_str()) != 0.0 ? 0 : 1) : (value != 0.0 ? 1 : 0)));
         } else {
             v.emplace_back(value);
@@ -504,7 +519,7 @@ private:
     jamoma::HeaderControls shown_controls() const
     {
         return {audio_data("gain") != nullptr, audio_data("mix") != nullptr, audio_data("mute") != nullptr, audio_data("bypass") != nullptr,
-                active_data() != nullptr, panel_patcher() != nullptr};
+                active_data() != nullptr, panel_patcher() != nullptr, audio_data("freeze") != nullptr};
     }
 
     /** Draws the dials and buttons of the audio controls. @param g The graphics context. @param w The width. @param colours The colours of the panel. */
@@ -559,6 +574,9 @@ private:
         if (shown.mute) {
             // a strong red with a white letter: the old dark red was faint on a dark header, and its letter dark in a light theme
             button(jamoma::HeaderPart::Mute, control_value("mute") != 0.0, {0.85, 0.2, 0.18, 1.0}, {1.0, 1.0, 1.0, 1.0}, "m", 3.8);
+        }
+        if (shown.freeze) {
+            button(jamoma::HeaderPart::Freeze, control_value("freeze") != 0.0, {0.2, 0.5, 0.9, 1.0}, {1.0, 1.0, 1.0, 1.0}, "f", 1.6);
         }
         if (shown.bypass) {
             // amber with a black letter: the old dark blue could hardly be told from a dark header
@@ -640,6 +658,134 @@ private:
             c74::max::jpatcher_set_rect(view, &window);
             c74::max::jpatcher_set_dirty(view, changed);
             return;
+        }
+    }
+
+    /**
+     * @param patcher A patcher. @param kind `.view` or `.module`.
+     * @return The name of the patcher's file up to that ending, which may be followed by one more word (`.view.large`), or nothing if it is a file
+     *         of another kind.
+     */
+    static std::optional<std::string> name_as(const c74::max::t_object* patcher, const std::string& kind)
+    {
+        c74::max::t_symbol* s = c74::max::jpatcher_get_name(const_cast<c74::max::t_object*>(patcher));
+        std::string name = s != nullptr && s->s_name != nullptr ? s->s_name : "";
+        const std::string suffix = ".maxpat";
+        if (name.size() > suffix.size() && name.compare(name.size() - suffix.size(), suffix.size(), suffix) == 0) {
+            name.erase(name.size() - suffix.size());
+        }
+        const std::size_t at = name.rfind(kind);
+        if (at == std::string::npos || at == 0) {
+            return std::nullopt;
+        }
+        const std::string rest = name.substr(at + kind.size());
+        if (!rest.empty() && (rest.size() < 2 || rest.front() != '.' || rest.find('.', 1) != std::string::npos)) {
+            return std::nullopt;
+        }
+        return name.substr(0, at);
+    }
+
+    /** @param patcher A patcher. @return The box of its first j.ui, or null. */
+    static c74::max::t_object* first_panel(c74::max::t_object* patcher)
+    {
+        for (c74::max::t_object* box = c74::max::jpatcher_get_firstobject(patcher); box != nullptr; box = c74::max::jbox_get_nextobject(box)) {
+            if (c74::max::jbox_get_maxclass(box) == c74::max::gensym("j.ui")) {
+                return box;
+            }
+        }
+        return nullptr;
+    }
+
+    /**
+     * Gives what hosts a view or module the size of its panel: the bpatcher it is shown in, or the window of the object box that loaded it. A patcher
+     * opened by itself is left alone, and nothing counts as changed afterwards.
+     * @param patcher The patcher of the view or module. @param title The title of the window of an object box.
+     * @param width The width to give. @param height The height to give.
+     */
+    static void size_host(c74::max::t_object* patcher, const std::string& title, double width, double height)
+    {
+        auto* box = static_cast<c74::max::t_object*>(c74::max::object_attr_getobj(patcher, c74::max::gensym("box")));
+        auto* outer = const_cast<c74::max::t_object*>(static_cast<const c74::max::t_object*>(jamoma_max::parent_patcher(patcher)));
+        if (box == nullptr || outer == nullptr) {
+            return;
+        }
+        const char outer_changed = c74::max::jpatcher_get_dirty(outer);
+        const char changed = c74::max::jpatcher_get_dirty(patcher);
+        if (c74::max::object_classname(box) == c74::max::gensym("bpatcher")) {
+            c74::max::t_rect rect{};
+            c74::max::jbox_get_patching_rect(box, &rect);
+            rect.width = width;
+            rect.height = height;
+            c74::max::jbox_set_patching_rect(box, &rect);
+            if (c74::max::object_attr_getlong(box, c74::max::gensym("presentation")) != 0) {
+                c74::max::jbox_get_presentation_rect(box, &rect);
+                rect.width = width;
+                rect.height = height;
+                c74::max::jbox_set_presentation_rect(box, &rect);
+            }
+        } else {
+            c74::max::t_rect window{};
+            if (c74::max::jpatcher_get_rect(patcher, &window) == 0) {
+                window.width = width;
+                window.height = height;
+                c74::max::object_attr_setlong(patcher, c74::max::gensym("toolbarvisible"), 0);
+                c74::max::object_attr_setlong(patcher, c74::max::gensym("enablehscroll"), 0);
+                c74::max::object_attr_setlong(patcher, c74::max::gensym("enablevscroll"), 0);
+                c74::max::jpatcher_set_rect(patcher, &window);
+                c74::max::object_attr_setsym(patcher, c74::max::gensym("title"), c74::max::gensym(title.c_str()));
+                for (const char* flag : {"nogrow", "nozoom"}) {
+                    c74::max::t_atom a[2];
+                    c74::max::atom_setsym(a, c74::max::gensym("flags"));
+                    c74::max::atom_setsym(a + 1, c74::max::gensym(flag));
+                    c74::max::object_method_typed(patcher, c74::max::gensym("window"), 2, a, nullptr);
+                }
+                c74::max::t_atom exec;
+                c74::max::atom_setsym(&exec, c74::max::gensym("exec"));
+                c74::max::object_method_typed(patcher, c74::max::gensym("window"), 1, &exec, nullptr);
+            }
+        }
+        c74::max::jpatcher_set_dirty(patcher, changed);
+        c74::max::jpatcher_set_dirty(outer, outer_changed);
+    }
+
+    /**
+     * Once loaded: if this is the first panel of a view or module, gives what hosts that view or module the size of the panel, as the old j.ui did. A view
+     * in a bpatcher of a module that has no panel of its own sizes what hosts the module too.
+     */
+    void fit_host()
+    {
+        c74::max::t_object* patcher = own_patcher();
+        if (patcher == nullptr) {
+            return;
+        }
+        std::optional<std::string> name = name_as(patcher, ".view");
+        if (!name) {
+            name = name_as(patcher, ".module");
+        }
+        c74::max::t_object* box = first_panel(patcher);
+        if (!name || box == nullptr || c74::max::jbox_get_object(box) != reinterpret_cast<c74::max::t_object*>(maxobj())) {
+            return;
+        }
+        c74::max::t_rect panel{};
+        if (c74::max::object_attr_getlong(patcher, c74::max::gensym("openinpresentation")) != 0) {
+            c74::max::jbox_get_presentation_rect(box, &panel);
+        } else {
+            c74::max::jbox_get_patching_rect(box, &panel);
+            panel.x = panel.y = 0;
+        }
+        if (panel.width <= 0 || panel.height <= 0) {
+            return;
+        }
+        const double width = panel.x + panel.width;
+        const double height = panel.y + panel.height;
+        size_host(patcher, *name, width, height);
+        auto* outer = const_cast<c74::max::t_object*>(static_cast<const c74::max::t_object*>(jamoma_max::parent_patcher(patcher)));
+        auto* host = static_cast<c74::max::t_object*>(c74::max::object_attr_getobj(patcher, c74::max::gensym("box")));
+        if (outer == nullptr || host == nullptr || c74::max::object_classname(host) != c74::max::gensym("bpatcher") || first_panel(outer) != nullptr) {
+            return;
+        }
+        if (const std::optional<std::string> module = name_as(outer, ".module")) {
+            size_host(outer, *module, width, height);
         }
     }
 
@@ -950,7 +1096,7 @@ private:
         return nullptr;
     }
 
-    /** @return The menu of the model's class and of what is below the model, in the order of the old object. */
+    /** @return The menu of the model's class and of what is below the model; the names in each section are in alphabetical order. */
     std::vector<Line> model_lines()
     {
         jamoma::Model* m = model();
@@ -983,7 +1129,11 @@ private:
         for (const auto& [heading, names] : sections) {
             lines.push_back({"", {}});
             lines.push_back({heading, {}});
-            for (const std::string& name : *names) {
+            std::vector<std::string> sorted = *names; // alphabetical, whatever order the model was built in
+            std::sort(sorted.begin(), sorted.end(), [](const std::string& a, const std::string& b) {
+                return std::lexicographical_compare(a.begin(), a.end(), b.begin(), b.end(), [](unsigned char x, unsigned char y) { return std::tolower(x) < std::tolower(y); });
+            });
+            for (const std::string& name : sorted) {
                 lines.push_back({name, [this, name] { // the inspector of the j.model, and the message out of the outlet for a patch
                     const std::string address = model_ + "/" + name;
                     const std::weak_ptr<int> alive = alive_.weak();
@@ -1003,10 +1153,9 @@ private:
         const std::weak_ptr<int> alive = alive_.weak(); // the dialog runs its own event loop: this object may be deleted meanwhile
         const char* name = nullptr;
         const long answer = c74::max::jdialog_showtext("Provide a name for this Preset", "Ch\xc3\xa2teau de Preset", 0, &name);
+        // Do not free `name`: sysmem_freeptr on it ended Max on Windows. The SDK does not say who owns the text; the old j.ui and other
+        // externals do not free it either. Should it turn out to be the caller's, what is lost is one short string per new preset.
         const std::string wanted = name != nullptr ? name : "";
-        if (name != nullptr) {
-            c74::max::sysmem_freeptr(const_cast<char*>(name));
-        }
         if (!alive.expired() && answer == 1) {
             create_preset(wanted); // looks the model up again: the dialog runs its own event loop
         }
@@ -1075,7 +1224,7 @@ private:
         for (const char* name : kAudio) {
             if (audio_data(name) != nullptr) {
                 c74::max::t_atom value;
-                if (std::string(name) == "mute" || std::string(name) == "bypass") {
+                if (std::string(name) == "mute" || std::string(name) == "freeze" || std::string(name) == "bypass") {
                     c74::max::atom_setlong(&value, control_value(name) != 0.0 ? 1 : 0);
                 } else {
                     c74::max::atom_setfloat(&value, control_value(name));

@@ -1,0 +1,49 @@
+
+
+- preset "default"
+# "edit a comment"
+center 1
+ring 0.25
+ripple 0
+
+
+- preset "off"
+center 1
+ring 0
+ripple 0
+
+
+- preset "soft"
+center 1
+ring 0.25
+ripple 0
+
+
+- preset "medium"
+center 0.5
+ring 0.5
+ripple 0.5
+
+
+- preset "strong"
+center 0
+ring 1
+ripple 1
+
+
+- preset "double"
+center 0
+ring 1
+ripple 0
+
+
+- preset "ringing"
+center 1
+ring 1
+ripple -1
+
+
+- preset "sharpen"
+center 1
+ring -0.2
+ripple 0

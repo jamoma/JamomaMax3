@@ -1,0 +1,26 @@
+# Tests that still wait a fixed time for set-up (check_waits.py): the number of such waits, and the test below the tests folder.
+# No signal says yet that what they wait for has happened (a view has loaded, an OpenGL context is made, objects made by script are there),
+# or the wait also proves that nothing happens. Nothing may be added here; take a line out when its test is changed.
+1 Modular/brcosa%/brcosa%_late_context.maxtest.maxpat
+1 Modular/delay~/delay~_basic.maxtest.maxpat
+1 Modular/echo~/echo~_view_load.maxtest.maxpat
+1 Modular/filter~/filter~_view_load.maxtest.maxpat
+1 Modular/input%/input%_sources.maxtest.maxpat
+1 Modular/j.in~/j_in~_recreate.maxtest.maxpat
+1 Modular/j.model/j_model_open.maxtest.maxpat
+1 Modular/j.receive/j_receive_model_address.maxtest.maxpat
+1 Modular/j.receive~/j_receive~_recreate.maxtest.maxpat
+3 Modular/j.reference_interface/j_reference_interface_lifetime.maxtest.maxpat
+1 Modular/j.send~/j_send~_recreate.maxtest.maxpat
+1 Modular/j.ui/j_ui_host_size.maxtest.maxpat
+1 Modular/j.ui/j_ui_panel_window.maxtest.maxpat
+1 Modular/j.view/j_view_bang.maxtest.maxpat
+1 Modular/j.view/j_view_subnode.maxtest.maxpat
+1 Modular/mapper/mapper_large_view.maxtest.maxpat
+1 Modular/multidelay~/multidelay~_basic.maxtest.maxpat
+1 Modular/noise%/noise%_generates.maxtest.maxpat
+1 Modular/record%/record%_view.maxtest.maxpat
+1 Modular/risset_glissando~/risset_glissando~_basic.maxtest.maxpat
+1 Modular/risset_glissando~/risset_glissando~_wrap.maxtest.maxpat
+1 Modular/video_pixels/video_pixels_harness.maxtest.maxpat
+1 Modular/window%/window%_frames.maxtest.maxpat

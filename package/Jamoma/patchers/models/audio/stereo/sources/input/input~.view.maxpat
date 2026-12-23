@@ -46,6 +46,33 @@
 		"boxes": [
 			{
 				"box": {
+					"background": 1,
+					"fontface": 0,
+					"id": "obj-78",
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						0.0,
+						0.0,
+						300.0,
+						175.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						300.0,
+						175.0
+					],
+					"text": "/no_model_address"
+				}
+			},
+			{
+				"box": {
 					"id": "obj-50",
 					"maxclass": "message",
 					"numinlets": 2,
@@ -3148,33 +3175,6 @@
 						"WAVE",
 						"Sd2f"
 					]
-				}
-			},
-			{
-				"box": {
-					"background": 1,
-					"fontface": 0,
-					"id": "obj-78",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						0.0,
-						0.0,
-						300.0,
-						175.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						300.0,
-						175.0
-					],
-					"text": "/no_model_address"
 				}
 			}
 		],

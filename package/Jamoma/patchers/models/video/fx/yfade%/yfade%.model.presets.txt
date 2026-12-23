@@ -1,0 +1,24 @@
+
+- preset "default"
+# "edit a comment"
+yfade 0.
+
+
+- preset "first"
+yfade 0
+
+
+- preset "quarter"
+yfade 0.25
+
+
+- preset "half"
+yfade 0.5
+
+
+- preset "three_quarters"
+yfade 0.75
+
+
+- preset "second"
+yfade 1

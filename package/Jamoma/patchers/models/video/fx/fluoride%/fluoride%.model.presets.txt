@@ -1,0 +1,50 @@
+
+- preset "default"
+# "edit a comment"
+mode 0
+glow 0.003922 1. 0.660161
+luminance 0.63
+tolerance 0.4
+
+
+- preset "white"
+mode 0
+glow 1. 1. 1.
+luminance 0.63
+tolerance 0.4
+
+
+- preset "magenta"
+mode 0
+glow 1. 0.1 0.8
+luminance 0.63
+tolerance 0.4
+
+
+- preset "shadows"
+mode 0
+glow 0.003922 1. 0.660161
+luminance 0.25
+tolerance 0.2
+
+
+- preset "highlights"
+mode 0
+glow 0.003922 1. 0.660161
+luminance 0.85
+tolerance 0.15
+
+
+- preset "wide"
+mode 0
+glow 0.003922 1. 0.660161
+luminance 0.63
+tolerance 0.9
+
+
+- preset "colour"
+mode 1
+glow 1. 0.6 0.1
+luminance 0.63
+tolerance 0.4
+

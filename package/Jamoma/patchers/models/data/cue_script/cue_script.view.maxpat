@@ -15,6 +15,19 @@
         "boxes": [
             {
                 "box": {
+                    "id": "obj-32",
+                    "background": 1,
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
+                }
+            },
+            {
+                "box": {
                     "id": "obj-24",
                     "maxclass": "newobj",
                     "numinlets": 1,
@@ -59,7 +72,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 355.0, 580.5, 94.0, 24.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 157.705032, 23.0, 68.0, 19.0 ],
+                    "presentation_rect": [ 172.0, 23.0, 57.0, 19.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
@@ -71,7 +84,9 @@
                         }
                     },
                     "text": "Edit with",
-                    "varname": "live.text[4]"
+                    "varname": "live.text[4]",
+                    "hint": "Edit the current cue script in your preferred editor.",
+                    "annotation": "Edit the current cue script in your preferred editor."
                 }
             },
             {
@@ -85,7 +100,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 355.0, 479.0, 95.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 104.166489, 23.0, 49.0, 20.0 ],
+                    "presentation_rect": [ 103.0, 23.0, 66.0, 20.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
@@ -96,8 +111,10 @@
                             "parameter_type": 2
                         }
                     },
-                    "text": "View",
-                    "varname": "live.text[3]"
+                    "text": "View Script",
+                    "varname": "live.text[3]",
+                    "hint": "Show the current cue script in a text window.",
+                    "annotation": "Show the current cue script in a text window."
                 }
             },
             {
@@ -123,7 +140,9 @@
                         }
                     },
                     "text": "Save Script As...",
-                    "varname": "live.text[2]"
+                    "varname": "live.text[2]",
+                    "hint": "Save the cue script to a new file, and watch that file.",
+                    "annotation": "Save the cue script to a new file, and watch that file."
                 }
             },
             {
@@ -149,7 +168,9 @@
                         }
                     },
                     "text": "Load Cue Script",
-                    "varname": "live.text[1]"
+                    "varname": "live.text[1]",
+                    "hint": "Load a cue script from a file. The file is watched and reloaded when it changes.",
+                    "annotation": "Load a cue script from a file. The file is watched and reloaded when it changes."
                 }
             },
             {
@@ -163,7 +184,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 355.0, 38.0, 102.0, 22.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 230.243576, 23.0, 62.666687, 19.0 ],
+                    "presentation_rect": [ 232.0, 23.0, 61.0, 19.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
@@ -175,7 +196,9 @@
                         }
                     },
                     "text": "Get State",
-                    "varname": "live.text"
+                    "varname": "live.text",
+                    "hint": "Get the state of all modules and show it in a text window.",
+                    "annotation": "Get the state of all modules and show it in a text window."
                 }
             },
             {
@@ -600,7 +623,9 @@
                     "patching_rect": [ 718.666687, 385.0, 56.0, 20.0 ],
                     "presentation": 1,
                     "presentation_rect": [ 104.166489, 46.0, 188.743774, 20.0 ],
-                    "varname": "CueMenu"
+                    "varname": "CueMenu",
+                    "hint": "Recall a cue from the script.",
+                    "annotation": "Recall a cue from the script."
                 }
             },
             {
@@ -730,20 +755,8 @@
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 470.5, 138.0, 165.0, 20.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 0.0, 18.0, 300.0, 51.0 ],
+                    "presentation_rect": [ 1.0, 19.0, 298.0, 50.0 ],
                     "rounded": 0.0
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-32",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
                 }
             }
         ],

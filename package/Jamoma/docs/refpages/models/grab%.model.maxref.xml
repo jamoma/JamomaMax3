@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="grab%.model" module="" category="Jamoma">
+	<digest>Video from a camera.</digest>
+	<description>grab% outputs the picture of a camera as a texture. Choose the camera in device, set status to open, and turn on framemotor.</description>
+	<metadatalist>
+		<metadata name="author">Jamoma</metadata>
+		<metadata name="tag">Jamoma</metadata>
+	</metadatalist>
+</c74object>

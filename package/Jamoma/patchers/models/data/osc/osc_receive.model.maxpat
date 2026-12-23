@@ -325,6 +325,17 @@
                     "patching_rect": [ 42.0, 50.474976, 121.0, 22.0 ],
                     "text": "j.receive data/active"
                 }
+            },
+            {
+                "box": {
+                    "id": "obj-in",
+                    "maxclass": "inlet",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 315.0, 235.0, 30.0, 30.0 ],
+                    "comment": "messages to the model"
+                }
             }
         ],
         "lines": [
@@ -390,6 +401,12 @@
                 "patchline": {
                     "destination": [ "obj-26", 0 ],
                     "source": [ "obj-29", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "source": [ "obj-in", 0 ],
+                    "destination": [ "obj-1", 0 ]
                 }
             }
         ],

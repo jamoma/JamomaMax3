@@ -15,6 +15,19 @@
         "boxes": [
             {
                 "box": {
+                    "id": "obj-35",
+                    "background": 1,
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 300.0, 105.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 300.0, 105.0 ]
+                }
+            },
+            {
+                "box": {
                     "id": "obj-8",
                     "maxclass": "live.text",
                     "mode": 0,
@@ -24,7 +37,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 610.0, 394.5, 44.0, 15.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 9.0, 90.0, 64.0, 15.0 ],
+                    "presentation_rect": [ 9.0, 89.0, 64.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "val1", "val2" ],
@@ -99,7 +112,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 476.0, 297.0, 100.0, 15.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 9.0, 75.0, 64.0, 15.0 ],
+                    "presentation_rect": [ 9.0, 74.0, 64.0, 15.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_enum": [ "stereo", "pingpong", "pingright", "pingleft" ],
@@ -725,18 +738,6 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 34.0, 327.0, 23.0, 23.0 ]
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-35",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 105.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 300.0, 105.0 ]
                 }
             }
         ],

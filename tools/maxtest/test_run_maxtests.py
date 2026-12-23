@@ -42,6 +42,11 @@ class DriverPatchTests(unittest.TestCase):
         self.assertIn("udpreceive 7390", texts)
         self.assertIn(";max quit", texts)
 
+    def test_driver_polls_for_the_framework_instead_of_a_fixed_delay(self):
+        texts = self.texts(rm.make_driver(["a.maxtest"], quit_port=7390))
+        self.assertFalse([t for t in texts if t.startswith("delay")])
+        self.assertTrue([t for t in texts if t.startswith("js wait_for_master.js")])
+
     def test_driver_patch_is_valid_json(self):
         json.dumps(rm.make_driver(["a.maxtest"], quit_port=7390))
 
@@ -231,6 +236,27 @@ class WindowsTests(unittest.TestCase):
     def test_on_windows_a_max_that_does_not_quit_is_left_alone(self):
         self.assertEqual(self.quit_a_max_that_stays(windows=True), (False, [], False))
 
+    def end_a_hung_max(self, pid, running):
+        """Runs quit_max(end_hung=True) on Windows. `pid` is the process the runner started (or None), `running` what max_running() answers,
+        in turn; the last answer stays. Returns (result, the commands run, whether recovery files were cleared)."""
+        answers = iter(running)
+        with mock.patch.object(rm, "WINDOWS", True), mock.patch.object(rm, "max_running", lambda: next(answers, running[-1])), \
+                mock.patch.object(rm, "send_quit"), mock.patch.object(rm.time, "sleep"), mock.patch.object(rm, "launched_pid", pid), \
+                mock.patch.object(rm.subprocess, "run") as run, mock.patch.object(rm, "clear_recovery") as clear:
+            result = rm.quit_max(end_hung=True)
+        return result, [c.args[0] for c in run.call_args_list], clear.called
+
+    def test_when_asked_to_the_hung_max_that_was_started_is_ended_by_its_process_id(self):
+        running = [True] * rm.QUIT_WAIT + [False]
+        self.assertEqual(self.end_a_hung_max(4321, running), (True, [["taskkill", "/PID", "4321", "/T", "/F"]], True))
+
+    def test_a_max_the_runner_did_not_start_is_never_ended(self):
+        self.assertEqual(self.end_a_hung_max(None, [True]), (False, [], False))
+
+    def test_a_max_that_survives_being_ended_is_left_alone(self):
+        result, commands, cleared = self.end_a_hung_max(4321, [True])
+        self.assertEqual((result, len(commands), cleared), (False, 1, False))
+
     def test_on_macos_a_max_that_does_not_quit_is_killed_and_its_recovery_files_removed(self):
         result, commands, cleared = self.quit_a_max_that_stays(windows=False)
         self.assertEqual((result, commands[0].args[0][0], cleared), (True, "pkill", True))
@@ -377,6 +403,45 @@ class ProgressBarTests(unittest.TestCase):
         self.assertEqual(rm.progress_bar(0, 4, 8), "[        ]   0/4")
         self.assertEqual(rm.progress_bar(2, 4, 8), "[===>    ]   2/4")
         self.assertEqual(rm.progress_bar(4, 4, 8), "[========]   4/4")
+
+
+class TerminateMaxTests(unittest.TestCase):
+    """terminate_max: a Max that did not quit is stopped, and its recovery files are removed only once it is really gone (it writes them while it shuts down)."""
+
+    def run_it(self, polls_running, kill_works=True):
+        """Runs terminate_max with a Max that stays for `polls_running` checks; returns the log of the calls."""
+        log = []
+        state = {"left": polls_running}
+
+        def running():
+            log.append("running" if state["left"] > 0 else "gone")
+            state["left"] -= 1
+            return state["left"] >= 0
+
+        def kill(force):
+            log.append("kill -9" if force else "kill")
+            if force and kill_works:
+                state["left"] = 0
+
+        rm.terminate_max(running, kill, lambda s: log.append("wait"), lambda: log.append("clear"), wait=3)
+        return log
+
+    def test_the_files_are_removed_after_max_is_gone_not_before(self):
+        log = self.run_it(2)
+        self.assertEqual(log[-1], "clear")
+        self.assertEqual(log[log.index("clear") - 1], "gone")
+        self.assertNotIn("kill -9", log)
+
+    def test_a_max_that_ignores_the_first_kill_is_killed_hard(self):
+        log = self.run_it(10)
+        self.assertIn("kill -9", log)
+        self.assertLess(log.index("kill"), log.index("kill -9"))
+        self.assertEqual(log[-1], "clear")
+
+    def test_nothing_is_killed_if_max_is_already_gone(self):
+        log = self.run_it(0)
+        self.assertNotIn("kill", log)
+        self.assertEqual(log[-1], "clear")
 
 
 if __name__ == "__main__":

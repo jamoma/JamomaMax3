@@ -46,25 +46,6 @@
 		"boxes": [
 			{
 				"box": {
-					"bubble": 1,
-					"bubblepoint": 0.1,
-					"bubbleside": 2,
-					"id": "obj-16",
-					"maxclass": "comment",
-					"numinlets": 1,
-					"numoutlets": 0,
-					"patching_rect": [
-						319.0,
-						89.5,
-						133.0,
-						39.0
-					],
-					"style": "",
-					"text": "Select device to use\n"
-				}
-			},
-			{
-				"box": {
 					"dontreplace": 1,
 					"id": "obj-5",
 					"maxclass": "message",
@@ -248,15 +229,29 @@
 					"filename": "helpdetails.js",
 					"id": "obj-136",
 					"ignoreclick": 1,
-					"jsarguments": [ "hi.model" ],
+					"jsarguments": [
+						"hi.model"
+					],
 					"maxclass": "jsui",
 					"numinlets": 1,
 					"numoutlets": 1,
-					"outlettype": [ "" ],
+					"outlettype": [
+						""
+					],
 					"parameter_enable": 0,
-					"patching_rect": [ 0.0, 0.0, 700.0, 80.0 ],
+					"patching_rect": [
+						0.0,
+						0.0,
+						700.0,
+						80.0
+					],
 					"presentation": 1,
-					"presentation_rect": [ 0.0, 0.0, 960.0, 70.0 ]
+					"presentation_rect": [
+						0.0,
+						0.0,
+						960.0,
+						70.0
+					]
 				}
 			}
 		],

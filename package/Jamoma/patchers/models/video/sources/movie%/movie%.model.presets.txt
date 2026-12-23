@@ -1,0 +1,133 @@
+
+- preset "default"
+- description "the default preset"
+# ###########################################
+# 
+framemotor 1
+framemotor/fps 25
+colormode argb
+loop/mode loop
+loop/report 0
+rate 1
+unique 1
+dim 320 240
+adapt 0
+volume 1
+file/path countdown.mov
+# 
+# ###########################################
+
+
+- preset "bball"
+dim 320 240
+volume 0
+file/path bball.mov
+
+
+- preset "blading"
+dim 320 240
+volume 0
+file/path blading.mov
+
+
+- preset "chickens"
+dim 1920 1080
+file/path chickens.mp4
+
+
+- preset "countdown"
+dim 320 240
+file/path countdown.mov
+
+
+- preset "countdown15"
+dim 320 240
+file/path countdown15.mov
+
+
+- preset "crashtest"
+dim 320 240
+volume 0
+file/path crashtest.mov
+
+
+- preset "dishes"
+dim 320 240
+file/path dishes.mov
+
+
+- preset "dozer"
+dim 320 240
+file/path dozer.mov
+
+
+- preset "dust"
+dim 1920 1080
+file/path dust.mp4
+
+
+- preset "dvducks"
+dim 640 480
+file/path dvducks.mov
+
+
+- preset "dvkite"
+dim 640 480
+file/path dvkite.mov
+
+
+- preset "garbage"
+dim 320 240
+file/path garbage.mov
+
+
+- preset "oh"
+dim 320 240
+volume 0
+file/path oh.mov
+
+
+- preset "ozone"
+dim 360 240
+file/path ozone.mov
+
+
+- preset "rain"
+dim 320 240
+file/path rain.mov
+
+
+- preset "rca"
+dim 360 240
+volume 0
+file/path rca.mov
+
+
+- preset "redball"
+dim 320 240
+file/path redball.mov
+
+
+- preset "sunflower"
+dim 1920 1080
+file/path sunflower.mp4
+
+
+- preset "track1"
+dim 320 240
+file/path track1.mov
+
+
+- preset "track2"
+dim 320 240
+file/path track2.mov
+
+
+- preset "traffic"
+dim 320 240
+file/path traffic.mov
+
+
+- preset "wheel"
+dim 320 240
+file/path wheel.mov

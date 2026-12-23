@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "jamoma/data.hpp"
+#include "jamoma/audio/ports.hpp"
 #include "jamoma/model.hpp"
 #include "jamoma/namespace_menu.hpp"
 
@@ -38,7 +39,10 @@ struct Rig {
     }
 
     /** @return The menu written out as `label=address` and `label[...]`, separated by spaces. @param use What is listed. */
-    std::string menu(MenuUse use = MenuUse::All) const { return write(jamoma::namespace_menu(ns, use)); }
+    std::string menu(MenuUse use = MenuUse::All, jamoma::MenuFilter filter = jamoma::MenuFilter::None) const
+    {
+        return write(jamoma::namespace_menu(ns, use, filter));
+    }
 
     /** @return Lines written out. @param lines The lines. */
     static std::string write(const std::vector<MenuNode>& lines)
@@ -108,4 +112,24 @@ TEST_CASE("namespace menu of an empty namespace is empty")
     CHECK(r.menu().empty());
     jamoma::Model model(r.ns, Address::parse("/m"));
     CHECK(r.menu(MenuUse::Input).find("m[") == std::string::npos);
+}
+
+/** The filter lists only the video ports (by tag) or the audio ports (by what they are), whatever the use is; none lists everything. */
+TEST_CASE("namespace menu filters video and audio ports")
+{
+    Rig r;
+    r.add("/m/level");
+    r.add("/m/video/in.1", Service::Return);
+    r.add("/m/video/out.1", Service::Return);
+    r.data[1]->set_tags({"video"});
+    r.data[2]->set_tags({"video"});
+    jamoma::audio::AudioInput audio_in;
+    jamoma::audio::AudioOutput audio_out;
+    const auto in_registration = r.ns.subscribe(Address::parse("/m/audio/in.L"), audio_in);
+    const auto out_registration = r.ns.subscribe(Address::parse("/m/audio/out.1"), audio_out);
+    CHECK(r.menu(MenuUse::All, jamoma::MenuFilter::Video) == "m[video[in.1=/m/video/in.1 out.1=/m/video/out.1]]");
+    CHECK(r.menu(MenuUse::Output, jamoma::MenuFilter::Video) == "m[video[in.1=/m/video/in.1 out.1=/m/video/out.1]]");
+    CHECK(r.menu(MenuUse::Input, jamoma::MenuFilter::Audio) == "m[audio[in.L=/m/audio/in.L out.1=/m/audio/out.1]]");
+    CHECK(r.menu(MenuUse::All, jamoma::MenuFilter::None) == r.menu());
+    CHECK(r.menu().find("level") != std::string::npos);
 }

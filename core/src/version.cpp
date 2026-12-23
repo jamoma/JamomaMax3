@@ -12,7 +12,7 @@ namespace jamoma {
 
 Version version() noexcept
 {
-    return Version{3, 0, 0, "alpha.1"};
+    return Version{3, 0, 0, "alpha.2"};
 }
 
 std::string version_string()

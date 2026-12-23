@@ -109,13 +109,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-19",
-                    "linecount": 2,
+                    "linecount": 3,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 672.5, 465.5, 229.0, 35.0 ],
-                    "text": "j.model @description \"Additive synthesis using 10 harmonic partials.\""
+                    "patching_rect": [ 672.5, 465.5, 229.0, 49.0 ],
+                    "text": "j.model @description \"Additive synthesis using 10 harmonic partials.\" @amenities audio"
                 }
             },
             {

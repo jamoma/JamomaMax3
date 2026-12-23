@@ -196,10 +196,10 @@
 					"patching_rect": [
 						368.0,
 						327.0,
-						309.0,
+						407.0,
 						20.0
 					],
-					"text": "j.model @description \"Saturation (distortion) effect.\""
+					"text": "j.model @description \"Saturation (distortion) effect.\" @amenities audio"
 				}
 			},
 			{

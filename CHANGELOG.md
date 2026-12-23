@@ -4,11 +4,62 @@ New features and notable changes for each release of JamomaMax3. Everything that
 
 ## Unreleased
 
-- The xy pad of the large `mapper` view follows the colour theme of Max (background, curve and centre lines) instead of a fixed light grey.
-  The red position lines are unchanged.
-- Function row of the large `mapper` view: no frames or colons around "Function" and the parameter labels, and no parameter field for functions
-  without parameters (the easing functions, `linear`).
-- The large `mapper` view shows all parameters and their values also when the function is changed from outside the view (before: only the first).
+## 3.0.0-alpha.2
+
+Video is back: 23 video models of the old Jamoma, processing on the GPU and passing textures, and the new `texture2matrix%`. The control and data
+models, the views and `j.textslider` are tidied and improved as well. What differs from the old JamomaMax objects is described in
+[`docs/changes.md`](https://github.com/jamoma/JamomaMax3/blob/v3.0.0-alpha.2/docs/changes.md).
+
+### Before you update from alpha 1
+
+Changes that can break a patch, a preset or a cue script made with alpha 1:
+
+- **`data/active`** is now only on the models that act on it: `hi`, `mapper`, `osc_receive` and `qmetro`. Audio models no longer have it.
+- **Video ports:** a `j.in` or `j.out` marked `@tags video` is the node `video/in.N` or `video/out.N` of its model, no longer `data/in.N` or `data/out.N`.
+- **`midiin`:** `Init` is now `refresh`.
+- **`j.textslider`:** a click no longer moves the value, only a drag does, and the attribute `clickjump` is gone.
+
+### Video
+
+- **Sources:** `grab%` (cameras), `movie%` (with a preset for each of the videos that come with Max), `noise%` and `input%` (a camera, a movie or noise).
+- **Effects:** `alphablend%`, `blur%`, `brcosa%`, `chromakey%`, `emboss%`, `fluoride%`, `keyscreen%`, `mblur%`, `op%`, `orsize%`, `posterize%`,
+  `rgb2gray%`, `television%` (with presets from good reception to a bad antenna), `wake%`, `xfade%` and `yfade%`. Those that mix pictures give the
+  size of their largest input.
+- **Output:** `window%`, with a `screen` parameter (`left`, `right` or a number) and presets for the common frame sizes up to 4K, `fullscreen`,
+  `overlay` and `windowed`; `preview%`, which shows the video of another model; and `record%`, with a view like that of `record~`, presets for
+  sharing, editing and mastering, and the parameters `file/time` and `file/recording`.
+- **Textures:** the models take a matrix or a texture and output a texture. `texture2matrix%` turns a texture back into a Jitter matrix. A patch
+  without `window%` or a video source needs a `jit.world`.
+- **Mute, freeze and bypass:** a model with video ports has `video/mute` and `video/freeze`, and with an input also `video/bypass`. `j.ui` shows
+  buttons for them and takes the message `freeze`.
+- **Components:** `j.video_controls` gives a video model of your own its mute, freeze and bypass, and `j.video_size` gives the largest size of up to
+  three pictures.
+
+### Control and data
+
+- **`midiin`** behaves like the `midiin` object: it receives from port `a` until told otherwise, and `device` takes a device name, a port letter or
+  `none`. The menu of the view shows the input in use. `midiin.module` names its model after its argument, so several can be used side by side.
+- **`hi`:** the device menu shows the chosen device, also when it is not connected. No device is polled until one is chosen.
+- **`osc_receive.module`** is new.
+- **`j.send`** can recall a preset of a model by its address (`<model>/preset/recall`), as the old `j.send` did.
+- **`j.namespace_menu`** has an attribute `@filter` (`none`, `video` or `audio`) to list only the ports of that kind.
+
+### Views and interface
+
+- **`j.ui`** gives the bpatcher or window that hosts its view or module its own size again, as in Jamoma 0.6, and lists models in alphabetical order.
+- **`j.textslider`:** click it, type a value and press Return; with `fromzero` on, the bar runs from zero to the value.
+- **`mapper`:** hints in both views; in the large view, a pad that follows the colour theme of Max and a tidier function row.
+- **Stereo audio views:** the dials and menus of `balance~`, `crossfade~` and `panning~` fit inside their views, and `risset_glissando~` has a range
+  slider and sliders for spacing, rate and rolloff. Several parameters have new or corrected ranges.
+- **Labels and hints** are clearer in the views of `cue_script`, `midiin`, `mouse`, `osc_receive` and `qmetro`.
+
+### Fixed
+
+- **Create New Preset** in the menu of `j.ui` ended Max on Windows.
+- `risset_glissando~` blipped when an oscillator wrapped from one end of its range to the other.
+- `j.in` and `j.out` stayed registered under the name a model had before it took the name given to it as an argument.
+- `hi.module` did not pass its name to `hi.model`.
+- The large `mapper` view showed only the first parameter of a function chosen from outside the view.
 
 ## 3.0.0-alpha.1
 
@@ -16,78 +67,43 @@ The first alpha of Jamoma 3 for Max 9, for people who know the old Jamoma: a pro
 and Windows. What it holds, what is not there yet and what feedback is wanted: [`docs/for-jamoma-developers.md`](https://github.com/jamoma/JamomaMax3/blob/v3.0.0-alpha.1/docs/for-jamoma-developers.md).
 Everything that deliberately differs from the old JamomaMax objects is in [`docs/changes.md`](https://github.com/jamoma/JamomaMax3/blob/v3.0.0-alpha.1/docs/changes.md).
 
-### New features
+_This section was reorganised and shortened after the release. The text as released is in the tag `v3.0.0-alpha.1`._
 
-- **Windows:** the package runs in Max 9 on Windows (x64) as well as on macOS (universal), signed and notarised on macOS.
-- **Version 3.0.0-alpha.1**, shown at start as `Jamoma 3.0.0-alpha.1 (<commit>) (abi 2) loaded`.
-- **Bundle identifiers** of the externals are `org.jamoma.<name>` (were `no.trondlossius.jamoma.<name>`).
-- **Cue scripts:** the `cue_script` model runs hand-written cues with waits, ramps, units and ramp functions again, reloads the script when its
-  file is saved, and offers the present values as cue lines (`get_state`). It is driven by the new object `j.cue_script`.
-- **Fixed:** `j.cue` `write`, `j.model` `preset:write` and the like with a file name without a folder could not write; they now write beside
-  the patcher.
-- **Settings of ramp functions** are attributes of a parameter while its function is chosen (`powerValue`, `symmetry`, `base`, `offset`,
-  `width`, `coefficient`, `curveList`): cue scripts, `j.send` and a model's inlet set them (`/model/x:powerValue 3`), `j.receive` and
-  `j.remote` follow them.
-- **Fixed:** a model takes `<name>:<attribute> <value>` at its inlet (as `time:unit second`); it sent the words to the parameter as a value.
-- **Deprecated:** a slash after the colon of an attribute, as in `x:/ramp/function` of older scripts and patches. Write `x:ramp/function`.
-  The old spelling still works; the Max console says once where it was met (in a cue script, with the line number).
-- **Editors:** the package has the TextMate bundle "Jamoma" (the old "OSC for Jamoma", revised for this version) and the same for Sublime Text, in
-  `misc/editors`: syntax colouring, snippets and a list of the cues. A script named `*.cuescript.txt`, or with `# OSC for Jamoma` as its first
-  line, gets the syntax by itself. Preset files (`*.presets.txt`) have a syntax of their own, with a list of the presets.
-- **The message at start** names the commit Jamoma was built from, as in `Jamoma 3.0.0-alpha.1 (1a2b3c4d5e6) (abi 2) loaded`; a `+` after it means
-  that files had changed since that commit.
-- **The model menu of `j.ui`** opens a reference page made from the running model, the help patcher and the patcher of the model; `j.model` takes `model:reference/open`, `model:reference/write`, `model:help/open` and `model:internal/open`.
-- **`array/insert` and `array/remove`** for the array objects; **Add Band** and **Remove Band** of the equalizer act at the band shown.
-- **An altered preset** is marked in the menu of `j.ui`.
-- **The menus of `j.ui`** begin with the class of the model.
-- **The reference page** keeps a readable width in a large window, and does not break names and types in a narrow one.
-- **Numbers** are written out (`100.0`, not `1e+02`) wherever they become text, except very large and very small ones.
-- **Threshold actions of the `mapper`** are no longer sent when they are typed or set, only when a threshold is crossed.
-- **The bypass button of `j.ui`** is amber when it is on, and the mute button a stronger red.
-- **The large `mapper` view** has number boxes for the thresholds.
-- **Fixed:** the curve and position lines of the large `mapper` view are visible again, and its output up threshold takes effect.
-- **Fixed:** `j.send` without an address sends each message to the address it names; it kept the first one, so only the first threshold action of a `mapper` worked.
-- **Fixed:** `j.send`, `j.remote` and `j.receive` handle messages from the scheduler (Overdrive) in the order they arrive; a value after `address`
-  could reach the previous or the last address.
-- **Fixed:** `j.parameter`, `j.message` and `j.return` likewise handle values and `address` from the scheduler in the order they arrive.
-- **Changed:** the values of `shape` and `mode` of `balance~` and `panning~` and the shapes of `crossfade~` start with a small letter (`equalPower`,
-  `precisionMode`, `linearPowerFade`). Presets, patches and cue scripts that write the capitalised names must be changed.
-- **The namespace browser is a menu** (`j.namespace_menu`): submenus follow the addresses, and a `mapper` offers only what its input or output can use.
-- **The mapper views** set the minimum and maximum from the range of what is chosen as input or output.
-- **The `mapper` views** have a button that clears the input or the output; setting `output` to `none` now releases it.
-- **An inspector** (`j.inspector`) shows the attributes of a parameter, message or return, with the possible values.
-- **Unsaved presets** are marked in `j.ui` and reported by `j.model`.
-- **Edit Current State** shows the values of a model as text that can be copied into a cue script, and applies what is changed.
-- **`j.stats`.**
-- **`j.dcblock~`, `j.stereo_balance~`, `j.overdrive~`, `j.limiter~`.** `j.stereo_balance~` is the former `j.panorama~`, which still works as an alias.
-- **Audio models:** `input~`, `output~`, `degrade~`, `saturation~`, `limiter~`, `equalizer~`, `spectral_shift~`, `record~`, `balance~` (without its module) and `filter~`, `delay~`, `echo~`, `multidelay~`, `noisegate~`, `hilbert_modulator~`, `tremolo~`, `sine~`, `10harmonics~`, `risset_glissando~`, `panning~`, `crossfade~`, `spectral_gate~`, `soundfile~`, `scope~`, `hipnoscope`, `amogwai~`, `brita~`, with help patchers.
-- **Audio controls in `j.ui`:** gain and mix dials and mute and bypass buttons, and the messages `gain`, `mix`, `mute` and `bypass`. A double click on a dial gives its default value.
-- **`j.receive~`** receives audio by address, for example the meters of a view.
-- **`j.send~`** sends audio to an address without a patch cord: to a `j.in~` (added to what enters, one block late) or to a value object (the mean of each block).
-- **`j.xfade~`** crossfades two signals of one to 32 channels with a position (a float, or the first sample of a signal for each block); attributes `shape` (equalPower, linear, squareRoot) and `mode` (lookupTable, calculate).
-- **Audio in models:** `j.in~` and `j.out~`, with mute, bypass, wet/dry mix and gain that change without clicks, and the model parameters `audio/mute`, `audio/bypass`, `audio/mix` and `audio/gain`.
-- **The remaining dataspaces:** `color`, `angle`, `distance`, `speed`, `orientation` and `none`, and the `speed` unit of `time`. All dataspaces of the old library are now built.
-- **`j.namespace` filters** (`filter/set`, `filter/remove`, `filter/info`, `@filter/list`).
-- **`dump` on the array objects** answers the attributes of the watched instance and `format`.
-- **Easing functions for ramps:** `ramp/function` takes the functions of the library, with their parameters.
-- **Model aliases:** `alias <address>` and `alias/remove` on `j.model`.
-- **Toggles and menus in the inspector** and in `attrui` for attributes that are true or false or have fixed values.
-- **`j.namespace`** lists what is below an address, for a menu, a table or a `coll`, and keeps a selection of the items.
-- **`j.map`** maps numbers, or the values of one parameter onto another, with the 38 functions of the old function library.
-- **`j.cue`** stores the state of chosen parameters of several models under names and recalls it, with text and XML files and an editor.
-- **`j.textslider`** is a slider that shows a text on the left and its value on the right, centred from top to bottom; without room for both it shows the text, and the value while the mouse is over it. `fontsize` sets the size of its text (12 by default). `prepend` puts a symbol in front of the output, for messages such as `position 1.4`; `noprepend` removes it.
-- **`preset:edit`** opens the presets of a model in an editor window.
-- **`j.view`: `model:address <address>`** turns a view to another model while the patch runs.
-- **The model `osc_receive`** (with its view and help patcher) receives OSC messages over UDP and sends them to the addresses they name.
-- **Models are named by their argument** without `#1` in the patcher: `osc_receive.model osc_rcv`, or a model in a bpatcher with an argument, registers under that name, as in the old version.
-- **`j.ui`: the messages `preset:name <name>` and `panel`** create a preset of that name, and open the second panel of a view (the subpatcher the outlet feeds), as the menu and the plus button of the header do.
-- **The second panel of `j.ui`,** when it is a view, opens titled with the model that view is bound to (for example `/output/limiter`), in a window fitted to its panel.
-- **The `+` button of `j.ui` is a toggle:** it is lit while the second panel is open and closes it. The active button shows an `a`.
-- **`j.ui` fits the colour theme of Max.** Left at their defaults, its colours are automatic: a faint panel that lets the patcher show through, a header that stands out from it, and a title and active button that stay readable on every theme. The title takes the text colour of the patcher and the lit button the highlight of the theme, or a readable colour where those would be hard to see; automatic colours also adapt to colours you set. A colour you set yourself is used as it is, and the name of the attribute sent without values gives the automatic colour back. A change shows at once. The Inspector shows the default values, not the colours drawn. The help patchers of `j.ui` and `j.textslider` have a new tab, colours, that shows how this works.
-- **`j.textslider` follows the colour theme of Max.** A colour that is left at its default takes the theme's colour for that part (track and border, bar, text, line), and these are adjusted where needed so that the slider stands out on the patcher, also at its lowest value, and the text stays readable on every theme. A colour you set yourself is used as it is, and the name of the attribute sent without values gives the automatic colour back. A change of colour, text, unit or font size shows at once.
-- **`j.ui`: the attribute `snap`** (default 1) decides whether the size of the object snaps to the grid of the interface: whole units of 150 pixels across and 35 pixels down, at least one unit in each direction. This is how the old `j.ui` behaved, always; with `@snap 0` the object can now have any size.
-- **`j.ui`: the message `active [0|1]`** switches the model on or off through its parameter `data/active`, as a click on the active button of the header does (no argument: the other way round).
-- **An array parameter in a vector dataspace starts as a vector.** `j.parameter @type array @dataspace position @unit xyz` outputs `0. 0. 0.` when it
-  initialises, not one `0.`: 3 zeros for `xyz`, `aed`, `openGL` and `daz`, 2 for `xy` and `ad`, 3 in every `color` unit, and in `orientation` the
-  rotation of nothing (`quaternion` `0. 0. 0. 1.`, `euler` `0. 0. 0.`, `axis` `0. 0. 0. 0.`). The default follows a change of the unit unless you set
-  `@default`. Other dataspaces and types keep the single `0.`.
+### Platforms and editors
+
+- The package runs in Max 9 on macOS (universal, signed and notarised) and Windows (x64). The console shows at start which version and commit it
+  was built from.
+- TextMate and Sublime Text bundles for cue scripts and preset files are in `misc/editors`.
+
+### Models, parameters and cues
+
+- Models take the name given by their argument, as before, and can have aliases.
+- All dataspaces of the old library, easing functions for ramps with their settings as attributes, and `j.map` with the 38 mapping functions.
+- `j.cue` stores and recalls the state of several models. The `cue_script` model runs hand-written cues again, with waits, ramps and units.
+- `j.namespace`, with filters, and the new `j.namespace_menu` browse what is below an address.
+- `j.stats`.
+- The `osc_receive` model receives OSC over UDP.
+
+### Views and interface
+
+- `j.ui` with menus for models and presets, reference pages, a second panel, gain, mix, mute and bypass controls, and a mark on unsaved and
+  altered presets.
+- A new inspector (`j.inspector`), and the current state of a model as text to copy into a cue script.
+- `j.textslider`, a slider with a text and its value.
+- `j.ui` and `j.textslider` follow the colour theme of Max; colours you set are used as they are.
+- The `mapper` views pick their input and output from a menu and take minimum and maximum from its range.
+
+### Audio
+
+- Audio in models (`j.in~`, `j.out~`), with click-free mute, bypass, wet/dry mix and gain.
+- `j.send~`, `j.receive~` and `j.xfade~` send, receive and crossfade audio.
+- The audio models of the old package except `vst~`, with help patchers, and `j.dcblock~`, `j.stereo_balance~`, `j.overdrive~` and `j.limiter~`.
+
+### Coming from the old Jamoma
+
+- `j.panorama~` is now `j.stereo_balance~`; the old name works as an alias.
+- The values of `shape` and `mode` of `balance~`, `panning~` and `j.xfade~`, and the shapes of `crossfade~`, start with a small letter
+  (`equalPower`). Presets, patches and cue scripts that write them with a capital must be changed.
+- An attribute is written `name:attribute`. The old `x:/ramp/function` still works, is deprecated and is reported once in the console.
+- `j.ui` still snaps its size to the grid of the interface; `@snap 0` allows any size.
+- `j.maxhelpui` is gone.

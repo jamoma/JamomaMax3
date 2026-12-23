@@ -193,7 +193,7 @@
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-31",
-					"linecount": 3,
+					"linecount": 4,
 					"maxclass": "newobj",
 					"numinlets": 1,
 					"numoutlets": 2,
@@ -205,9 +205,9 @@
 						528.0,
 						461.5,
 						157.0,
-						47.0
+						62.5
 					],
-					"text": "j.model @description \"Apply tremolo to incoming signal.\"",
+					"text": "j.model @description \"Apply tremolo to incoming signal.\" @amenities audio",
 					"varname": "j.model"
 				}
 			},

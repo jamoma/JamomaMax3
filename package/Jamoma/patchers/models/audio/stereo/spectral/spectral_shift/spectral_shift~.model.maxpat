@@ -80,8 +80,8 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 319.0, 402.0, 47.0, 22.0 ],
-                                    "text": "j.model"
+                                    "patching_rect": [ 319.0, 402.0, 152.0, 22.0 ],
+                                    "text": "j.model @amenities audio"
                                 }
                             },
                             {
@@ -430,8 +430,8 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 779.0, 339.0, 297.0, 22.0 ],
-                    "text": "j.model @description \"Spectral shifting with feedback\""
+                    "patching_rect": [ 779.0, 339.0, 417.0, 22.0 ],
+                    "text": "j.model @description \"Spectral shifting with feedback\" @amenities audio"
                 }
             },
             {

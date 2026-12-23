@@ -27,8 +27,8 @@
       ""
      ],
      "patching_rect": [
-      1771.2,
-      222.0,
+      474.60000000000014,
+      796.0,
       364.2,
       22.0
      ],
@@ -46,8 +46,8 @@
       ""
      ],
      "patching_rect": [
-      2159.4,
-      222.0,
+      858.8000000000002,
+      796.0,
       178.6,
       22.0
      ],
@@ -64,8 +64,8 @@
       ""
      ],
      "patching_rect": [
-      1771.2,
-      158.0,
+      474.60000000000014,
+      732.0,
       68.4,
       22.0
      ],
@@ -82,8 +82,8 @@
       ""
      ],
      "patching_rect": [
-      1863.6,
-      158.0,
+      858.8000000000002,
+      732.0,
       68.4,
       22.0
      ],
@@ -100,7 +100,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       30.0,
       68.4,
       22.0
@@ -121,7 +121,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       94.0,
       74.2,
       22.0
@@ -137,7 +137,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
+      20.0,
       670.0,
       103.2,
       22.0
@@ -156,9 +156,9 @@
       ""
      ],
      "patching_rect": [
-      1248.8,
-      158.0,
-      62.6,
+      20.0,
+      732.0,
+      95.4,
       22.0
      ],
      "text": "t b 5.5"
@@ -172,8 +172,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1248.8,
-      222.0,
+      96.40000000000009,
+      796.0,
       68.4,
       22.0
      ],
@@ -190,9 +190,9 @@
       ""
      ],
      "patching_rect": [
-      1248.8,
-      350.0,
-      68.4,
+      20.0,
+      924.0,
+      122.4,
       22.0
      ],
      "text": "float 0."
@@ -208,8 +208,8 @@
       ""
      ],
      "patching_rect": [
-      1248.8,
-      414.0,
+      20.0,
+      988.0,
       184.4,
       22.0
      ],
@@ -226,9 +226,9 @@
       ""
      ],
      "patching_rect": [
-      1248.8,
-      542.0,
-      474.4,
+      20.0,
+      1116.0,
+      543.4,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.map/degenerate/equal_limits_do_not_divide_by_zero"
@@ -246,7 +246,7 @@
       ""
      ],
      "patching_rect": [
-      627.8,
+      549.8,
       158.0,
       62.6,
       22.0
@@ -264,7 +264,7 @@
       ""
      ],
      "patching_rect": [
-      720.2,
+      642.2,
       222.0,
       97.4,
       22.0
@@ -280,7 +280,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      720.2,
+      642.2,
       286.0,
       68.4,
       22.0
@@ -296,7 +296,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      627.8,
+      549.8,
       222.0,
       68.4,
       22.0
@@ -314,9 +314,9 @@
       ""
      ],
      "patching_rect": [
-      627.8,
+      549.8,
       350.0,
-      68.4,
+      89.6,
       22.0
      ],
      "text": "float 0."
@@ -332,7 +332,7 @@
       ""
      ],
      "patching_rect": [
-      627.8,
+      549.8,
       414.0,
       184.4,
       22.0
@@ -350,12 +350,13 @@
       ""
      ],
      "patching_rect": [
-      627.8,
+      623.4,
       542.0,
-      573.0,
-      22.0
+      543.4,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.map/degenerate/equal_limits_clipped_give_the_low_end_of_the_output"
+     "text": "test.assert Jamoma/Modular/j.map/degenerate/equal_limits_clipped_give_the_low_end_of_the_output",
+     "linecount": 2
     }
    },
    {
@@ -370,7 +371,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       158.0,
       74.2,
       22.0
@@ -388,7 +389,7 @@
       ""
      ],
      "patching_rect": [
-      122.4,
+      112.4,
       222.0,
       62.6,
       22.0
@@ -404,7 +405,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      122.4,
+      112.4,
       286.0,
       68.4,
       22.0
@@ -420,7 +421,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
+      20.0,
       222.0,
       68.4,
       22.0
@@ -438,9 +439,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       350.0,
-      68.4,
+      101.2,
       22.0
      ],
      "text": "float 0."
@@ -456,7 +457,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       414.0,
       213.4,
       22.0
@@ -474,12 +475,13 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       542.0,
-      549.8,
-      22.0
+      543.4,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.map/degenerate/a_hostile_parameter_still_gives_a_finite_number"
+     "text": "test.assert Jamoma/Modular/j.map/degenerate/a_hostile_parameter_still_gives_a_finite_number",
+     "linecount": 2
     }
    },
    {
@@ -493,8 +495,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1248.8,
-      478.0,
+      20.0,
+      1052.0,
       24.0,
       24.0
      ]
@@ -511,7 +513,7 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      627.8,
+      623.4,
       478.0,
       24.0,
       24.0
@@ -529,10 +531,41 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      30.0,
+      20.0,
       478.0,
       24.0,
       24.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "fixture_note",
+     "maxclass": "comment",
+     "text": "The objects under test stay on this level, in the area below, because they are wired to the steps and the assertions.",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20,
+      1171.5,
+      640.0,
+      20.0
+     ],
+     "linecount": 1
+    }
+   },
+   {
+    "box": {
+     "id": "scroll_padding",
+     "maxclass": "comment",
+     "text": "",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      1211.5,
+      20.0,
+      20.0
      ]
     }
    }

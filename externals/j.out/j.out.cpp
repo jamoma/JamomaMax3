@@ -5,7 +5,7 @@
  * @file j.out.cpp
  * @brief j.out (data): the way a model sends data out. Values pass through, and the last one is visible in the namespace.
  *
- * The object registers a node `data/out.<instance>` in its model (a `Data` of type generic that holds the last value, so `j.receive` can
+ * The object registers a node `data/out.<instance>` in its model (`video/out.<instance>` with `@tags video`) (a `Data` of type generic that holds the last value, so `j.receive` can
  * follow it). Attributes `mute` (nothing passes), `freeze` (the last value is output again instead of the new one), `mix` and `gain`
  * (stored only: they act on audio, which is not built yet). See docs/inventory/j.in-j.out.md for what is and is not done.
  */
@@ -20,6 +20,7 @@
 #include "jamoma/data.hpp"
 #include "jamoma/registry.hpp"
 #include "max_address.hpp"
+#include "max_context.hpp"
 #include "max_queries.hpp"
 
 using namespace c74::min;
@@ -32,6 +33,9 @@ class j_out : public c74::min::object<j_out> {
     std::string instance_ = "1";                   /**< The instance (the creation argument). */
     mutable std::mutex mutex_;                     /**< Guards `last_`. */
     jamoma::Value last_;                           /**< The last value that was not frozen out. */
+    jamoma_max::ContextWatch watch_;               /**< Finds the model again when it takes its name, is replaced or goes. */
+    bool joined_ = false;                          /**< True once the model has been looked for. */
+    std::string prefix_;                           /**< The address of the model the node is registered below. */
     jamoma_max::Alive alive_;                      /**< Lets deferred calls see that the object is gone. */
     std::atomic<int> mute_{0};                     /**< Copy of the mute attribute that pass() reads (values arrive on any thread). */
     std::atomic<int> freeze_{0};                   /**< Copy of the freeze attribute that pass() reads. */
@@ -53,13 +57,17 @@ public:
     }
 
     /** Unsubscribes before the members go. */
-    ~j_out() override { subscription_ = jamoma::Subscription(); }
+    ~j_out() override
+    {
+        watch_.stop();
+        subscription_ = jamoma::Subscription();
+    }
 
     inlet<> input{this, "(anything) data to send out of the model"};   /**< The inlet. */
     jamoma_max::dump_outlet data_out{this, "(anything) the data"};     /**< Outlet 0. */
     jamoma_max::dump_outlet dump_out{this, "(anything) dump"};         /**< Outlet 1: the dump outlet. */
 
-    attribute<symbol> tags{this, "tags", ""};        /**< Accepted so that old patchers load (the old object used it to mark a Jitter matrix port); no effect. */
+    attribute<symbol> tags{this, "tags", ""};        /**< Read when the object joins its model: `video` marks a video port, which gives the model video/mute, freeze and bypass. */
     /** When on, nothing passes. */
     attribute<int> mute{this, "mute", 0, style::onoff, setter{MIN_FUNCTION {
         mute_.store(static_cast<int>(args[0]));
@@ -139,8 +147,18 @@ private:
     {
         const jamoma::Model* model = jamoma_max::find_model(maxobj());
         const std::string prefix = model != nullptr ? model->address().str() : std::string();
+        if (!joined_) {
+            joined_ = true;
+            watch_.start([this] { join_model(); }); // a model takes its own name after the objects in it exist
+        } else if (prefix == prefix_) {
+            return;
+        }
+        prefix_ = prefix;
         subscription_ = jamoma::Subscription();
-        subscription_ = jamoma::Registry::instance().names().subscribe(jamoma::Address::parse(prefix + "/data/out." + instance_), node_);
+        const std::string tag = static_cast<symbol>(tags.get()).c_str();
+        node_.set_tags(tag.empty() ? std::vector<std::string>{} : std::vector<std::string>{tag}); // `video` gives the model its video/* controls
+        const std::string folder = tag == "video" ? "video" : "data"; // a video port is `video/out.N`, as an audio port is `audio/out`
+        subscription_ = jamoma::Registry::instance().names().subscribe(jamoma::Address::parse(prefix + "/" + folder + "/out." + instance_), node_);
     }
 
     /** Sends a value out of the model unless muted; a frozen output repeats the last value. @param in The incoming value. */

@@ -250,13 +250,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-1",
-                    "linecount": 2,
+                    "linecount": 3,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 567.785706, 701.5, 134.0, 35.0 ],
-                    "text": "j.model @description \"Stereo echo module.\""
+                    "patching_rect": [ 567.785706, 701.5, 134.0, 49.0 ],
+                    "text": "j.model @description \"Stereo echo module.\" @amenities audio"
                 }
             },
             {

@@ -14,6 +14,19 @@
         "boxes": [
             {
                 "box": {
+                    "id": "obj-4",
+                    "background": 1,
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 1.0, 300.0, 70.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ -0.25, 0.0, 150.0, 70.0 ]
+                }
+            },
+            {
+                "box": {
                     "id": "obj-2",
                     "maxclass": "comment",
                     "numinlets": 1,
@@ -82,7 +95,9 @@
                     },
                     "text": "OFF",
                     "texton": "ON",
-                    "varname": "printreceiv[1]"
+                    "varname": "printreceiv[1]",
+                    "hint": "Post the received messages in the Max console.",
+                    "annotation": "Post the received messages in the Max console."
                 }
             },
             {
@@ -107,7 +122,9 @@
                             "parameter_unitstyle": 0
                         }
                     },
-                    "varname": "port[1]"
+                    "varname": "port[1]",
+                    "hint": "UDP port to receive OSC messages on.",
+                    "annotation": "UDP port to receive OSC messages on."
                 }
             },
             {
@@ -120,18 +137,6 @@
                     "presentation": 1,
                     "presentation_rect": [ 13.75, 22.0, 31.0, 20.0 ],
                     "text": "port"
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-4",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 1.0, 300.0, 70.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ -0.25, 0.0, 150.0, 70.0 ]
                 }
             }
         ],

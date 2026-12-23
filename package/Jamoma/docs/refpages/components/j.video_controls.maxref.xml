@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="j.video_controls" module="" category="Jamoma">
+	<digest>Mute, freeze and bypass for the picture of a video model.</digest>
+	<description>Put it in front of each j.out of a video model: the processed texture into the first inlet, the unprocessed input into the second. It follows video/mute, video/freeze and video/bypass of the model. Mute wins over freeze, and freeze over bypass.</description>
+	<metadatalist>
+		<metadata name="author">Jamoma</metadata>
+		<metadata name="tag">Jamoma</metadata>
+	</metadatalist>
+</c74object>

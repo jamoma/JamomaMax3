@@ -232,11 +232,11 @@
 					"patching_rect": [
 						357.799988,
 						123.0,
-						343.0,
-						35.0
+						396.0,
+						35.5
 					],
 					"style": "",
-					"text": "j.model @description \"A generic audio output model with built in master saturation, limiter, and recording abilities.\""
+					"text": "j.model @description \"A generic audio output model with built in master saturation, limiter, and recording abilities.\" @amenities audio"
 				}
 			},
 			{

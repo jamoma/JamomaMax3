@@ -17,13 +17,13 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-21",
-                    "linecount": 3,
+                    "linecount": 4,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 645.0, 388.0, 158.0, 49.0 ],
-                    "text": "j.model @description \"One-sided ring modulator using Hilbert filter.\""
+                    "patching_rect": [ 645.0, 388.0, 158.0, 62.5 ],
+                    "text": "j.model @description \"One-sided ring modulator using Hilbert filter.\" @amenities audio"
                 }
             },
             {

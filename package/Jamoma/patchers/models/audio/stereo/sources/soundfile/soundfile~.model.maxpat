@@ -49,7 +49,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
                                     "patching_rect": [ 14.0, 1.0, 427.0, 22.0 ],
-                                    "text": "j.parameter speed @type decimal @description \"playback speed.\" @default 1."
+                                    "text": "j.parameter speed @type decimal @description \"playback speed.\" @default 1. @range -4. 4."
                                 }
                             },
                             {
@@ -592,7 +592,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
                                     "patching_rect": [ 90.0, 103.0, 601.0, 22.0 ],
-                                    "text": "j.parameter originaltempo @type decimal @description \"The original tempo of the the audio file.\" @default 120."
+                                    "text": "j.parameter originaltempo @type decimal @description \"The original tempo of the the audio file.\" @default 120. @range 20. 300."
                                 }
                             },
                             {
@@ -1268,13 +1268,13 @@
             {
                 "box": {
                     "id": "obj-9",
-                    "linecount": 3,
+                    "linecount": 4,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 1102.0, 330.0, 134.0, 49.0 ],
-                    "text": "j.model @description \"Stereo sound file player.\" @tags audio"
+                    "patching_rect": [ 1102.0, 330.0, 134.0, 62.5 ],
+                    "text": "j.model @description \"Stereo sound file player.\" @tags audio @amenities audio"
                 }
             },
             {

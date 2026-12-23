@@ -15,6 +15,19 @@
         "boxes": [
             {
                 "box": {
+                    "id": "obj-1",
+                    "background": 1,
+                    "maxclass": "j.ui",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
+                    "presentation": 1,
+                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
+                }
+            },
+            {
+                "box": {
                     "id": "obj-7",
                     "maxclass": "live.dial",
                     "numinlets": 1,
@@ -98,7 +111,7 @@
                     "parameter_enable": 1,
                     "patching_rect": [ 336.0, 23.0, 55.0, 48.0 ],
                     "presentation": 1,
-                    "presentation_rect": [ 0.0, 20.5, 55.0, 48.0 ],
+                    "presentation_rect": [ 1.0, 20.5, 54.0, 48.0 ],
                     "saved_attribute_attributes": {
                         "valueof": {
                             "parameter_longname": "live.dial",
@@ -287,7 +300,7 @@
                                 }
                             }
                         ],
-                        "lines": []
+                        "lines": [  ]
                     },
                     "patching_rect": [ 0.0, 80.0, 133.0, 22.0 ],
                     "text": "p \"spectral_shift Panel\""
@@ -327,18 +340,6 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 15.0, 145.0, 25.0, 25.0 ]
-                }
-            },
-            {
-                "box": {
-                    "id": "obj-1",
-                    "maxclass": "j.ui",
-                    "numinlets": 1,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 0.0, 0.0, 300.0, 70.0 ],
-                    "presentation": 1,
-                    "presentation_rect": [ 0.0, 0.0, 300.0, 70.0 ]
                 }
             }
         ],

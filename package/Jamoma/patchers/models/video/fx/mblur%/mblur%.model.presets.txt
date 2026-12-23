@@ -1,0 +1,40 @@
+
+- preset "default"
+# "edit a comment"
+slide/down 8.000000
+slide/up 6.000000
+
+
+- preset "off"
+slide/up 1
+slide/down 1
+
+
+- preset "soft"
+slide/up 3
+slide/down 3
+
+
+- preset "smear"
+slide/up 15
+slide/down 15
+
+
+- preset "trails"
+slide/up 1
+slide/down 20
+
+
+- preset "long_trails"
+slide/up 1
+slide/down 60
+
+
+- preset "slow_rise"
+slide/up 20
+slide/down 1
+
+
+- preset "ghost"
+slide/up 60
+slide/down 60

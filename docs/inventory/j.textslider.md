@@ -10,7 +10,7 @@ Source: `JamomaMax/source/j.textslider/j.textslider.cpp` (703 lines, read in ful
 - Mouse: down jumps to the position when `clickjump` (Command rounds to an integer), then drag by delta: horizontal, vertical (`-y`) or the larger of both; precision factor `width - 2` over the range delta, times 0.8 with Command and 50 with Shift (fine); Command makes steps integers. Up puts the pointer at the knob. **Ctrl + double-click** resets to `defaultvalue`.
 
 ## Rulings
-1. **Built as read**, including the attributes `tracking`, `clickjump`, `showvalue`, `defaultvalue` (the plan's list missed them) and the swap rule of `range`.
+1. **Built as read**, including the attributes `tracking`, `clickjump`, `showvalue`, `defaultvalue` (the plan's list missed them) and the swap rule of `range`. `clickjump` was removed later, on 22 December 2026 (see `docs/changes.md`).
 2. The output is the unclipped value (as the old); `defeat`, listed in the plan from an old field, is **not** an attribute of the class (it is only a struct field): not built.
 3. The mouse maths is a pure function in the core (`slider.hpp`) so it is tested without Max; the look is checked by the author's eye.
 4. Text is drawn with jgraphics (spec section 7), not with a Max textfield; the textfield's clipping is replaced by clipping to the box.

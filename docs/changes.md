@@ -61,6 +61,7 @@ Differences from the old behaviour, on top of the lists above. The old suite has
 - **Presets** live in the core `Model` (`Model::presets()`), not in the `j.model` object. Messages: `preset`, `preset:new [<position>] <name>`, `preset:update`, `preset:delete`, `preset:clear`, `preset:names` (answers `preset:names ...` on the dump outlet), `preset:move`, `preset:copy`, `preset:rename`, `preset:interpolate <a> <b> <0..1>`, `preset:mix <preset> <factor> ...`, `preset:read [file]`, `preset:write [file]` (with `/again`). Positions in messages count from 1. `new` of an existing name stores again in place. Interpolation: numbers and lists of numbers of the same length are interpolated, any other value is taken from the nearer preset (the second at exactly 0.5); the old ramp-function branch is not built. Mix is normalised per entry by the factors of the presets that have it.
 - **Preset files:** the text format of the old model file is read and written fully (`- preset "name"`, `- description "..."`, comments, `<address> <value...>`); the model reads `<patcher name>.presets.txt` (for `qmetro.model.maxpat`: `qmetro.model.presets.txt`) from the Max search path after its first initialisation and recalls `default`. The XML format of the old cue and application files is read and written by the core and is **not** connected to `j.model`. A file that is damaged is read as far as possible and reported on the console; a missing file, or one without presets, changes nothing. `WAIT` lines of old preset scripts are reported and skipped.
 - **The `data` amenity:** a model has the parameter `data/active` (integer 0 or 1, default 1) unless `amenities` leaves `data` out; presets store and recall it. The audio amenities are accepted and have no effect.
+- **Which shipped models have `data/active`:** only those whose patcher listens to it (`hi`, `mapper`, `osc_receive`, `qmetro`). The others say `@amenities none`, or `@amenities audio` for audio models, so their panel has no active button and their presets no `data/active`. `tools/package/check_amenities.py` checks this.
 - **`j.remote`** has the outlets of the old object: `set <value>` (left), the value, a reserved outlet (the old object selected a UI object with it), dump. Every change of the node, the answer to the remote's own command included, comes out of both of the first two outlets (the old test reads it); `set <value>`, as before, sends the value to the node without output from this object (until milestone 4 it only showed the value here, which was wrong). A UI object that is dragged while a ramp runs stops the ramp (any command does). `highlight` is accepted and has no effect; the connected UI object is not inspected (both outlets always carry the value).
 - **`j.ui`** is a drawn panel (Min has no text field): the address (or `waiting for a model:address`) and its menus (see "Help patcher review" below for their places since then). Create New Preset asks for a name since milestone 4 (see "j.ui additions" below); a preset is renamed with `preset:rename`. Where the file, preset editor and window items go has changed since (see "Help patcher review" below). No preset slider, no audio widgets. The colours changed in milestone 4 (see "j.ui colours" below). `dump` reports the state (`model:address`, `preset:count`, `presets`, `preset:current`). The size snaps to the grid of the old version, whole units of 150 pixels across and 35 pixels down (at least one of each; half a unit rounds down), whenever Max resizes the box; the attribute `snap` (default 1) switches it off. If the model has `data/active` (the `data` amenity), the header shows the old active button (filled while the model is on, a ring when it is off; a click switches it, and it follows the parameter); the message `active [0|1]` does the same from a patch and `dump` reports `active <0|1>`. The audio buttons of the old header (gain, mix, mute, bypass) are not built yet; they come with the audio objects. For the subwindow button and the freeze button see "j.ui additions" below.
 - **A bang of a node of type none** (for example a `j.return trigger @type none`) reaches `j.receive` as a bang and `j.remote` as `set bang` out of the left outlet (so that a button blinks, as in the old object) and a bang out of the value outlet. Before, both dropped it as an empty value.
@@ -126,9 +127,16 @@ Differences from the old behaviour, on top of the lists above. The old suite has
 
 - **Colours:** the old object had fixed light colours (a grey track, a near-white bar, black text). The new defaults follow the colour theme of Max (see `CHANGELOG.md`); where a theme gives no colour, the defaults are a dark set. A patcher that saved the old colours keeps them as chosen colours. A colour set to exactly the new default value counts as the default and follows the theme.
 - The pointer stays visible while dragging and is not put back at the knob on release.
+- **A click no longer moves the value** (22 December 2026): `clickjump` is gone, so that an accidental click during a performance cannot make, for
+  instance, a gain jump. A drag starts from the current value. A patcher that saved `clickjump` opens as before and ignores it.
+- **Typed values** are new: click the slider, type a number (digits, minus, point) and press Return or Tab, or click elsewhere. The number is
+  limited to `range`; Escape cancels. Return or Tab also releases the slider: it takes no more keys until it is clicked again (so does Escape when nothing is typed).
+  While the slider has the keyboard it has a frame in `knobcolor`, and its value is highlighted until something is
+  typed.
 - **Text and value** (29 November 2026): both are shown, the text left and the value right, each 10 pixels from the edge and centred from top to bottom. When they do not fit with 8 pixels between them, the text is shown, and the value in its place while the mouse is over the slider or drags it. `showvalue 0` hides the value (before, it kept the value from replacing the text).
 - **`textpos` is gone:** it placed the text by hand. A patcher that saved it opens as before and ignores it; the message `textpos` is not understood.
 - **Font:** the new attribute `fontsize` sets the size of the Arial text, 12 by default (before, always 10); a new slider is 22 pixels high. The patcher's default font and the Format palette do not set it (Max's own font attributes would take `textcolor` away).
+- **`fromzero`** is new (22 December 2026): the bar runs between zero and the value, to either side, for ranges around zero; off by default, when the bar fills from the left as before. The view of `emboss%` uses it for its three masks.
 - **`prepend`** is new: a symbol put in front of every value that is output; empty (the default) gives the value alone, as before. The new message `noprepend`, `prepend` without a value, or an emptied Inspector field removes it.
 - **Contrast:** an automatic background is shaded where it would be hard to tell from the patcher, and an automatic border is a grey that stands out on it.
 
@@ -401,3 +409,68 @@ to, and so is a value the function refuses. Choosing a function again starts fro
 - **Fixed:** the default preset of a model has the last word over the default presets of the models inside it, also when the model's own `j.model` is made before those of its submodels. `amogwai~` started with the shifter's own default instead of its mix. A `j.model` now initialises one deferred step later, when every model of what was loaded has read its presets. Checked by the `amogwai~` test. A value sent to a model before it is initialised is overwritten by the defaults, and with the extra step this can last a little longer after a patch is loaded.
 - **Fixed:** a `j.in~` or `j.out~` that got an instance number because the ports of a submodel held its name for a moment takes its own name once it is free (as value objects do): the shifter `spectral_shift~`, which holds a `limiter~`, had `audio/out.1` and `audio/out.2` instead of `audio/out.L` and `audio/out.R`, so its view and that of `amogwai~` showed no returns. Checked by the `amogwai~` test.
 - **Fixed:** `soundfile~.view`: the import had removed the see-through background of the position slider, which then hid the waveform, and replaced the symbol fonts and colours of the play and loop buttons. All are the old ones again. Compared with the old view; no committed test.
+
+## Video models pass textures
+
+**What breaks:** a video model now outputs a `jit_gl_texture`, not a `jit_matrix`. A patch made of video models works as before. A patch that sends
+the output of a video model to a matrix object of its own no longer gets the matrix it needs.
+
+**The fix is one box**, `texture2matrix%`, between the model and the matrix object:
+
+```
+   old                        new
+
+   [brcosa%.model]            [brcosa%.model]
+          |                          |
+   [jit.op ...]               [texture2matrix%.model]
+                                     |
+                              [jit.op ...]
+```
+
+`texture2matrix%` reads the picture back from the graphics card, which costs time. Its `async` parameter avoids the waiting, at the price of a frame or so
+of delay.
+
+- Video models process on the GPU: they take a `jit_matrix` or a `jit_gl_texture` and output a `jit_gl_texture`. A patcher that needs the output as a matrix puts `texture2matrix%` after the model.
+- They need an OpenGL context to output anything: a `window%`, one of the video sources, or a `jit.world` in the patch.
+- A `j.in` or `j.out` marked `@tags video` is the node `video/in.N` or `video/out.N` of its model, next to `video/mute` and the others (an audio port is `audio/in`), and not `data/in.N` or `data/out.N`: a `j.receive` of such a port uses `/<model>/video/out.1`.
+- `video/mute`, `video/freeze` and `video/bypass` belong to every model whose ports are marked `@tags video`. Mute outputs one black frame and then nothing, freeze holds the frame that was last output, bypass passes input 1 on unprocessed.
+- `grab%` always outputs textures. The old parameter `output_texture` is removed.
+- `j.ui` sizes the host of its view or module as the old object did, but only for patchers named `.view` or `.module`: a subpatcher of your own with a `j.ui` in it keeps its window. The patchers do not count as changed by it.
+- `input%` opens the camera when `cam` is chosen as source and closes it when another source is chosen. In the views of `input%` and `grab%` a toggle "camera on" replaces the close/open menu of `status`; the parameter is as before.
+- `yfade%` outputs a frame at both outputs for every frame in: at `yfade` 0 the second output is black, at 1 the first. The old model left that output at its last frame.
+- The video models have no custom colours, not even on Jamoma objects (`j.parameter`, `j.remote` and the others), and their text is size 12; the old ones had coloured Jamoma objects and size 10. The import cleaner (`tools/package/clean_patcher.py`) now does the same for every import.
+- `chromakey%`, `keyscreen%` and `alphablend%` output opaque pictures. In the old models the alpha plane was mixed or selected with the colours.
+- `keyscreen%` no longer compares the alpha of `target` with `tolerance` in mode 0. The old model (`jit.keyscreen`) did, so that mode 0 matched nothing in an opaque picture unless `tolerance` was 1.
+- `movie%` takes the size of a file that opens into `dim` only while `adapt` is on. Otherwise `dim`, from a preset for instance, stays as it is.
+- `movie%` always outputs textures. The old parameter `output_texture` is removed.
+- The `movie%` parameter `vol` is renamed `volume`, and the view has a control for it.
+- `j.send` can send `preset:recall` to a model, as `<model>:preset:recall`, `<model>/preset:recall` or `<model>/preset/recall`, with a preset name or a position from 1, as the old `j.send` did.
+
+- Differences of `rgb2gray%`, `posterize%`, `blur%`, `mblur%` and `orsize%` from the old models (all five process on the GPU, see above):
+  - `rgb2gray%`: `none` passes the picture unchanged (the old gave no output); the hue of pure red is 0 (the old 255). The output is grey in every colour plane.
+  - `posterize%`: no `mix` (video models have none).
+  - `blur%`: the kernel is the old one, written for the GPU; at the edge of the texture the edge pixel is repeated.
+  - `orsize%`: `mirror` and `rotate2` work (in the old patcher they never triggered anything, because of a cold inlet); `boundmode ignore` keeps what the effect output before, where the old gave black; the offset is a fraction of the picture, not pixels.
+- `op%` (on the GPU): values are those of the old model on 8-bit pictures. The output is opaque and a texture. An unknown operator passes the first input and posts an error. It has no `data/active`.
+- `emboss%`, `fluoride%`, `wake%` (on the GPU): the output is opaque and a texture, they have no `data/active`, and loading sets the values of the old `default` preset.
+- `emboss%`: as before, `mask/red`, `mask/green` and `mask/blue` weigh three directions of the emboss, not three colours.
+- `wake%`: the neighbours used by `bleed` are those of the frame before (the old object used the new values of the left and upper ones), so a picture spreads a little differently. Negative results stop at 0 instead of wrapping around. After a change of size the held picture is stretched over the new one instead of being cleared. `normalize` works as before: the held picture, which runs on past white, is scaled down as it is shown, so that its largest value is white. The old object used the largest value of the frame before, the new one that of the frame shown. In pictures wider or higher than 2048 pixels not every pixel is read when looking for that value.
+- `emboss%`, `fluoride%`, `wake%`: every number parameter declares its range, which mappings use. Values are limited where one outside makes no sense: `luminance`, `tolerance` and `glow` to 0..1; `tint/*`, `feedforward`, `feedback`, `bleed` and `gain` not below 0 (above the range is allowed); `mask/*` (range -100..100) not at all. The old objects limited none of the parameters that had no range.
+- `television%` (on the GPU): the set is drawn on the same 320 x 240 grid as before and shown at the size of the incoming picture. It no longer starts the audio engine: the movements of the picture are computed in the shader, and resemble the old noise signals without repeating them exactly. `updaterate` is how often per second the movement is updated (before, the interval in ms was 1000 divided by it). `stability` keeps its name and meaning, although a higher value gives a less stable picture. The output is opaque and a texture, there is no `data/active`, and every number parameter declares its range.
+- `record%`: takes textures or matrices and passes them on to its outlet (before, the outlet gave what `jit.record` gave). The recorded size follows the incoming picture until `dim` is set, and a new input size replaces it again, as before. A `dim` set before the first picture has arrived (by the `hd` preset, for instance) is kept. There is no `data/active`.
+- `record%` with the AVFoundation engine of Max (macOS): the codecs are `jpeg`, `h264`, `prores422` and `prores4444`; any other name records `prores4444`. `photojpeg` is recorded as `jpeg`, so that old presets keep working. `quality` is accepted but changes nothing, and `codeclist` gives the four codecs, since the engine has no list of its own.
+- The codec menu in the view of `record%` does not list everything in `codeclist`: the FFmpeg engine reports over 200 names, many of which record nothing or a file that does not play. `codeclist` itself is unchanged.
+- `record%`: `file/recording` cannot tell that a `write` to a path that cannot be written has failed, since `jit.record` reports it only in the Max console; the length then stays at 0.
+- `record%`: the `default` preset no longer sets `dim` (it was 640 x 480), so the recording keeps the size of the incoming picture.
+- `preview%`: the parameters `monitoredModel`, `in|out`, `in|out_instance` and `colormode` are replaced by one, `monitored_port`, the address of
+  the port to show (for instance `/brcosa%/video/out.1`). Old patches and presets that set the old parameters no longer do anything.
+- `texture2matrix%` is a converter, not a video model: its ports are `data/in.1` and `data/out.1`, it has no `video/mute`, `video/freeze` or
+  `video/bypass`, and `j.namespace_menu @filter video` does not list it.
+
+### Presets of the video models
+
+- `brcosa%`: the old presets `chateau de preset`, `top` and `contrast` are replaced by new ones, and `default` is now neutral (`contrast` 1,
+  `monochrome` 0; before 2 and 1).
+- `default` has other values than before in `blur%` (`center`, `ring`, `ripple` 1, 0.25, 0; before 0, 22, 11), `orsize%` (no mirroring, rotation,
+  offset or zoom), `chromakey%` (`key/color` green, before grey), `movie%` (`dim` 320 240, before 640 480; `loop/points` is no longer set) and
+  `input%` (`movie/file/play` 1, before 0).

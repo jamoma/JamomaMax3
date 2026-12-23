@@ -1,0 +1,111 @@
+
+
+- preset "default"
+# "edit a comment"
+angle 0
+boundmode fold
+mirror 0
+offset 0 0
+rotate1 0
+rotate2 0
+zoom 1 1
+
+
+- preset "mirror"
+angle 0
+boundmode fold
+mirror 1
+offset 0 0
+rotate1 0
+rotate2 0
+zoom 1 1
+
+
+- preset "upside_down"
+angle 0
+boundmode fold
+mirror 0
+offset 0 0
+rotate1 0
+rotate2 1
+zoom 1 1
+
+
+- preset "swapped_axes"
+angle 0
+boundmode fold
+mirror 0
+offset 0 0
+rotate1 1
+rotate2 0
+zoom 1 1
+
+
+- preset "tilted"
+angle 15
+boundmode fold
+mirror 0
+offset 0 0
+rotate1 0
+rotate2 0
+zoom 1 1
+
+
+- preset "quarter_turn"
+angle 90
+boundmode fold
+mirror 0
+offset 0 0
+rotate1 0
+rotate2 0
+zoom 1 1
+
+
+- preset "close_up"
+angle 0
+boundmode fold
+mirror 0
+offset 0 0
+rotate1 0
+rotate2 0
+zoom 2.5 2.5
+
+
+- preset "stretched"
+angle 0
+boundmode fold
+mirror 0
+offset 0 0
+rotate1 0
+rotate2 0
+zoom 1 2.5
+
+
+- preset "tiles"
+angle 0
+boundmode wrap
+mirror 0
+offset 0 0
+rotate1 0
+rotate2 0
+zoom 0.33 0.33
+
+
+- preset "kaleidoscope"
+angle 30
+boundmode fold
+mirror 0
+offset 0 0
+rotate1 0
+rotate2 0
+zoom 0.5 0.5
+
+
+- preset "shifted"
+angle 0
+boundmode wrap
+mirror 0
+offset 0.3 0.2
+rotate1 0
+rotate2 0
+zoom 1 1

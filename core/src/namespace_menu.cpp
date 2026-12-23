@@ -13,6 +13,7 @@
 #include <cstddef>
 #include <map>
 
+#include "jamoma/audio/ports.hpp"
 #include "jamoma/data.hpp"
 
 namespace jamoma {
@@ -91,14 +92,24 @@ bool listed(Service service, MenuUse use)
     return use == MenuUse::All || (use == MenuUse::Input ? service != Service::Message : service != Service::Return);
 }
 
+/** @param data A node. @param filter The filter. @return True for a node that is an audio port (`audio` filter) or is tagged `video` (`video` filter). */
+bool passes(const Data& data, MenuFilter filter)
+{
+    if (filter == MenuFilter::Audio) {
+        return dynamic_cast<const audio::AudioInput*>(&data) != nullptr || dynamic_cast<const audio::AudioOutput*>(&data) != nullptr;
+    }
+    const auto tags = data.tags();
+    return std::find(tags.begin(), tags.end(), "video") != tags.end();
+}
+
 } // namespace
 
-std::vector<MenuNode> namespace_menu(const Namespace& ns, MenuUse use)
+std::vector<MenuNode> namespace_menu(const Namespace& ns, MenuUse use, MenuFilter filter)
 {
     Branch root;
-    ns.visit_below(Address::parse("/"), [&root, use](const std::string& relative, const std::string&, const std::string&, Object* object) {
+    ns.visit_below(Address::parse("/"), [&root, use, filter](const std::string& relative, const std::string&, const std::string&, Object* object) {
         const auto* data = dynamic_cast<const Data*>(object);
-        if (data == nullptr || !listed(data->service(), use)) {
+        if (data == nullptr || (filter == MenuFilter::None ? !listed(data->service(), use) : !passes(*data, filter))) {
             return;
         }
         Branch* branch = &root;

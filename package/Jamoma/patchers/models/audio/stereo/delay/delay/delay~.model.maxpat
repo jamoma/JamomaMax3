@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 134.0, 168.0, 1207.0, 812.0 ],
+        "rect": [ 134.0, 168.0, 1391.0, 812.0 ],
         "gridsize": [ 5.0, 5.0 ],
         "boxes": [
             {
@@ -105,12 +105,12 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-14",
-                    "linecount": 10,
+                    "linecount": 3,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 951.0, 22.0, 140.0, 143.0 ],
+                    "patching_rect": [ 951.0, 22.0, 420.0, 49.0 ],
                     "text": "j.parameter delay/max_size @type integer @ramp/drive none @repetitions/filter 1 @range 0 1000000 @clipmode low @dataspace time @unit sample @priority 1 @description \"Maximum delay size in samples.\"",
                     "varname": "delay/right[1]"
                 }
@@ -154,8 +154,8 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 507.0, 541.0, 296.0, 22.0 ],
-                    "text": "j.model @description \"Sample-accurate stereo delay.\"",
+                    "patching_rect": [ 507.0, 541.0, 412.0, 22.0 ],
+                    "text": "j.model @description \"Sample-accurate stereo delay.\" @amenities audio",
                     "varname": "j.hub"
                 }
             },

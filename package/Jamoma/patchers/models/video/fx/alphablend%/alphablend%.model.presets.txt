@@ -1,0 +1,13 @@
+
+
+- preset "default"
+# "edit a comment"
+alpha/mode inverse
+
+
+- preset "normal"
+alpha/mode normal
+
+
+- preset "inverse"
+alpha/mode inverse

@@ -46,6 +46,27 @@
 		"boxes": [
 			{
 				"box": {
+					"fontface": 0,
+					"id": "obj-50",
+					"background": 1,
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						300.0,
+						70.0
+					],
+					"text": "/no_model_address"
+				}
+			},
+			{
+				"box": {
 					"id": "obj-7",
 					"maxclass": "live.dial",
 					"numinlets": 1,
@@ -603,26 +624,6 @@
 					],
 					"style": "",
 					"text": "Credits: This module is based on the plugin Brita that was part of the now discontinued Hipno, a set of Pluggo plugins developed by Electrotap"
-				}
-			},
-			{
-				"box": {
-					"fontface": 0,
-					"id": "obj-50",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						300.0,
-						70.0
-					],
-					"text": "/no_model_address"
 				}
 			},
 			{

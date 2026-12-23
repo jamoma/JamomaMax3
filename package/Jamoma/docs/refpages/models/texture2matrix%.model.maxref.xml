@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+<c74object name="texture2matrix%.model" module="" category="Jamoma">
+	<digest>A texture as a Jitter matrix.</digest>
+	<description>Reads a texture back from the graphics card and outputs it as a Jitter matrix. dim sets the size of the matrix (0 0 is the size of the texture), async reads back without waiting for the graphics card.</description>
+	<metadatalist>
+		<metadata name="author">Jamoma</metadata>
+		<metadata name="tag">Jamoma</metadata>
+	</metadatalist>
+</c74object>

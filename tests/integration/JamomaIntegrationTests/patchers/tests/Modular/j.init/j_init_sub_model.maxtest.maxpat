@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   338.0
+   1094.8,
+   471.0
   ],
   "boxes": [
    {
@@ -24,8 +24,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
-      30.0,
+      20.0,
+      20.0,
       619.4,
       20.0
      ],
@@ -43,9 +43,9 @@
       ""
      ],
      "patching_rect": [
-      2797.4,
-      30.0,
-      62.6,
+      20.0,
+      355.0,
+      147.6,
       22.0
      ],
      "text": "p child",
@@ -79,7 +79,7 @@
          "patching_rect": [
           30.0,
           30.0,
-          56.8,
+          67.0,
           22.0
          ],
          "text": "j.init"
@@ -127,7 +127,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          94.0,
+          78.0,
           94.0,
           40.0,
           22.0
@@ -172,8 +172,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2797.4,
-      94.0,
+      20.0,
+      419.0,
       120.6,
       22.0
      ],
@@ -188,8 +188,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2942.0,
-      94.0,
+      148.6,
+      419.0,
       109.0,
       22.0
      ],
@@ -207,8 +207,8 @@
       ""
      ],
      "patching_rect": [
-      3075.0,
-      94.0,
+      88.59999999999991,
+      823.5,
       85.8,
       22.0
      ],
@@ -225,8 +225,8 @@
       ""
      ],
      "patching_rect": [
-      2884.0,
-      30.0,
+      303.6,
+      355.0,
       103.2,
       22.0
      ],
@@ -244,9 +244,9 @@
       ""
      ],
      "patching_rect": [
-      3011.2,
-      30.0,
-      91.6,
+      204.4000000000001,
+      759.5,
+      147.6,
       22.0
      ],
      "text": "j.init child"
@@ -260,8 +260,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3184.8,
-      94.0,
+      204.4,
+      823.5,
       120.6,
       22.0
      ],
@@ -276,8 +276,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      3329.4,
-      94.0,
+      333.0,
+      823.5,
       109.0,
       22.0
      ],
@@ -294,8 +294,8 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      60.0,
+      20.0,
+      64.0,
       68.4,
       22.0
      ],
@@ -316,9 +316,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      124.0,
-      2199.2,
+      20.0,
+      108.0,
+      142.0,
       22.0
      ],
      "text": "p init_the_outer_model",
@@ -402,9 +402,9 @@
           ""
          ],
          "patching_rect": [
-          397.6,
+          292.2,
           350.0,
-          51.0,
+          124.4,
           22.0
          ],
          "text": "int 0"
@@ -492,9 +492,9 @@
           ""
          ],
          "patching_rect": [
-          761.8,
+          656.4,
           350.0,
-          51.0,
+          124.4,
           22.0
          ],
          "text": "int 0"
@@ -582,9 +582,9 @@
           ""
          ],
          "patching_rect": [
-          1114.4,
+          1009.0,
           350.0,
-          51.0,
+          124.4,
           22.0
          ],
          "text": "int 0"
@@ -672,9 +672,9 @@
           ""
          ],
          "patching_rect": [
-          1478.6,
+          1373.2,
           350.0,
-          51.0,
+          124.4,
           22.0
          ],
          "text": "int 0"
@@ -739,7 +739,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          397.6,
+          292.2,
           470.0,
           30.0,
           30.0
@@ -754,7 +754,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          761.8,
+          656.4,
           470.0,
           30.0,
           30.0
@@ -769,7 +769,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          1114.4,
+          1009.0,
           470.0,
           30.0,
           30.0
@@ -784,7 +784,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          1478.6,
+          1373.2,
           470.0,
           30.0,
           30.0
@@ -804,7 +804,7 @@
          "patching_rect": [
           30.0,
           70.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -818,7 +818,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           110.0,
           207.6,
           22.0
@@ -929,7 +929,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          108.4,
           390.0,
           103.2,
           22.0
@@ -947,12 +947,27 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          108.4,
           350.0,
           45.2,
           22.0
          ],
          "text": "init"
+        }
+       },
+       {
+        "box": {
+         "id": "scroll_padding",
+         "maxclass": "comment",
+         "text": "",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          1827.2,
+          20.0,
+          20.0,
+          20.0
+         ]
         }
        }
       ],
@@ -1379,9 +1394,9 @@
       ""
      ],
      "patching_rect": [
-      575.0,
-      194.0,
-      474.4,
+      20.0,
+      196.0,
+      477.4,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.init/sub_model/the_inner_j_init_reports_the_start"
@@ -1397,9 +1412,9 @@
       ""
      ],
      "patching_rect": [
-      1120.1,
-      194.0,
-      462.8,
+      557.4,
+      600.5,
+      477.4,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.init/sub_model/the_inner_j_init_reports_the_end"
@@ -1415,12 +1430,13 @@
       ""
      ],
      "patching_rect": [
-      1665.1,
-      194.0,
-      520.8,
-      22.0
+      20.0,
+      525.0,
+      477.4,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.init/sub_model/a_j_init_with_an_address_reports_the_start"
+     "text": "test.assert Jamoma/Modular/j.init/sub_model/a_j_init_with_an_address_reports_the_start",
+     "linecount": 2
     }
    },
    {
@@ -1433,12 +1449,13 @@
       ""
      ],
      "patching_rect": [
-      2210.2,
-      194.0,
-      509.2,
-      22.0
+      557.4,
+      525.0,
+      477.4,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.init/sub_model/a_j_init_with_an_address_reports_the_end"
+     "text": "test.assert Jamoma/Modular/j.init/sub_model/a_j_init_with_an_address_reports_the_end",
+     "linecount": 2
     }
    },
    {
@@ -1449,8 +1466,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
-      244.0,
+      20.0,
+      281.0,
       103.2,
       22.0
      ],
@@ -1468,8 +1485,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      575.0,
-      160.0,
+      20.0,
+      152.0,
       24.0,
       24.0
      ]
@@ -1486,8 +1503,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1120.1,
-      160.0,
+      557.4,
+      152.0,
       24.0,
       24.0
      ]
@@ -1504,8 +1521,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1665.1,
-      160.0,
+      630.0,
+      152.0,
       24.0,
       24.0
      ]
@@ -1522,10 +1539,25 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      2210.2,
-      160.0,
+      498.0,
+      481.0,
       24.0,
       24.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "scroll_padding",
+     "maxclass": "comment",
+     "text": "",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      865.5,
+      20.0,
+      20.0
      ]
     }
    }

@@ -37,6 +37,32 @@
 		"boxes": [
 			{
 				"box": {
+					"background": 1,
+					"id": "obj-34",
+					"maxclass": "j.ui",
+					"numinlets": 1,
+					"numoutlets": 1,
+					"outlettype": [
+						""
+					],
+					"patching_rect": [
+						0.0,
+						-1.0,
+						150.0,
+						70.0
+					],
+					"presentation": 1,
+					"presentation_rect": [
+						0.0,
+						0.0,
+						150.0,
+						70.0
+					],
+					"text": "/no_..ess"
+				}
+			},
+			{
+				"box": {
 					"fontname": "Arial",
 					"fontsize": 12.0,
 					"id": "obj-24",
@@ -289,6 +315,7 @@
 				"box": {
 					"id": "obj-10",
 					"maxclass": "live.dial",
+					"needlemode": 2,
 					"numinlets": 1,
 					"numoutlets": 2,
 					"outlettype": [
@@ -304,10 +331,7 @@
 					],
 					"presentation": 1,
 					"presentation_rect": [
-						0.0,
-						17.5,
-						44.0,
-						53.0
+						1.0, 20.5, 43.0, 47.0
 					],
 					"prototypename": "pan",
 					"saved_attribute_attributes": {
@@ -326,7 +350,6 @@
 							"parameter_speedlim": 0.0
 						}
 					},
-					"triangle": 1,
 					"varname": "Pan"
 				}
 			},
@@ -502,32 +525,6 @@
 						20.0
 					],
 					"text": "j.view"
-				}
-			},
-			{
-				"box": {
-					"background": 1,
-					"id": "obj-34",
-					"maxclass": "j.ui",
-					"numinlets": 1,
-					"numoutlets": 1,
-					"outlettype": [
-						""
-					],
-					"patching_rect": [
-						0.0,
-						-1.0,
-						150.0,
-						70.0
-					],
-					"presentation": 1,
-					"presentation_rect": [
-						0.0,
-						0.0,
-						150.0,
-						70.0
-					],
-					"text": "/no_..ess"
 				}
 			}
 		],

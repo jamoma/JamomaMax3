@@ -286,10 +286,10 @@
 					"patching_rect": [
 						778.0,
 						407.0,
-						207.0,
+						304.0,
 						20.0
 					],
-					"text": "j.model @description \"Noise gate.\"",
+					"text": "j.model @description \"Noise gate.\" @amenities audio",
 					"varname": "j.model"
 				}
 			},

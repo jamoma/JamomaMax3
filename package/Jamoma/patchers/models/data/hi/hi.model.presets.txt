@@ -3,7 +3,6 @@
 
 - preset "default"
   active 0
-  device 0
 
   
 

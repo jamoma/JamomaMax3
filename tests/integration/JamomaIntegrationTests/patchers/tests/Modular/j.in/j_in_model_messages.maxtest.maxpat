@@ -12,8 +12,8 @@
   "rect": [
    34.0,
    96.0,
-   1200.0,
-   1178.0
+   720.0,
+   800.0
   ],
   "boxes": [
    {
@@ -24,9 +24,9 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
-      30.0,
-      1089.2,
+      20.0,
+      20.0,
+      640.0,
       20.0
      ],
      "text": "j.in passes the messages that are meant for the model on to it, as the old object did: the names of its parameters and the messages of j.model. Everything else comes out of its outlet."
@@ -43,8 +43,8 @@
       ""
      ],
      "patching_rect": [
-      1794.8,
-      30.0,
+      20.0,
+      1449.0,
       91.6,
       22.0
      ],
@@ -61,8 +61,8 @@
       ""
      ],
      "patching_rect": [
-      1910.4,
-      94.0,
+      141.6,
+      1513.0,
       126.4,
       22.0
      ],
@@ -79,8 +79,8 @@
       ""
      ],
      "patching_rect": [
-      1910.4,
-      30.0,
+      141.6,
+      1449.0,
       62.6,
       22.0
      ],
@@ -95,8 +95,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      1910.4,
-      158.0,
+      141.6,
+      1577.0,
       68.4,
       22.0
      ],
@@ -114,8 +114,8 @@
       ""
      ],
      "patching_rect": [
-      1997.0,
-      30.0,
+      134.8,
+      2936.0,
       138.0,
       22.0
      ],
@@ -130,8 +130,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2060.8,
-      94.0,
+      134.8,
+      3000.0,
       85.8,
       22.0
      ],
@@ -149,8 +149,8 @@
       ""
      ],
      "patching_rect": [
-      2159.0,
-      30.0,
+      60.399999999999864,
+      11246.0,
       207.6,
       22.0
      ],
@@ -165,8 +165,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      2170.6,
-      94.0,
+      60.4,
+      11310.0,
       114.8,
       22.0
      ],
@@ -184,8 +184,8 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      60.0,
+      20.0,
+      64.0,
       56.8,
       22.0
      ],
@@ -204,9 +204,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      124.0,
-      1098.0,
+      57.8,
+      108.0,
+      75.0,
       22.0
      ],
      "text": "p parameter",
@@ -272,9 +272,9 @@
           ""
          ],
          "patching_rect": [
-          429.8,
+          359.2,
           270.0,
-          85.8,
+          89.6,
           22.0
          ],
          "text": "float -999."
@@ -326,7 +326,7 @@
           ""
          ],
          "patching_rect": [
-          429.8,
+          359.2,
           310.0,
           56.8,
           22.0
@@ -344,7 +344,7 @@
           ""
          ],
          "patching_rect": [
-          429.8,
+          359.2,
           350.0,
           56.8,
           22.0
@@ -362,7 +362,7 @@
           ""
          ],
          "patching_rect": [
-          429.8,
+          359.2,
           390.0,
           62.6,
           22.0
@@ -416,9 +416,9 @@
           ""
          ],
          "patching_rect": [
-          689.6,
+          619.0,
           270.0,
-          51.0,
+          89.6,
           22.0
          ],
          "text": "int 0"
@@ -470,7 +470,7 @@
           ""
          ],
          "patching_rect": [
-          689.6,
+          619.0,
           310.0,
           45.2,
           22.0
@@ -501,7 +501,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          429.8,
+          359.2,
           470.0,
           30.0,
           30.0
@@ -516,7 +516,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          689.6,
+          619.0,
           470.0,
           30.0,
           30.0
@@ -567,7 +567,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           150.0,
           62.6,
           22.0
@@ -585,7 +585,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           110.0,
           85.8,
           22.0
@@ -911,9 +911,9 @@
       ""
      ],
      "patching_rect": [
-      569.5,
-      194.0,
-      515.0,
+      57.8,
+      1683.0,
+      569.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.in/model_messages/a_parameter_name_reaches_the_parameter"
@@ -929,9 +929,9 @@
       ""
      ],
      "patching_rect": [
-      1109.0,
-      194.0,
-      468.6,
+      57.8,
+      9993.0,
+      569.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.in/model_messages/a_parameter_name_does_not_pass"
@@ -949,9 +949,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      244.0,
-      1132.8,
+      57.8,
+      268.0,
+      66.8,
       22.0
      ],
      "text": "p attribute",
@@ -1054,9 +1054,9 @@
           ""
          ],
          "patching_rect": [
-          522.6,
+          452.0,
           270.0,
-          51.0,
+          89.6,
           22.0
          ],
          "text": "int 0"
@@ -1144,9 +1144,9 @@
           ""
          ],
          "patching_rect": [
-          811.4,
+          740.8,
           270.0,
-          51.0,
+          89.6,
           22.0
          ],
          "text": "int 0"
@@ -1198,7 +1198,7 @@
           ""
          ],
          "patching_rect": [
-          811.4,
+          740.8,
           310.0,
           45.2,
           22.0
@@ -1229,7 +1229,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          522.6,
+          452.0,
           390.0,
           30.0,
           30.0
@@ -1244,7 +1244,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          811.4,
+          740.8,
           390.0,
           30.0,
           30.0
@@ -1295,7 +1295,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           150.0,
           62.6,
           22.0
@@ -1313,7 +1313,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           110.0,
           178.6,
           22.0
@@ -1627,9 +1627,9 @@
       ""
      ],
      "patching_rect": [
-      586.9,
-      314.0,
-      491.8,
+      57.8,
+      1843.0,
+      569.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.in/model_messages/an_attribute_of_a_parameter_is_set"
@@ -1645,9 +1645,9 @@
       ""
      ],
      "patching_rect": [
-      1143.8,
-      314.0,
-      532.4,
+      57.8,
+      9917.5,
+      569.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.in/model_messages/an_attribute_of_a_parameter_does_not_pass"
@@ -1664,9 +1664,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      364.0,
-      466.2,
+      57.8,
+      428.0,
+      67.8,
       22.0
      ],
      "text": "p unknown",
@@ -1751,9 +1751,9 @@
           ""
          ],
          "patching_rect": [
-          395.0,
+          336.0,
           270.0,
-          56.8,
+          78.0,
           22.0
          ],
          "text": "int -1"
@@ -1805,7 +1805,7 @@
           ""
          ],
          "patching_rect": [
-          395.0,
+          336.0,
           310.0,
           45.2,
           22.0
@@ -1836,7 +1836,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          395.0,
+          336.0,
           390.0,
           30.0,
           30.0
@@ -1887,7 +1887,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           150.0,
           62.6,
           22.0
@@ -1905,7 +1905,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           110.0,
           62.6,
           22.0
@@ -1944,7 +1944,7 @@
          "patching_rect": [
           30.0,
           230.0,
-          51.0,
+          57.0,
           22.0
          ],
          "text": "t b b"
@@ -2134,9 +2134,9 @@
       ""
      ],
      "patching_rect": [
-      477.2,
-      434.0,
-      422.2,
+      57.8,
+      2003.0,
+      569.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.in/model_messages/another_message_passes"
@@ -2153,9 +2153,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      484.0,
-      425.6,
+      57.8,
+      588.0,
+      59.2,
       22.0
      ],
      "text": "p number",
@@ -2241,9 +2241,9 @@
           ""
          ],
          "patching_rect": [
-          389.2,
+          431.8,
           230.0,
-          56.8,
+          78.0,
           22.0
          ],
          "text": "int -1"
@@ -2295,7 +2295,7 @@
           ""
          ],
          "patching_rect": [
-          389.2,
+          431.8,
           270.0,
           45.2,
           22.0
@@ -2326,7 +2326,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          389.2,
+          431.8,
           350.0,
           30.0,
           30.0
@@ -2377,7 +2377,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           110.0,
           62.6,
           22.0
@@ -2416,7 +2416,7 @@
          "patching_rect": [
           30.0,
           190.0,
-          51.0,
+          57.0,
           22.0
          ],
          "text": "t b b"
@@ -2594,9 +2594,9 @@
       ""
      ],
      "patching_rect": [
-      436.6,
-      554.0,
-      381.6,
+      57.8,
+      2163.0,
+      569.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.in/model_messages/a_number_passes"
@@ -2613,9 +2613,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      604.0,
-      495.2,
+      57.8,
+      735.0,
+      51.8,
       22.0
      ],
      "text": "p return",
@@ -2700,9 +2700,9 @@
           ""
          ],
          "patching_rect": [
-          389.2,
+          330.2,
           270.0,
-          56.8,
+          78.0,
           22.0
          ],
          "text": "int -1"
@@ -2754,7 +2754,7 @@
           ""
          ],
          "patching_rect": [
-          389.2,
+          330.2,
           310.0,
           45.2,
           22.0
@@ -2785,7 +2785,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          389.2,
+          330.2,
           390.0,
           30.0,
           30.0
@@ -2836,7 +2836,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           150.0,
           62.6,
           22.0
@@ -2854,7 +2854,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           110.0,
           62.6,
           22.0
@@ -2893,7 +2893,7 @@
          "patching_rect": [
           30.0,
           230.0,
-          51.0,
+          57.0,
           22.0
          ],
          "text": "t b b"
@@ -3083,9 +3083,9 @@
       ""
      ],
      "patching_rect": [
-      506.2,
-      674.0,
-      451.2,
+      57.8,
+      2310.0,
+      569.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.in/model_messages/the_name_of_a_return_passes"
@@ -3103,9 +3103,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      724.0,
-      1237.2,
+      57.8,
+      895.0,
+      62.0,
       22.0
      ],
      "text": "p muted",
@@ -3171,9 +3171,9 @@
           ""
          ],
          "patching_rect": [
-          383.4,
+          312.8,
           430.0,
-          85.8,
+          89.6,
           22.0
          ],
          "text": "float -999."
@@ -3225,7 +3225,7 @@
           ""
          ],
          "patching_rect": [
-          383.4,
+          312.8,
           470.0,
           51.0,
           22.0
@@ -3243,7 +3243,7 @@
           ""
          ],
          "patching_rect": [
-          383.4,
+          312.8,
           510.0,
           56.8,
           22.0
@@ -3261,7 +3261,7 @@
           ""
          ],
          "patching_rect": [
-          383.4,
+          312.8,
           550.0,
           62.6,
           22.0
@@ -3315,9 +3315,9 @@
           ""
          ],
          "patching_rect": [
-          620.0,
+          549.4,
           430.0,
-          51.0,
+          89.6,
           22.0
          ],
          "text": "int 0"
@@ -3369,7 +3369,7 @@
           ""
          ],
          "patching_rect": [
-          620.0,
+          549.4,
           470.0,
           45.2,
           22.0
@@ -3400,7 +3400,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          383.4,
+          312.8,
           630.0,
           30.0,
           30.0
@@ -3415,7 +3415,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          620.0,
+          549.4,
           630.0,
           30.0,
           30.0
@@ -3466,7 +3466,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           150.0,
           62.6,
           22.0
@@ -3484,7 +3484,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           110.0,
           56.8,
           22.0
@@ -3572,7 +3572,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           310.0,
           62.6,
           22.0
@@ -3590,7 +3590,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           270.0,
           62.6,
           22.0
@@ -3988,12 +3988,13 @@
       ""
      ],
      "patching_rect": [
-      639.1,
-      794.0,
-      584.6,
-      22.0
+      57.8,
+      2470.0,
+      569.6,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.in/model_messages/muted_a_parameter_name_still_reaches_the_parameter"
+     "text": "test.assert Jamoma/Modular/j.in/model_messages/muted_a_parameter_name_still_reaches_the_parameter",
+     "linecount": 2
     }
    },
    {
@@ -4006,9 +4007,9 @@
       ""
      ],
      "patching_rect": [
-      1248.2,
-      794.0,
-      410.6,
+      57.8,
+      6054.0,
+      569.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.in/model_messages/muted_nothing_passes"
@@ -4026,9 +4027,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      844.0,
-      1167.6,
+      57.8,
+      1055.0,
+      62.0,
       22.0
      ],
      "text": "p store",
@@ -4045,8 +4046,8 @@
       "rect": [
        34.0,
        96.0,
-       845.2,
-       850.0
+       875.2,
+       800.0
       ],
       "boxes": [
        {
@@ -4094,9 +4095,9 @@
           ""
          ],
          "patching_rect": [
-          383.4,
+          312.8,
           590.0,
-          85.8,
+          89.6,
           22.0
          ],
          "text": "float -999."
@@ -4148,7 +4149,7 @@
           ""
          ],
          "patching_rect": [
-          383.4,
+          312.8,
           630.0,
           56.8,
           22.0
@@ -4166,7 +4167,7 @@
           ""
          ],
          "patching_rect": [
-          383.4,
+          312.8,
           670.0,
           56.8,
           22.0
@@ -4184,7 +4185,7 @@
           ""
          ],
          "patching_rect": [
-          383.4,
+          312.8,
           710.0,
           62.6,
           22.0
@@ -4238,9 +4239,9 @@
           ""
          ],
          "patching_rect": [
-          620.0,
+          549.4,
           590.0,
-          51.0,
+          89.6,
           22.0
          ],
          "text": "int 0"
@@ -4292,7 +4293,7 @@
           ""
          ],
          "patching_rect": [
-          620.0,
+          549.4,
           630.0,
           45.2,
           22.0
@@ -4323,7 +4324,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          383.4,
+          312.8,
           790.0,
           30.0,
           30.0
@@ -4338,7 +4339,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          620.0,
+          549.4,
           790.0,
           30.0,
           30.0
@@ -4389,7 +4390,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           150.0,
           62.6,
           22.0
@@ -4407,7 +4408,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           110.0,
           56.8,
           22.0
@@ -4446,7 +4447,7 @@
          "patching_rect": [
           30.0,
           230.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -4460,7 +4461,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           310.0,
           62.6,
           22.0
@@ -4478,7 +4479,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          106.4,
           270.0,
           103.2,
           22.0
@@ -4517,7 +4518,7 @@
          "patching_rect": [
           30.0,
           390.0,
-          51.0,
+          95.4,
           22.0
          ],
          "text": "t b b"
@@ -4531,7 +4532,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          106.4,
           470.0,
           62.6,
           22.0
@@ -4549,7 +4550,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          106.4,
           430.0,
           85.8,
           22.0
@@ -4593,6 +4594,21 @@
           22.0
          ],
          "text": "t b b b"
+        }
+       },
+       {
+        "box": {
+         "id": "scroll_padding",
+         "maxclass": "comment",
+         "text": "",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "patching_rect": [
+          20.0,
+          840.0,
+          20.0,
+          20.0
+         ]
         }
        }
       ],
@@ -4971,12 +4987,13 @@
       ""
      ],
      "patching_rect": [
-      604.3,
-      914.0,
-      549.8,
-      22.0
+      57.8,
+      2630.0,
+      569.6,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.in/model_messages/the_value_changes_after_the_preset_is_stored"
+     "text": "test.assert Jamoma/Modular/j.in/model_messages/the_value_changes_after_the_preset_is_stored",
+     "linecount": 2
     }
    },
    {
@@ -4989,9 +5006,9 @@
       ""
      ],
      "patching_rect": [
-      1178.6,
-      914.0,
-      468.6,
+      57.8,
+      5191.5,
+      569.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.in/model_messages/storing_a_preset_does_not_pass"
@@ -5009,9 +5026,9 @@
       ""
      ],
      "patching_rect": [
-      30.0,
-      964.0,
-      1225.6,
+      57.8,
+      1215.0,
+      62.0,
       22.0
      ],
      "text": "p recall",
@@ -5077,9 +5094,9 @@
           ""
          ],
          "patching_rect": [
-          447.2,
+          376.6,
           270.0,
-          85.8,
+          89.6,
           22.0
          ],
          "text": "float -999."
@@ -5131,7 +5148,7 @@
           ""
          ],
          "patching_rect": [
-          447.2,
+          376.6,
           310.0,
           51.0,
           22.0
@@ -5149,7 +5166,7 @@
           ""
          ],
          "patching_rect": [
-          447.2,
+          376.6,
           350.0,
           56.8,
           22.0
@@ -5167,7 +5184,7 @@
           ""
          ],
          "patching_rect": [
-          447.2,
+          376.6,
           390.0,
           62.6,
           22.0
@@ -5221,9 +5238,9 @@
           ""
          ],
          "patching_rect": [
-          689.6,
+          619.0,
           270.0,
-          51.0,
+          89.6,
           22.0
          ],
          "text": "int 0"
@@ -5275,7 +5292,7 @@
           ""
          ],
          "patching_rect": [
-          689.6,
+          619.0,
           310.0,
           45.2,
           22.0
@@ -5306,7 +5323,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          447.2,
+          376.6,
           470.0,
           30.0,
           30.0
@@ -5321,7 +5338,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          689.6,
+          619.0,
           470.0,
           30.0,
           30.0
@@ -5372,7 +5389,7 @@
          "numoutlets": 0,
          "outlettype": [],
          "patching_rect": [
-          150.0,
+          51.8,
           150.0,
           62.6,
           22.0
@@ -5390,7 +5407,7 @@
           ""
          ],
          "patching_rect": [
-          150.0,
+          51.8,
           110.0,
           120.6,
           22.0
@@ -5716,12 +5733,13 @@
       ""
      ],
      "patching_rect": [
-      633.3,
-      1034.0,
-      578.8,
-      22.0
+      57.8,
+      2790.0,
+      569.6,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.in/model_messages/a_preset_is_stored_and_recalled_through_the_inlet"
+     "text": "test.assert Jamoma/Modular/j.in/model_messages/a_preset_is_stored_and_recalled_through_the_inlet",
+     "linecount": 2
     }
    },
    {
@@ -5734,9 +5752,9 @@
       ""
      ],
      "patching_rect": [
-      1236.6,
-      1034.0,
-      480.2,
+      57.8,
+      4169.0,
+      569.6,
       22.0
      ],
      "text": "test.assert Jamoma/Modular/j.in/model_messages/recalling_a_preset_does_not_pass"
@@ -5750,8 +5768,8 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      30.0,
-      1084.0,
+      57.8,
+      1375.0,
       103.2,
       22.0
      ],
@@ -5769,8 +5787,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      569.5,
-      160.0,
+      57.8,
+      1639.0,
       24.0,
       24.0
      ]
@@ -5787,8 +5805,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1109.0,
-      160.0,
+      57.8,
+      6129.5,
       24.0,
       24.0
      ]
@@ -5805,8 +5823,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      586.9,
-      280.0,
+      57.8,
+      1799.0,
       24.0,
       24.0
      ]
@@ -5823,8 +5841,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1143.8,
-      280.0,
+      57.8,
+      6289.5,
       24.0,
       24.0
      ]
@@ -5841,8 +5859,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      477.2,
-      400.0,
+      57.8,
+      1959.0,
       24.0,
       24.0
      ]
@@ -5859,8 +5877,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      436.6,
-      520.0,
+      57.8,
+      2119.0,
       24.0,
       24.0
      ]
@@ -5877,8 +5895,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      506.2,
-      640.0,
+      57.8,
+      2266.0,
       24.0,
       24.0
      ]
@@ -5895,8 +5913,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      639.1,
-      760.0,
+      57.8,
+      2426.0,
       24.0,
       24.0
      ]
@@ -5913,8 +5931,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1248.2,
-      760.0,
+      88.8,
+      6916.5,
       24.0,
       24.0
      ]
@@ -5931,8 +5949,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      604.3,
-      880.0,
+      57.8,
+      2586.0,
       24.0,
       24.0
      ]
@@ -5949,8 +5967,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1178.6,
-      880.0,
+      88.8,
+      7076.5,
       24.0,
       24.0
      ]
@@ -5967,8 +5985,8 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      633.3,
-      1000.0,
+      57.8,
+      2746.0,
       24.0,
       24.0
      ]
@@ -5985,10 +6003,25 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      1236.6,
-      1000.0,
+      57.8,
+      7236.5,
       24.0,
       24.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "scroll_padding",
+     "maxclass": "comment",
+     "text": "",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      11352.0,
+      20.0,
+      20.0
      ]
     }
    }

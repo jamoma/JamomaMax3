@@ -1,0 +1,64 @@
+
+- preset "default"
+# "edit a comment"
+mask/red -25.0
+mask/green -25.0
+mask/blue -25.0
+tint/red 0.5
+tint/green 0.5
+tint/blue 0.5
+
+
+- preset "soft"
+mask/red -8.0
+mask/green -8.0
+mask/blue -8.0
+tint/red 0.5
+tint/green 0.5
+tint/blue 0.5
+
+
+- preset "deep"
+mask/red -60.0
+mask/green -60.0
+mask/blue -60.0
+tint/red 0.5
+tint/green 0.5
+tint/blue 0.5
+
+
+- preset "raised"
+mask/red 25.0
+mask/green 25.0
+mask/blue 25.0
+tint/red 0.5
+tint/green 0.5
+tint/blue 0.5
+
+
+- preset "sideways"
+mask/red -60.0
+mask/green 0.0
+mask/blue 0.0
+tint/red 0.5
+tint/green 0.5
+tint/blue 0.5
+
+
+- preset "warm"
+mask/red -25.0
+mask/green -25.0
+mask/blue -25.0
+tint/red 0.65
+tint/green 0.5
+tint/blue 0.35
+
+
+- preset "cold"
+mask/red -25.0
+mask/green -25.0
+mask/blue -25.0
+tint/red 0.35
+tint/green 0.5
+tint/blue 0.65
+

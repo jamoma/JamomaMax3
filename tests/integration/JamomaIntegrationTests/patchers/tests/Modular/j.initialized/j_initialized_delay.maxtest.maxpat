@@ -26,7 +26,7 @@
       ""
      ],
      "patching_rect": [
-      203.2,
+      189.2,
       94.0,
       85.8,
       22.0
@@ -44,7 +44,7 @@
       ""
      ],
      "patching_rect": [
-      30.0,
+      20.0,
       30.0,
       56.8,
       22.0
@@ -62,7 +62,7 @@
       ""
      ],
      "patching_rect": [
-      110.8,
+      96.8,
       30.0,
       68.4,
       22.0
@@ -80,7 +80,7 @@
       ""
      ],
      "patching_rect": [
-      110.8,
+      96.8,
       94.0,
       45.2,
       22.0
@@ -96,7 +96,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      110.8,
+      96.8,
       158.0,
       80.0,
       22.0
@@ -114,7 +114,7 @@
       ""
      ],
      "patching_rect": [
-      203.2,
+      189.2,
       30.0,
       80.0,
       22.0
@@ -134,7 +134,7 @@
       ""
      ],
      "patching_rect": [
-      307.2,
+      293.2,
       30.0,
       172.8,
       22.0
@@ -153,7 +153,7 @@
       ""
      ],
      "patching_rect": [
-      313.0,
+      293.2,
       94.0,
       51.0,
       22.0
@@ -171,7 +171,7 @@
       ""
      ],
      "patching_rect": [
-      504.0,
+      490.0,
       30.0,
       149.6,
       22.0
@@ -189,9 +189,9 @@
       ""
      ],
      "patching_rect": [
-      408.5,
+      293.2,
       158.0,
-      51.0,
+      78.0,
       22.0
      ],
      "text": "timer"
@@ -207,7 +207,7 @@
       ""
      ],
      "patching_rect": [
-      408.5,
+      293.2,
       222.0,
       56.8,
       22.0
@@ -226,9 +226,9 @@
       ""
      ],
      "patching_rect": [
-      408.5,
+      293.2,
       286.0,
-      51.0,
+      95.4,
       22.0
      ],
      "text": "t b i"
@@ -244,7 +244,7 @@
       ""
      ],
      "patching_rect": [
-      408.5,
+      293.2,
       350.0,
       68.4,
       22.0
@@ -260,7 +260,7 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      408.5,
+      293.2,
       414.0,
       103.2,
       22.0
@@ -278,12 +278,13 @@
       ""
      ],
      "patching_rect": [
-      535.7,
+      420.4,
       414.0,
-      457.0,
-      22.0
+      402.0,
+      35.5
      ],
-     "text": "test.assert Jamoma/Modular/j.initialized/delay/waits_for_the_delay_argument"
+     "text": "test.assert Jamoma/Modular/j.initialized/delay/waits_for_the_delay_argument",
+     "linecount": 2
     }
    },
    {
@@ -294,12 +295,13 @@
      "numoutlets": 0,
      "outlettype": [],
      "patching_rect": [
-      677.6,
-      30.0,
-      1327.0,
-      20.0
+      20.0,
+      469.5,
+      640.0,
+      35.0
      ],
-     "text": "j.initialized /dly 400 bangs 400 ms after the model has said that it is initialised. Its delay time comes from patcherargs, which can send it late: the timer measures from the model's initialized to the bang of j.initialized."
+     "text": "j.initialized /dly 400 bangs 400 ms after the model has said that it is initialised. Its delay time comes from patcherargs, which can send it late: the timer measures from the model's initialized to the bang of j.initialized.",
+     "linecount": 2
     }
    },
    {
@@ -313,10 +315,41 @@
      ],
      "parameter_enable": 0,
      "patching_rect": [
-      535.7,
+      420.4,
       350.0,
       24.0,
       24.0
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "fixture_note",
+     "maxclass": "comment",
+     "text": "The objects under test stay on this level, in the area below, because they are wired to the steps and the assertions.",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20,
+      524.5,
+      640.0,
+      20.0
+     ],
+     "linecount": 1
+    }
+   },
+   {
+    "box": {
+     "id": "scroll_padding",
+     "maxclass": "comment",
+     "text": "",
+     "numinlets": 1,
+     "numoutlets": 0,
+     "patching_rect": [
+      20.0,
+      564.5,
+      20.0,
+      20.0
      ]
     }
    }
