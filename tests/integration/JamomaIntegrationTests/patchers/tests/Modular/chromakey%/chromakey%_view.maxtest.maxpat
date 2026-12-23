@@ -275,10 +275,10 @@
      "patching_rect": [
       20.0,
       20.0,
-      58.0,
+      150.0,
       22.0
      ],
-     "text": "loadbang"
+     "text": "j.initialized /fx"
     }
    },
    {
@@ -485,40 +485,6 @@
           22.0
          ],
          "text": "s chromakey%_view_the_fields_show_the_colour_begin"
-        }
-       },
-       {
-        "box": {
-         "id": "w0",
-         "maxclass": "newobj",
-         "numinlets": 2,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
-         "patching_rect": [
-          20.0,
-          116.0,
-          80.0,
-          22.0
-         ],
-         "text": "delay 1500"
-        }
-       },
-       {
-        "box": {
-         "id": "w0_why",
-         "maxclass": "comment",
-         "numinlets": 1,
-         "numoutlets": 0,
-         "outlettype": [],
-         "patching_rect": [
-          114.0,
-          116.0,
-          201.8,
-          20.0
-         ],
-         "text": "the model and the view are made"
         }
        },
        {
@@ -796,18 +762,6 @@
         "patchline": {
          "source": [
           "t0",
-          0
-         ],
-         "destination": [
-          "w0",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "w0",
           0
          ],
          "destination": [
