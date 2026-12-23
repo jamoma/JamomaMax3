@@ -236,6 +236,27 @@ class WindowsTests(unittest.TestCase):
     def test_on_windows_a_max_that_does_not_quit_is_left_alone(self):
         self.assertEqual(self.quit_a_max_that_stays(windows=True), (False, [], False))
 
+    def end_a_hung_max(self, pid, running):
+        """Runs quit_max(end_hung=True) on Windows. `pid` is the process the runner started (or None), `running` what max_running() answers,
+        in turn; the last answer stays. Returns (result, the commands run, whether recovery files were cleared)."""
+        answers = iter(running)
+        with mock.patch.object(rm, "WINDOWS", True), mock.patch.object(rm, "max_running", lambda: next(answers, running[-1])), \
+                mock.patch.object(rm, "send_quit"), mock.patch.object(rm.time, "sleep"), mock.patch.object(rm, "launched_pid", pid), \
+                mock.patch.object(rm.subprocess, "run") as run, mock.patch.object(rm, "clear_recovery") as clear:
+            result = rm.quit_max(end_hung=True)
+        return result, [c.args[0] for c in run.call_args_list], clear.called
+
+    def test_when_asked_to_the_hung_max_that_was_started_is_ended_by_its_process_id(self):
+        running = [True] * rm.QUIT_WAIT + [False]
+        self.assertEqual(self.end_a_hung_max(4321, running), (True, [["taskkill", "/PID", "4321", "/T", "/F"]], True))
+
+    def test_a_max_the_runner_did_not_start_is_never_ended(self):
+        self.assertEqual(self.end_a_hung_max(None, [True]), (False, [], False))
+
+    def test_a_max_that_survives_being_ended_is_left_alone(self):
+        result, commands, cleared = self.end_a_hung_max(4321, [True])
+        self.assertEqual((result, len(commands), cleared), (False, 1, False))
+
     def test_on_macos_a_max_that_does_not_quit_is_killed_and_its_recovery_files_removed(self):
         result, commands, cleared = self.quit_a_max_that_stays(windows=False)
         self.assertEqual((result, commands[0].args[0][0], cleared), (True, "pkill", True))
